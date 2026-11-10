@@ -384,8 +384,9 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:3000"
     )
 
-    # --- Model config file path ---
+    # --- Model config & newspaper aliases file paths ---
     model_config_path: str = "model_config.yaml"
+    newspaper_aliases_path: str = Field(default="newspaper_aliases.yaml", validation_alias="NEWSPAPER_ALIASES_PATH")
 
     # --- MySQL ---
     mysql_host: str = "localhost"
@@ -615,6 +616,92 @@ class Settings(BaseSettings):
         if not self.cors_allowed_origins:
             return ["*"]
         return [o.strip() for o in self.cors_allowed_origins.split(",") if o.strip()]
+
+
+    def load_newspaper_aliases(self) -> dict[str, list[str]]:
+        """Load canonical newspaper names and their aliases from newspaper_aliases.yaml with default fallbacks."""
+        default_aliases: dict[str, list[str]] = {
+            "The Pioneer": [
+                "THE PIONEER", "PIONEER NEWS SERVICE", "THEDAILYPIONEER",
+                "DAILYPIONEER.COM", "WWW.DAILYPIONEER.COM", "DAILYPIONEER",
+                "PIONEER ENGLISH", "PIONEER",
+            ],
+            "Hindustan Times": [
+                "HINDUSTAN TIMES", "HINDUSTANTIMES.COM", "WWW.HINDUSTANTIMES.COM",
+                "HT DELHI", "HT MUMBAI", "HT",
+            ],
+            "The Hindu": ["THE HINDU", "THEHINDU.COM", "TH DELHI", "HINDU"],
+            "The Times of India": [
+                "THE TIMES OF INDIA", "TIMES OF INDIA", "TIMESOFINDIA.COM",
+                "TIMESOFINDIA", "TOI",
+            ],
+            "The Indian Express": [
+                "THE INDIAN EXPRESS", "INDIAN EXPRESS", "INDIANEXPRESS.COM", "IE",
+            ],
+            "Business Standard": ["BUSINESS STANDARD", "BUSINESS-STANDARD.COM", "BS"],
+            "Mint": ["LIVEMINT.COM", "LIVEMINT", "MINT"],
+            "The Economic Times": [
+                "THE ECONOMIC TIMES", "ECONOMIC TIMES", "ECONOMICTIMES.COM",
+                "WWW.ECONOMICTIMES.COM", "ET DELHI", "ET MUMBAI", "ET",
+            ],
+            "Deccan Herald": ["DECCAN HERALD", "DECCANHERALD.COM", "DH"],
+            "The Telegraph": ["THE TELEGRAPH", "TELEGRAPH INDIA", "TELEGRAPHINDIA.COM"],
+            "The Tribune": ["THE TRIBUNE", "DAILY TRIBUNE", "TRIBUNEINDIA.COM", "TRIBUNE"],
+            "Dainik Jagran": ["DAINIK JAGRAN", "JAGRAN.COM", "JAGRAN"],
+            "Amar Ujala": ["AMAR UJALA", "AMARUJALA.COM"],
+            "Dainik Bhaskar": ["DAINIK BHASKAR", "BHASKAR.COM"],
+            "Financial Express": ["THE FINANCIAL EXPRESS", "FINANCIAL EXPRESS", "FINANCIALEXPRESS.COM"],
+            "Navbharat Times": ["NAVBHARAT TIMES"],
+            "Hindustan": ["LIVEHINDUSTAN", "HINDUSTAN"],
+            "The New York Times": [
+                "INTERNATIONAL NEW YORK TIMES", "THE NEW YORK TIMES",
+                "NEW YORK TIMES", "NYTIMES.COM", "NYTIMES", "NYT",
+            ],
+            "The Wall Street Journal": [
+                "THE WALL STREET JOURNAL", "WALL STREET JOURNAL", "WSJ.COM", "WSJ",
+            ],
+            "Financial Times": ["FINANCIAL TIMES", "FT.COM", "FT"],
+            "The Washington Post": ["THE WASHINGTON POST", "WASHINGTON POST", "WAPO.COM", "WAPO"],
+            "The Guardian": ["THE GUARDIAN"],
+            "USA Today": ["USA TODAY"],
+            "Los Angeles Times": ["LOS ANGELES TIMES", "LA TIMES"],
+            "The Goan": ["THE GOAN EVERYDAY", "GOAN EVERYDAY", "THE GOAN"],
+            "The Daily Chronicle": ["THE DAILY CHRONICLE"],
+            "Daily Broadsheet": ["DAILY BROADSHEET"],
+        }
+
+        candidate_paths: list[Path] = []
+        if self.newspaper_aliases_path:
+            candidate_paths.append(Path(self.newspaper_aliases_path))
+
+        root = find_project_root()
+        candidate_paths.extend([
+            root / "newspaper_aliases.yaml",
+            Path.cwd() / "newspaper_aliases.yaml",
+            Path.cwd() / "../newspaper_aliases.yaml",
+            Path("/app/newspaper_aliases.yaml"),
+        ])
+
+        merged: dict[str, list[str]] = {k: list(v) for k, v in default_aliases.items()}
+        for p in candidate_paths:
+            try:
+                resolved = p.resolve()
+                if resolved.is_file() and resolved.exists():
+                    with resolved.open(encoding="utf-8") as f:
+                        raw = yaml.safe_load(f) or {}
+                    np_dict = raw.get("newspapers", raw) if isinstance(raw, dict) else {}
+                    if isinstance(np_dict, dict):
+                        for canonical, alias_list in np_dict.items():
+                            if isinstance(alias_list, list):
+                                cleaned = [str(a).strip().upper() for a in alias_list if str(a).strip()]
+                                if canonical in merged:
+                                    seen = set(cleaned)
+                                    cleaned.extend(a for a in merged[canonical] if a not in seen)
+                                merged[str(canonical)] = cleaned
+                    break
+            except Exception:
+                continue
+        return merged
 
     def load_model_config(self) -> ModelConfig:
         """Load and parse model_config.yaml with robust root discovery and default fallbacks."""

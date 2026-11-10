@@ -1,0 +1,120 @@
+# Canonical Newspaper Brand & Alias Mapping for NewsLens-AI
+# Loaded via Settings.load_newspaper_aliases() (overridable via NEWSPAPER_ALIASES_PATH)
+
+newspapers:
+  "The Pioneer":
+    - "PIONEER NEWS SERVICE"
+    - "THEDAILYPIONEER"
+    - "THE PIONEER"
+    - "DAILYPIONEER.COM"
+    - "WWW.DAILYPIONEER.COM"
+    - "DAILYPIONEER"
+    - "PIONEER ENGLISH"
+    - "PIONEER"
+  "Hindustan Times":
+    - "HINDUSTAN TIMES"
+    - "HINDUSTANTIMES.COM"
+    - "WWW.HINDUSTANTIMES.COM"
+    - "HT DELHI"
+    - "HT MUMBAI"
+    - "HT"
+  "The Hindu":
+    - "THE HINDU"
+    - "THEHINDU.COM"
+    - "TH DELHI"
+    - "HINDU"
+  "The Times of India":
+    - "THE TIMES OF INDIA"
+    - "TIMES OF INDIA"
+    - "TIMESOFINDIA.COM"
+    - "TIMESOFINDIA"
+    - "TOI"
+  "The Indian Express":
+    - "THE INDIAN EXPRESS"
+    - "INDIAN EXPRESS"
+    - "INDIANEXPRESS.COM"
+    - "IE"
+  "Business Standard":
+    - "BUSINESS STANDARD"
+    - "BUSINESS-STANDARD.COM"
+    - "BS"
+  "Mint":
+    - "LIVEMINT.COM"
+    - "LIVEMINT"
+    - "MINT"
+  "The Economic Times":
+    - "THE ECONOMIC TIMES"
+    - "ECONOMIC TIMES"
+    - "ECONOMICTIMES.COM"
+    - "WWW.ECONOMICTIMES.COM"
+    - "ET DELHI"
+    - "ET MUMBAI"
+    - "ET"
+  "Deccan Herald":
+    - "DECCAN HERALD"
+    - "DECCANHERALD.COM"
+    - "DH"
+  "The Telegraph":
+    - "THE TELEGRAPH"
+    - "TELEGRAPH INDIA"
+    - "TELEGRAPHINDIA.COM"
+  "The Tribune":
+    - "THE TRIBUNE"
+    - "DAILY TRIBUNE"
+    - "TRIBUNEINDIA.COM"
+    - "TRIBUNE"
+  "Dainik Jagran":
+    - "DAINIK JAGRAN"
+    - "JAGRAN.COM"
+    - "JAGRAN"
+  "Amar Ujala":
+    - "AMAR UJALA"
+    - "AMARUJALA.COM"
+  "Dainik Bhaskar":
+    - "DAINIK BHASKAR"
+    - "BHASKAR.COM"
+  "Financial Express":
+    - "THE FINANCIAL EXPRESS"
+    - "FINANCIAL EXPRESS"
+    - "FINANCIALEXPRESS.COM"
+  "Navbharat Times":
+    - "NAVBHARAT TIMES"
+  "Hindustan":
+    - "LIVEHINDUSTAN"
+    - "HINDUSTAN"
+  "The New York Times":
+    - "INTERNATIONAL NEW YORK TIMES"
+    - "THE NEW YORK TIMES"
+    - "NEW YORK TIMES"
+    - "NYTIMES.COM"
+    - "NYTIMES"
+    - "NYT"
+  "The Wall Street Journal":
+    - "THE WALL STREET JOURNAL"
+    - "WALL STREET JOURNAL"
+    - "WSJ.COM"
+    - "WSJ"
+  "Financial Times":
+    - "FINANCIAL TIMES"
+    - "FT.COM"
+    - "FT"
+  "The Washington Post":
+    - "THE WASHINGTON POST"
+    - "WASHINGTON POST"
+    - "WAPO.COM"
+    - "WAPO"
+  "The Guardian":
+    - "THE GUARDIAN"
+  "USA Today":
+    - "USA TODAY"
+  "Los Angeles Times":
+    - "LOS ANGELES TIMES"
+    - "LA TIMES"
+  "The Goan":
+    - "THE GOAN EVERYDAY"
+    - "GOAN EVERYDAY"
+    - "THE GOAN"
+  "The Daily Chronicle":
+    - "THE DAILY CHRONICLE"
+  "Daily Broadsheet":
+    - "DAILY BROADSHEET"

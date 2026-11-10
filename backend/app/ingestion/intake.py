@@ -258,6 +258,8 @@ class IntakeService:
         existing_names = [str(n) for n in all_news_res.scalars().all() if n]
 
         for item in items_to_process:
+            item_needs_review = False
+            consensus_meta: dict[str, object] = {}
             # Multi-Page Consensus Date and Masthead Detection on uploaded PDF
             if is_valid_pdf(item.content):
                 try:
@@ -271,11 +273,35 @@ class IntakeService:
                         existing_newspaper_names=existing_names,
                         filename=item.filename,
                     )
-                    if det_brand and (item.newspaper_name == "auto" or not item.newspaper_name):
+                    was_auto_name = (item.newspaper_name == "auto" or not item.newspaper_name)
+                    if det_brand and was_auto_name:
                         item.newspaper_name = det_brand
+                    elif was_auto_name and not det_brand:
+                        item_needs_review = True
 
                     if det_date and not has_explicit_date:
                         item.issue_date = det_date
+                    elif not det_date and not has_explicit_date:
+                        item_needs_review = True
+
+                    if consensus_meta.get("needs_review"):
+                        item_needs_review = True
+                        log_list = list(job.error_log or [])
+                        log_list.append({
+                            "file": item.filename,
+                            "stage": "metadata_consensus",
+                            "needs_review": True,
+                            "reasons": consensus_meta.get("needs_review_reasons", []),
+                            "detection_evidence": {
+                                "consensus_brand": det_brand,
+                                "consensus_date": str(det_date) if det_date else None,
+                                "brand_votes": consensus_meta.get("brand_votes"),
+                                "document_brand_votes": consensus_meta.get("document_brand_votes"),
+                                "filename_brand": consensus_meta.get("filename_brand"),
+                                "date_votes": consensus_meta.get("date_votes"),
+                            },
+                        })
+                        job.error_log = log_list
 
                     logger.info(
                         "Consensus metadata extraction completed for item",
@@ -283,6 +309,7 @@ class IntakeService:
                             "file_name": item.filename,
                             "consensus_newspaper": item.newspaper_name,
                             "consensus_date": str(item.issue_date),
+                            "needs_review": item_needs_review,
                             "date_votes": consensus_meta.get("date_votes"),
                         },
                     )
@@ -418,7 +445,7 @@ class IntakeService:
 
                 issue = existing_issue
                 issue.source_zip_id = job.id
-                issue.ingestion_status = "pending"
+                issue.ingestion_status = "needs_review" if item_needs_review else "pending"
             else:
                 issue = Issue(
                     newspaper_id=newspaper.id,
@@ -426,7 +453,7 @@ class IntakeService:
                     edition=item.edition,
                     language=item.language,
                     source_zip_id=job.id,
-                    ingestion_status="pending",
+                    ingestion_status="needs_review" if item_needs_review else "pending",
                 )
                 self._db.add(issue)
                 await self._db.flush()

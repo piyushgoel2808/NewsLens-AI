@@ -23,7 +23,7 @@ Append-only record of test-first fixes, regression tests, and demo baseline comp
   - Pages 1–18: `scanned` (`0` digital chars, `0` articles in digital path — not OCR'd in sandbox mode)
   - Page 19: `hybrid` (`2,004` digital chars, promotional flyer) -> `14` articles, `0` ads, `2` photos (`0` orphans), `0` tables, `14` chunks, `14` derived Qdrant points
 - **Issue 2 (`Pioneer English Delhi 10-11.pdf`, 12 pages, 5.79 MB)**:
-  - Detected Newspaper: `The Indian Express` (misclassified from body mention on Page 2; `"The Pioneer"` missing from `KNOWN_NEWSPAPERS`)
+  - Detected Newspaper: `The Indian Express` (misclassified from Page 2 footer press-contractor imprint `printed at The Indian Express Ltd.`; `"The Pioneer"` missing from `KNOWN_NEWSPAPERS`)
   - Detected Date: `2026-11-10` (`60` votes)
   - Pages 1–12: `hybrid` (`231,278` total digital chars) -> `36` non-ad articles, `1` advertisement, `103` photos (`5` bound to advertisement, `0` orphans), `0` tables, `129` chunks, `129` derived Qdrant points
   - Page 3 raw image count (`831`): `519` are `4x4` px, `80` are `2x2` px, `52` are `3x3`/`2x3` px flattened vector shading micro-tiles filtered out by `PDFPageDetector._is_valid_photo_box` (`min_dim=20px`), leaving `18` candidate image boxes.
@@ -90,6 +90,29 @@ Append-only record of test-first fixes, regression tests, and demo baseline comp
   - **Before**: Force re-ingestion deleted old `Page` rows and created new `Page` IDs, leaving `photos/{old_page_id}/photo_*.png`, `tables/{old_page_id}/`, and `originals/{old_job_id}/...` orphaned in MinIO (`4 -> 8` photo objects after 2 runs).
   - **After**: `IntakeService.process_upload(force=True)` and `_execute_ingestion_pipeline` purge `photos/{old_page_id}/` and `tables/{old_page_id}/` before deleting `Page` rows, and delete superseded `originals/{old_job_id}/` only after the new upload succeeds (`4 -> 4` photo objects, `1 -> 1` original PDF object; preserves old original if the new upload fails).
 
-### Full Test Suite Summary (End of Phase 1)
+---
+
+## 2026-11-10 — Phase 1.5: Newspaper Brand & Publication Date Detection Fixes (`fix/audit-phase-1-5`)
+
+### Fix 1.5.1 — Externalize `newspaper_aliases.yaml`, brand priority, filename/Page-1 OCR dates & `needs_review` (`[audit #5]`)
+- **Files**: `newspaper_aliases.yaml`, `backend/app/core/config.py`, `backend/app/ingestion/metadata.py`, `backend/app/ingestion/intake.py`, `backend/app/ingestion/tasks.py`, `backend/app/agent/extractor.py`, `backend/tests/test_phase1_5_detection.py`
+- **Tests**:
+  - `test_newspaper_aliases_yaml_loads_and_every_entry_resolves_from_realistic_filename`
+  - `test_pioneer_demo_pdf_resolves_to_the_pioneer_not_indian_express`
+  - `test_ht_demo_pdf_date_from_filename_and_cached_page1_top_crop_ocr`
+  - `test_needs_review_flagged_on_conflict_or_low_confidence_without_blocking_ingestion`
+  - `test_query_extractor_resolves_pioneer_and_hindustan_times_from_aliases`
+- **Demo Before -> After (`demo_runs/baseline` vs `demo_runs/after_phase_1_5`)**:
+  - **`Hindustan Times_Delhi_20261110.pdf`**:
+    - **Before**: `detected_newspaper="Hindustan Times"`, `detected_date=None` (compact `_20261110` failed `\b` word boundary after `_`).
+    - **After**: `detected_newspaper="Hindustan Times"`, `detected_date="2026-11-10"`, `needs_review=False` (and Page 1 top-crop OCR cached by SHA-256 digest at `<= 1` call per PDF).
+  - **`Pioneer English Delhi 10-11.pdf`**:
+    - **Before**: `detected_newspaper="The Indian Express"` (false match on Page 2 footer press-contractor imprint `printed at The Indian Express Ltd.`; `"The Pioneer"` missing from hardcoded list), `detected_date="2026-11-10"`.
+    - **After**: `detected_newspaper="The Pioneer"` (`36` votes from filename + Page 1 `@TheDailyPioneer`/`dailypioneer.com` + `PIONEER NEWS SERVICE` across pages; press contractor imprint stripped), `detected_date="2026-11-10"`, `needs_review=False`.
+  - **Baseline Queries (`q1a..q7`)**:
+    - Queries referencing `"Pioneer"` (`q2a`, `q3a`, `q5a`) and auto-detected Pioneer (`q1a`, `q2b`, `q3b`, `q5b`) now all resolve to `"The Pioneer"` and `"Hindustan Times"` (`target_newspapers=["Hindustan Times", "The Pioneer"]`).
+
+### Full Test Suite Summary (End of Phase 1.5)
 - **Baseline (`fix/audit-phase-0`)**: `647 passed, 2 failed` -> `649 passed, 0 failed` (after test isolation fix `5f29451`).
-- **After Phase 1 (`fix/audit-phase-1`)**: `662 passed, 1 skipped, 0 failed` under Python 3.14.7 (`+14` new regression tests across Fixes 1.1–1.7; `test_live_minio_force_reingest_purges_photo_and_original_orphans` skips when sandbox blocks `:9000`).
+- **After Phase 1 (`fix/audit-phase-1`)**: `662 passed, 1 skipped, 0 failed` under Python 3.14.7.
+- **After Phase 1.5 (`fix/audit-phase-1-5`)**: `667 passed, 1 skipped, 0 failed` under Python 3.14.7 (`+19` new regression tests across Phases 1 and 1.5).

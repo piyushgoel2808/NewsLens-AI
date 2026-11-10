@@ -1,0 +1,98 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "id": "q1a_page_excl_pioneer",
+  "query": "Show articles on page 5 but not page 6 in The Pioneer",
+  "latency_ms": 3.92,
+  "extracted_parameters": {
+    "target_newspapers": [
+      "The Pioneer"
+    ],
+    "newspaper_name": "The Pioneer",
+    "target_pages": [
+      "5",
+      "6"
+    ],
+    "page_filter": "5",
+    "page_number": 5
+  },
+  "enforced_tool_plan": [
+    {
+      "tool": "hybrid_search",
+      "arguments": {
+        "query": "Show articles on page 5 but not page 6 in The Pioneer",
+        "target_newspapers": [
+          "The Pioneer"
+        ],
+        "newspaper_name": "The Pioneer",
+        "target_pages": [
+          "5",
+          "6"
+        ],
+        "page_number": 5
+      },
+      "purpose": "Initial search"
+    },
+    {
+      "tool": "sql_analytics",
+      "arguments": {
+        "analysis_type": "issue_summary",
+        "newspaper_name": "The Pioneer",
+        "page_filter": "5",
+        "query": "Show articles on page 5 but not page 6 in The Pioneer"
+      },
+      "purpose": "Retrieve manifest for Page 5"
+    },
+    {
+      "tool": "sql_analytics",
+      "arguments": {
+        "analysis_type": "issue_summary",
+        "newspaper_name": "The Pioneer",
+        "page_filter": "6",
+        "query": "Show articles on page 5 but not page 6 in The Pioneer"
+      },
+      "purpose": "Retrieve manifest for Page 6"
+    }
+  ],
+  "matched_article_count": 7,
+  "matched_pages_distribution": {
+    "5": 1,
+    "6": 6
+  },
+  "sample_matched_headlines": [
+    {
+      "page": 5,
+      "newspaper": "The Pioneer",
+      "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Pioneer",
+      "headline": "How Iran sank Netanyahu and Trump"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Pioneer",
+      "headline": "What We Offer Returns as"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Pioneer",
+      "headline": "2 ND  OPINION"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Pioneer",
+      "headline": "L ETTERS TO THE  E DITOR"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Pioneer",
+      "headline": "PIC TALK"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Pioneer",
+      "headline": "BHAGWAN THADANI |MUMBAI"
+    }
+  ]
+}

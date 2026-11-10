@@ -41,7 +41,7 @@ _DYNAMIC_PATTERNS_CACHE: dict[str, Any] = {"pubs_key": None, "patterns": None}
 
 
 def get_brand_patterns() -> list[tuple[re.Pattern[str], str]]:
-    """Return brand patterns combining predefined regexes and dynamic publications."""
+    """Return brand patterns combining newspaper_aliases.yaml, predefined regexes, and dynamic publications."""
     try:
         from app.agent.archive_context import get_known_publications
 
@@ -49,12 +49,36 @@ def get_brand_patterns() -> list[tuple[re.Pattern[str], str]]:
     except Exception:
         pubs = []
 
-    pubs_key = tuple(sorted(pubs))
+    try:
+        from app.core.config import get_settings
+
+        aliases_map = get_settings().load_newspaper_aliases()
+    except Exception:
+        aliases_map = {}
+
+    pubs_key = (tuple(sorted(pubs)), tuple(sorted(aliases_map.keys())))
     if _DYNAMIC_PATTERNS_CACHE["pubs_key"] == pubs_key and _DYNAMIC_PATTERNS_CACHE["patterns"] is not None:
         return _DYNAMIC_PATTERNS_CACHE["patterns"]  # type: ignore[no-any-return]
 
     patterns = list(_KNOWN_BRANDS_PATTERNS)
     known_names = {b.lower() for _, b in _KNOWN_BRANDS_PATTERNS}
+
+    for canonical, alias_list in aliases_map.items():
+        clean_canon = canonical.strip()
+        if not clean_canon:
+            continue
+        escaped_parts: list[str] = []
+        if clean_canon.lower().startswith("the "):
+            escaped_parts.append(rf"(?:the\s+)?{re.escape(clean_canon[4:].strip())}")
+        else:
+            escaped_parts.append(rf"(?:the\s+)?{re.escape(clean_canon)}")
+        for al in alias_list:
+            al_clean = str(al).strip()
+            if len(al_clean) >= 2 and al_clean.lower() != clean_canon.lower():
+                escaped_parts.append(re.escape(al_clean))
+        combined_pat = re.compile(rf"\b(?:{'|'.join(escaped_parts)})\b", re.I)
+        patterns.append((combined_pat, clean_canon))
+        known_names.add(clean_canon.lower())
 
     for pub in pubs:
         clean_pub = pub.strip()
@@ -91,24 +115,36 @@ def has_named_brand(text: str) -> bool:
     return any(pat.search(text) for pat, _ in patterns)
 
 
+def _resolve_non_overlapping_brand_spans(text: str, patterns: list[tuple[re.Pattern[str], str]]) -> list[str]:
+    """Match brand patterns and discard shorter substring matches overlapped by longer brand names."""
+    raw_spans: list[tuple[int, int, str]] = []
+    for pat, brand in patterns:
+        for m in pat.finditer(text):
+            raw_spans.append((m.start(), m.end(), brand))
+    if not raw_spans:
+        return []
+    # Sort by span length descending first so longest matches claim their character spans
+    raw_spans.sort(key=lambda s: (-(s[1] - s[0]), s[0]))
+    accepted: list[tuple[int, int, str]] = []
+    for start, end, brand in raw_spans:
+        if any(not (end <= a_start or start >= a_end) for a_start, a_end, _ in accepted):
+            continue
+        accepted.append((start, end, brand))
+    accepted.sort(key=lambda s: s[0])
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for _, _, brand in accepted:
+        if brand.lower() not in seen:
+            seen.add(brand.lower())
+            ordered.append(brand)
+    return ordered
+
+
 def find_all_matching_brands(text: str) -> list[str]:
     """Find all unique matching newspaper brands in text preserving appearance order."""
     if not text:
         return []
-    patterns = get_brand_patterns()
-    matches: list[tuple[int, str]] = []
-    for pat, brand in patterns:
-        m = pat.search(text)
-        if m:
-            matches.append((m.start(), brand))
-    matches.sort(key=lambda x: x[0])
-    seen: set[str] = set()
-    result: list[str] = []
-    for _, brand in matches:
-        if brand.lower() not in seen:
-            seen.add(brand.lower())
-            result.append(brand)
-    return result
+    return _resolve_non_overlapping_brand_spans(text, get_brand_patterns())
 
 
 _SECTION_PATTERNS: list[tuple[re.Pattern[str], str]] = [
@@ -151,17 +187,9 @@ def extract_parameters_from_query(query: str) -> dict[str, Any]:
 
     # 1. Multi-Newspaper Brand Extraction
     brand_patterns = get_brand_patterns()
-    matched_brands: list[tuple[int, str]] = []
-    for pat, brand in brand_patterns:
-        for brand_m in pat.finditer(query):
-            matched_brands.append((brand_m.start(), brand))
+    ordered_brands = _resolve_non_overlapping_brand_spans(query, brand_patterns)
 
-    if matched_brands:
-        matched_brands.sort(key=lambda x: x[0])
-        ordered_brands: list[str] = []
-        for _, b in matched_brands:
-            if b not in ordered_brands:
-                ordered_brands.append(b)
+    if ordered_brands:
 
         params["target_newspapers"] = ordered_brands
         params["newspaper_name"] = ordered_brands[0]
