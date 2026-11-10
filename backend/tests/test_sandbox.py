@@ -221,3 +221,55 @@ async def test_readonly_session_proxy_blocks_mutations_and_destructive_sql():
     with pytest.raises(PermissionError, match="Destructive SQL statement blocked"):
         await ro_proxy.execute("DEL" + "ETE FROM articles WHERE id = 1")
 
+
+def test_ast_scanner_blocks_format_and_format_map():
+    scanner = ASTSafetyScanner()
+    code_format = """
+async def analyze(db, query, context):
+    leaked = "{0.__class__}".format(1)
+    return {"summary": leaked, "data": []}
+"""
+    res1 = scanner.scan(code_format)
+    assert not res1.is_safe
+    assert any("format" in v for v in res1.violations)
+
+    code_format_map = """
+async def analyze(db, query, context):
+    leaked = "{x.__class__}".format_map({"x": 1})
+    return {"summary": leaked, "data": []}
+"""
+    res2 = scanner.scan(code_format_map)
+    assert not res2.is_safe
+    assert any("format_map" in v for v in res2.violations)
+
+
+@pytest.mark.asyncio
+async def test_sandbox_subprocess_scrubs_secret_env_vars(monkeypatch: pytest.MonkeyPatch, tmp_path):
+    monkeypatch.setenv("GEMINI_API_KEY", "super-secret-gemini-key-999")
+    monkeypatch.setenv("OPENAI_API_KEY", "super-secret-openai-key-999")
+    monkeypatch.setenv("MYSQL_PASSWORD", "super-secret-db-pass-999")
+
+    probe_runner = tmp_path / "probe_env_runner.py"
+    probe_runner.write_text(
+        "import json, os, sys\n"
+        "sys.stdin.read()\n"
+        "env_copy = dict(os.environ)\n"
+        "print(json.dumps({'success': True, 'output': {'summary': 'env_check', 'data': [], "
+        "'metadata': {'env_keys': sorted(env_copy.keys()), 'env_dump': str(env_copy)}}}))\n",
+        encoding="utf-8",
+    )
+
+    sandbox = SandboxedExecutor(db_url_readonly="", timeout_seconds=5, runner_path=probe_runner)
+    result = await sandbox.execute(code="async def analyze(db, query, context): return {}", query="check env")
+    assert result.success is True
+    assert result.output is not None
+    env_keys = set(result.output["metadata"]["env_keys"])
+    env_dump = result.output["metadata"]["env_dump"]
+
+    assert "GEMINI_API_KEY" not in env_keys, f"Leaked GEMINI_API_KEY into child subprocess env: {env_keys}"
+    assert "OPENAI_API_KEY" not in env_keys, f"Leaked OPENAI_API_KEY into child subprocess env: {env_keys}"
+    assert "MYSQL_PASSWORD" not in env_keys, f"Leaked MYSQL_PASSWORD into child subprocess env: {env_keys}"
+    assert "super-secret-gemini-key-999" not in env_dump
+    assert "PATH" in env_keys
+    assert "PYTHONIOENCODING" in env_keys
+

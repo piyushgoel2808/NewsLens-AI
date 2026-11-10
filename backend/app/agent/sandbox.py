@@ -68,6 +68,8 @@ FORBIDDEN_CALLS: frozenset[str] = frozenset({
     "delattr",
     "exit",
     "quit",
+    "format",
+    "format_map",
 })
 
 FORBIDDEN_ATTRIBUTES: frozenset[str] = frozenset({
@@ -79,6 +81,8 @@ FORBIDDEN_ATTRIBUTES: frozenset[str] = frozenset({
     "__bases__",
     "__mro__",
     "__dict__",
+    "format",
+    "format_map",
 })
 
 FORBIDDEN_SQL_PATTERNS: tuple[str, ...] = (
@@ -269,13 +273,23 @@ class SandboxedExecutor:
 
         proc = None
         try:
-            # Spawn isolated python interpreter
+            import os
+
+            scrubbed_env = {
+                "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+                "PYTHONIOENCODING": "utf-8",
+            }
+            if os.environ.get("PYTHONPATH"):
+                scrubbed_env["PYTHONPATH"] = os.environ["PYTHONPATH"]
+
+            # Spawn isolated python interpreter with scrubbed environment
             proc = await asyncio.create_subprocess_exec(
                 sys.executable,
                 str(self._runner_path),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
+                env=scrubbed_env,
             )
 
             stdout_bytes, stderr_bytes = await asyncio.wait_for(
