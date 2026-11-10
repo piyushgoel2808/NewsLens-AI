@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import contextlib
 import hmac
+import ipaddress
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 from typing import Any
 
 import httpx
@@ -169,6 +171,50 @@ _LAPTOP_NODE_RUNTIME: dict[str, Any] = {
 }
 
 
+
+
+def validate_tunnel_url(url: str, *, allow_local: bool = False) -> str:
+    """Validate laptop tunnel URL against SSRF targets (loopback, RFC1918, link-local/metadata)."""
+    cleaned = (url or "").strip().rstrip("/")
+    parsed = urlparse(cleaned)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError("Invalid tunnel URL: must be a valid http:// or https:// URL")
+
+    host = parsed.hostname.strip().lower().strip("[]")
+    if host in ("metadata.google.internal", "metadata", "instance-data"):
+        raise ValueError("Invalid tunnel URL: cloud metadata host is forbidden")
+
+    ip_obj = None
+    with contextlib.suppress(ValueError):
+        ip_obj = ipaddress.ip_address(host)
+
+    if ip_obj is not None:
+        if ip_obj.is_link_local or str(ip_obj).startswith("169.254."):
+            raise ValueError("Invalid tunnel URL: link-local and metadata addresses are forbidden")
+        if not allow_local and (
+            ip_obj.is_loopback
+            or ip_obj.is_private
+            or ip_obj.is_unspecified
+            or ip_obj.is_reserved
+            or ip_obj.is_multicast
+        ):
+            raise ValueError(
+                "Invalid tunnel URL: loopback and private network addresses require ALLOW_LOCAL_TUNNEL_URL=true"
+            )
+    else:
+        if not allow_local and (
+            host == "localhost"
+            or host.endswith(".localhost")
+            or host.endswith(".local")
+            or host.endswith(".internal")
+        ):
+            raise ValueError(
+                "Invalid tunnel URL: local hostnames require ALLOW_LOCAL_TUNNEL_URL=true"
+            )
+
+    return cleaned
+
+
 def get_laptop_node_runtime_state() -> dict[str, Any]:
     """Retrieve global in-memory runtime state for Sovereign Laptop Node."""
     settings = get_settings()
@@ -221,6 +267,10 @@ async def get_laptop_node_status(
     }
 
     try:
+        tunnel_url = validate_tunnel_url(
+            tunnel_url,
+            allow_local=bool(getattr(settings, "allow_local_tunnel_url", False)),
+        )
         async with httpx.AsyncClient(timeout=2.5, headers=headers) as client:
             resp = await client.get(f"{tunnel_url}/api/tags")
             if resp.status_code == 200:
@@ -288,9 +338,13 @@ async def toggle_laptop_node(
 
     tunnel: str | None = None
     if payload.tunnel_url and payload.tunnel_url.strip().lower() not in ("auto", "default", ""):
-        tunnel = payload.tunnel_url.strip().rstrip("/")
-        if not (tunnel.startswith("http://") or tunnel.startswith("https://")):
-            raise HTTPException(status_code=400, detail="Invalid tunnel URL: must start with http:// or https://")
+        try:
+            tunnel = validate_tunnel_url(
+                payload.tunnel_url,
+                allow_local=bool(getattr(settings, "allow_local_tunnel_url", False)),
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
     else:
         tunnel = _detect_auto_tunnel_url()
 

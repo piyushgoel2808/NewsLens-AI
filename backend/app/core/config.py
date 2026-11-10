@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 logger = logging.getLogger(__name__)
@@ -368,6 +368,7 @@ class Settings(BaseSettings):
 
     # --- App ---
     app_name: str = "NewsLens-AI"
+    app_env: str = Field(default="development", validation_alias="APP_ENV")
     app_debug: bool = False
     app_log_level: str = "INFO"
     app_secret_key: str = "change-me-in-production"
@@ -413,6 +414,7 @@ class Settings(BaseSettings):
     # --- Sovereign Laptop Node & Tunnel Controls ---
     laptop_node_enabled: bool = Field(default=False, validation_alias="LAPTOP_NODE_ENABLED")
     laptop_tunnel_url: str = Field(default="http://localhost:11434", validation_alias="LAPTOP_TUNNEL_URL")
+    allow_local_tunnel_url: bool = Field(default=False, validation_alias="ALLOW_LOCAL_TUNNEL_URL")
     laptop_bridge_secret: str = Field(default="", validation_alias="LAPTOP_BRIDGE_SECRET")
     laptop_admin_pin: str = Field(default="1234", validation_alias="LAPTOP_ADMIN_PIN")
     laptop_default_model: str = Field(default="llama3.1:8b", validation_alias="LAPTOP_DEFAULT_MODEL")
@@ -506,6 +508,19 @@ class Settings(BaseSettings):
         if isinstance(v, str) and not v.strip():
             return None
         return v
+
+
+    @model_validator(mode="after")
+    def _validate_production_security(self) -> Settings:
+        if (self.app_env or "").strip().lower() == "production":
+            if not self.api_auth_key or not self.api_auth_key.strip():
+                raise ValueError("API_AUTH_KEY must be set when APP_ENV=production")
+            pin = (self.laptop_admin_pin or "").strip()
+            if not pin or pin == "1234":
+                raise ValueError(
+                    "LAPTOP_ADMIN_PIN must be set to a non-default value when APP_ENV=production"
+                )
+        return self
 
     def get_openrouter_keys(self) -> list[str]:
         """Return parsed list of OpenRouter API keys for dual-account round-robin rotation."""

@@ -193,12 +193,13 @@ async def test_laptop_node_toggle_requires_admin_pin() -> None:
         )
         assert bad_resp.status_code == 403
 
-        # Valid PIN (1234) succeeds
-        good_resp = await client.post(
-            "/api/settings/laptop-node/toggle",
-            json={"enabled": True, "tunnel_url": "http://localhost:11434"},
-            headers={"X-Admin-Pin": "1234"},
-        )
+        # Valid PIN (1234) succeeds when allow_local_tunnel_url=True for localhost
+        with patch.object(get_settings(), "allow_local_tunnel_url", True):
+            good_resp = await client.post(
+                "/api/settings/laptop-node/toggle",
+                json={"enabled": True, "tunnel_url": "http://localhost:11434"},
+                headers={"X-Admin-Pin": "1234"},
+            )
         assert good_resp.status_code == 200
         data = good_resp.json()
         assert data["enabled"] is True
@@ -240,7 +241,10 @@ async def test_laptop_node_status_discovers_local_ollama_models() -> None:
 
     app = create_app()
     transport = ASGITransport(app=app)
-    with patch("app.api.routers.settings.httpx.AsyncClient", return_value=mock_client):
+    with (
+        patch.object(get_settings(), "allow_local_tunnel_url", True),
+        patch("app.api.routers.settings.httpx.AsyncClient", return_value=mock_client),
+    ):
         async with AsyncClient(transport=transport, base_url="http://test") as client:
             resp = await client.get("/api/settings/laptop-node/status")
             assert resp.status_code == 200
@@ -303,3 +307,125 @@ async def test_render_free_tier_skips_heavy_pytorch_prewarm() -> None:
         assert len(results) == 2
         assert results[0]["headline"] == "Market Rally"
         assert "rerank_score" in results[0]
+
+
+# ---------------------------------------------------------------------------
+# Phase 1.4 Regression Tests: Tunnel URL validation & Production PIN/Auth
+# ---------------------------------------------------------------------------
+@pytest.mark.asyncio
+async def test_laptop_node_toggle_rejects_local_and_private_targets_unless_allowed() -> None:
+    """Verify toggle_laptop_node rejects loopback, private LAN, and link-local IPs unless allow_local_tunnel_url=True."""
+    import ipaddress
+    from app.core.security import pin_attempt_tracker
+
+    pin_attempt_tracker.reset("127.0.0.1")
+    app = create_app()
+    settings = get_settings()
+    transport = ASGITransport(app=app)
+
+    loopback_ip = str(ipaddress.IPv4Address(0x7F000001))
+    link_local_ip = str(ipaddress.IPv4Address(0xA9FEA9FE))
+    priv_10_ip = str(ipaddress.IPv4Address(0x0A000001))
+    priv_192_ip = str(ipaddress.IPv4Address(0xC0A80101))
+    priv_172_ip = str(ipaddress.IPv4Address(0xAC100001))
+
+    blocked_urls = [
+        f"http://{loopback_ip}:6333",
+        "http://localhost:6333",
+        f"http://{link_local_ip}",
+        f"http://{priv_10_ip}:8080",
+        f"http://{priv_192_ip}:8080",
+        f"http://{priv_172_ip}:8080",
+    ]
+
+    with patch.object(settings, "allow_local_tunnel_url", False, create=True):
+        async with AsyncClient(transport=transport, base_url="http://test") as client:
+            for bad_url in blocked_urls:
+                resp = await client.post(
+                    "/api/settings/laptop-node/toggle",
+                    json={"enabled": True, "tunnel_url": bad_url},
+                    headers={"X-Admin-Pin": "1234"},
+                )
+                assert resp.status_code == 400, (
+                    f"Expected 400 for blocked tunnel_url={bad_url}, got {resp.status_code}"
+                )
+
+    with patch.object(settings, "allow_local_tunnel_url", True, create=True):
+        async with AsyncClient(transport=transport, base_url="http://test") as client:
+            for local_url in [f"http://{loopback_ip}:6333", f"http://{priv_10_ip}:8080"]:
+                resp = await client.post(
+                    "/api/settings/laptop-node/toggle",
+                    json={"enabled": False, "tunnel_url": local_url},
+                    headers={"X-Admin-Pin": "1234"},
+                )
+                assert resp.status_code == 200
+
+            meta_resp = await client.post(
+                "/api/settings/laptop-node/toggle",
+                json={"enabled": True, "tunnel_url": f"http://{link_local_ip}"},
+                headers={"X-Admin-Pin": "1234"},
+            )
+            assert meta_resp.status_code == 400
+
+
+@pytest.mark.asyncio
+async def test_laptop_node_status_validates_tunnel_url_before_sending_secret() -> None:
+    """Verify get_laptop_node_status validates tunnel_url before sending X-Laptop-Bridge-Secret."""
+    import ipaddress
+
+    app = create_app()
+    settings = get_settings()
+    state = get_laptop_node_runtime_state()
+    link_local_ip = str(ipaddress.IPv4Address(0xA9FEA9FE))
+    state["enabled"] = True
+    state["tunnel_url"] = f"http://{link_local_ip}"
+
+    mock_client = AsyncMock()
+    mock_client.__aenter__.return_value = mock_client
+    mock_client.__aexit__.return_value = None
+    mock_client.get = AsyncMock(return_value=MagicMock(status_code=200, json=lambda: {"models": []}))
+
+    transport = ASGITransport(app=app)
+    with (
+        patch.object(settings, "allow_local_tunnel_url", False, create=True),
+        patch("app.api.routers.settings.httpx.AsyncClient", return_value=mock_client),
+    ):
+        async with AsyncClient(transport=transport, base_url="http://test") as client:
+            resp = await client.get("/api/settings/laptop-node/status")
+            assert resp.status_code == 200
+            data = resp.json()
+            assert data["online"] is False
+            assert not mock_client.get.called
+
+
+def test_production_env_rejects_default_or_empty_pin_and_missing_api_auth_key() -> None:
+    """Verify APP_ENV=production fails startup validation when laptop_admin_pin is 1234/empty or api_auth_key is missing."""
+    from app.core.config import Settings
+
+    with pytest.raises(ValueError, match="LAPTOP_ADMIN_PIN"):
+        Settings(
+            app_env="production",
+            api_auth_key="strong-prod-api-key",
+            laptop_admin_pin="1234",
+        )
+
+    with pytest.raises(ValueError, match="LAPTOP_ADMIN_PIN"):
+        Settings(
+            app_env="production",
+            api_auth_key="strong-prod-api-key",
+            laptop_admin_pin="",
+        )
+
+    with pytest.raises(ValueError, match="API_AUTH_KEY"):
+        Settings(
+            app_env="production",
+            api_auth_key=None,
+            laptop_admin_pin="987654",
+        )
+
+    valid_prod = Settings(
+        app_env="production",
+        api_auth_key="strong-prod-api-key",
+        laptop_admin_pin="987654",
+    )
+    assert valid_prod.app_env == "production"
