@@ -720,6 +720,7 @@ async def inspect_plan(
 async def get_query_history(
     limit: int = Query(20, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
+    _auth: str = Depends(require_api_auth),
 ) -> list[dict[str, Any]]:
     """List historical agentic queries with metrics and citations."""
     stmt = select(QueryLog).order_by(desc(QueryLog.created_at)).limit(limit)

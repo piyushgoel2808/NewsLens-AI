@@ -338,6 +338,7 @@ async def delete_ingestion_job(
 async def get_issue_debug_artifacts(
     issue_id: int,
     db: AsyncSession = Depends(get_db),
+    _auth: str = Depends(require_api_auth),
 ) -> dict[str, Any]:
     """List available debug artifacts (OCR text, RAG chunks, articles manifest, advertisements)."""
     from app.ingestion.storage import DebugArtifactsExporter
@@ -369,7 +370,7 @@ async def get_issue_debug_artifacts(
         key = filename.replace(".json", "")
         artifacts[key] = {
             "exists": file_path.exists(),
-            "path": str(file_path.resolve()) if file_path.exists() else None,
+            "path": filename if file_path.exists() else None,
             "size_bytes": file_path.stat().st_size if file_path.exists() else 0,
         }
 
@@ -377,7 +378,7 @@ async def get_issue_debug_artifacts(
         "issue_id": issue_id,
         "newspaper_name": np_name,
         "issue_date": str(issue.issue_date),
-        "debug_directory": str(issue_dir.resolve()),
+        "debug_directory": issue_dir.name,
         "artifacts": artifacts,
     }
 
@@ -390,6 +391,7 @@ async def get_issue_debug_artifact_content(
     issue_id: int,
     artifact_name: str,
     db: AsyncSession = Depends(get_db),
+    _auth: str = Depends(require_api_auth),
 ) -> dict[str, Any]:
     """Fetch content of a specific debug artifact (e.g. ocr_extracted_text, rag_chunks, etc.)."""
     import json

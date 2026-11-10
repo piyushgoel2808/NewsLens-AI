@@ -43,7 +43,9 @@ class UpdateBindingsRequest(BaseModel):
 
 
 @router.get("/model-bindings", summary="Get active task-provider bindings and provider status")
-async def get_model_bindings() -> dict[str, Any]:
+async def get_model_bindings(
+    _auth: str = Depends(require_api_auth),
+) -> dict[str, Any]:
     """Retrieve current task bindings and reachability status for all configured providers."""
     settings = get_settings()
     model_cfg = settings.load_model_config()

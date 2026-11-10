@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -145,3 +147,76 @@ async def test_rate_limit_middleware_blocks_excess_requests() -> None:
             # 4th request within the same minute returns 429
             blocked = await client.get("/api/models")
             assert blocked.status_code == 429
+
+
+@pytest.mark.asyncio
+async def test_phase1_endpoint_auth_and_debug_artifacts_path_redaction(tmp_path: Path) -> None:
+    """Verify /api/query/history, /api/settings/model-bindings, and /api/ingest/issues/{id}/debug-artifacts require auth when API_AUTH_KEY is set, and debug-artifacts redacts server paths."""
+    from datetime import date
+    from unittest.mock import AsyncMock
+    from app.models.base import get_db
+    from app.models.newspaper import Issue, Newspaper
+
+    app = create_app()
+    settings = get_settings()
+    transport = ASGITransport(app=app)
+
+    fake_issue = Issue(
+        id=1,
+        newspaper_id=1,
+        issue_date=date(2026, 11, 10),
+        edition="morning",
+        language="en",
+    )
+    fake_issue.newspaper = Newspaper(id=1, name="The Pioneer")
+
+    mock_db = AsyncMock()
+    mock_res = MagicMock()
+    mock_res.scalar_one_or_none.return_value = fake_issue
+    mock_res.scalars.return_value.all.return_value = []
+    mock_db.execute.return_value = mock_res
+
+    async def _override_db():
+        yield mock_db
+
+    app.dependency_overrides[get_db] = _override_db
+
+    fake_debug_dir = tmp_path / "issue_1_the_pioneer"
+    fake_debug_dir.mkdir(parents=True, exist_ok=True)
+    (fake_debug_dir / "ocr_extracted_text.json").write_text("{}", encoding="utf-8")
+
+    with (
+        patch.object(settings, "api_auth_key", "super-secret-prod-key"),
+        patch(
+            "app.ingestion.storage.DebugArtifactsExporter.get_issue_debug_dir",
+            return_value=fake_debug_dir,
+        ),
+    ):
+        async with AsyncClient(transport=transport, base_url="http://test") as client:
+            # 1. Without API key -> all 4 endpoints must return 401
+            for endpoint in [
+                "/api/query/history",
+                "/api/settings/model-bindings",
+                "/api/ingest/issues/1/debug-artifacts",
+                "/api/ingest/issues/1/debug-artifacts/ocr_extracted_text",
+            ]:
+                unauth = await client.get(endpoint)
+                assert unauth.status_code == 401, (
+                    f"Expected 401 on {endpoint} without API key, got {unauth.status_code}"
+                )
+
+            # 2. With valid API key -> debug-artifacts succeeds and NEVER leaks absolute filesystem paths
+            auth_headers = {"X-API-Key": "super-secret-prod-key"}
+            dbg_resp = await client.get("/api/ingest/issues/1/debug-artifacts", headers=auth_headers)
+            assert dbg_resp.status_code == 200
+            dbg_data = dbg_resp.json()
+            assert str(tmp_path) not in str(dbg_data.get("debug_directory", "")), (
+                f"Leaked server path in debug_directory: {dbg_data.get('debug_directory')}"
+            )
+            ocr_entry = dbg_data["artifacts"]["ocr_extracted_text"]
+            assert ocr_entry["exists"] is True
+            assert ocr_entry["path"] == "ocr_extracted_text.json", (
+                f"Expected relative artifact filename, got {ocr_entry['path']}"
+            )
+
+    app.dependency_overrides.clear()
