@@ -50,7 +50,14 @@ from app.ingestion.parsers import (
 )
 from app.ingestion.rasterizer import PDFRasterizer, RasterizedPage
 from app.ingestion.storage import DebugArtifactsExporter
-from app.models.article import Article, ArticleCategory, ArticleChunk, ArticlePage, Photo
+from app.models.article import (
+    Article,
+    ArticleCategory,
+    ArticleChunk,
+    ArticlePage,
+    ArticleTable,
+    Photo,
+)
 from app.models.base import get_session_factory
 from app.models.entity import ArticleEntity, ArticleTopic, Topic
 from app.models.newspaper import Issue, Newspaper, Page
@@ -513,9 +520,15 @@ async def _execute_ingestion_pipeline(
         chunker = NewspaperChunker()
         embedder = ArticleEmbedder(db=db)
 
-        # Purge previous articles for idempotent re-ingestion
+        # Purge previous articles, photos, and tables for idempotent re-ingestion
         with contextlib.suppress(Exception):
             await embedder.delete_issue_vectors(issue_id)
+
+        existing_pages_res = await db.execute(select(Page.id).where(Page.issue_id == issue_id))
+        existing_page_ids = list(existing_pages_res.scalars().all())
+        if existing_page_ids:
+            await db.execute(delete(Photo).where(Photo.page_id.in_(existing_page_ids)))
+            await db.execute(delete(ArticleTable).where(ArticleTable.page_id.in_(existing_page_ids)))
 
         existing_arts_res = await db.execute(select(Article.id).where(Article.issue_id == issue_id))
         existing_art_ids = existing_arts_res.scalars().all()
