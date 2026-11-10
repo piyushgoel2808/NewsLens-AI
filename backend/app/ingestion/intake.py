@@ -316,6 +316,7 @@ class IntakeService:
 
             # Store original file in MinIO
             storage_key = f"originals/{job.id}/{item.filename}"
+            upload_succeeded = False
             try:
                 await self._minio.put(
                     bucket=self._settings.minio.bucket_originals,
@@ -323,6 +324,7 @@ class IntakeService:
                     data=item.content,
                     content_type="application/pdf",
                 )
+                upload_succeeded = True
             except Exception as e:
                 logger.warning(
                     "Could not upload original to MinIO (proceeding with local DB track)",
@@ -330,13 +332,47 @@ class IntakeService:
                 )
 
             if existing_issue and force:
+                old_job_id = existing_issue.source_zip_id
                 with contextlib.suppress(Exception):
                     await self._qdrant.delete_by_filter({"issue_id": existing_issue.id})
 
-                from sqlalchemy import delete
+                from sqlalchemy import delete, func
 
-                from app.models.article import Article, ArticleChunk, ArticlePage
+                from app.models.article import (
+                    Article,
+                    ArticleChunk,
+                    ArticlePage,
+                    ArticleTable,
+                    Photo,
+                )
                 from app.models.entity import ArticleEntity, ArticleTopic
+
+                old_pages_res = await self._db.execute(
+                    select(Page).where(Page.issue_id == existing_issue.id)
+                )
+                old_pages = list(old_pages_res.scalars().all())
+                old_page_ids = [p.id for p in old_pages if getattr(p, "id", None) is not None]
+
+                # Purge MinIO photo/table crop prefixes for old Page IDs before deleting Page rows
+                for pid in old_page_ids:
+                    with contextlib.suppress(Exception):
+                        await self._minio.delete_prefix(
+                            self._settings.minio.bucket_pages,
+                            f"photos/{pid}/",
+                        )
+                    with contextlib.suppress(Exception):
+                        await self._minio.delete_prefix(
+                            self._settings.minio.bucket_pages,
+                            f"tables/{pid}/",
+                        )
+
+                if old_page_ids:
+                    await self._db.execute(
+                        delete(Photo).where(Photo.page_id.in_(old_page_ids))
+                    )
+                    await self._db.execute(
+                        delete(ArticleTable).where(ArticleTable.page_id.in_(old_page_ids))
+                    )
 
                 art_ids_res = await self._db.execute(
                     select(Article.id).where(Article.issue_id == existing_issue.id)
@@ -360,6 +396,25 @@ class IntakeService:
                     )
                 await self._db.execute(delete(Page).where(Page.issue_id == existing_issue.id))
                 await self._db.flush()
+
+                # Delete old original PDF in MinIO ONLY after the new upload succeeded
+                if upload_succeeded and old_job_id and old_job_id != job.id:
+                    with contextlib.suppress(Exception):
+                        sib_q = select(func.count(Issue.id)).where(
+                            Issue.source_zip_id == old_job_id,
+                            Issue.id != existing_issue.id,
+                        )
+                        sib_cnt = (await self._db.execute(sib_q)).scalar() or 0
+                        if sib_cnt == 0:
+                            await self._minio.delete_prefix(
+                                self._settings.minio.bucket_originals,
+                                f"originals/{old_job_id}/",
+                            )
+                        else:
+                            await self._minio.delete(
+                                self._settings.minio.bucket_originals,
+                                f"originals/{old_job_id}/{item.filename}",
+                            )
 
                 issue = existing_issue
                 issue.source_zip_id = job.id

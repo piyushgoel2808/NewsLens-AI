@@ -527,6 +527,11 @@ async def _execute_ingestion_pipeline(
         existing_pages_res = await db.execute(select(Page.id).where(Page.issue_id == issue_id))
         existing_page_ids = list(existing_pages_res.scalars().all())
         if existing_page_ids:
+            for pid in existing_page_ids:
+                with contextlib.suppress(Exception):
+                    await store.delete_prefix(settings.minio.bucket_pages, f"photos/{pid}/")
+                with contextlib.suppress(Exception):
+                    await store.delete_prefix(settings.minio.bucket_pages, f"tables/{pid}/")
             await db.execute(delete(Photo).where(Photo.page_id.in_(existing_page_ids)))
             await db.execute(delete(ArticleTable).where(ArticleTable.page_id.in_(existing_page_ids)))
 

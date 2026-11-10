@@ -273,3 +273,22 @@ async def test_sandbox_subprocess_scrubs_secret_env_vars(monkeypatch: pytest.Mon
     assert "PATH" in env_keys
     assert "PYTHONIOENCODING" in env_keys
 
+
+@pytest.mark.asyncio
+async def test_sandbox_allows_fstrings_while_blocking_str_format() -> None:
+    """Verify f-strings (ast.JoinedStr / ast.FormattedValue) pass AST scan and execute normally while .format() is blocked."""
+    scanner = ASTSafetyScanner()
+    code = """
+async def analyze(db, query, context):
+    val = 42.5678
+    msg = f"Result={val:.2f} ({int(val)})"
+    return {"summary": msg, "data": [{"formatted": msg}], "metadata": {"formatted": msg}}
+"""
+    scan_res = scanner.scan(code)
+    assert scan_res.is_safe is True, f"AST scanner blocked f-string: {scan_res.violations}"
+
+    sandbox = SandboxedExecutor(db_url_readonly="", timeout_seconds=5)
+    result = await sandbox.execute(code=code, query="test fstring")
+    assert result.success is True, f"f-string failed in sandbox: {result.error}"
+    assert result.output["summary"] == "Result=42.57 (42)"
+
