@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q1b_page_excl_raw",
   "query": "Show articles on page 5 but not page 6",
-  "latency_ms": 1.53,
+  "latency_ms": 2.58,
   "extracted_parameters": {
     "target_pages": [
       "5",

@@ -445,7 +445,8 @@ class IntakeService:
 
                 issue = existing_issue
                 issue.source_zip_id = job.id
-                issue.ingestion_status = "needs_review" if item_needs_review else "pending"
+                issue.ingestion_status = "pending"
+                issue.needs_review = item_needs_review  # type: ignore[attr-defined]
             else:
                 issue = Issue(
                     newspaper_id=newspaper.id,
@@ -453,8 +454,9 @@ class IntakeService:
                     edition=item.edition,
                     language=item.language,
                     source_zip_id=job.id,
-                    ingestion_status="needs_review" if item_needs_review else "pending",
+                    ingestion_status="pending",
                 )
+                issue.needs_review = item_needs_review  # type: ignore[attr-defined]
                 self._db.add(issue)
                 await self._db.flush()
                 if issue.id is None:

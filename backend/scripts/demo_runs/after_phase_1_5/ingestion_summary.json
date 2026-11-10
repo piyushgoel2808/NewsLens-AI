@@ -415,24 +415,22 @@
         "page1_top_ocr_cache_hit": false,
         "date_votes": {
           "2026-11-10": 60,
-          "2028-12-31": 5,
-          "2029-12-31": 5,
           "2027-01-01": 2,
-          "2025-04-03": 2
+          "2025-04-03": 2,
+          "2025-11-10": 2,
+          "2026-01-28": 2
         },
         "brand_votes": {
-          "The Pioneer": 36,
-          "The Wall Street Journal": 2
+          "The Pioneer": 39
         },
         "document_brand_votes": {
-          "The Pioneer": 21,
-          "The Wall Street Journal": 2
+          "The Pioneer": 24
         },
         "filename_brand": "The Pioneer",
         "filename_date": null,
         "consensus_date": "2026-11-10",
         "consensus_brand": "The Pioneer",
-        "brand_confidence": 0.947,
+        "brand_confidence": 1.0,
         "needs_review": false,
         "needs_review_reasons": [],
         "page_details": [
@@ -451,9 +449,9 @@
               "The Pioneer"
             ],
             "detected_dates": [
+              "2026-11-18",
               "2026-11-11",
-              "2026-11-10",
-              "2026-11-18"
+              "2026-11-10"
             ]
           },
           {
@@ -482,10 +480,10 @@
               "The Pioneer"
             ],
             "detected_dates": [
-              "2025-02-12",
-              "2026-11-10",
               "2026-01-20",
-              "2025-03-31"
+              "2025-02-12",
+              "2025-03-31",
+              "2026-11-10"
             ]
           }
         ]

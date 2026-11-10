@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q5c_titles_ht",
   "query": "List all article titles from Hindustan Times",
-  "latency_ms": 1.48,
+  "latency_ms": 1.57,
   "extracted_parameters": {
     "target_newspapers": [
       "Hindustan Times"

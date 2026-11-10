@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q4c_politics",
   "query": "Show all Politics articles",
-  "latency_ms": 1.32,
+  "latency_ms": 1.5,
   "extracted_parameters": {
     "category_filter": "Politics"
   },

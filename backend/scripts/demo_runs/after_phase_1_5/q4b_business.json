@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q4b_business",
   "query": "Show all Business articles",
-  "latency_ms": 1.35,
+  "latency_ms": 1.88,
   "extracted_parameters": {
     "category_filter": "Business & Markets"
   },

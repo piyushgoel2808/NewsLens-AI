@@ -50,6 +50,17 @@ _DAYS_OF_WEEK_PATTERN: str = (
 _LB = r"(?:^|(?<=[^0-9A-Za-z]))"
 _RB = r"(?:$|(?=[^0-9A-Za-z]))"
 
+# Non-date identifier/version tokens in filenames (e.g. "issue_20240131_v2", "scan_12345678", "tel_9120261110")
+_NON_DATE_ID_TOKEN_RE: re.Pattern[str] = re.compile(
+    r"(?i)(?:^|(?<=[^0-9A-Za-z]))(?:issue|scan|id|doc|tel|contact|phone|ver|rev)[_\-]+\d{6,12}(?:[_\-]+v\d+)?(?:$|(?=[^0-9A-Za-z]))"
+    r"|(?:^|(?<=[^0-9A-Za-z]))\d{8}[_\-]+v\d+(?:$|(?=[^0-9A-Za-z]))"
+)
+
+# Syndicated attribution / prose citation clauses that must never count as masthead/folio brand votes
+_SYNDICATED_ATTRIBUTION_RE: re.Pattern[str] = re.compile(
+    r"(?i)\b(?:by\s+arrangement\s+with|according\s+to|reported\s+by|quoted\s+by|courtesy\s+of|source\s*:|told)\s+[^\n,\.]+"
+)
+
 # Date extraction regex patterns (matching diverse broadsheet dateline & filename variations)
 _DATE_PATTERNS: list[re.Pattern[str]] = [
     # Day Month Year (e.g. "30 JULY 2026", "30th July, 2026", "27-Aug-2026", "10_Nov_2026", "10Nov2026")
@@ -409,6 +420,7 @@ class MastheadVerifier:
         if filename:
             norm_fn = unicodedata.normalize("NFKD", filename)
             stem = re.sub(r"\.[A-Za-z0-9]{2,4}$", "", norm_fn)
+            clean_date_stem = _NON_DATE_ID_TOKEN_RE.sub(" ", stem)
             if not detected_brand:
                 for _alias_up, brand_name, pat in rules:
                     if pat.search(stem):
@@ -417,7 +429,7 @@ class MastheadVerifier:
                         break
             if not detected_date:
                 for pat in _DATE_PATTERNS:
-                    for match in pat.finditer(stem):
+                    for match in pat.finditer(clean_date_stem):
                         d = _parse_extracted_date(match.groups())
                         if d:
                             detected_date = d
@@ -503,7 +515,9 @@ def extract_newspaper_and_date_consensus(
             rect = page.rect
             page_h = rect.height
 
-            header_rect = pymupdf.Rect(0, 0, rect.width, page_h * 0.18)
+            # Page 1 has a deeper masthead band (top 18%); inside pages only have a narrow running folio band (top 6.5%)
+            header_ratio = 0.18 if page_idx == 0 else 0.065
+            header_rect = pymupdf.Rect(0, 0, rect.width, page_h * header_ratio)
             footer_rect = pymupdf.Rect(0, page_h * 0.90, rect.width, page_h)
 
             header_text = page.get_text("text", clip=header_rect)
@@ -512,30 +526,37 @@ def extract_newspaper_and_date_consensus(
             total_digital_chars += len(full_text.strip())
 
             # Strip printing-press contractor clauses (e.g. "printed at The Indian Express Ltd.")
-            clean_footer_text = re.sub(
-                r"(?i)printed\s+(?:and\s+published\s+)?[^.\n]*?\bprinted\s+at\s+[^\n\.]+",
-                " ",
-                footer_text,
+            # and syndicated wire attribution clauses (e.g. "By Arrangement with The Wall Street Journal")
+            def _strip_non_masthead_clauses(raw: str) -> str:
+                cleaned = re.sub(
+                    r"(?i)printed\s+(?:and\s+published\s+)?[^.\n]*?\bprinted\s+at\s+[^\n\.]+",
+                    " ",
+                    raw,
+                )
+                cleaned = re.sub(r"(?i)\bprinted\s+at\s+[^\n,\.]+", " ", cleaned)
+                cleaned = _SYNDICATED_ATTRIBUTION_RE.sub(" ", cleaned)
+                return cleaned
+
+            clean_header_text = _strip_non_masthead_clauses(header_text)
+            clean_full_text = _strip_non_masthead_clauses(full_text)
+
+            # Restrict header brand matching to short folio/masthead lines (<= 110 chars),
+            # never body prose paragraphs or syndicated credits.
+            folio_header_lines = "\n".join(
+                ln.strip()
+                for ln in clean_header_text.splitlines()
+                if ln.strip() and len(ln.strip()) <= 110 and not _SYNDICATED_ATTRIBUTION_RE.search(ln)
             )
-            clean_footer_text = re.sub(r"(?i)\bprinted\s+at\s+[^\n,\.]+", " ", clean_footer_text)
-            clean_full_text = re.sub(r"(?i)\bprinted\s+at\s+[^\n,\.]+", " ", full_text)
 
             page_dates: list[date] = []
             page_brands: list[str] = []
 
-            # 1. Brand matching in header / footer / Page 1
+            # 1. Brand matching strictly in top masthead / running folio strip or explicit wire/domain tags
+            # (Never count bottom-of-page footer text or article body prose as brand votes)
             for _alias_up, brand_label, pat in doc_safe_rules:
-                if pat.search(header_text):
+                if pat.search(folio_header_lines):
                     weight = 8 if page_idx == 0 else 3
                     doc_brand_counter[brand_label] += weight
-                    page_brands.append(brand_label)
-                    break
-                elif pat.search(clean_footer_text):
-                    doc_brand_counter[brand_label] += 2
-                    page_brands.append(brand_label)
-                    break
-                elif page_idx == 0 and pat.search(clean_full_text[:2500]):
-                    doc_brand_counter[brand_label] += 5
                     page_brands.append(brand_label)
                     break
                 elif pat.search(clean_full_text) and _alias_up in ("PIONEER NEWS SERVICE", "DAILYPIONEER.COM", "THEDAILYPIONEER"):
@@ -575,6 +596,7 @@ def extract_newspaper_and_date_consensus(
         if filename:
             norm_fn = unicodedata.normalize("NFKD", filename)
             stem = re.sub(r"\.[A-Za-z0-9]{2,4}$", "", norm_fn)
+            clean_date_stem = _NON_DATE_ID_TOKEN_RE.sub(" ", stem)
 
             for _alias_up, brand_label, pat in compiled_rules:
                 if pat.search(stem):
@@ -583,7 +605,7 @@ def extract_newspaper_and_date_consensus(
                     break
 
             for pat in _DATE_PATTERNS:
-                for match in pat.finditer(stem):
+                for match in pat.finditer(clean_date_stem):
                     d = _parse_extracted_date(match.groups())
                     if d:
                         filename_date = d

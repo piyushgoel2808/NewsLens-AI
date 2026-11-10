@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q6b_coverage_pages",
   "query": "Which newspapers covered Scan to Subscribe, with page numbers?",
-  "latency_ms": 1.4,
+  "latency_ms": 2.33,
   "extracted_parameters": {},
   "enforced_tool_plan": [
     {

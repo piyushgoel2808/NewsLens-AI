@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q2a_summarize_pioneer_true_name",
   "query": "Summarize the Pioneer edition of 2026-11-10",
-  "latency_ms": 1.57,
+  "latency_ms": 1.87,
   "extracted_parameters": {
     "target_newspapers": [
       "The Pioneer"

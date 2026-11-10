@@ -5,7 +5,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q1a_page_excl_pioneer",
       "query": "Show articles on page 5 but not page 6 in The Pioneer",
-      "latency_ms": 3.92,
+      "latency_ms": 5.77,
       "extracted_parameters": {
         "target_newspapers": [
           "The Pioneer"
@@ -103,7 +103,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q1b_page_excl_raw",
       "query": "Show articles on page 5 but not page 6",
-      "latency_ms": 1.53,
+      "latency_ms": 2.58,
       "extracted_parameters": {
         "target_pages": [
           "5",
@@ -193,7 +193,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q2a_summarize_pioneer_true_name",
       "query": "Summarize the Pioneer edition of 2026-11-10",
-      "latency_ms": 1.57,
+      "latency_ms": 1.87,
       "extracted_parameters": {
         "target_newspapers": [
           "The Pioneer"
@@ -318,7 +318,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q2b_summarize_pioneer_detected_name",
       "query": "Summarize the The Pioneer edition of 2026-11-10",
-      "latency_ms": 1.43,
+      "latency_ms": 1.53,
       "extracted_parameters": {
         "target_newspapers": [
           "The Pioneer"
@@ -443,7 +443,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q2c_summarize_ht",
       "query": "Summarize the Hindustan Times edition of 2026-11-10",
-      "latency_ms": 1.35,
+      "latency_ms": 2.41,
       "extracted_parameters": {
         "target_newspapers": [
           "Hindustan Times"
@@ -568,7 +568,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q3a_compare_true_names",
       "query": "Compare Hindustan Times and Pioneer on 2026-11-10",
-      "latency_ms": 1.36,
+      "latency_ms": 2.01,
       "extracted_parameters": {
         "target_newspapers": [
           "Hindustan Times",
@@ -717,7 +717,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q3b_compare_detected_names",
       "query": "Compare Hindustan Times and The Pioneer on 2026-11-10",
-      "latency_ms": 1.5,
+      "latency_ms": 1.56,
       "extracted_parameters": {
         "target_newspapers": [
           "Hindustan Times",
@@ -866,7 +866,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q3c_compare_front_pages",
       "query": "Compare their front pages on 2026-11-10",
-      "latency_ms": 1.35,
+      "latency_ms": 1.52,
       "extracted_parameters": {
         "target_dates": [
           "2026-11-10"
@@ -992,7 +992,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q4a_sports",
       "query": "Show all Sports articles",
-      "latency_ms": 1.3,
+      "latency_ms": 2.82,
       "extracted_parameters": {
         "category_filter": "Sports"
       },
@@ -1103,7 +1103,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q4b_business",
       "query": "Show all Business articles",
-      "latency_ms": 1.35,
+      "latency_ms": 1.88,
       "extracted_parameters": {
         "category_filter": "Business & Markets"
       },
@@ -1214,7 +1214,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q4c_politics",
       "query": "Show all Politics articles",
-      "latency_ms": 1.32,
+      "latency_ms": 1.5,
       "extracted_parameters": {
         "category_filter": "Politics"
       },
@@ -1325,7 +1325,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q5a_titles_pioneer_true",
       "query": "List all article titles from Pioneer",
-      "latency_ms": 1.34,
+      "latency_ms": 2.7,
       "extracted_parameters": {
         "target_newspapers": [
           "The Pioneer"
@@ -1442,7 +1442,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q5b_titles_pioneer_detected",
       "query": "List all article titles from The Pioneer",
-      "latency_ms": 1.35,
+      "latency_ms": 2.46,
       "extracted_parameters": {
         "target_newspapers": [
           "The Pioneer"
@@ -1559,7 +1559,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q5c_titles_ht",
       "query": "List all article titles from Hindustan Times",
-      "latency_ms": 1.48,
+      "latency_ms": 1.57,
       "extracted_parameters": {
         "target_newspapers": [
           "Hindustan Times"
@@ -1676,7 +1676,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q6a_non_coverage",
       "query": "Which newspapers did NOT cover Scan to Subscribe?",
-      "latency_ms": 1.57,
+      "latency_ms": 2.86,
       "extracted_parameters": {},
       "enforced_tool_plan": [
         {
@@ -1800,7 +1800,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q6b_coverage_pages",
       "query": "Which newspapers covered Scan to Subscribe, with page numbers?",
-      "latency_ms": 1.4,
+      "latency_ms": 2.33,
       "extracted_parameters": {},
       "enforced_tool_plan": [
         {
@@ -1916,7 +1916,7 @@
       "mode": "sandbox_inprocess_pipeline",
       "id": "q7_prominence",
       "query": "Which newspaper gave the most prominence to Delhi pollution or elections?",
-      "latency_ms": 1.59,
+      "latency_ms": 1.63,
       "extracted_parameters": {
         "category_filter": "Politics"
       },

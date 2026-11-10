@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q4a_sports",
   "query": "Show all Sports articles",
-  "latency_ms": 1.3,
+  "latency_ms": 2.82,
   "extracted_parameters": {
     "category_filter": "Sports"
   },

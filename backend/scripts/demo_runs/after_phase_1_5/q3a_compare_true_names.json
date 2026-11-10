@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q3a_compare_true_names",
   "query": "Compare Hindustan Times and Pioneer on 2026-11-10",
-  "latency_ms": 1.36,
+  "latency_ms": 2.01,
   "extracted_parameters": {
     "target_newspapers": [
       "Hindustan Times",

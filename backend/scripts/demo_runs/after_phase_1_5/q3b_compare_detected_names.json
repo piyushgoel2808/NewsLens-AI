@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q3b_compare_detected_names",
   "query": "Compare Hindustan Times and The Pioneer on 2026-11-10",
-  "latency_ms": 1.5,
+  "latency_ms": 1.56,
   "extracted_parameters": {
     "target_newspapers": [
       "Hindustan Times",

@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q5a_titles_pioneer_true",
   "query": "List all article titles from Pioneer",
-  "latency_ms": 1.34,
+  "latency_ms": 2.7,
   "extracted_parameters": {
     "target_newspapers": [
       "The Pioneer"

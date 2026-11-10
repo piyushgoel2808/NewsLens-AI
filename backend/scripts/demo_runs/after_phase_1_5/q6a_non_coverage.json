@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q6a_non_coverage",
   "query": "Which newspapers did NOT cover Scan to Subscribe?",
-  "latency_ms": 1.57,
+  "latency_ms": 2.86,
   "extracted_parameters": {},
   "enforced_tool_plan": [
     {

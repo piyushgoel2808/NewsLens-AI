@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q3c_compare_front_pages",
   "query": "Compare their front pages on 2026-11-10",
-  "latency_ms": 1.35,
+  "latency_ms": 1.52,
   "extracted_parameters": {
     "target_dates": [
       "2026-11-10"

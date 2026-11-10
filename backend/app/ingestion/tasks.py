@@ -160,10 +160,11 @@ async def _execute_ingestion_pipeline(
             filename=issue.edition if issue else None,
         )
 
-        prior_needs_review = bool(issue and issue.ingestion_status == "needs_review") or bool(con_telem.get("needs_review"))
+        prior_needs_review = bool(issue and getattr(issue, "needs_review", False)) or bool(con_telem.get("needs_review"))
         if issue:
             issue.total_pages = len(rendered_pages)
-            issue.ingestion_status = "needs_review" if prior_needs_review else "processing"
+            issue.ingestion_status = "processing"
+            issue.needs_review = prior_needs_review  # type: ignore[attr-defined]
 
         if con_brand and issue:
             np_stmt = select(Newspaper).where(Newspaper.name == con_brand)
@@ -880,7 +881,8 @@ async def _execute_ingestion_pipeline(
             )
 
         if issue:
-            issue.ingestion_status = "needs_review" if prior_needs_review else "completed"
+            issue.ingestion_status = "completed"
+            issue.needs_review = prior_needs_review  # type: ignore[attr-defined]
         await db.commit()
 
         # Invalidate Redis query & timeline caches so newly ingested issue is immediately discoverable

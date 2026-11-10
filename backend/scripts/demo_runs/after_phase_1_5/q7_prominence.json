@@ -2,7 +2,7 @@
   "mode": "sandbox_inprocess_pipeline",
   "id": "q7_prominence",
   "query": "Which newspaper gave the most prominence to Delhi pollution or elections?",
-  "latency_ms": 1.59,
+  "latency_ms": 1.63,
   "extracted_parameters": {
     "category_filter": "Politics"
   },

@@ -7,12 +7,15 @@ from datetime import date
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
+import pymupdf
 import pytest
 
 from app.core.config import Settings, get_settings
 from app.ingestion.intake import IntakeService
 from app.ingestion.metadata import extract_newspaper_and_date_consensus
+from app.models.ingestion import IngestionJob
 from app.models.newspaper import Issue, Newspaper
+from app.retrieval.coverage_analyzer import CoverageAnalyzer, CoverageStatus
 
 PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEMO_DIR = PROJECT_ROOT / "Newspaper demo"
@@ -85,6 +88,10 @@ def test_pioneer_demo_pdf_resolves_to_the_pioneer_not_indian_express() -> None:
     assert brand == "The Pioneer", f"Expected 'The Pioneer', got {brand!r} (votes={telem.get('brand_votes')})"
     assert dt == date(2026, 11, 10), f"Expected 2026-11-10, got {dt!r}"
     assert telem.get("needs_review") is False
+    # Syndicated mentions of The Wall Street Journal in body columns must not receive brand votes
+    assert "The Wall Street Journal" not in (telem.get("document_brand_votes") or {}), (
+        f"Expected 0 document brand votes for WSJ on Pioneer, got {telem.get('document_brand_votes')}"
+    )
 
     # 2. Even without filename (from Page 1 header / dailypioneer.com vs single Page 2 body mention)
     brand_no_fn, dt_no_fn, telem_no_fn = extract_newspaper_and_date_consensus(
@@ -141,9 +148,112 @@ def test_ht_demo_pdf_date_from_filename_and_cached_page1_top_crop_ocr() -> None:
         )
 
 
+def test_filename_starting_with_date_resolves_brand_and_date() -> None:
+    """Negative/edge test 1: Filename starting with compact date (20261110_hindustan_times.pdf)."""
+    minimal_pdf = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
+    brand, dt, telem = extract_newspaper_and_date_consensus(
+        pdf_bytes=minimal_pdf,
+        max_pages=1,
+        filename="20261110_hindustan_times.pdf",
+    )
+    assert brand == "Hindustan Times"
+    assert dt == date(2026, 11, 10)
+    assert telem.get("needs_review") is False
+
+
+def test_non_date_digit_runs_and_ambiguous_8_digit_rule() -> None:
+    """Negative test 2: Non-date digit runs (issue_20240131_v2, scan_12345678, phone numbers) and DDMMYYYY vs YYYYMMDD."""
+    minimal_pdf = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
+
+    for non_date_fn in (
+        "issue_20240131_v2.pdf",
+        "scan_12345678.pdf",
+        "contact_9876543210.pdf",
+        "tel_9120261110.pdf",
+        "id_2026111099.pdf",
+        "invalid_31022026.pdf",  # Feb 31 is not a valid calendar date
+    ):
+        _brand, dt, telem = extract_newspaper_and_date_consensus(
+            pdf_bytes=minimal_pdf,
+            max_pages=1,
+            filename=non_date_fn,
+        )
+        assert dt is None, f"Expected no date for {non_date_fn!r}, but got {dt!r}"
+        assert telem.get("needs_review") is True
+
+    # Documented rule for 8-digit numbers:
+    # - YYYYMMDD when first 4 digits are in 2020..2035 and month/day are valid (20261110 -> 2026-11-10)
+    # - DDMMYYYY when last 4 digits are in 2020..2035 and day (01..31) / month (01..12) are valid (10112026 -> 2026-11-10)
+    _, dt_ymd, _ = extract_newspaper_and_date_consensus(
+        pdf_bytes=minimal_pdf,
+        max_pages=1,
+        filename="Hindustan_Times_20261110.pdf",
+    )
+    assert dt_ymd == date(2026, 11, 10)
+
+    _, dt_dmy, _ = extract_newspaper_and_date_consensus(
+        pdf_bytes=minimal_pdf,
+        max_pages=1,
+        filename="Hindustan_Times_10112026.pdf",
+    )
+    assert dt_dmy == date(2026, 11, 10)
+
+
+def test_ambiguous_10_11_filename_requires_page_text_corroboration() -> None:
+    """Negative test 3: Ambiguous '10-11' in filename alone must NOT guess a full date without page corroboration."""
+    doc = pymupdf.open()
+    page = doc.new_page(width=600, height=800)
+    page.insert_text((50, 40), "THE PIONEER - NEW DELHI EDITION", fontsize=14)
+    pdf_without_date = doc.tobytes()
+    doc.close()
+
+    brand, dt, telem = extract_newspaper_and_date_consensus(
+        pdf_bytes=pdf_without_date,
+        max_pages=1,
+        filename="Pioneer English Delhi 10-11.pdf",
+    )
+    assert brand == "The Pioneer"
+    assert dt is None, f"Ambiguous '10-11' without year or page text must not invent a date, got {dt!r}"
+    assert telem.get("needs_review") is True
+    assert "missing_publication_date" in (telem.get("needs_review_reasons") or [])
+
+
+def test_syndicated_body_mentions_do_not_vote_for_brand_or_trigger_needs_review() -> None:
+    """Negative test 4: 3 syndicated mentions of another paper in page body must NOT count as brand votes or trigger needs_review."""
+    doc = pymupdf.open()
+    for p_idx in range(3):
+        page = doc.new_page(width=1000, height=1500)
+        # Running folio at top 4% (y=50)
+        page.insert_text((60, 50), "TUESDAY, NOVEMBER 10, 2026", fontsize=11)
+        # Syndicated article starting below folio zone (y=160..600, i.e. 10.6%..40% of page height)
+        page.insert_text(
+            (60, 160),
+            "By Arrangement with The Wall Street Journal\n"
+            "NEW YORK: According to The Wall Street Journal, global bond yields shifted.\n"
+            "Analysts quoted by The Wall Street Journal noted steady institutional demand.",
+            fontsize=11,
+        )
+    pdf_bytes = doc.tobytes()
+    doc.close()
+
+    brand, dt, telem = extract_newspaper_and_date_consensus(
+        pdf_bytes=pdf_bytes,
+        max_pages=3,
+        filename="Pioneer English Delhi 10-11.pdf",
+    )
+    assert brand == "The Pioneer"
+    assert dt == date(2026, 11, 10)
+    assert "The Wall Street Journal" not in (telem.get("document_brand_votes") or {}), (
+        f"Body mentions of The Wall Street Journal must not count as brand votes: {telem.get('document_brand_votes')}"
+    )
+    assert telem.get("needs_review") is False, (
+        f"Syndicated body mentions must not trigger needs_review: {telem.get('needs_review_reasons')}"
+    )
+
+
 @pytest.mark.asyncio
-async def test_needs_review_flagged_on_conflict_or_low_confidence_without_blocking_ingestion() -> None:
-    """Verify conflicting or low-confidence detection marks issue as needs_review without blocking ingestion."""
+async def test_needs_review_flagged_without_breaking_ingestion_status_consumers() -> None:
+    """Verify needs_review does NOT overwrite Issue.ingestion_status into a non-completed state that breaks consumers."""
     pioneer_bytes = PIONEER_PDF.read_bytes()
 
     # 1. Conflict between filename ('The Hindu') and multi-page PDF consensus ('The Pioneer')
@@ -156,7 +266,8 @@ async def test_needs_review_flagged_on_conflict_or_low_confidence_without_blocki
     assert telem.get("needs_review") is True, f"Expected needs_review=True on conflict, got {telem}"
     assert telem.get("needs_review_reasons"), "Expected non-empty needs_review_reasons"
 
-    # 2. Verify IntakeService does NOT block ingestion and records needs_review status + evidence
+    # 2. Verify IntakeService keeps Issue.ingestion_status='pending' (not 'needs_review') while recording
+    # needs_review on IngestionJob.error_log and issue.needs_review attribute so downstream consumers don't break
     mock_db = AsyncMock()
     mock_minio = AsyncMock()
     mock_qdrant = MagicMock()
@@ -191,8 +302,35 @@ async def test_needs_review_flagged_on_conflict_or_low_confidence_without_blocki
     )
     assert len(intake_res.issues_created) == 1
     created_issue = next(o for o in added_objects if isinstance(o, Issue))
-    assert created_issue.ingestion_status == "needs_review", (
-        f"Expected Issue.ingestion_status='needs_review', got {created_issue.ingestion_status!r}"
+    created_job = next(o for o in added_objects if isinstance(o, IngestionJob))
+
+    assert created_issue.ingestion_status == "pending", (
+        f"Issue.ingestion_status must stay 'pending' at intake (not 'needs_review'), got {created_issue.ingestion_status!r}"
+    )
+    assert getattr(created_issue, "needs_review", False) is True
+    assert any(entry.get("needs_review") is True for entry in (created_job.error_log or []))
+
+    # 3. Verify that once pipeline completes, Issue.ingestion_status == 'completed' so CoverageAnalyzer
+    # does NOT return PROCESSING_ERROR on a completed issue that had needs_review=True
+    created_issue.ingestion_status = "completed"
+    mock_cov_session = AsyncMock()
+    mock_cov_res = MagicMock()
+    mock_cov_res.scalars.return_value.all.return_value = [created_issue]
+    mock_cov_session.execute.return_value = mock_cov_res
+    mock_cov_cm = AsyncMock()
+    mock_cov_cm.__aenter__.return_value = mock_cov_session
+    mock_cov_cm.__aexit__.return_value = None
+
+    mock_hybrid = AsyncMock()
+    mock_hybrid.search.return_value = []
+    analyzer = CoverageAnalyzer(session_factory=lambda: mock_cov_cm, hybrid_search_engine=mock_hybrid)
+    report = await analyzer.analyze_newspaper_coverage(
+        newspaper=Newspaper(id=1, name="The Pioneer"),
+        query_or_event="inflation",
+        target_date="2026-11-10",
+    )
+    assert report.status == CoverageStatus.NOT_FOUND, (
+        f"Expected NOT_FOUND for completed issue with 0 hits, got {report.status}"
     )
 
 
