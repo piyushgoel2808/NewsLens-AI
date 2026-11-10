@@ -212,6 +212,10 @@ async def test_reingest_pioneer_issue_twice_does_not_duplicate_photos_or_tables(
         return out
 
     with (
+        patch(
+            "app.ingestion.tasks.DoclingLayoutParser.parse_docling_document",
+            return_value=[],
+        ),
         patch.object(
             sys.modules["app.ingestion.media_extractor"].MediaExtractor,
             "extract_and_store_all_photos_single_pass",
@@ -389,6 +393,10 @@ async def test_force_reingest_purges_minio_photo_and_original_orphans() -> None:
         return out
 
     with (
+        patch(
+            "app.ingestion.tasks.DoclingLayoutParser.parse_docling_document",
+            return_value=[],
+        ),
         patch.object(
             sys.modules["app.ingestion.media_extractor"].MediaExtractor,
             "extract_and_store_all_photos_single_pass",
@@ -608,6 +616,10 @@ async def test_live_minio_force_reingest_purges_photo_and_original_orphans() -> 
     settings = get_settings()
 
     with (
+        patch(
+            "app.ingestion.tasks.DoclingLayoutParser.parse_docling_document",
+            return_value=[],
+        ),
         patch.object(settings, "minio_bucket_pages", "newslens-test-pages"),
         patch.object(settings, "minio_bucket_originals", "newslens-test-originals"),
         patch.object(

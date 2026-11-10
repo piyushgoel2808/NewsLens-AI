@@ -260,6 +260,7 @@ _MASTHEAD_RULES: list[tuple[re.Pattern[str], str]] = [
 
 # Cache of Page 1 top-crop OCR results keyed by SHA-256 of PDF header/first 128KB
 _PAGE1_TOP_OCR_CACHE: dict[str, tuple[list[str], list[float]]] = {}
+_RAPIDOCR_SINGLETON: Any = None
 
 
 def clear_page1_top_ocr_cache() -> None:
@@ -272,12 +273,18 @@ def _run_page1_top_crop_ocr_lines(
     filename: str | None = None,
 ) -> tuple[list[str], list[float]]:
     """Run OCR on the cropped top region of Page 1 (RapidOCR local first, then configured OCR provider)."""
-    # 1. Try local RapidOCR if available
+    global _RAPIDOCR_SINGLETON
+    settings = get_settings()
+    if settings.testing:
+        return [], []
+
+    # 1. Try local RapidOCR if available (using cached singleton to avoid repeated ONNX model init)
     try:
         from rapidocr import RapidOCR
 
-        ocr = RapidOCR()
-        ocr_out = ocr(image_bytes)
+        if _RAPIDOCR_SINGLETON is None:
+            _RAPIDOCR_SINGLETON = RapidOCR()
+        ocr_out = _RAPIDOCR_SINGLETON(image_bytes)
         txts = list(getattr(ocr_out, "txts", None) or ())
         scores = [float(s) for s in (getattr(ocr_out, "scores", None) or ())]
         if txts:
@@ -289,23 +296,14 @@ def _run_page1_top_crop_ocr_lines(
     try:
         from app.providers.google_vision_provider import GoogleCloudVisionOCR
 
-        settings = get_settings()
         gcv = GoogleCloudVisionOCR(
             service_account_info=settings.gcp_service_account_json or settings.gcp_service_account_key,
             api_key=settings.google_api_key or settings.gemini_api_key,
         )
-        try:
-            loop = asyncio.get_running_loop()
-        except RuntimeError:
-            loop = None
+        import concurrent.futures
 
-        if loop and loop.is_running():
-            import concurrent.futures
-
-            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-                ocr_res = pool.submit(lambda: asyncio.run(gcv.ocr(image_bytes=image_bytes))).result(timeout=15)
-        else:
-            ocr_res = asyncio.run(gcv.ocr(image_bytes=image_bytes))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            ocr_res = pool.submit(lambda: asyncio.run(gcv.ocr(image_bytes=image_bytes))).result(timeout=10)
 
         if ocr_res and ocr_res.blocks:
             lines = [b.text for b in ocr_res.blocks if getattr(b, "text", "").strip()]
@@ -620,14 +618,13 @@ def extract_newspaper_and_date_consensus(
                 if filename_date:
                     break
 
-        # 4. Page 1 Top-Crop OCR (MastheadVerifier): run when digital text is sparse (< 300 chars)
-        # or when either brand or date is still missing
+        # 4. Page 1 Top-Crop OCR (MastheadVerifier): run when either brand or date is still missing
         vlm_verifier_used = False
         ocr_cache_hit = False
         has_any_brand = bool(doc_brand_counter or filename_brand_counter)
         has_any_date = bool(date_counter)
 
-        if not has_any_brand or not has_any_date or total_digital_chars < 300:
+        if not has_any_brand or not has_any_date:
             try:
                 verifier = MastheadVerifier()
                 v_brand, v_date, _v_conf, v_telem = verifier.verify_from_pdf_bytes(

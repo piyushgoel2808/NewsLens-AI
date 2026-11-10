@@ -275,9 +275,9 @@ async def _execute_ingestion_pipeline(
                 logger.warning("Failed to initialize DoclingLayoutParser: %s", docling_init_err)
                 docling_parser = None
 
-        # Concurrent Bounded Docling Layout & Neural OCR (Semaphore=4)
+        # Serialized Docling Layout & Neural OCR (Semaphore=1 prevents macOS PyTorch/OMP threadpool deadlocks)
         if docling_parser:
-            docling_semaphore = asyncio.Semaphore(4)
+            docling_semaphore = asyncio.Semaphore(1)
 
             async def _parse_single_page_docling(idx: int, rendered: RasterizedPage) -> tuple[int, list[Any]]:
                 p_num = rendered.page_number
