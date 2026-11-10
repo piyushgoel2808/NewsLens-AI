@@ -16,16 +16,16 @@ Append-only record of test-first fixes, regression tests, and demo baseline comp
   - **Files**: `backend/scripts/demo_baseline.py`
   - **Safety Guard**: Refuses to run unless `MYSQL_DB` ends with `_test`, `QDRANT_COLLECTION_NAME` and `QDRANT_COLLECTION_NAME_V2` end with `_test`, `MINIO_BUCKET_PAGES` and `MINIO_BUCKET_ORIGINALS` contain `test`, and `DATABASE_URL` is cleared.
 
-### Demo Baseline Numbers (`backend/scripts/demo_runs/baseline/ingestion_summary.json`)
+### Demo Baseline Numbers (`backend/scripts/demo_runs/baseline/ingestion_summary.json` — `mode: "sandbox_inprocess_pipeline"`)
 - **Issue 1 (`Hindustan Times_Delhi_20261110.pdf`, 19 pages, 35.28 MB)**:
   - Detected Newspaper: `Hindustan Times` (`{"Hindustan Times": 7, "Hindustan": 3}`)
   - Detected Date: `None` (compact `20261110` filename date missed; Pages 1–18 are scanned images with `0` digital chars)
-  - Pages 1–18: `scanned` (`0` digital chars, `0` articles in digital path)
-  - Page 19: `hybrid` (`2,004` digital chars, promotional flyer) -> `14` articles, `0` ads, `2` photos (`0` orphans), `0` tables, `14` chunks, `14` Qdrant points
+  - Pages 1–18: `scanned` (`0` digital chars, `0` articles in digital path — not OCR'd in sandbox mode)
+  - Page 19: `hybrid` (`2,004` digital chars, promotional flyer) -> `14` articles, `0` ads, `2` photos (`0` orphans), `0` tables, `14` chunks, `14` derived Qdrant points
 - **Issue 2 (`Pioneer English Delhi 10-11.pdf`, 12 pages, 5.79 MB)**:
   - Detected Newspaper: `The Indian Express` (misclassified from body mention on Page 2; `"The Pioneer"` missing from `KNOWN_NEWSPAPERS`)
   - Detected Date: `2026-11-10` (`60` votes)
-  - Pages 1–12: `hybrid` (`231,278` total digital chars) -> `36` non-ad articles, `1` advertisement, `103` photos (`5` bound to advertisement, `0` orphans), `0` tables, `129` chunks, `129` Qdrant points
+  - Pages 1–12: `hybrid` (`231,278` total digital chars) -> `36` non-ad articles, `1` advertisement, `103` photos (`5` bound to advertisement, `0` orphans), `0` tables, `129` chunks, `129` derived Qdrant points
   - Page 3 raw image count (`831`): `519` are `4x4` px, `80` are `2x2` px, `52` are `3x3`/`2x3` px flattened vector shading micro-tiles filtered out by `PDFPageDetector._is_valid_photo_box` (`min_dim=20px`), leaving `18` candidate image boxes.
 
 ---
@@ -35,7 +35,7 @@ Append-only record of test-first fixes, regression tests, and demo baseline comp
 ### Fix 1.1 — Re-ingestion duplicates `Photo` / `ArticleTable` rows (`[audit #7]`)
 - **Commit**: `571ee2b` — `fix(ingestion): delete Photo and ArticleTable rows on issue re-ingestion [audit #7]`
 - **Files**: `backend/app/ingestion/tasks.py`, `backend/tests/test_phase1_reingest_photos_tables.py`
-- **Tests**: `test_reingestion_does_not_duplicate_or_orphan_photos_and_tables`
+- **Tests**: `test_reingest_pioneer_issue_twice_does_not_duplicate_photos_or_tables`
 - **Demo / Test Before -> After**:
   - Re-ingesting `Pioneer English Delhi 10-11.pdf`:
     - **Before**: `Photo` count doubled (`6 -> 12`, with `6` orphaned photos having `article_id=NULL` after `ON DELETE SET NULL`), `ArticleTable` count doubled (`2 -> 4`).
@@ -53,10 +53,10 @@ Append-only record of test-first fixes, regression tests, and demo baseline comp
 ### Fix 1.3 — Sandbox leaks secrets (`[audit #8]`)
 - **Commit**: `9e8a23a` — `fix(sandbox): scrub subprocess environment and block str.format AST traversal [audit #8]`
 - **Files**: `backend/app/agent/sandbox.py`, `backend/tests/test_sandbox.py`
-- **Tests**: `test_ast_scanner_blocks_format_and_format_map`, `test_sandbox_subprocess_scrubs_secret_env_vars`
+- **Tests**: `test_ast_scanner_blocks_format_and_format_map`, `test_sandbox_subprocess_scrubs_secret_env_vars`, `test_sandbox_allows_fstrings_while_blocking_str_format`
 - **Before -> After**:
   - **Before**: `"{0.__class__}".format(x)` and `"{x}".format_map(...)` passed AST validation; child subprocess inherited parent `os.environ` (`GEMINI_API_KEY`, `MYSQL_PASSWORD`, `OPENAI_API_KEY`).
-  - **After**: `.format()` and `.format_map()` are blocked by AST scanner; subprocess receives only scrubbed `PATH`, `PYTHONIOENCODING`, and `PYTHONPATH`.
+  - **After**: `.format()` and `.format_map()` are blocked by AST scanner while f-strings (`ast.JoinedStr` / `ast.FormattedValue`) execute normally; subprocess receives only scrubbed `PATH`, `PYTHONIOENCODING`, and `PYTHONPATH`.
 
 ### Fix 1.4 — Laptop-bridge SSRF / default PIN (`[audit #8]`)
 - **Commit**: `fbf2ba1` — `fix(security): validate laptop-bridge tunnel_url against SSRF and reject default PIN in production [audit #8]`
@@ -82,6 +82,14 @@ Append-only record of test-first fixes, regression tests, and demo baseline comp
   - **Before**: `/api/query/history`, `/api/settings/model-bindings`, and `/api/ingest/issues/{id}/debug-artifacts` were unauthenticated even when `API_AUTH_KEY` was configured; `debug-artifacts` leaked `str(file_path.resolve())` and `str(issue_dir.resolve())`.
   - **After**: All four endpoints enforce `Depends(require_api_auth)` (returning `401` without a valid key when `API_AUTH_KEY` is set) and `debug-artifacts` returns relative filenames/directory names only.
 
+### Fix 1.7 — MinIO orphans on force re-ingestion (`[audit #7]`)
+- **Commit**: `9977700` — `fix(ingestion): purge MinIO photo and original orphans on force re-ingestion [audit #7]`
+- **Files**: `backend/app/ingestion/intake.py`, `backend/app/ingestion/tasks.py`, `backend/scripts/find_minio_orphans.py`, `backend/tests/test_phase1_reingest_photos_tables.py`, `backend/tests/test_sandbox.py`
+- **Tests**: `test_force_reingest_purges_minio_photo_and_original_orphans`, `test_live_minio_force_reingest_purges_photo_and_original_orphans`, `test_sandbox_allows_fstrings_while_blocking_str_format`
+- **Before -> After**:
+  - **Before**: Force re-ingestion deleted old `Page` rows and created new `Page` IDs, leaving `photos/{old_page_id}/photo_*.png`, `tables/{old_page_id}/`, and `originals/{old_job_id}/...` orphaned in MinIO (`4 -> 8` photo objects after 2 runs).
+  - **After**: `IntakeService.process_upload(force=True)` and `_execute_ingestion_pipeline` purge `photos/{old_page_id}/` and `tables/{old_page_id}/` before deleting `Page` rows, and delete superseded `originals/{old_job_id}/` only after the new upload succeeds (`4 -> 4` photo objects, `1 -> 1` original PDF object; preserves old original if the new upload fails).
+
 ### Full Test Suite Summary (End of Phase 1)
 - **Baseline (`fix/audit-phase-0`)**: `647 passed, 2 failed` -> `649 passed, 0 failed` (after test isolation fix `5f29451`).
-- **After Phase 1 (`fix/audit-phase-1`)**: `660 passed, 0 failed` (`+11` new regression tests across 6 fixes).
+- **After Phase 1 (`fix/audit-phase-1`)**: `662 passed, 1 skipped, 0 failed` under Python 3.14.7 (`+14` new regression tests across Fixes 1.1–1.7; `test_live_minio_force_reingest_purges_photo_and_original_orphans` skips when sandbox blocks `:9000`).
