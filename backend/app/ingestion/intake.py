@@ -139,14 +139,60 @@ class IntakeService:
         items_to_process: list[UploadedItem] = []
         skipped_duplicates: list[str] = []
 
+        max_upload_mb = int(getattr(self._settings, "max_upload_size_mb", 100) or 100)
+        if len(file_bytes) > max_upload_mb * 1024 * 1024:
+            job.status = "failed"
+            job.error_log = [{"error": "Upload size limit exceeded", "filename": filename}]
+            await self._db.commit()
+            raise ValueError(f"Uploaded file exceeds maximum size limit of {max_upload_mb} MB.")
+
         if is_zip:
-            # Unpack zip archive
+            max_uncompressed_mb = int(getattr(self._settings, "max_zip_uncompressed_mb", 500) or 500)
+            max_uncompressed_bytes = max_uncompressed_mb * 1024 * 1024
+            max_files = int(getattr(self._settings, "max_zip_files", 50) or 50)
+            total_uncompressed = 0
+            file_count = 0
+
+            # Unpack zip archive safely with path traversal and decompression bomb checks
             with zipfile.ZipFile(io.BytesIO(file_bytes)) as z:
-                for entry_name in z.namelist():
-                    if entry_name.endswith("/") or entry_name.startswith("__MACOSX"):
+                for info in z.infolist():
+                    entry_name = info.filename
+                    normalized = entry_name.replace("\\", "/")
+                    parts = [p for p in normalized.split("/") if p and p != "."]
+                    if (
+                        normalized.startswith("/")
+                        or os.path.isabs(entry_name)
+                        or ".." in parts
+                    ):
+                        job.status = "failed"
+                        job.error_log = [{"error": "ZIP path traversal detected", "entry": entry_name}]
+                        await self._db.commit()
+                        raise ValueError(f"Invalid ZIP entry (path traversal rejected): {entry_name}")
+
+                    if info.is_dir() or entry_name.endswith("/") or entry_name.startswith("__MACOSX"):
                         continue
                     if entry_name.lower().endswith(".pdf"):
+                        file_count += 1
+                        if file_count > max_files:
+                            job.status = "failed"
+                            job.error_log = [{"error": "ZIP file count limit exceeded", "count": file_count}]
+                            await self._db.commit()
+                            raise ValueError(f"ZIP archive exceeds maximum file count limit of {max_files}.")
+
+                        total_uncompressed += int(info.file_size or 0)
+                        if total_uncompressed > max_uncompressed_bytes:
+                            job.status = "failed"
+                            job.error_log = [{"error": "ZIP uncompressed size limit exceeded", "bytes": total_uncompressed}]
+                            await self._db.commit()
+                            raise ValueError(
+                                f"ZIP archive uncompressed size exceeds limit of {max_uncompressed_mb} MB."
+                            )
+
                         pdf_data = z.read(entry_name)
+                        if len(pdf_data) > max_uncompressed_bytes:
+                            raise ValueError(
+                                f"ZIP entry {entry_name} uncompressed size exceeds limit of {max_uncompressed_mb} MB."
+                            )
                         if is_valid_pdf(pdf_data):
                             compressed_data, comp_stats = compress_pdf_bytes(pdf_data)
                             logger.info(

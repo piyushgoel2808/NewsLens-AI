@@ -11,6 +11,7 @@ from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.core.security import require_api_auth
 from app.ingestion.intake import IntakeService
@@ -24,6 +25,30 @@ logger = get_logger(__name__)
 router = APIRouter(prefix="/api", tags=["ingestion"])
 
 
+async def _read_upload_with_limit(file: UploadFile) -> bytes:
+    """Stream-read an UploadFile while enforcing max_upload_size_mb."""
+    settings = get_settings()
+    max_mb = int(getattr(settings, "max_upload_size_mb", 100) or 100)
+    max_bytes = max_mb * 1024 * 1024
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await file.read(1024 * 1024)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Uploaded file exceeds maximum allowed size of {max_mb} MB.",
+            )
+        chunks.append(chunk)
+    content = b"".join(chunks)
+    if not content:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+    return content
+
+
 @router.post(
     "/ingest/inspect-preview",
     summary="Lightweight pre-upload inspection to detect newspaper and multi-page consensus date",
@@ -34,9 +59,7 @@ async def inspect_upload_preview(
     _auth: str = Depends(require_api_auth),
 ) -> dict[str, Any]:
     """Inspect uploaded PDF and return detected brand, date consensus, and existing publications."""
-    content = await file.read()
-    if not content:
-        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+    content = await _read_upload_with_limit(file)
 
     from app.ingestion.metadata import extract_newspaper_and_date_consensus
     from app.models.newspaper import Newspaper
@@ -92,9 +115,7 @@ async def upload_newspaper_document(
     _auth: str = Depends(require_api_auth),
 ) -> dict[str, Any]:
     """Upload and ingest a single PDF or a ZIP archive containing multiple issue PDFs."""
-    content = await file.read()
-    if not content:
-        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+    content = await _read_upload_with_limit(file)
 
     filename = file.filename or "upload.pdf"
     intake = IntakeService(db=db)

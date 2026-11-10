@@ -375,6 +375,9 @@ class Settings(BaseSettings):
     api_auth_key: str | None = Field(default=None, validation_alias="API_AUTH_KEY")
     rate_limit_rpm: int = Field(default=120, validation_alias="RATE_LIMIT_RPM")
     trust_forwarded_for: bool = Field(default=False, validation_alias="TRUST_FORWARDED_FOR")
+    max_upload_size_mb: int = Field(default=100, validation_alias="MAX_UPLOAD_SIZE_MB")
+    max_zip_uncompressed_mb: int = Field(default=500, validation_alias="MAX_ZIP_UNCOMPRESSED_MB")
+    max_zip_files: int = Field(default=50, validation_alias="MAX_ZIP_FILES")
     testing: bool = False
     cors_allowed_origins: str = (
         "http://localhost:5173,http://localhost:5174,http://localhost:3000,"
