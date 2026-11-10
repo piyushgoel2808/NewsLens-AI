@@ -89,6 +89,13 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
         ]
         budgeted_items = [target_item] + (related_items[:2] if related_items else [])
     else:
+        from app.core.config import get_settings
+
+        settings = get_settings()
+        max_per_np = getattr(settings, "evidence_max_items_per_newspaper", 16)
+        max_stubs = getattr(settings, "evidence_max_stub_items", 8)
+        max_single_issue = getattr(settings, "evidence_max_single_issue_items", 24)
+
         # Check if multiple distinct newspapers are represented in evidence
         pub_buckets: dict[str, list[dict[str, Any]]] = {}
         manifest_items: list[dict[str, Any]] = []
@@ -101,6 +108,18 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
             "live web",
             "unknown publication",
         }
+
+        # Collect article IDs and normalized headlines that already have real body chunks
+        body_article_ids: set[Any] = set()
+        body_headlines: set[str] = set()
+        for it in sorted_evidence:
+            src_t = str(it.get("source_tool", ""))
+            if src_t and src_t not in ("sql_analytics_manifest", "sql_analytics", "coverage_analysis"):
+                if it.get("article_id"):
+                    body_article_ids.add(it["article_id"])
+                hl_norm = str(it.get("headline") or "").strip().lower()
+                if hl_norm:
+                    body_headlines.add(hl_norm)
 
         for it in sorted_evidence:
             art_id = it.get("article_id")
@@ -122,33 +141,52 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
             else:
                 general_items.append(it)
 
+        def _prioritize_body_over_stubs(items_list: list[dict[str, Any]], stub_limit: int) -> list[dict[str, Any]]:
+            body_list: list[dict[str, Any]] = []
+            stub_list: list[dict[str, Any]] = []
+            for entry in items_list:
+                if str(entry.get("source_tool", "")) == "sql_analytics_manifest":
+                    e_id = entry.get("article_id")
+                    e_hl = str(entry.get("headline") or "").strip().lower()
+                    if (e_id and e_id in body_article_ids) or (e_hl and e_hl in body_headlines):
+                        continue
+                    stub_list.append(entry)
+                else:
+                    body_list.append(entry)
+            return body_list + stub_list[:stub_limit]
+
+        for pub_k in list(pub_buckets.keys()):
+            pub_buckets[pub_k] = _prioritize_body_over_stubs(pub_buckets[pub_k], max_stubs)
+
         if len(pub_buckets) >= 2:
             # Multi-newspaper balanced budgeting: ensure all publications have equal representation
-            item_cap = max(36, 16 * len(pub_buckets))
-            per_pub_cap = max(8, 32 // len(pub_buckets))
+            per_pub_cap = max(max_per_np, 32 // len(pub_buckets))
+            item_cap = max(36, per_pub_cap * len(pub_buckets) + len(manifest_items))
 
             # Include manifests first
             budgeted_items = list(manifest_items)
 
-            # Round-robin interleave article items across publications
-            max_articles = max(len(items) for items in pub_buckets.values())
+            # Round-robin interleave article items across publications (body chunks are first in each bucket)
+            max_articles = max((len(items) for items in pub_buckets.values()), default=0)
             for i in range(max_articles):
                 for pub_items in pub_buckets.values():
                     if i < len(pub_items) and i < per_pub_cap:
                         budgeted_items.append(pub_items[i])
 
             # Append general / search items up to cap
-            for git in general_items:
+            for git in _prioritize_body_over_stubs(general_items, max_stubs):
                 if len(budgeted_items) < item_cap:
                     budgeted_items.append(git)
 
             budgeted_items = budgeted_items[:item_cap]
         else:
             # Check if evidence spans multiple distinct pages
+            prioritized_non_manifest = _prioritize_body_over_stubs(
+                [it for it in sorted_evidence if it not in manifest_items],
+                max_stubs,
+            )
             page_buckets: dict[int, list[dict[str, Any]]] = {}
-            for it in sorted_evidence:
-                if it in manifest_items:
-                    continue
+            for it in prioritized_non_manifest:
                 p_list = it.get("pages") or ([it.get("page_number")] if it.get("page_number") is not None else [])
                 found_page = False
                 for p in p_list:
@@ -157,36 +195,34 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
                         page_buckets.setdefault(p_int, []).append(it)
                         found_page = True
                         break
-                if not found_page:
+                if not found_page and it not in general_items:
                     general_items.append(it)
 
             has_manifest_evidence = bool(manifest_items)
             is_page_focused = bool(re.search(r"\b(?:pages?|pgs?|front[\s-]*page|cover[\s-]*page)\b", q_lower))
 
-            if len(page_buckets) >= 2 and (has_manifest_evidence or is_page_focused):
-                # Multi-page balanced budgeting: ensure all requested/present pages have balanced representation
-                item_cap = 32 if has_manifest_evidence else 16
+            if len(page_buckets) >= 2 and is_page_focused:
+                # Multi-page balanced budgeting for explicit page-focused queries
+                item_cap = max(max_single_issue, 32) if has_manifest_evidence else 16
                 per_page_cap = max(4, 24 // len(page_buckets))
 
-                # Include manifests first
                 budgeted_items = list(manifest_items)
 
-                # Round-robin interleave article items across pages
-                max_page_articles = max(len(items) for items in page_buckets.values())
+                max_page_articles = max((len(items) for items in page_buckets.values()), default=0)
                 for i in range(max_page_articles):
                     for p_num in sorted(page_buckets.keys()):
                         p_items = page_buckets[p_num]
                         if i < len(p_items) and i < per_page_cap and p_items[i] not in budgeted_items:
                             budgeted_items.append(p_items[i])
 
-                for git in general_items:
+                for git in _prioritize_body_over_stubs(general_items, max_stubs):
                     if len(budgeted_items) < item_cap and git not in budgeted_items:
                         budgeted_items.append(git)
 
                 budgeted_items = budgeted_items[:item_cap]
             else:
-                item_cap = 30 if has_manifest_evidence else 12
-                budgeted_items = sorted_evidence[:item_cap] if sorted_evidence else []
+                item_cap = max(max_single_issue, 30) if has_manifest_evidence else max_single_issue
+                budgeted_items = (list(manifest_items) + prioritized_non_manifest)[:item_cap]
 
     is_visual_query = any(
         w in q_lower

@@ -425,6 +425,10 @@ class SQLAnalyticsEngine:
                     }
                 return {"error": "No newspaper issues found in archive.", "articles": []}
 
+            from app.core.config import get_settings
+
+            max_snip = getattr(get_settings(), "manifest_snippet_max_chars", 350)
+
             art_stmt = (
                 select(Article)
                 .where(Article.issue_id == issue.id)
@@ -433,7 +437,7 @@ class SQLAnalyticsEngine:
                     selectinload(Article.article_pages),
                     selectinload(Article.article_topics).selectinload(ArticleTopic.topic),
                 )
-                .order_by(Article.primary_page_id, desc(Article.prominence_score))
+                .order_by(desc(Article.prominence_score), Article.primary_page_id)
             )
             art_res = await db.execute(art_stmt)
             articles = art_res.scalars().all()
@@ -467,6 +471,10 @@ class SQLAnalyticsEngine:
                     a.byline_author,
                     (a.full_text[:300] if a.full_text else None),
                 )
+                raw_summary = (a.summary or "").strip() or None
+                raw_snippet = raw_summary or (
+                    (a.full_text or "").strip()[:max_snip] if a.full_text else ""
+                )
 
                 manifest.append(
                     {
@@ -474,6 +482,8 @@ class SQLAnalyticsEngine:
                         "headline": clean_hl,
                         "raw_headline": a.headline,
                         "subheadline": a.subheadline,
+                        "summary": raw_summary,
+                        "snippet": raw_snippet[:max_snip] if raw_snippet else "",
                         "section": sec,
                         "printed_section": a.printed_section,
                         "category": cat_name,
@@ -486,6 +496,14 @@ class SQLAnalyticsEngine:
                         "prominence_score": a.prominence_score,
                     }
                 )
+
+            manifest.sort(
+                key=lambda m: (
+                    -float(m.get("prominence_score") or 0.0),
+                    int(m.get("page_number") or 1),
+                    int(m.get("id") or 0),
+                )
+            )
 
             filtered_manifest = manifest
 
@@ -1088,24 +1106,31 @@ class SQLAnalyticsEngine:
 
         candidates: list[tuple[float, dict[str, Any], dict[str, Any], str, str]] = []
         for sa in clean_source:
-            stoks = extract_substantive_tokens(sa.get("headline", ""))
-            snums = extract_numeric_anchors(sa.get("headline", ""))
+            s_hl = sa.get("headline", "") or ""
+            s_extra = sa.get("summary") or sa.get("snippet") or sa.get("subheadline") or ""
+            stoks = extract_substantive_tokens(s_hl)
+            s_body_toks = extract_substantive_tokens(f"{s_hl} {s_extra}")
+            snums = extract_numeric_anchors(f"{s_hl} {s_extra}")
             sentities = entities_by_art.get(sa.get("id"), set())
             for ca in clean_comp:
-                ctoks = extract_substantive_tokens(ca.get("headline", ""))
-                cnums = extract_numeric_anchors(ca.get("headline", ""))
+                c_hl = ca.get("headline", "") or ""
+                c_extra = ca.get("summary") or ca.get("snippet") or ca.get("subheadline") or ""
+                ctoks = extract_substantive_tokens(c_hl)
+                c_body_toks = extract_substantive_tokens(f"{c_hl} {c_extra}")
+                cnums = extract_numeric_anchors(f"{c_hl} {c_extra}")
                 centities = entities_by_art.get(ca.get("id"), set())
 
                 common_toks = stoks & ctoks
+                common_body_toks = s_body_toks & c_body_toks
                 common_nums = snums & cnums
                 score = 0.0
                 mtype = None
-                shared_kw = sorted(common_toks | common_nums)
+                shared_kw = sorted((common_toks or common_body_toks) | common_nums)
                 if not shared_kw and sentities and centities:
                     shared_kw = sorted(sentities & centities)
                 topic_hint = ", ".join(shared_kw) if shared_kw else (sa.get("section") or "General")
 
-                # Tier 1: Substantive token Jaccard & numerical anchors
+                # Tier 1: Substantive token Jaccard & numerical anchors (headline first, then headline+summary)
                 if len(common_toks) >= 2 and min(len(stoks), len(ctoks)) > 0:
                     jaccard = len(common_toks) / min(len(stoks), len(ctoks))
                     if jaccard >= min_overlap:
@@ -1115,15 +1140,24 @@ class SQLAnalyticsEngine:
                         score = min(0.95, jaccard + 0.35)
                         mtype = "numerical_anchor"
 
+                if score < min_overlap and len(common_body_toks) >= 3 and min(len(s_body_toks), len(c_body_toks)) > 0:
+                    body_jaccard = len(common_body_toks) / min(len(s_body_toks), len(c_body_toks))
+                    if body_jaccard >= min_overlap:
+                        score = body_jaccard
+                        mtype = "summary_token_jaccard"
+                    elif (body_jaccard >= 0.25 and bool(common_nums)) or (len(common_body_toks) >= 4 and bool(common_nums)):
+                        score = min(0.92, max(min_overlap, body_jaccard + 0.25))
+                        mtype = "summary_numerical_anchor"
+
                 # Tier 2: Entity & Named-Entity Intersection (for rewritten wires)
                 if score < 0.50 and sentities and centities:
                     common_ents = sentities & centities
-                    if len(common_ents) >= 2 and (bool(common_toks) or bool(common_nums)):
+                    if len(common_ents) >= 2 and (bool(common_toks) or bool(common_body_toks) or bool(common_nums)):
                         ent_score = min(0.90, 0.55 + len(common_ents) * 0.10)
                         if ent_score > score:
                             score = ent_score
                             mtype = f"entity_intersection ({len(common_ents)} entities)"
-                            topic_hint = ", ".join(sorted(common_ents | common_toks))
+                            topic_hint = ", ".join(sorted(common_ents | common_toks | common_body_toks))
 
                 if score >= min_overlap:
                     candidates.append((score, sa, ca, mtype or "similarity_match", topic_hint))

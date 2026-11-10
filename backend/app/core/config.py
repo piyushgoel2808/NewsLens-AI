@@ -378,6 +378,18 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = Field(default=100, validation_alias="MAX_UPLOAD_SIZE_MB")
     max_zip_uncompressed_mb: int = Field(default=500, validation_alias="MAX_ZIP_UNCOMPRESSED_MB")
     max_zip_files: int = Field(default=50, validation_alias="MAX_ZIP_FILES")
+    evidence_max_items_per_newspaper: int = Field(
+        default=16, validation_alias="EVIDENCE_MAX_ITEMS_PER_NEWSPAPER"
+    )
+    evidence_max_stub_items: int = Field(
+        default=8, validation_alias="EVIDENCE_MAX_STUB_ITEMS"
+    )
+    evidence_max_single_issue_items: int = Field(
+        default=24, validation_alias="EVIDENCE_MAX_SINGLE_ISSUE_ITEMS"
+    )
+    manifest_snippet_max_chars: int = Field(
+        default=350, validation_alias="MANIFEST_SNIPPET_MAX_CHARS"
+    )
     testing: bool = False
     cors_allowed_origins: str = (
         "http://localhost:5173,http://localhost:5174,http://localhost:3000,"

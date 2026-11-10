@@ -31,9 +31,11 @@ def format_issue_manifest(
         pg_num = a.get("page_number", 1)
         author_info = f" by {a['byline_author']}" if a.get("byline_author") else ""
         clean_a_hl = repair_text_ligatures(a.get("headline") or "")
+        body_snip = repair_text_ligatures(str(a.get("summary") or a.get("snippet") or "").strip())
+        snip_suffix = f" — {body_snip}" if body_snip else ""
         manifest_lines.append(
             f'{idx}. [{a.get("section", "General")}] "{clean_a_hl}" '
-            f"(Page {pg_num}{author_info}, {a.get('word_count', 0)} words)"
+            f"(Page {pg_num}{author_info}, {a.get('word_count', 0)} words){snip_suffix}"
         )
 
     manifest_text = "\n".join(manifest_lines)

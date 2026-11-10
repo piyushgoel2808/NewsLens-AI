@@ -273,6 +273,8 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
                     for a in summary.get("articles", [])[:30]:
                         art_id = a.get("id") or a.get("article_id")
                         if art_id:
+                            body_snip = str(a.get("summary") or a.get("snippet") or "").strip()
+                            body_clause = f" Summary: {body_snip}" if body_snip else ""
                             items.append(
                                 {
                                     "article_id": art_id,
@@ -280,7 +282,8 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
                                     "newspaper_name": summary.get("newspaper", "Archive"),
                                     "issue_date": summary.get("issue_date", iss_d_arg),
                                     "pages": [a.get("page_number", 1)],
-                                    "snippet": f"\"{a.get('headline')}\" published in {summary.get('newspaper', 'Archive')} on Page {a.get('page_number', 1)} ({summary.get('issue_date', iss_d_arg)}). Section: {a.get('section', 'General')}, Word count: {a.get('word_count', 0)}.",
+                                    "summary": a.get("summary"),
+                                    "snippet": f"\"{a.get('headline')}\" published in {summary.get('newspaper', 'Archive')} on Page {a.get('page_number', 1)} ({summary.get('issue_date', iss_d_arg)}). Section: {a.get('section', 'General')}, Word count: {a.get('word_count', 0)}.{body_clause}",
                                     "prominence_score": 0.85,
                                     "source_tool": "sql_analytics_manifest",
                                 }
@@ -359,6 +362,8 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
                 for a in summary.get("articles", [])[:30]:
                     art_id = a.get("id") or a.get("article_id")
                     if art_id:
+                        body_snip = str(a.get("summary") or a.get("snippet") or "").strip()
+                        body_clause = f" Summary: {body_snip}" if body_snip else ""
                         items.append(
                             {
                                 "article_id": art_id,
@@ -366,7 +371,8 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
                                 "newspaper_name": summary.get("newspaper", "Archive"),
                                 "issue_date": summary.get("issue_date", "Overview"),
                                 "pages": [a.get("page_number", 1)],
-                                "snippet": f"\"{a.get('headline')}\" published in {summary.get('newspaper', 'Archive')} on Page {a.get('page_number', 1)} ({summary.get('issue_date', '')}). Section: {a.get('section', 'General')}, Word count: {a.get('word_count', 0)}.",
+                                "summary": a.get("summary"),
+                                "snippet": f"\"{a.get('headline')}\" published in {summary.get('newspaper', 'Archive')} on Page {a.get('page_number', 1)} ({summary.get('issue_date', '')}). Section: {a.get('section', 'General')}, Word count: {a.get('word_count', 0)}.{body_clause}",
                                 "prominence_score": 0.85,
                                 "source_tool": "sql_analytics_manifest",
                             }
