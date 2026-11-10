@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pathlib
+from datetime import date
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -10,9 +12,11 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 
 from app.api.main import create_app
+from app.ingestion.layout import SegmentedArticle
 from app.ingestion.page_reingestion import PageReingestionService, check_is_advertisement_text
+from app.models.article import Article
 from app.models.base import get_db
-from app.models.newspaper import Issue
+from app.models.newspaper import Issue, Newspaper, Page
 
 
 def create_dummy_pdf_bytes() -> bytes:
@@ -72,6 +76,133 @@ class TestPageReingestionService:
         service = PageReingestionService(db=mock_db)
         with pytest.raises(ValueError, match="Page 99 not found for Issue 10"):
             await service.reingest_page(issue_id=10, page_number=99)
+
+    @pytest.mark.asyncio
+    async def test_reingest_page_does_not_chunk_or_embed_advertisements(self) -> None:
+        """Re-ingesting a page containing an advertisement must produce 0 ad chunks and 0 ad Qdrant vectors."""
+        pioneer_pdf = pathlib.Path(__file__).resolve().parents[2] / "Newspaper demo" / "Pioneer English Delhi 10-11.pdf"
+        src_doc = pymupdf.open(pioneer_pdf)
+        sub_doc = pymupdf.open()
+        sub_doc.insert_pdf(src_doc, from_page=3, to_page=3)
+        demo_pdf_bytes = sub_doc.tobytes()
+        pix = sub_doc[0].get_pixmap(dpi=72)
+        png_bytes = pix.tobytes("png")
+        sub_doc.close()
+        src_doc.close()
+
+        issue = Issue(
+            id=1,
+            newspaper_id=1,
+            newspaper=Newspaper(id=1, name="The Pioneer", default_language="en"),
+            issue_date=date(2026, 11, 10),
+            edition="Delhi",
+            language="en",
+            total_pages=1,
+        )
+        page = Page(
+            id=10,
+            issue_id=1,
+            page_number=1,
+            raster_object_key="pages/1/page_1.png",
+            width_px=pix.width,
+            height_px=pix.height,
+            is_advertisement_page=False,
+        )
+
+        added_articles: list[Article] = []
+        next_id = 500
+
+        def _add(obj: Any) -> None:
+            nonlocal next_id
+            if getattr(obj, "id", None) is None and hasattr(obj, "id"):
+                next_id += 1
+                obj.id = next_id
+            if isinstance(obj, Article):
+                added_articles.append(obj)
+
+        async def _execute(stmt: Any) -> Any:
+            sql_s = str(stmt)
+            r = MagicMock()
+            if "FROM issues" in sql_s:
+                r.scalar_one_or_none.return_value = issue
+            elif "FROM pages" in sql_s:
+                r.scalar_one_or_none.return_value = page
+            else:
+                r.scalar_one_or_none.return_value = None
+                r.scalars.return_value.all.return_value = []
+                r.all.return_value = []
+            return r
+
+        mock_db = MagicMock()
+        mock_db.add = MagicMock(side_effect=_add)
+        mock_db.flush = AsyncMock()
+        mock_db.commit = AsyncMock()
+        mock_db.delete = AsyncMock()
+        mock_db.execute = AsyncMock(side_effect=_execute)
+
+        mock_minio = MagicMock()
+        mock_minio.get = AsyncMock(return_value=png_bytes)
+
+        mock_qdrant = MagicMock()
+        service = PageReingestionService(db=mock_db, minio=mock_minio, qdrant=mock_qdrant)
+
+        segmented_items = [
+            SegmentedArticle(
+                article_temp_id="p1_news",
+                headline="Gaurav Bhatia slams Kharge over Diwali-Eid remark",
+                body_text="BJP national spokesperson Gaurav Bhatia criticised Congress president Mallikarjun Kharge.",
+                word_count=12,
+                bbox_list=[(50.0, 50.0, 400.0, 300.0)],
+            ),
+            SegmentedArticle(
+                article_temp_id="p1_ad",
+                headline="[Advertisement] Mega Festive Sale Limited Period Offer",
+                body_text="Special offer flat 50% off! Terms and conditions apply. No cost EMI available. Book now!",
+                word_count=16,
+                bbox_list=[(50.0, 400.0, 400.0, 750.0)],
+            ),
+        ]
+
+        embedded_calls: list[dict[str, Any]] = []
+
+        async def _spy_embed(**kwargs: Any) -> list[str]:
+            embedded_calls.append(kwargs)
+            return [f"vec_{kwargs['article_id']}_{i}" for i in range(len(kwargs.get("chunks", [])))]
+
+        with (
+            patch.object(service, "_fetch_original_pdf", new=AsyncMock(return_value=demo_pdf_bytes)),
+            patch("app.ingestion.page_reingestion.DoclingLayoutParser") as mock_docling_cls,
+            patch(
+                "app.ingestion.media_extractor.MediaExtractor.extract_and_store_all_photos_single_pass",
+                new=AsyncMock(return_value=[]),
+            ),
+            patch(
+                "app.ingestion.metadata_extractor.MetadataExtractor.process_and_persist_metadata",
+                new=AsyncMock(),
+            ),
+            patch(
+                "app.ingestion.embedder.ArticleEmbedder.embed_and_index_chunks",
+                new=AsyncMock(side_effect=_spy_embed),
+            ),
+        ):
+            mock_docling = mock_docling_cls.return_value
+            mock_docling.parse_docling_document.return_value = []
+            mock_docling.assemble_articles.return_value = segmented_items
+            mock_docling.extract_page_media_items.return_value = []
+
+            res = await service.reingest_page(issue_id=1, page_number=1, parser_engine="docling")
+
+        ad_articles = [a for a in added_articles if a.article_type == "advertisement"]
+        assert len(ad_articles) == 1
+        ad_embedded = [
+            c
+            for c in embedded_calls
+            if c.get("article_type") == "advertisement" or c.get("article_id") == ad_articles[0].id
+        ]
+        assert len(ad_embedded) == 0, (
+            f"Advertisement article (id={ad_articles[0].id}) was chunked and embedded into Qdrant during page re-ingestion: {ad_embedded}"
+        )
+        assert res["chunks_count"] == sum(len(c.get("chunks", [])) for c in embedded_calls)
 
 
 class TestPageReingestAPI:

@@ -580,6 +580,9 @@ class PageReingestionService:
                 annotated_text = f"[VISUAL: DATA TABLE INCLUDED]\n{annotated_text}"
             article_rec.full_text = annotated_text
 
+            if article_rec.article_type == "advertisement":
+                continue
+
             # 1. Generate text chunks
             chunks = chunker.chunk_article(
                 full_text=annotated_text,
