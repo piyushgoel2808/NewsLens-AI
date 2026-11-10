@@ -331,47 +331,83 @@ def extract_parameters_from_query(query: str) -> dict[str, Any]:
         if not any(pat.fullmatch(cand_hl) for pat, _ in brand_patterns):
             params["headline"] = cand_hl
 
-    # 6. Page Filter Extraction (including front page / cover page and multi-page sequences)
+    # 6. Page Filter Extraction (including negative page exclusions, front page, and multi-page sequences)
+    exclude_pages_list: list[int] = []
+    query_for_positive_pages = query
+
+    # Match negative page exclusion clauses when in page context:
+    # e.g., "but not page 6", "excluding page 3", "except page 5", ", not on page 6", "without page 4"
+    neg_page_pattern = re.compile(
+        r"(?:\b(?:but\s+not|not\s+on|excluding|except(?:\s+for|\s+on)?|without|other\s+than)\s+(?:on\s+|from\s+)?"
+        r"(?:(?:pages?|pgs?|p\.?)\s*)?(\d{1,3}(?:\s*(?:,|and|&|\/|or)\s*(?:(?:pages?|pgs?|p\.?)\s*)?\d{1,3})*)"
+        r"|(?:,\s*|\s+)\bnot\s+(?:on\s+|from\s+)?(?:pages?|pgs?|p\.?)\s*(\d{1,3}(?:\s*(?:,|and|&|\/|or)\s*(?:(?:pages?|pgs?|p\.?)\s*)?\d{1,3})*))\b",
+        re.I,
+    )
+    if re.search(r"\b(?:pages?|pgs?|p\.?|front[\s-]*page|cover[\s-]*page)\b", query, re.I):
+        spans_to_mask: list[tuple[int, int]] = []
+        for neg_m in neg_page_pattern.finditer(query):
+            grp = neg_m.group(1) or neg_m.group(2) or ""
+            for num_str in re.findall(r"\b\d{1,3}\b", grp):
+                p_int = int(num_str)
+                if 1 <= p_int <= 200 and p_int not in exclude_pages_list:
+                    exclude_pages_list.append(p_int)
+            spans_to_mask.append((neg_m.start(), neg_m.end()))
+        if spans_to_mask:
+            chars = list(query_for_positive_pages)
+            for s_idx, e_idx in spans_to_mask:
+                for i in range(s_idx, e_idx):
+                    chars[i] = " "
+            query_for_positive_pages = "".join(chars)
+
     target_pages: list[str] = []
 
     # Check for front page / cover page
-    if re.search(r"\b(?:front[\s-]*page|cover[\s-]*page|page\s*(?:1|one))\b", query, re.I) and "1" not in target_pages:
+    if (
+        re.search(r"\b(?:front[\s-]*page|cover[\s-]*page|page\s*(?:1|one))\b", query_for_positive_pages, re.I)
+        and "1" not in target_pages
+        and 1 not in exclude_pages_list
+    ):
         target_pages.append("1")
 
     # Match compound page specifications e.g. "pages 1, 2 and 4", "pages 1 and 3", "pg 2 and pg 4"
-    for m in re.finditer(r"\b(?:pages?|pgs?|p\.?)\s*(\d{1,3}(?:\s*(?:,|and|&|\/)\s*\d{1,3})*)\b", query, re.I):
+    for m in re.finditer(r"\b(?:pages?|pgs?|p\.?)\s*(\d{1,3}(?:\s*(?:,|and|&|\/)\s*\d{1,3})*)\b", query_for_positive_pages, re.I):
         for num in re.findall(r"\b\d{1,3}\b", m.group(1)):
-            if num not in target_pages:
+            if num not in target_pages and int(num) not in exclude_pages_list:
                 target_pages.append(num)
 
     # Match "between page X and Y"
-    m_between = re.search(r"\b(?:between\s+page\s*(\d{1,3})\s+and\s+(\d{1,3}))\b", query, re.I)
+    m_between = re.search(r"\b(?:between\s+page\s*(\d{1,3})\s+and\s+(\d{1,3}))\b", query_for_positive_pages, re.I)
     if m_between:
         for num in (m_between.group(1), m_between.group(2)):
-            if num not in target_pages:
+            if num not in target_pages and int(num) not in exclude_pages_list:
                 target_pages.append(num)
 
     # Match "page X to Y" or "pages X-Y"
-    m_range = re.search(r"\b(?:pages?|pgs?)\s*(\d{1,3})\s*(?:to|-)\s*(\d{1,3})\b", query, re.I)
+    m_range = re.search(r"\b(?:pages?|pgs?)\s*(\d{1,3})\s*(?:to|-)\s*(\d{1,3})\b", query_for_positive_pages, re.I)
     if m_range:
         start_p, end_p = int(m_range.group(1)), int(m_range.group(2))
         if 1 <= start_p < end_p <= 60 and (end_p - start_p) <= 6:
             for p_i in range(start_p, end_p + 1):
                 p_str = str(p_i)
-                if p_str not in target_pages:
+                if p_str not in target_pages and p_i not in exclude_pages_list:
                     target_pages.append(p_str)
 
     # Catch any remaining standalone "page <N>" occurrences
-    for m in re.finditer(r"\b(?:page|pg|p\.?)\s*(\d{1,3})\b", query, re.I):
+    for m in re.finditer(r"\b(?:page|pg|p\.?)\s*(\d{1,3})\b", query_for_positive_pages, re.I):
         num = m.group(1)
-        if num not in target_pages:
+        if num not in target_pages and int(num) not in exclude_pages_list:
             target_pages.append(num)
 
     if target_pages:
         params["target_pages"] = target_pages
+        params["include_pages"] = [int(p) for p in target_pages]
         params["page_filter"] = target_pages[0]
         with contextlib.suppress(ValueError):
             params["page_number"] = int(target_pages[0])
+
+    if exclude_pages_list:
+        params["exclude_pages"] = exclude_pages_list
+        params["exclude_page_filter"] = ",".join(str(p) for p in exclude_pages_list)
 
     return params
 

@@ -158,6 +158,9 @@ class HybridSearchEngine:
             if filters.page_number:
                 search_filters_dict["page_numbers"] = filters.page_number
                 ft_filters["page_number"] = filters.page_number
+            if filters.exclude_pages:
+                search_filters_dict["exclude_pages"] = [int(p) for p in filters.exclude_pages]
+                ft_filters["exclude_pages"] = [int(p) for p in filters.exclude_pages]
             if filters.has_photo is not None:
                 search_filters_dict["has_photo"] = filters.has_photo
             if filters.has_table is not None:

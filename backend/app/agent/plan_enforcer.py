@@ -286,6 +286,9 @@ def _enforce_direct_tool_completeness(
             )
 
     for c in tool_calls:
+        if extracted.get("exclude_pages") and c.tool_name in ("hybrid_search", "sql_analytics"):
+            c.arguments["exclude_pages"] = list(extracted["exclude_pages"])
+            c.arguments["exclude_page_filter"] = ",".join(str(p) for p in extracted["exclude_pages"])
         if c.tool_name == "hybrid_search" and c.arguments.get("query"):
             q_val = str(c.arguments["query"]).strip()
             cleaned_q = re.sub(

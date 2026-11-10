@@ -263,15 +263,31 @@ def reconcile_and_sanitize_arguments(
         extracted.get("target_pages")
         or ([str(extracted["page_filter"])] if extracted.get("page_filter") else [])
     )
+    exclude_pages_list: list[int] = list(extracted.get("exclude_pages") or [])
+    exclude_page_strs: set[str] = {str(p) for p in exclude_pages_list}
 
     if tool_name == "hybrid_search" and len(valid_pages) >= 2:
         sanitized.pop("page_filter", None)
     elif sanitized.get("page_filter"):
         p_val = str(sanitized["page_filter"]).strip()
-        is_front_page = p_val == "1" and bool(re.search(r"\b(?:front[\s-]*page|cover[\s-]*page|page\s*(?:1|one))\b", query, re.I))
-        is_valid_page = p_val in valid_pages or is_front_page or bool(re.search(rf"\b(?:page|pg|p\.?)\s*{re.escape(p_val)}\b", query, re.I))
+        is_front_page = (
+            p_val == "1"
+            and "1" not in exclude_page_strs
+            and bool(re.search(r"\b(?:front[\s-]*page|cover[\s-]*page|page\s*(?:1|one))\b", query, re.I))
+        )
+        is_valid_page = (
+            p_val not in exclude_page_strs
+            and (
+                p_val in valid_pages
+                or is_front_page
+                or (not valid_pages and bool(re.search(rf"\b(?:page|pg|p\.?)\s*{re.escape(p_val)}\b", query, re.I)))
+            )
+        )
         if not is_valid_page:
-            sanitized.pop("page_filter", None)
+            if len(valid_pages) == 1:
+                sanitized["page_filter"] = valid_pages[0]
+            else:
+                sanitized.pop("page_filter", None)
         else:
             sanitized["page_filter"] = p_val
     else:
@@ -283,12 +299,13 @@ def reconcile_and_sanitize_arguments(
                 p_pm = re.search(r"\b(?:pages?|pgs?|p\.?)\s*(\d{1,3})\b", purpose, re.I)
                 if p_pm:
                     cand_p = p_pm.group(1)
-                    if valid_pages:
-                        if cand_p in valid_pages:
+                    if cand_p not in exclude_page_strs:
+                        if valid_pages:
+                            if cand_p in valid_pages:
+                                matched_page_from_purpose = cand_p
+                        else:
                             matched_page_from_purpose = cand_p
-                    else:
-                        matched_page_from_purpose = cand_p
-                elif re.search(r"\b(?:front[\s-]*page|cover[\s-]*page)\b", purpose, re.I):
+                elif "1" not in exclude_page_strs and re.search(r"\b(?:front[\s-]*page|cover[\s-]*page)\b", purpose, re.I):
                     matched_page_from_purpose = "1"
 
         if matched_page_from_purpose:
@@ -298,6 +315,10 @@ def reconcile_and_sanitize_arguments(
         elif len(valid_pages) >= 2:
             # Leave unassigned so planner can distribute or search across the issue
             pass
+
+    if exclude_pages_list and tool_name in ("hybrid_search", "sql_analytics"):
+        sanitized["exclude_pages"] = exclude_pages_list
+        sanitized["exclude_page_filter"] = ",".join(str(p) for p in exclude_pages_list)
 
     if extracted.get("issue_id") is not None and "issue_id" not in sanitized:
         sanitized["issue_id"] = extracted["issue_id"]
@@ -374,6 +395,8 @@ def build_hybrid_search_tool(
     date_from: str | None = None,
     date_to: str | None = None,
     page_filter: str | None = None,
+    exclude_page_filter: str | None = None,
+    exclude_pages: list[int] | None = None,
     category_filter: str | None = None,
     top_k: int = 6,
     purpose: str = "",
@@ -385,6 +408,8 @@ def build_hybrid_search_tool(
         "date_from": date_from,
         "date_to": date_to,
         "page_filter": page_filter,
+        "exclude_page_filter": exclude_page_filter,
+        "exclude_pages": exclude_pages if exclude_pages else None,
         "category_filter": category_filter,
         "top_k": top_k,
     }

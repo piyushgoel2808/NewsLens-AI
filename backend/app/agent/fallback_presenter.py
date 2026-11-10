@@ -188,7 +188,17 @@ def generate_deterministic_summary(
             np_name = item.get("newspaper_name", "Archive")
             pub_groups.setdefault(np_name, []).append(item)
 
+    from app.agent.extractor import extract_parameters_from_query
+
+    q_extracted = extract_parameters_from_query(query) if query else {}
+    inc_pages = q_extracted.get("include_pages") or []
+    exc_pages = q_extracted.get("exclude_pages") or []
+
     lines: list[str] = []
+    if exc_pages:
+        inc_str = f"from page {', '.join(str(p) for p in inc_pages)} " if inc_pages else ""
+        exc_str = ", ".join(f"page {p}" for p in exc_pages)
+        lines.append(f"*Showing articles {inc_str}(excluding {exc_str})*\n")
 
     # 4. Render sections by archetype
     if archetype == "cross_newspaper_comparison":

@@ -41,6 +41,27 @@ def sanitize_evidence_item(item: dict[str, Any]) -> dict[str, Any]:
 
 def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = "") -> str:
     """Format retrieved evidence documents into structured prompt context with strict token budgeting."""
+    from app.agent.extractor import extract_parameters_from_query
+
+    q_extracted = extract_parameters_from_query(query) if query else {}
+    excl_pages_set = {int(p) for p in (q_extracted.get("exclude_pages") or []) if p is not None}
+
+    if excl_pages_set and evidence_items:
+        filtered_input: list[dict[str, Any]] = []
+        for it in evidence_items:
+            if it.get("article_id") == 0 and it.get("source_tool") in ("sql_analytics", "coverage_analysis"):
+                filtered_input.append(it)
+                continue
+            item_pages = {
+                int(p)
+                for p in (it.get("pages") or ([it.get("page_number")] if it.get("page_number") is not None else []))
+                if p is not None and str(p).strip().isdigit()
+            }
+            if item_pages & excl_pages_set:
+                continue
+            filtered_input.append(it)
+        evidence_items = filtered_input
+
     domain_name = detect_domain_from_query(query, evidence_items) if query else None
 
     q_lower = (query or "").lower()
@@ -181,12 +202,9 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
             budgeted_items = budgeted_items[:item_cap]
         else:
             # Check if evidence spans multiple distinct pages
-            prioritized_non_manifest = _prioritize_body_over_stubs(
-                [it for it in sorted_evidence if it not in manifest_items],
-                max_stubs,
-            )
+            non_manifest_items = [it for it in sorted_evidence if it not in manifest_items]
             page_buckets: dict[int, list[dict[str, Any]]] = {}
-            for it in prioritized_non_manifest:
+            for it in non_manifest_items:
                 p_list = it.get("pages") or ([it.get("page_number")] if it.get("page_number") is not None else [])
                 found_page = False
                 for p in p_list:
@@ -200,9 +218,15 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
 
             has_manifest_evidence = bool(manifest_items)
             is_page_focused = bool(re.search(r"\b(?:pages?|pgs?|front[\s-]*page|cover[\s-]*page)\b", q_lower))
+            is_summary_or_compare = bool(
+                re.search(r"\b(?:summari[sz]e|summary|edition|overview|compare|comparison)\b", q_lower)
+            )
 
             if len(page_buckets) >= 2 and is_page_focused:
-                # Multi-page balanced budgeting for explicit page-focused queries
+                # Multi-page balanced budgeting for explicit page-focused queries (prioritize body over stubs per page)
+                for p_k in list(page_buckets.keys()):
+                    page_buckets[p_k] = _prioritize_body_over_stubs(page_buckets[p_k], max_stubs)
+
                 item_cap = max(max_single_issue, 32) if has_manifest_evidence else 16
                 per_page_cap = max(4, 24 // len(page_buckets))
 
@@ -221,7 +245,12 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
 
                 budgeted_items = budgeted_items[:item_cap]
             else:
-                item_cap = max(max_single_issue, 30) if has_manifest_evidence else max_single_issue
+                prioritized_non_manifest = _prioritize_body_over_stubs(non_manifest_items, max_stubs)
+                item_cap = (
+                    max(max_single_issue, 30)
+                    if (has_manifest_evidence or is_summary_or_compare)
+                    else 12
+                )
                 budgeted_items = (list(manifest_items) + prioritized_non_manifest)[:item_cap]
 
     is_visual_query = any(
@@ -421,6 +450,22 @@ def build_synthesizer_user_prompt(
         if is_shared else ""
     )
 
+    from app.agent.extractor import extract_parameters_from_query
+
+    q_extracted = extract_parameters_from_query(query) if query else {}
+    inc_pages = q_extracted.get("include_pages") or []
+    exc_pages = q_extracted.get("exclude_pages") or []
+    page_constraint_note = ""
+    if exc_pages:
+        inc_str = f"from page {', '.join(str(p) for p in inc_pages)} " if inc_pages else ""
+        exc_str = ", ".join(f"page {p}" for p in exc_pages)
+        page_constraint_note = (
+            f"STRICT PAGE EXCLUSION CONSTRAINT:\n"
+            f"- Showing articles {inc_str}(excluding {exc_str}).\n"
+            f"- Explicitly state in your response: \"Showing articles {inc_str}(excluding {exc_str})\".\n"
+            f"- NEVER cite, summarize, or include any article that appears on or continues onto {exc_str}.\n\n"
+        )
+
     distinct_pages = sorted(list({
         int(p) for item in evidence_items
         for p in (item.get("pages") or ([item.get("page_number")] if item.get("page_number") is not None else []))
@@ -443,6 +488,7 @@ def build_synthesizer_user_prompt(
         f"{isolation_rule}"
         f"{domain_note}"
         f"{shared_note}"
+        f"{page_constraint_note}"
         f"{multi_page_note}"
         f"Available Newspaper Evidence:\n"
         f"{context or 'No new search results—refer to conversation history if applicable.'}\n\n"

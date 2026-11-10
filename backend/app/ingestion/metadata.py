@@ -252,6 +252,12 @@ def _get_compiled_alias_rules(
     return compiled
 
 
+# Backward-compatible export for tests importing _MASTHEAD_RULES
+_MASTHEAD_RULES: list[tuple[re.Pattern[str], str]] = [
+    (pat, canonical) for _alias_up, canonical, pat in _get_compiled_alias_rules()
+]
+
+
 # Cache of Page 1 top-crop OCR results keyed by SHA-256 of PDF header/first 128KB
 _PAGE1_TOP_OCR_CACHE: dict[str, tuple[list[str], list[float]]] = {}
 

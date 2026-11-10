@@ -134,6 +134,8 @@ class ExtractedToolArguments(BaseModel):
     issue_id: int | None = None
     page_filter: str | None = None
     exclude_page_filter: str | None = None
+    include_pages: list[int] = Field(default_factory=list)
+    exclude_pages: list[int] = Field(default_factory=list)
     category_filter: str | None = None
     analysis_type: str | None = None
     query: str | None = None

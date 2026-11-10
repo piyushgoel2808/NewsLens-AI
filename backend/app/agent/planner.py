@@ -798,6 +798,14 @@ class QueryPlanner:
         if enable_web_search:
             calls.append(build_web_search_tool(build_targeted_web_query(query), num_results=5))
 
+        excl_pages = params.get("exclude_pages")
+        if excl_pages:
+            excl_str = ",".join(str(p) for p in excl_pages)
+            for c in calls:
+                if c.tool_name in ("sql_analytics", "hybrid_search"):
+                    c.arguments["exclude_pages"] = list(excl_pages)
+                    c.arguments["exclude_page_filter"] = excl_str
+
         return PlanResult(
             archetype=archetype,
             reasoning=f"Deterministic heuristic plan ({archetype})",

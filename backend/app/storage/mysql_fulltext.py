@@ -57,6 +57,8 @@ class MySQLFullTextSearch:
         date_from = filters.get("date_from")
         date_to = filters.get("date_to")
         page_number = filters.get("page_number")
+        raw_exclude_pages = filters.get("exclude_pages") or []
+        exclude_pages = [int(p) for p in (raw_exclude_pages if isinstance(raw_exclude_pages, (list, tuple, set)) else [raw_exclude_pages]) if p is not None]
 
         join_clauses: list[str] = []
         if newspaper_id or date_from or date_to:
@@ -80,6 +82,15 @@ class MySQLFullTextSearch:
         if page_number is not None:
             filter_conditions.append("ap.page_number = :page_number")
             params["page_number"] = int(page_number)
+        if exclude_pages:
+            excl_placeholders: list[str] = []
+            for idx, ex_p in enumerate(exclude_pages):
+                p_key = f"excl_page_{idx}"
+                excl_placeholders.append(f":{p_key}")
+                params[p_key] = int(ex_p)
+            filter_conditions.append(
+                f"NOT EXISTS (SELECT 1 FROM article_pages ap_ex WHERE ap_ex.article_id = a.id AND ap_ex.page_number IN ({', '.join(excl_placeholders)}))"
+            )
 
         ft_conditions = [
             "MATCH(a.headline, a.full_text) AGAINST (:query IN NATURAL LANGUAGE MODE) > 0",

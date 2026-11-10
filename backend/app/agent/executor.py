@@ -205,27 +205,52 @@ class ToolExecutor:
             "issue_date",
             "page_filter",
             "page_number",
+            "exclude_pages",
+            "exclude_page_filter",
             "category_filter",
             "category_name",
         )
         p_filt = args.get("page_filter") or args.get("page_number")
-        if p_filt is None and args.get("query"):
+        raw_excl = args.get("exclude_pages") or args.get("exclude_page_filter")
+        if (p_filt is None or raw_excl is None) and args.get("query"):
             from app.agent.extractor import extract_parameters_from_query
             p_ext = extract_parameters_from_query(args["query"])
-            p_filt = p_ext.get("page_filter")
+            if p_filt is None:
+                p_filt = p_ext.get("page_filter")
+            if raw_excl is None:
+                raw_excl = p_ext.get("exclude_pages") or p_ext.get("exclude_page_filter")
             if not np_name and p_ext.get("newspaper_name"):
                 np_name = p_ext["newspaper_name"]
                 np_id = await self._resolve_newspaper_id(np_name)
 
+        excl_pages: list[int] = []
+        if raw_excl is not None:
+            import re
+            if isinstance(raw_excl, (list, tuple, set)):
+                for ep in raw_excl:
+                    for d in re.findall(r"\b\d{1,3}\b", str(ep)):
+                        excl_pages.append(int(d))
+            else:
+                for d in re.findall(r"\b\d{1,3}\b", str(raw_excl)):
+                    excl_pages.append(int(d))
+
         p_num: int | None = None
         if p_filt is not None:
             with contextlib.suppress(ValueError, TypeError):
-                p_num = int(p_filt)
+                cand_p = int(p_filt)
+                if cand_p not in excl_pages:
+                    p_num = cand_p
 
         d_from = args.get("date_from") or args.get("issue_date")
         d_to = args.get("date_to") or args.get("issue_date")
 
-        has_filter = any(k in args for k in filter_keys) or (np_id is not None) or (p_filt is not None) or (d_from is not None)
+        has_filter = (
+            any(k in args for k in filter_keys)
+            or (np_id is not None)
+            or (p_num is not None)
+            or bool(excl_pages)
+            or (d_from is not None)
+        )
         if has_filter:
             filters = SearchFilter(
                 newspaper_id=np_id,
@@ -233,6 +258,7 @@ class ToolExecutor:
                 date_from=d_from,
                 date_to=d_to,
                 page_number=p_num,
+                exclude_pages=excl_pages,
                 category_name=args.get("category_filter") or args.get("category_name"),
             )
 

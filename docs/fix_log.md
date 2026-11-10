@@ -115,4 +115,35 @@ Append-only record of test-first fixes, regression tests, and demo baseline comp
 ### Full Test Suite Summary (End of Phase 1.5)
 - **Baseline (`fix/audit-phase-0`)**: `647 passed, 2 failed` -> `649 passed, 0 failed` (after test isolation fix `5f29451`).
 - **After Phase 1 (`fix/audit-phase-1`)**: `662 passed, 1 skipped, 0 failed` under Python 3.14.7.
-- **After Phase 1.5 (`fix/audit-phase-1-5`)**: `667 passed, 1 skipped, 0 failed` under Python 3.14.7 (`+19` new regression tests across Phases 1 and 1.5).
+- **After Phase 1.5 (`fix/audit-phase-1-5`)**: `671 passed, 1 skipped, 0 failed` under Python 3.14.7 (`+23` new regression tests across Phases 1 and 1.5, including `d1df059` preserving `Issue.ingestion_status="completed"` on `needs_review`, 4 negative detection tests, and `backend/scripts/compare_runs.py`).
+
+---
+
+## 2026-11-10 — Phase 2A: Summary/Comparison Evidence Starvation & End-to-End Page Exclusion (`fix/audit-phase-2a`)
+
+### Fix 2.1 — Feed article body chunks and summaries into issue summary and comparison prompts (`[audit #1]`)
+- **Commit**: `b22043e` — `fix(agent): feed article body chunks and summaries into issue summary and comparison prompts [audit #1]`
+- **Files**: `backend/app/core/config.py`, `backend/app/retrieval/sql_analytics.py`, `backend/app/agent/sql_dispatcher.py`, `backend/app/retrieval/formatters.py`, `backend/app/agent/prompt_context.py`, `backend/tests/test_phase2a_summaries_and_evidence.py`
+- **Tests**:
+  - `test_list_issue_articles_includes_summary_and_sql_substr_snippet_ordered_by_prominence`
+  - `test_build_evidence_context_prioritizes_body_chunks_over_manifest_stubs_for_single_and_comparative_queries`
+  - `test_match_shared_articles_matches_rewritten_headlines_via_summary_and_entity_overlap`
+- **Before -> After**:
+  - **Before**: `list_issue_articles` ordered by `Article.primary_page_id` first and returned only headline/page/section/word_count without `summary` or `snippet`; `_exec_sql_issue_summary` emitted up to 30 `sql_analytics_manifest` 1-line stubs before `hybrid_search` results, causing `build_evidence_context` to fill its 16-per-newspaper / 30-item cap with headline-only stubs and drop real article body chunks (`0` body chunks in context when 20+ stubs preceded them); `_match_shared_articles` only compared headline tokens (`0` shared stories when headlines were rewritten).
+  - **After**: `list_issue_articles` orders by `desc(Article.prominence_score), Article.primary_page_id` and populates `summary` and a bounded `snippet` (`manifest_snippet_max_chars=350`); `build_evidence_context` prioritizes non-stub body chunks (`source_tool != "sql_analytics_manifest"`) before `sql_analytics_manifest` stubs per publication and per page, deduplicating stubs whose `article_id`/headline already has a body chunk and capping stubs at `evidence_max_stub_items=8`; `_match_shared_articles` combines headline + summary/snippet substantive tokens and numeric anchors (`1` verified shared match on rewritten RBI repo rate stories).
+
+### Fix 2.2 — Support and enforce negative page filters end-to-end (`[audit #2]`)
+- **Files**: `backend/app/agent/extractor.py`, `backend/app/agent/models.py`, `backend/app/agent/tool_factory.py`, `backend/app/agent/plan_enforcer.py`, `backend/app/agent/planner.py`, `backend/app/agent/executor.py`, `backend/app/retrieval/hybrid_search.py`, `backend/app/storage/qdrant_store.py`, `backend/app/storage/mysql_fulltext.py`, `backend/app/agent/prompt_context.py`, `backend/app/agent/fallback_presenter.py`, `backend/tests/test_phase2a_page_exclusion.py`
+- **Tests**:
+  - `test_extractor_parses_include_and_exclude_pages_across_phrasings`
+  - `test_planner_and_reconciler_propagate_exclude_pages_without_positive_call_for_excluded_page`
+  - `test_qdrant_in_memory_excludes_single_and_multipage_articles_on_excluded_page`
+  - `test_mysql_fulltext_and_evidence_context_enforce_page_exclusion_and_note`
+- **Demo / Test Before -> After (`demo_runs/baseline` vs `demo_runs/after_phase_2a` — `sandbox`)**:
+  - **`q1a_page_excl_pioneer` (`"Show articles on page 5 but not page 6 in The Pioneer"`) & `q1b_page_excl_raw`**:
+    - **Before**: `extract_parameters_from_query` extracted `target_pages=["5", "6"]` and `_enforce_direct_tool_completeness` scheduled a positive `sql_analytics(page_filter="6")` call, returning `6` articles across pages `[5, 6]` (`4` on page 5, `2` leaked from excluded page 6).
+    - **After**: `extract_parameters_from_query` extracts `include_pages=[5]`, `exclude_pages=[6]`, `target_pages=["5"]`; planner and reconciler propagate `exclude_pages=[6]` (`exclude_page_filter="6"`) without scheduling a positive call for page 6; `QdrantStore._build_filter` adds a `must_not` `FieldCondition(key="page_numbers", match=MatchAny(any=[6]))` (verified on `AsyncQdrantClient(location=":memory:")` to exclude both `[6]` and multi-page `[5, 6]`); `MySQLFullTextSearch` adds `NOT EXISTS (SELECT 1 FROM article_pages ap_ex WHERE ap_ex.article_id = a.id AND ap_ex.page_number IN (:excl_page_0))`; `build_evidence_context` enforces a post-retrieval safety net (`0` leaked page-6 articles; `matched_pages_distribution={"5": 4}`) and `build_synthesizer_user_prompt` / `generate_deterministic_summary` state `"Showing articles from page 5 (excluding page 6)"`.
+
+### Full Test Suite Summary (End of Phase 2A)
+- **After Phase 2A (`fix/audit-phase-2a`)**: `678 passed, 1 skipped, 0 failed` under Python 3.14.7 (`+7` new regression tests in Phase 2A, `+30` total new tests since baseline).
+

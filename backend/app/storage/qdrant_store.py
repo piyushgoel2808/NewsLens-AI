@@ -139,9 +139,32 @@ class QdrantStore:
         )
 
     def _build_filter(self, filters: dict[str, Any]) -> qmodels.Filter | None:
-        """Convert a simple filter dict to a Qdrant Filter."""
+        """Convert a filter dict (supporting must and exclude_pages must_not) to a Qdrant Filter."""
         must: list[qmodels.Condition] = []
+        must_not: list[qmodels.Condition] = []
         for key, value in filters.items():
+            if value is None:
+                continue
+            if key in ("exclude_pages", "exclude_page_numbers"):
+                excl_ints = [int(p) for p in (value if isinstance(value, (list, tuple, set)) else [value]) if p is not None]
+                if excl_ints:
+                    must_not.append(
+                        qmodels.FieldCondition(
+                            key="page_numbers",
+                            match=qmodels.MatchAny(any=excl_ints),
+                        )
+                    )
+                continue
+            if isinstance(value, (list, tuple, set)):
+                vals_list = list(value)
+                if vals_list:
+                    must.append(
+                        qmodels.FieldCondition(
+                            key=key,
+                            match=qmodels.MatchAny(any=vals_list),
+                        )
+                    )
+                continue
             if isinstance(value, dict):
                 # Check if it's an exact match date/value (gte == lte)
                 if "gte" in value and "lte" in value and value["gte"] == value["lte"]:
@@ -216,7 +239,12 @@ class QdrantStore:
                         match=qmodels.MatchValue(value=value),
                     )
                 )
-        return qmodels.Filter(must=must) if must else None
+        if not must and not must_not:
+            return None
+        return qmodels.Filter(
+            must=must if must else None,
+            must_not=must_not if must_not else None,
+        )
 
     async def search(
         self,
