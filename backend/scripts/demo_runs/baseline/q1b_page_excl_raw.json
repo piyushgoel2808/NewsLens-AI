@@ -1,0 +1,90 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "id": "q1b_page_excl_raw",
+  "query": "Show articles on page 5 but not page 6",
+  "latency_ms": 0.12,
+  "extracted_parameters": {
+    "target_pages": [
+      "5",
+      "6"
+    ],
+    "page_filter": "5",
+    "page_number": 5
+  },
+  "enforced_tool_plan": [
+    {
+      "tool": "hybrid_search",
+      "arguments": {
+        "query": "Show articles on page 5 but not page 6",
+        "target_pages": [
+          "5",
+          "6"
+        ],
+        "page_number": 5
+      },
+      "purpose": "Initial search"
+    },
+    {
+      "tool": "sql_analytics",
+      "arguments": {
+        "analysis_type": "issue_summary",
+        "newspaper_name": "The Indian Express",
+        "page_filter": "5",
+        "query": "Show articles on page 5 but not page 6"
+      },
+      "purpose": "Retrieve manifest for Page 5"
+    },
+    {
+      "tool": "sql_analytics",
+      "arguments": {
+        "analysis_type": "issue_summary",
+        "newspaper_name": "The Indian Express",
+        "page_filter": "6",
+        "query": "Show articles on page 5 but not page 6"
+      },
+      "purpose": "Retrieve manifest for Page 6"
+    }
+  ],
+  "matched_article_count": 7,
+  "matched_pages_distribution": {
+    "5": 1,
+    "6": 6
+  },
+  "sample_matched_headlines": [
+    {
+      "page": 5,
+      "newspaper": "The Indian Express",
+      "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Indian Express",
+      "headline": "How Iran sank Netanyahu and Trump"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Indian Express",
+      "headline": "What We Offer Returns as"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Indian Express",
+      "headline": "2 ND  OPINION"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Indian Express",
+      "headline": "L ETTERS TO THE  E DITOR"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Indian Express",
+      "headline": "PIC TALK"
+    },
+    {
+      "page": 6,
+      "newspaper": "The Indian Express",
+      "headline": "BHAGWAN THADANI |MUMBAI"
+    }
+  ]
+}

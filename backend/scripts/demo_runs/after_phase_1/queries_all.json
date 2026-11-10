@@ -1,0 +1,1983 @@
+[
+  {
+    "id": "q1a_page_excl_pioneer",
+    "query": "Show articles on page 5 but not page 6 in The Indian Express",
+    "latency_ms": 1.64,
+    "extracted_parameters": {
+      "target_newspapers": [
+        "The Indian Express"
+      ],
+      "newspaper_name": "The Indian Express",
+      "target_pages": [
+        "5",
+        "6"
+      ],
+      "page_filter": "5",
+      "page_number": 5
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Show articles on page 5 but not page 6 in The Indian Express",
+          "target_newspapers": [
+            "The Indian Express"
+          ],
+          "newspaper_name": "The Indian Express",
+          "target_pages": [
+            "5",
+            "6"
+          ],
+          "page_number": 5
+        },
+        "purpose": "Initial search"
+      },
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "issue_summary",
+          "newspaper_name": "The Indian Express",
+          "page_filter": "5",
+          "query": "Show articles on page 5 but not page 6 in The Indian Express"
+        },
+        "purpose": "Retrieve manifest for Page 5"
+      },
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "issue_summary",
+          "newspaper_name": "The Indian Express",
+          "page_filter": "6",
+          "query": "Show articles on page 5 but not page 6 in The Indian Express"
+        },
+        "purpose": "Retrieve manifest for Page 6"
+      }
+    ],
+    "matched_article_count": 7,
+    "matched_pages_distribution": {
+      "5": 1,
+      "6": 6
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 5,
+        "newspaper": "The Indian Express",
+        "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "How Iran sank Netanyahu and Trump"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "What We Offer Returns as"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "2 ND  OPINION"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "L ETTERS TO THE  E DITOR"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "PIC TALK"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "BHAGWAN THADANI |MUMBAI"
+      }
+    ]
+  },
+  {
+    "id": "q1b_page_excl_raw",
+    "query": "Show articles on page 5 but not page 6",
+    "latency_ms": 0.16,
+    "extracted_parameters": {
+      "target_pages": [
+        "5",
+        "6"
+      ],
+      "page_filter": "5",
+      "page_number": 5
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Show articles on page 5 but not page 6",
+          "target_pages": [
+            "5",
+            "6"
+          ],
+          "page_number": 5
+        },
+        "purpose": "Initial search"
+      },
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "issue_summary",
+          "newspaper_name": "Hindustan Times",
+          "page_filter": "5",
+          "query": "Show articles on page 5 but not page 6"
+        },
+        "purpose": "Retrieve manifest for Page 5"
+      },
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "issue_summary",
+          "newspaper_name": "Hindustan Times",
+          "page_filter": "6",
+          "query": "Show articles on page 5 but not page 6"
+        },
+        "purpose": "Retrieve manifest for Page 6"
+      }
+    ],
+    "matched_article_count": 7,
+    "matched_pages_distribution": {
+      "5": 1,
+      "6": 6
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 5,
+        "newspaper": "The Indian Express",
+        "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "How Iran sank Netanyahu and Trump"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "What We Offer Returns as"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "2 ND  OPINION"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "L ETTERS TO THE  E DITOR"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "PIC TALK"
+      },
+      {
+        "page": 6,
+        "newspaper": "The Indian Express",
+        "headline": "BHAGWAN THADANI |MUMBAI"
+      }
+    ]
+  },
+  {
+    "id": "q2a_summarize_pioneer_true_name",
+    "query": "Summarize the Pioneer edition of 2026-11-10",
+    "latency_ms": 0.14,
+    "extracted_parameters": {
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Summarize the Pioneer edition of 2026-11-10",
+          "target_dates": [
+            "2026-11-10"
+          ],
+          "issue_date": "2026-11-10"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q2b_summarize_pioneer_detected_name",
+    "query": "Summarize the The Indian Express edition of 2026-11-10",
+    "latency_ms": 0.1,
+    "extracted_parameters": {
+      "target_newspapers": [
+        "The Indian Express"
+      ],
+      "newspaper_name": "The Indian Express",
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Summarize the The Indian Express edition of 2026-11-10",
+          "target_newspapers": [
+            "The Indian Express"
+          ],
+          "newspaper_name": "The Indian Express",
+          "target_dates": [
+            "2026-11-10"
+          ],
+          "issue_date": "2026-11-10"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q2c_summarize_ht",
+    "query": "Summarize the Hindustan Times edition of 2026-11-10",
+    "latency_ms": 0.1,
+    "extracted_parameters": {
+      "target_newspapers": [
+        "Hindustan Times"
+      ],
+      "newspaper_name": "Hindustan Times",
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Summarize the Hindustan Times edition of 2026-11-10",
+          "target_newspapers": [
+            "Hindustan Times"
+          ],
+          "newspaper_name": "Hindustan Times",
+          "target_dates": [
+            "2026-11-10"
+          ],
+          "issue_date": "2026-11-10"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q3a_compare_true_names",
+    "query": "Compare Hindustan Times and Pioneer on 2026-11-10",
+    "latency_ms": 0.08,
+    "extracted_parameters": {
+      "target_newspapers": [
+        "Hindustan Times"
+      ],
+      "newspaper_name": "Hindustan Times",
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "issue_summary",
+          "issue_date": "2026-11-10",
+          "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+        },
+        "purpose": "Retrieve manifests for all newspapers on 2026-11-10"
+      },
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Compare Hindustan Times and Pioneer on 2026-11-10",
+          "target_newspapers": [
+            "Hindustan Times"
+          ],
+          "newspaper_name": "Hindustan Times",
+          "target_dates": [
+            "2026-11-10"
+          ],
+          "issue_date": "2026-11-10"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q3b_compare_detected_names",
+    "query": "Compare Hindustan Times and The Indian Express on 2026-11-10",
+    "latency_ms": 0.09,
+    "extracted_parameters": {
+      "target_newspapers": [
+        "Hindustan Times",
+        "The Indian Express"
+      ],
+      "newspaper_name": "Hindustan Times",
+      "comparison_newspaper": "The Indian Express",
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Compare Hindustan Times and The Indian Express on 2026-11-10",
+          "target_newspapers": [
+            "Hindustan Times",
+            "The Indian Express"
+          ],
+          "newspaper_name": "Hindustan Times",
+          "comparison_newspaper": "The Indian Express",
+          "target_dates": [
+            "2026-11-10"
+          ],
+          "issue_date": "2026-11-10"
+        },
+        "purpose": "Initial search"
+      },
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "issue_summary",
+          "newspaper_name": "Hindustan Times",
+          "issue_date": "2026-11-10",
+          "query": "Compare Hindustan Times and The Indian Express on 2026-11-10"
+        },
+        "purpose": "Retrieve manifest for Hindustan Times"
+      },
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "issue_summary",
+          "newspaper_name": "The Indian Express",
+          "issue_date": "2026-11-10",
+          "query": "Compare Hindustan Times and The Indian Express on 2026-11-10"
+        },
+        "purpose": "Retrieve manifest for The Indian Express"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q3c_compare_front_pages",
+    "query": "Compare their front pages on 2026-11-10",
+    "latency_ms": 0.07,
+    "extracted_parameters": {
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "issue_summary",
+          "issue_date": "2026-11-10",
+          "query": "Compare their front pages on 2026-11-10"
+        },
+        "purpose": "Retrieve manifests for all newspapers on 2026-11-10"
+      },
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Compare their front pages on 2026-11-10",
+          "target_dates": [
+            "2026-11-10"
+          ],
+          "issue_date": "2026-11-10"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q4a_sports",
+    "query": "Show all Sports articles",
+    "latency_ms": 0.05,
+    "extracted_parameters": {
+      "category_filter": "Sports"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Show all Sports articles",
+          "category_filter": "Sports"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q4b_business",
+    "query": "Show all Business articles",
+    "latency_ms": 0.04,
+    "extracted_parameters": {
+      "category_filter": "Business & Markets"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Show all Business articles",
+          "category_filter": "Business & Markets"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q4c_politics",
+    "query": "Show all Politics articles",
+    "latency_ms": 0.04,
+    "extracted_parameters": {
+      "category_filter": "Politics"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Show all Politics articles",
+          "category_filter": "Politics"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q5a_titles_pioneer_true",
+    "query": "List all article titles from Pioneer",
+    "latency_ms": 0.16,
+    "extracted_parameters": {},
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "List all article titles from Pioneer"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q5b_titles_pioneer_detected",
+    "query": "List all article titles from The Indian Express",
+    "latency_ms": 0.09,
+    "extracted_parameters": {
+      "target_newspapers": [
+        "The Indian Express"
+      ],
+      "newspaper_name": "The Indian Express"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "List all article titles from The Indian Express",
+          "target_newspapers": [
+            "The Indian Express"
+          ],
+          "newspaper_name": "The Indian Express"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q5c_titles_ht",
+    "query": "List all article titles from Hindustan Times",
+    "latency_ms": 0.07,
+    "extracted_parameters": {
+      "target_newspapers": [
+        "Hindustan Times"
+      ],
+      "newspaper_name": "Hindustan Times"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "List all article titles from Hindustan Times",
+          "target_newspapers": [
+            "Hindustan Times"
+          ],
+          "newspaper_name": "Hindustan Times"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q6a_non_coverage",
+    "query": "Which newspapers did NOT cover Scan to Subscribe?",
+    "latency_ms": 0.25,
+    "extracted_parameters": {},
+    "enforced_tool_plan": [
+      {
+        "tool": "coverage_analysis",
+        "arguments": {
+          "query": "Which newspapers Scan to Subscribe",
+          "newspaper_name": "Hindustan Times"
+        },
+        "purpose": "Audit coverage presence for Hindustan Times"
+      },
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "count_issues",
+          "query": "Which newspapers did NOT cover Scan to Subscribe?"
+        },
+        "purpose": "Count verified issues in archive"
+      },
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Which newspapers did NOT cover Scan to Subscribe?"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q6b_coverage_pages",
+    "query": "Which newspapers covered Scan to Subscribe, with page numbers?",
+    "latency_ms": 0.09,
+    "extracted_parameters": {},
+    "enforced_tool_plan": [
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "count_issues",
+          "query": "Which newspapers covered Scan to Subscribe, with page numbers?"
+        },
+        "purpose": "Count verified issues in archive"
+      },
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Which newspapers covered Scan to Subscribe, with page numbers?"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  },
+  {
+    "id": "q7_prominence",
+    "query": "Which newspaper gave the most prominence to Delhi pollution or elections?",
+    "latency_ms": 0.09,
+    "extracted_parameters": {
+      "category_filter": "Politics"
+    },
+    "enforced_tool_plan": [
+      {
+        "tool": "sql_analytics",
+        "arguments": {
+          "analysis_type": "count_issues",
+          "query": "Which newspaper gave the most prominence to Delhi pollution or elections?"
+        },
+        "purpose": "Count verified issues in archive"
+      },
+      {
+        "tool": "hybrid_search",
+        "arguments": {
+          "query": "Which newspaper gave the most prominence to Delhi pollution or elections?",
+          "category_filter": "Politics"
+        },
+        "purpose": "Initial search"
+      }
+    ],
+    "matched_article_count": 50,
+    "matched_pages_distribution": {
+      "19": 14,
+      "1": 6,
+      "3": 8,
+      "4": 2,
+      "5": 1,
+      "6": 6,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3
+    },
+    "sample_matched_headlines": [
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "& Editorial Readers"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "100% Safe Experience"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+      },
+      {
+        "page": 19,
+        "newspaper": "Hindustan Times",
+        "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+      },
+      {
+        "page": 1,
+        "newspaper": "The Indian Express",
+        "headline": "Scan to Subscribe"
+      }
+    ]
+  }
+]
