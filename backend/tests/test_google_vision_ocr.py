@@ -38,7 +38,8 @@ class TestGoogleCloudVisionOCR:
 
     @pytest.mark.asyncio
     async def test_google_cloud_vision_ocr_parsing(self) -> None:
-        ocr = GoogleCloudVisionOCR(api_key="test-key")
+        with patch("pathlib.Path.exists", return_value=False):
+            ocr = GoogleCloudVisionOCR(api_key="test-key")
         img_bytes = create_dummy_png_bytes(1000, 2000)
 
         mock_response_json = {
@@ -101,7 +102,8 @@ class TestGoogleCloudVisionOCR:
 
         from app.providers.base import VisionModelProvider
 
-        ocr = GoogleCloudVisionOCR(api_key="test-key")
+        with patch("pathlib.Path.exists", return_value=False):
+            ocr = GoogleCloudVisionOCR(api_key="test-key")
         assert isinstance(ocr, VisionModelProvider)
 
         img_bytes = create_dummy_png_bytes(1000, 2000)
