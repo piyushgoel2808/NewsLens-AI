@@ -72,7 +72,8 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = ["B008", "E501"]  # FastAPI Depends() in function defaults; line length handled gracefully
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101"]                              # allow assert in tests
+"tests_v2/*" = ["S101"]                           # allow assert in tests
+"tests_legacy_archive/*" = ["S101"]               # allow assert in archived legacy tests
 "app/models/*" = ["F821"]                         # SQLAlchemy cross-module forward refs
 
 [tool.mypy]
@@ -101,4 +102,4 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-testpaths = ["tests"]
+testpaths = ["tests_v2"]

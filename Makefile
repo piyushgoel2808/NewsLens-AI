@@ -5,7 +5,8 @@
 # Run 'make help' to see all available commands.
 # =============================================================================
 
-.PHONY: help setup dev up down logs migrate migrate-down test test-cov lint lint-fix \
+.PHONY: help setup dev up down logs migrate migrate-down test test-fast test-security \
+        test-integration test-frontend test-all test-legacy test-cov lint lint-fix \
         install frontend-install frontend-dev frontend-build prod-up prod-down \
         prod-logs verify pull-models shell-mysql shell-redis secrets-check
 
@@ -126,11 +127,27 @@ serve: ## Run FastAPI development server with auto-reload (requires 'make up' fi
 worker: ## Run Celery ingestion worker (requires 'make up' first)
 	$(BACKEND) uv run celery -A app.ingestion.celery_app worker --loglevel=info
 
-test: ## Run pytest test suite
-	$(BACKEND) uv run pytest tests/ -v
+test: test-fast ## Run default fast deterministic test suite (unit + component + regression)
 
-test-cov: ## Run tests with coverage report
-	$(BACKEND) uv run pytest tests/ -v --cov=app --cov-report=term-missing --cov-report=html
+test-fast: ## Run fast deterministic backend test suite (<12s, zero live external services required)
+	$(BACKEND) unset PYTHONPATH && TESTING=true MYSQL_DB=newslens_test DATABASE_URL="" uv run pytest tests_v2/unit tests_v2/component tests_v2/regression -v --tb=short
+
+test-security: ## Run security boundary and hardening test suite
+	$(BACKEND) unset PYTHONPATH && TESTING=true MYSQL_DB=newslens_test DATABASE_URL="" uv run pytest tests_v2/security -v --tb=short
+
+test-integration: ## Run live service integration test suite against *_test datastores
+	$(BACKEND) unset PYTHONPATH && TESTING=true MYSQL_DB=newslens_test DATABASE_URL="" uv run pytest tests_v2/integration -v --tb=short
+
+test-frontend: ## Run frontend unit & contract tests via Node test runner
+	$(FRONTEND) npm test
+
+test-all: test-fast test-security test-integration test-frontend ## Run all backend (fast + security + integration) and frontend test suites
+
+test-legacy: ## Run archived legacy backend test suite (tests_legacy_archive/)
+	$(BACKEND) unset PYTHONPATH && TESTING=true MYSQL_DB=newslens_test DATABASE_URL="" uv run pytest tests_legacy_archive/ -v --tb=short
+
+test-cov: ## Run rebuilt backend test suite with coverage report
+	$(BACKEND) unset PYTHONPATH && TESTING=true MYSQL_DB=newslens_test DATABASE_URL="" uv run pytest tests_v2/ -v --cov=app --cov-report=term-missing --cov-report=html
 
 lint: ## Run ruff and mypy static analysis
 	$(BACKEND) uv run ruff check .

@@ -1,0 +1,999 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "environment": {
+    "MYSQL_DB": "newslens_test",
+    "DATABASE_ASYNC_URL": "mysql+aiomysql://newslens:***@localhost:3306/newslens_test?charset=utf8mb4",
+    "QDRANT_COLLECTION_NAME": "article_chunks_test",
+    "QDRANT_COLLECTION_NAME_V2": "article_chunks_v2_test",
+    "MINIO_BUCKET_PAGES": "newslens-test-pages",
+    "MINIO_BUCKET_ORIGINALS": "newslens-test-originals",
+    "STORAGE_BACKEND": "minio",
+    "EXECUTION_MODE": "sandbox_inprocess_pipeline"
+  },
+  "issues": [
+    {
+      "mode": "sandbox_inprocess_pipeline",
+      "issue_id": 1,
+      "source_file": "Hindustan Times_Delhi_20261110.pdf",
+      "detected_newspaper": "Hindustan Times",
+      "detected_date": "2026-11-10",
+      "consensus_telemetry": {
+        "status": "success",
+        "pages_inspected": 15,
+        "total_pages": 19,
+        "total_digital_chars": 0,
+        "vlm_verifier_used": true,
+        "page1_top_ocr_cache_hit": false,
+        "date_votes": {
+          "2026-11-10": 18
+        },
+        "brand_votes": {
+          "Hindustan Times": 20
+        },
+        "document_brand_votes": {
+          "Hindustan Times": 5
+        },
+        "filename_brand": "Hindustan Times",
+        "filename_date": "2026-11-10",
+        "consensus_date": "2026-11-10",
+        "consensus_brand": "Hindustan Times",
+        "brand_confidence": 1.0,
+        "needs_review": false,
+        "needs_review_reasons": [],
+        "page_details": [
+          {
+            "page_number": 1,
+            "detected_brands": [],
+            "detected_dates": []
+          },
+          {
+            "page_number": 2,
+            "detected_brands": [],
+            "detected_dates": []
+          },
+          {
+            "page_number": 3,
+            "detected_brands": [],
+            "detected_dates": []
+          },
+          {
+            "page_number": 4,
+            "detected_brands": [],
+            "detected_dates": []
+          },
+          {
+            "page_number": 5,
+            "detected_brands": [],
+            "detected_dates": []
+          }
+        ]
+      },
+      "total_pages": 19,
+      "non_ad_article_count": 14,
+      "advertisement_count": 0,
+      "photo_count": 2,
+      "orphan_photo_count": 0,
+      "photos_bound_to_ads_count": 0,
+      "table_count": 0,
+      "chunk_count": 14,
+      "qdrant_point_count": 14,
+      "qdrant_point_count_source": "derived_from_chunk_count_sandbox",
+      "articles_per_page": {
+        "19": 14
+      },
+      "articles_by_category": {
+        "Local/Metro": 7,
+        "Opinion/Editorial": 3,
+        "Business & Markets": 3,
+        "World/International": 1
+      },
+      "articles_by_section": {
+        "National": 7,
+        "Opinion & Editorial": 3,
+        "Corporate & Industry": 3,
+        "International": 1
+      },
+      "page_ocr_stats": [
+        {
+          "page_number": 1,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 2,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 3,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 4,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 5,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 6,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 7,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 8,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 9,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 10,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 11,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 12,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 13,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 14,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 15,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 16,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 17,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 18,
+          "page_type": "scanned",
+          "status": "scanned_zero_digital_blocks",
+          "ocr_confidence": 0.0,
+          "digital_char_count": 0,
+          "image_boxes_detected": 0,
+          "is_ad_page": false,
+          "articles_on_page": 0
+        },
+        {
+          "page_number": 19,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 2004,
+          "image_boxes_detected": 46,
+          "is_ad_page": false,
+          "articles_on_page": 14
+        }
+      ],
+      "sample_headlines": [
+        {
+          "article_id": 1,
+          "page": 19,
+          "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 2,
+          "page": 19,
+          "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 3,
+          "page": 19,
+          "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 4,
+          "page": 19,
+          "headline": "Hindi Readers, State Govt Aspirants & General Readers",
+          "section": "Opinion & Editorial",
+          "category": "Opinion/Editorial",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 5,
+          "page": 19,
+          "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals",
+          "section": "Corporate & Industry",
+          "category": "Business & Markets",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 6,
+          "page": 19,
+          "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists",
+          "section": "Corporate & Industry",
+          "category": "Business & Markets",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 7,
+          "page": 19,
+          "headline": "Current Affairs, Knowledge, Business & Exam Preparation",
+          "section": "International",
+          "category": "World/International",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 8,
+          "page": 19,
+          "headline": "& Editorial Readers",
+          "section": "Opinion & Editorial",
+          "category": "Opinion/Editorial",
+          "prominence_score": 0.3
+        },
+        {
+          "article_id": 9,
+          "page": 19,
+          "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 10,
+          "page": 19,
+          "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 11,
+          "page": 19,
+          "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 12,
+          "page": 19,
+          "headline": "100% Safe Experience",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.3
+        },
+        {
+          "article_id": 13,
+          "page": 19,
+          "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS",
+          "section": "Corporate & Industry",
+          "category": "Business & Markets",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 14,
+          "page": 19,
+          "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands",
+          "section": "Opinion & Editorial",
+          "category": "Opinion/Editorial",
+          "prominence_score": 0.4
+        }
+      ]
+    },
+    {
+      "mode": "sandbox_inprocess_pipeline",
+      "issue_id": 2,
+      "source_file": "Pioneer English Delhi 10-11.pdf",
+      "detected_newspaper": "The Pioneer",
+      "detected_date": "2026-11-10",
+      "consensus_telemetry": {
+        "status": "success",
+        "pages_inspected": 12,
+        "total_pages": 12,
+        "total_digital_chars": 231278,
+        "vlm_verifier_used": false,
+        "page1_top_ocr_cache_hit": false,
+        "date_votes": {
+          "2026-11-10": 60,
+          "2027-01-01": 2,
+          "2025-04-03": 2,
+          "2025-11-10": 2,
+          "2026-01-28": 2
+        },
+        "brand_votes": {
+          "The Pioneer": 39
+        },
+        "document_brand_votes": {
+          "The Pioneer": 24
+        },
+        "filename_brand": "The Pioneer",
+        "filename_date": null,
+        "consensus_date": "2026-11-10",
+        "consensus_brand": "The Pioneer",
+        "brand_confidence": 1.0,
+        "needs_review": false,
+        "needs_review_reasons": [],
+        "page_details": [
+          {
+            "page_number": 1,
+            "detected_brands": [
+              "The Pioneer"
+            ],
+            "detected_dates": [
+              "2026-11-10"
+            ]
+          },
+          {
+            "page_number": 2,
+            "detected_brands": [
+              "The Pioneer"
+            ],
+            "detected_dates": [
+              "2026-11-10",
+              "2026-11-18",
+              "2026-11-11"
+            ]
+          },
+          {
+            "page_number": 3,
+            "detected_brands": [
+              "The Pioneer"
+            ],
+            "detected_dates": [
+              "2026-11-10"
+            ]
+          },
+          {
+            "page_number": 4,
+            "detected_brands": [
+              "The Pioneer"
+            ],
+            "detected_dates": [
+              "2028-12-31",
+              "2029-12-31",
+              "2026-11-10"
+            ]
+          },
+          {
+            "page_number": 5,
+            "detected_brands": [
+              "The Pioneer"
+            ],
+            "detected_dates": [
+              "2026-01-20",
+              "2025-03-31",
+              "2026-11-10",
+              "2025-02-12"
+            ]
+          }
+        ]
+      },
+      "total_pages": 12,
+      "non_ad_article_count": 36,
+      "advertisement_count": 1,
+      "photo_count": 103,
+      "orphan_photo_count": 0,
+      "photos_bound_to_ads_count": 5,
+      "table_count": 0,
+      "chunk_count": 129,
+      "qdrant_point_count": 129,
+      "qdrant_point_count_source": "derived_from_chunk_count_sandbox",
+      "articles_per_page": {
+        "1": 6,
+        "2": 1,
+        "3": 8,
+        "4": 3,
+        "5": 1,
+        "6": 6,
+        "7": 3,
+        "8": 3,
+        "9": 2,
+        "10": 2,
+        "11": 1,
+        "12": 3
+      },
+      "articles_by_category": {
+        "Local/Metro": 5,
+        "Health": 6,
+        "Politics": 12,
+        "Technology": 3,
+        "Crime & Law": 1,
+        "World/International": 2,
+        "Science & Environment": 2,
+        "Business & Markets": 2,
+        "Sports": 3
+      },
+      "articles_by_section": {
+        "Front Page": 4,
+        "News Briefs": 12,
+        "National": 6,
+        "Opinion & Editorial": 1,
+        "International": 2,
+        "Science & Environment": 2,
+        "Technology": 2,
+        "Health": 2,
+        "Corporate & Industry": 2,
+        "Sports": 3
+      },
+      "page_ocr_stats": [
+        {
+          "page_number": 1,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 12603,
+          "image_boxes_detected": 23,
+          "is_ad_page": false,
+          "articles_on_page": 6
+        },
+        {
+          "page_number": 2,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 10930,
+          "image_boxes_detected": 6,
+          "is_ad_page": false,
+          "articles_on_page": 1
+        },
+        {
+          "page_number": 3,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 16475,
+          "image_boxes_detected": 18,
+          "is_ad_page": false,
+          "articles_on_page": 8
+        },
+        {
+          "page_number": 4,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 20626,
+          "image_boxes_detected": 6,
+          "is_ad_page": false,
+          "articles_on_page": 3
+        },
+        {
+          "page_number": 5,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 18334,
+          "image_boxes_detected": 8,
+          "is_ad_page": false,
+          "articles_on_page": 1
+        },
+        {
+          "page_number": 6,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 15424,
+          "image_boxes_detected": 10,
+          "is_ad_page": false,
+          "articles_on_page": 6
+        },
+        {
+          "page_number": 7,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 18102,
+          "image_boxes_detected": 10,
+          "is_ad_page": false,
+          "articles_on_page": 3
+        },
+        {
+          "page_number": 8,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 14787,
+          "image_boxes_detected": 12,
+          "is_ad_page": false,
+          "articles_on_page": 3
+        },
+        {
+          "page_number": 9,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 17354,
+          "image_boxes_detected": 9,
+          "is_ad_page": false,
+          "articles_on_page": 2
+        },
+        {
+          "page_number": 10,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 18642,
+          "image_boxes_detected": 10,
+          "is_ad_page": false,
+          "articles_on_page": 2
+        },
+        {
+          "page_number": 11,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 15879,
+          "image_boxes_detected": 16,
+          "is_ad_page": false,
+          "articles_on_page": 1
+        },
+        {
+          "page_number": 12,
+          "page_type": "hybrid",
+          "status": "completed",
+          "ocr_confidence": 0.99,
+          "digital_char_count": 14830,
+          "image_boxes_detected": 10,
+          "is_ad_page": false,
+          "articles_on_page": 3
+        }
+      ],
+      "sample_headlines": [
+        {
+          "article_id": 15,
+          "page": 1,
+          "headline": "Scan to Subscribe",
+          "section": "Front Page",
+          "category": "Local/Metro",
+          "prominence_score": 0.65
+        },
+        {
+          "article_id": 16,
+          "page": 1,
+          "headline": "PAGE 5 NATION Gaurav Bhatia slams Kharge over",
+          "section": "Front Page",
+          "category": "Health",
+          "prominence_score": 0.85
+        },
+        {
+          "article_id": 17,
+          "page": 1,
+          "headline": "PAGE 8 GLOBAL Union Minister Rijiju attends Hajj Conference in Saudi",
+          "section": "Front Page",
+          "category": "Politics",
+          "prominence_score": 0.9
+        },
+        {
+          "article_id": 18,
+          "page": 1,
+          "headline": "SPORTS Atiqa Mir finishes sixth on FIA World",
+          "section": "Front Page",
+          "category": "Politics",
+          "prominence_score": 0.9
+        },
+        {
+          "article_id": 19,
+          "page": 1,
+          "headline": "[Shorts] PUBLISHED FROM",
+          "section": "News Briefs",
+          "category": "Health",
+          "prominence_score": 0.85
+        },
+        {
+          "article_id": 20,
+          "page": 1,
+          "headline": "[Shorts] pm\non\nNovember 8, when the boy,\nidentified as Rishi, was burst-\ning a flower-pot firecrack",
+          "section": "News Briefs",
+          "category": "Technology",
+          "prominence_score": 0.95
+        },
+        {
+          "article_id": 22,
+          "page": 3,
+          "headline": "[Shorts] AIIMS",
+          "section": "News Briefs",
+          "category": "Health",
+          "prominence_score": 0.6
+        },
+        {
+          "article_id": 23,
+          "page": 3,
+          "headline": "[Shorts] Compared to 2024,\nwhen the department\nreceived 318 calls, the number\ndeclined by 61, regis",
+          "section": "News Briefs",
+          "category": "Health",
+          "prominence_score": 0.65
+        },
+        {
+          "article_id": 24,
+          "page": 3,
+          "headline": "[Shorts] In 2020, the depart-\nment received 205 calls, while\nthe corresponding figures\nwere 245 in",
+          "section": "News Briefs",
+          "category": "Politics",
+          "prominence_score": 0.65
+        },
+        {
+          "article_id": 25,
+          "page": 3,
+          "headline": "[Shorts] \u201cThe development of\nthe recreational river cruise\nservice along the Sonia\nVihar-Jagatpur s",
+          "section": "News Briefs",
+          "category": "Crime & Law",
+          "prominence_score": 0.75
+        },
+        {
+          "article_id": 26,
+          "page": 3,
+          "headline": "[Shorts] per cent of the total,\nwhile seven bird rescue calls\nconstituted 2",
+          "section": "News Briefs",
+          "category": "Local/Metro",
+          "prominence_score": 0.6
+        },
+        {
+          "article_id": 27,
+          "page": 3,
+          "headline": "[Shorts] pm at two adjacent fac-\ntories on the Shamshan Ghat\nWali\nRoad\nin\nNangli\nSakrawati",
+          "section": "News Briefs",
+          "category": "Politics",
+          "prominence_score": 0.7
+        },
+        {
+          "article_id": 28,
+          "page": 3,
+          "headline": "[Shorts] pm, a fire at an NDMC\ngodown beneath Safdarjung\nFlyover near Safdarjung\nAirport at around",
+          "section": "News Briefs",
+          "category": "Politics",
+          "prominence_score": 0.6
+        },
+        {
+          "article_id": 29,
+          "page": 3,
+          "headline": "[Shorts] BJP",
+          "section": "News Briefs",
+          "category": "Politics",
+          "prominence_score": 0.55
+        },
+        {
+          "article_id": 30,
+          "page": 4,
+          "headline": "[Shorts] dB(A) last year",
+          "section": "News Briefs",
+          "category": "Local/Metro",
+          "prominence_score": 0.3
+        },
+        {
+          "article_id": 31,
+          "page": 4,
+          "headline": "[Shorts] Levels also increased at\nJahangirpuri from 74 to 81",
+          "section": "News Briefs",
+          "category": "Politics",
+          "prominence_score": 0.6
+        },
+        {
+          "article_id": 32,
+          "page": 5,
+          "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark",
+          "section": "National",
+          "category": "Politics",
+          "prominence_score": 0.6
+        },
+        {
+          "article_id": 33,
+          "page": 6,
+          "headline": "How Iran sank Netanyahu and Trump",
+          "section": "National",
+          "category": "Politics",
+          "prominence_score": 0.6
+        },
+        {
+          "article_id": 34,
+          "page": 6,
+          "headline": "What We Offer Returns as",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 35,
+          "page": 6,
+          "headline": "2 ND  OPINION",
+          "section": "Opinion & Editorial",
+          "category": "Politics",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 36,
+          "page": 6,
+          "headline": "L ETTERS TO THE  E DITOR",
+          "section": "International",
+          "category": "World/International",
+          "prominence_score": 0.4
+        },
+        {
+          "article_id": 37,
+          "page": 6,
+          "headline": "PIC TALK",
+          "section": "National",
+          "category": "Local/Metro",
+          "prominence_score": 0.3
+        },
+        {
+          "article_id": 38,
+          "page": 6,
+          "headline": "BHAGWAN THADANI |MUMBAI",
+          "section": "National",
+          "category": "Politics",
+          "prominence_score": 0.5
+        },
+        {
+          "article_id": 39,
+          "page": 7,
+          "headline": "ARUNENDRA KUMAR TIWARI",
+          "section": "International",
+          "category": "World/International",
+          "prominence_score": 0.5
+        },
+        {
+          "article_id": 40,
+          "page": 7,
+          "headline": "CHAITANYA K PRASAD",
+          "section": "Science & Environment",
+          "category": "Science & Environment",
+          "prominence_score": 0.45
+        },
+        {
+          "article_id": 41,
+          "page": 7,
+          "headline": "KAJLEEN KAUR",
+          "section": "Technology",
+          "category": "Technology",
+          "prominence_score": 0.5
+        },
+        {
+          "article_id": 42,
+          "page": 8,
+          "headline": "COP31 MUST ACCELERATE CLIMATE SOLUTIONS, SAYS STIELL",
+          "section": "Science & Environment",
+          "category": "Science & Environment",
+          "prominence_score": 0.45
+        },
+        {
+          "article_id": 43,
+          "page": 8,
+          "headline": "Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel ASSOCIATED PRESS  n  Krakow",
+          "section": "Health",
+          "category": "Health",
+          "prominence_score": 0.6
+        },
+        {
+          "article_id": 44,
+          "page": 9,
+          "headline": "IDBI Bank Privatisation \u2014 FAQs & Answers",
+          "section": "Corporate & Industry",
+          "category": "Business & Markets",
+          "prominence_score": 0.55
+        },
+        {
+          "article_id": 45,
+          "page": 9,
+          "headline": "GOVIND BHATTACHARJEE",
+          "section": "Corporate & Industry",
+          "category": "Business & Markets",
+          "prominence_score": 0.5
+        },
+        {
+          "article_id": 46,
+          "page": 10,
+          "headline": "TECH AI DE 10",
+          "section": "Technology",
+          "category": "Technology",
+          "prominence_score": 0.5
+        },
+        {
+          "article_id": 47,
+          "page": 10,
+          "headline": "PROF MD",
+          "section": "Health",
+          "category": "Health",
+          "prominence_score": 0.5
+        },
+        {
+          "article_id": 48,
+          "page": 11,
+          "headline": "Order  Order",
+          "section": "National",
+          "category": "Politics",
+          "prominence_score": 0.5
+        },
+        {
+          "article_id": 49,
+          "page": 12,
+          "headline": "Nabi, Gurnoor, Arshdeep to stay back for helping Test squad: Kotak",
+          "section": "Sports",
+          "category": "Sports",
+          "prominence_score": 0.6
+        },
+        {
+          "article_id": 50,
+          "page": 12,
+          "headline": "England pick Patterson-White, Bethell for South Africa Tests",
+          "section": "Sports",
+          "category": "Sports",
+          "prominence_score": 0.55
+        },
+        {
+          "article_id": 51,
+          "page": 12,
+          "headline": "Atiqa Mir finishes sixth on FIAWorld C\u2019ship debut",
+          "section": "Sports",
+          "category": "Sports",
+          "prominence_score": 0.55
+        }
+      ],
+      "page_3_831_images_analysis": {
+        "total_raw_xobjects": 831,
+        "with_smask": 0,
+        "top_10_dimensions": [
+          [
+            "4x4",
+            519
+          ],
+          [
+            "2x2",
+            80
+          ],
+          [
+            "3x3",
+            26
+          ],
+          [
+            "2x3",
+            26
+          ],
+          [
+            "4x5",
+            19
+          ],
+          [
+            "2x4",
+            18
+          ],
+          [
+            "3x2",
+            16
+          ],
+          [
+            "4x2",
+            15
+          ],
+          [
+            "4x6",
+            14
+          ],
+          [
+            "3x4",
+            11
+          ]
+        ],
+        "explanation": "PDF flattener tiled a vector graphic/shading in an advertisement on Page 3 into 831 micro-tiles (519 are 4x4 px, 80 are 2x2 px, 52 are 3x3 or 2x3 px); PDFPageDetector._is_valid_photo_box (min_dim=20px) filters out all micro-tiles, leaving 18 candidate image boxes."
+      }
+    }
+  ]
+}

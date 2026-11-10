@@ -1,0 +1,249 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "issue_id": 2,
+  "source_file": "Pioneer English Delhi 10-11.pdf",
+  "page_number": 3,
+  "width_px": 1973,
+  "height_px": 3084,
+  "articles": [
+    {
+      "article_id": 22,
+      "headline": "[Shorts] AIIMS",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Health",
+      "bboxes": [
+        [
+          9.2,
+          420.4,
+          938.8,
+          618.3
+        ]
+      ]
+    },
+    {
+      "article_id": 23,
+      "headline": "[Shorts] Compared to 2024,\nwhen the department\nreceived 318 calls, the number\ndeclined by 61, regis",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Health",
+      "bboxes": [
+        [
+          9.2,
+          618.3,
+          938.8,
+          745.8
+        ]
+      ]
+    },
+    {
+      "article_id": 24,
+      "headline": "[Shorts] In 2020, the depart-\nment received 205 calls, while\nthe corresponding figures\nwere 245 in",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Politics",
+      "bboxes": [
+        [
+          9.2,
+          745.8,
+          938.8,
+          835.2
+        ]
+      ]
+    },
+    {
+      "article_id": 25,
+      "headline": "[Shorts] \u201cThe development of\nthe recreational river cruise\nservice along the Sonia\nVihar-Jagatpur s",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Crime & Law",
+      "bboxes": [
+        [
+          9.2,
+          835.2,
+          938.8,
+          1166.0
+        ]
+      ]
+    },
+    {
+      "article_id": 26,
+      "headline": "[Shorts] per cent of the total,\nwhile seven bird rescue calls\nconstituted 2",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          9.2,
+          1166.0,
+          938.8,
+          1194.4
+        ]
+      ]
+    },
+    {
+      "article_id": 27,
+      "headline": "[Shorts] pm at two adjacent fac-\ntories on the Shamshan Ghat\nWali\nRoad\nin\nNangli\nSakrawati",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Politics",
+      "bboxes": [
+        [
+          9.2,
+          1194.4,
+          938.8,
+          1327.5
+        ]
+      ]
+    },
+    {
+      "article_id": 28,
+      "headline": "[Shorts] pm, a fire at an NDMC\ngodown beneath Safdarjung\nFlyover near Safdarjung\nAirport at around",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Politics",
+      "bboxes": [
+        [
+          9.2,
+          1327.5,
+          938.8,
+          1365.5
+        ]
+      ]
+    },
+    {
+      "article_id": 29,
+      "headline": "[Shorts] BJP",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Politics",
+      "bboxes": [
+        [
+          9.2,
+          1365.5,
+          938.8,
+          1469.7
+        ]
+      ]
+    }
+  ],
+  "photo_bindings": [
+    {
+      "photo_id": 24,
+      "page_number": 3,
+      "photo_bbox": [
+        16.9,
+        20.9,
+        609.7,
+        184.5
+      ],
+      "bound_article_id": 22,
+      "bound_article_headline": "[Shorts] AIIMS",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 25,
+      "page_number": 3,
+      "photo_bbox": [
+        508.4,
+        698.3,
+        978.9,
+        963.5
+      ],
+      "bound_article_id": 24,
+      "bound_article_headline": "[Shorts] In 2020, the depart-\nment received 205 calls, while\nthe corresponding figures\nwere 245 in",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 26,
+      "page_number": 3,
+      "photo_bbox": [
+        262.7,
+        1326.4,
+        730.8,
+        1541.6
+      ],
+      "bound_article_id": 29,
+      "bound_article_headline": "[Shorts] BJP",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 27,
+      "page_number": 3,
+      "photo_bbox": [
+        19.1,
+        2470.8,
+        469.6,
+        2641.7
+      ],
+      "bound_article_id": 22,
+      "bound_article_headline": "[Shorts] AIIMS",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 28,
+      "page_number": 3,
+      "photo_bbox": [
+        1486.9,
+        1335.3,
+        1956.1,
+        1571.2
+      ],
+      "bound_article_id": 28,
+      "bound_article_headline": "[Shorts] pm, a fire at an NDMC\ngodown beneath Safdarjung\nFlyover near Safdarjung\nAirport at around",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 29,
+      "page_number": 3,
+      "photo_bbox": [
+        753.0,
+        2429.8,
+        1466.4,
+        2746.6
+      ],
+      "bound_article_id": 22,
+      "bound_article_headline": "[Shorts] AIIMS",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 30,
+      "page_number": 3,
+      "photo_bbox": [
+        -78.6,
+        200.9,
+        1961.4,
+        577.7
+      ],
+      "bound_article_id": 22,
+      "bound_article_headline": "[Shorts] AIIMS",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 31,
+      "page_number": 3,
+      "photo_bbox": [
+        17.3,
+        159.7,
+        408.4,
+        545.1
+      ],
+      "bound_article_id": 22,
+      "bound_article_headline": "[Shorts] AIIMS",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 32,
+      "page_number": 3,
+      "photo_bbox": [
+        88.6,
+        291.7,
+        360.5,
+        430.0
+      ],
+      "bound_article_id": 22,
+      "bound_article_headline": "[Shorts] AIIMS",
+      "bound_article_type": "news"
+    }
+  ]
+}
