@@ -129,7 +129,11 @@ worker: ## Run Celery ingestion worker (requires 'make up' first)
 
 test: test-fast ## Run default fast deterministic test suite (unit + component + regression)
 
-test-fast: ## Run fast deterministic backend test suite (<12s, zero live external services required)
+test-db-init: ## Initialize and migrate isolated newslens_test MySQL database in Docker
+	$(COMPOSE) exec -T mysql mysql -u root -pnewslens_root -e "CREATE DATABASE IF NOT EXISTS newslens_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON newslens_test.* TO 'newslens'@'%'; FLUSH PRIVILEGES;"
+	$(BACKEND) unset PYTHONPATH && TESTING=true MYSQL_DB=newslens_test DATABASE_URL="" uv run alembic upgrade head
+
+test-fast: ## Run fast deterministic backend test suite (<20s, zero live external services required)
 	$(BACKEND) unset PYTHONPATH && TESTING=true MYSQL_DB=newslens_test DATABASE_URL="" uv run pytest tests_v2/unit tests_v2/component tests_v2/regression -v --tb=short
 
 test-security: ## Run security boundary and hardening test suite

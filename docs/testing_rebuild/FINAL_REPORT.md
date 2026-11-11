@@ -2,7 +2,7 @@
 
 **Branch:** `tests/rebuild-from-scratch`  
 **Date:** 2026-11-11  
-**Scope:** Full audit of legacy test suite (`backend/tests/`), requirements extraction (`REQ-A1`–`REQ-J7`), clean-sheet test suite rebuild (`backend/tests_v2/` + `frontend/src/__tests__/`), mutation/defect verification, multi-run stability verification, and legacy archival (`backend/tests_legacy_archive/`).
+**Scope:** Full audit of legacy test suite (`backend/tests/`), requirements extraction (`REQ-A1`–`REQ-J7`), clean-sheet test suite rebuild (`backend/tests_v2/` + `frontend/src/__tests__/`), mutation/defect verification, multi-run stability verification, live Docker datastore integration verification, and legacy archival (`backend/tests_legacy_archive/`).
 
 ---
 
@@ -12,9 +12,11 @@ The legacy NewsLens-AI test suite grew organically across 19 iterative developme
 
 We redesigned and rebuilt the automated test suite from scratch into:
 - **`backend/tests_v2/`**: **10 focused test modules (83 collected test items)** organized by architectural layer (`unit/`, `component/`, `regression/`, `security/`, `integration/`) with deterministic fakes (`fakes/`) and synthetic broadsheet factories (`factories/`).
-- **`frontend/src/__tests__/frontend_contracts.test.mjs`**: **12 frontend unit & contract tests** running on Node's built-in test runner (`node:test`) in **0.13 seconds**.
-- **Total Active Test Count**: **95 test items** (83 backend + 12 frontend), representing an **86% reduction in test bloat** while expanding actual requirement coverage (especially across frontend contracts, in-memory Qdrant dual-collection vector filtering, stateful cascading deletion, and negative page exclusion).
-- **Execution Time**: **~9.3s** for `make test-fast` (70 items) and **~11.8s** for the full backend suite (83 items) + **0.13s** for `make test-frontend` (12 items).
+- **`frontend/src/__tests__/frontend_contracts.test.mjs`**: **12 frontend unit & contract tests** running on Node's built-in test runner (`node:test`) in **0.10 seconds**.
+- **Total Active Test Count**: **95 test items** (83 backend + 12 frontend), representing an **86% reduction in test bloat** while expanding actual requirement coverage (especially across frontend contracts, in-memory and live Qdrant dual-collection vector filtering, stateful cascading deletion, and negative page exclusion).
+- **Execution Time**:
+  - Sandbox (Python 3.14): **~9.3s** for `test-fast` (70 items), **~11.8s** for full backend suite (83 items), **0.13s** for `test-frontend` (12 items).
+  - Local `.venv` (Python 3.13) + Live Docker (`newslens-mysql`, `newslens-qdrant`, `newslens-minio`, `newslens-redis`): **`18.85s`** for `make test-fast` (`70 passed`), **`2.57s`** for `make test-security` (`7 passed`), **`1.39s`** for `make test-integration` (`6 passed, 0 skipped`), and **`0.10s`** (`102.3ms`) for `make test-frontend` (`12 passed`).
 
 ---
 
@@ -52,15 +54,15 @@ Full requirements and acceptance criteria are documented in [REQUIREMENTS.md](fi
 
 ## 4. New Test Architecture & Budget Comparison (Stages C & D)
 
-| Suite Category | Planned Budget | Implemented Items | Files | Average Runtime |
+| Suite Category | Planned Budget | Implemented Items | Files | Local `.venv` Runtime |
 | :--- | :---: | :---: | :---: | :---: |
-| **Backend Unit (`tests_v2/unit/`)** | 32–40 functions | **50 items** (25 functions w/ `@pytest.mark.parametrize`) | 4 | ~3.4s |
-| **Backend Component (`tests_v2/component/`)** | 18–22 functions | **14 items** (14 functions) | 3 | ~4.2s |
-| **Backend Regression (`tests_v2/regression/`)** | 6–8 functions | **6 items** (6 functions) | 1 | ~1.7s |
-| **Backend Security (`tests_v2/security/`)** | 8–10 functions | **7 items** (7 functions) | 1 (+4 helpers) | ~1.8s |
-| **Backend Integration (`tests_v2/integration/`)** | 8–10 functions | **6 items** (3 in-memory/ASGI + 3 live socket tests) | 1 | ~1.5s |
-| **Frontend Contracts (`frontend/src/__tests__/`)** | 10–14 tests | **12 items** (12 tests) | 1 | ~0.13s |
-| **Total Rebuilt Suite** | **82–104 items** | **95 items (83 backend + 12 frontend)** | **11 test files** | **~11.9s total** |
+| **Backend Unit (`tests_v2/unit/`)** | 32–40 functions | **50 items** (25 functions w/ `@pytest.mark.parametrize`) | 4 | ~6.5s |
+| **Backend Component (`tests_v2/component/`)** | 18–22 functions | **14 items** (14 functions) | 3 | ~8.8s |
+| **Backend Regression (`tests_v2/regression/`)** | 6–8 functions | **6 items** (6 functions) | 1 | ~3.5s |
+| **Backend Security (`tests_v2/security/`)** | 8–10 functions | **7 items** (7 functions) | 1 (+4 helpers) | `2.57s` |
+| **Backend Integration (`tests_v2/integration/`)** | 8–10 functions | **6 items** (3 in-memory/ASGI + 3 live socket tests) | 1 | `1.39s` |
+| **Frontend Contracts (`frontend/src/__tests__/`)** | 10–14 tests | **12 items** (12 tests) | 1 | `0.10s` (`102.3ms`) |
+| **Total Rebuilt Suite** | **82–104 items** | **95 items (83 backend + 12 frontend)** | **11 test files** | **`22.91s` total** |
 
 ---
 
@@ -94,8 +96,10 @@ Running `tests_v2/unit tests_v2/component tests_v2/regression` three consecutive
 - **Run 1/3**: `70 passed in 9.83s` (`rc=0`, 0 flaky failures)
 - **Run 2/3**: `70 passed in 9.28s` (`rc=0`, 0 flaky failures)
 - **Run 3/3**: `70 passed in 9.41s` (`rc=0`, 0 flaky failures)
-- **Full `tests_v2` Suite**: `80 passed, 3 skipped in 11.77s` (`rc=0`)
-- **Frontend Suite (`frontend_contracts.test.mjs`)**: `12 passed, 0 failed in 0.13s` (`rc=0`)
+- **Local `.venv` (Python 3.13) `make test-fast`**: `70 passed in 18.85s` (`rc=0`)
+- **Local `.venv` (Python 3.13) `make test-security`**: `7 passed in 2.57s` (`rc=0`)
+- **Local `.venv` (Python 3.13) `make test-integration`**: `6 passed, 0 skipped in 1.39s` (`rc=0`)
+- **Frontend Suite (`make test-frontend`)**: `12 passed, 0 failed in 0.10s` (`rc=0`)
 
 ---
 
@@ -105,16 +109,20 @@ Running `tests_v2/unit tests_v2/component tests_v2/regression` three consecutive
 - **Updated Configurations**:
   - [backend/pyproject.toml](file:///Users/piyushgoel/Downloads/Projects/NewsLens-AI/backend/pyproject.toml): `testpaths = ["tests_v2"]`
   - [frontend/package.json](file:///Users/piyushgoel/Downloads/Projects/NewsLens-AI/frontend/package.json): `"test": "node --test src/__tests__/frontend_contracts.test.mjs"`
-  - [Makefile](file:///Users/piyushgoel/Downloads/Projects/NewsLens-AI/Makefile): `make test`, `make test-fast`, `make test-security`, `make test-integration`, `make test-frontend`, `make test-all`, `make test-cov`, `make test-legacy`.
+  - [Makefile](file:///Users/piyushgoel/Downloads/Projects/NewsLens-AI/Makefile): `make test`, `make test-db-init`, `make test-fast`, `make test-security`, `make test-integration`, `make test-frontend`, `make test-all`, `make test-cov`, `make test-legacy`.
 
 ---
 
-## 8. Verified vs. Unverified Status
+## 8. Verified Status (Offline + Live Docker Datastores)
 
-- **Verified Offline in Sandbox**:
-  - All 80 offline backend tests in `backend/tests_v2/` (`unit`, `component`, `regression`, `security`, and in-memory/ASGI `integration`).
-  - All 12 frontend contract tests in `frontend/src/__tests__/frontend_contracts.test.mjs`.
-  - Real PDF header/folio extraction on both demo PDFs in `Newspaper demo/` (`Pioneer English Delhi 10-11.pdf` and `Hindustan Times_Delhi_20261110.pdf`).
-  - All 5 Stage E mutation/defect checks and 3 consecutive stability runs.
-- **Requires User Terminal Execution (Live Docker Socket Integration)**:
-  - Because the agent sandbox blocks local TCP loopback sockets (`:3306`, `:6333`, `:9000`), the 3 live-socket integration tests in `tests_v2/integration/test_live_services_integration.py` (`test_live_mysql_schema_and_fulltext_search_integration`, `test_live_qdrant_dual_collection_persistence_and_filtering`, `test_live_minio_object_lifecycle_and_prefix_purge`) skip cleanly inside the sandbox and will execute automatically when you run `make test-integration` in your local terminal with Docker running.
+- **Verified in Local `.venv` (Python 3.13) & Node.js**:
+  - `make test-fast` (`backend/tests_v2/{unit,component,regression}`): **70 passed** in `18.85s` (`0 failed`).
+  - `make test-security` (`backend/tests_v2/security`): **7 passed** in `2.57s` (`0 failed`).
+  - `make test-frontend` (`frontend/src/__tests__/frontend_contracts.test.mjs`): **12 passed, 0 failed** in `0.10s` (`102.3ms`).
+- **Verified Against Live Local Docker Datastores (`make test-integration`)**:
+  - Initialized and migrated isolated `newslens_test` MySQL schema (18 tables via `TESTING=true MYSQL_DB=newslens_test DATABASE_URL="" .venv/bin/alembic upgrade head`, automated via `make test-db-init`).
+  - `make test-integration` (`backend/tests_v2/integration/test_live_services_integration.py`): **6 passed, 0 skipped, 0 failed** in `1.39s`, including live socket verification against:
+    - MySQL `:3306` (`newslens_test`)
+    - Qdrant `:6333` (`article_chunks_test` & `article_chunks_v2_test`)
+    - MinIO `:9000` (`newslens-test-pages` & `newslens-test-originals`)
+- **Total Active Suite Status**: **95 passed, 0 skipped, 0 failed** (**83** backend + **12** frontend).
