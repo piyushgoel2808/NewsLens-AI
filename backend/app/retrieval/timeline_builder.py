@@ -285,6 +285,7 @@ class TimelineBuilder:
                         milestones=milestones,
                     )
                 )
+            date_groups.sort(key=lambda g: g.date)
 
             return TimelineResult(
                 query=query or "All Coverage",

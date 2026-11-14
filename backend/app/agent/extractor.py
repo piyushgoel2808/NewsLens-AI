@@ -9,7 +9,10 @@ from __future__ import annotations
 import calendar
 import contextlib
 import re
+from pathlib import Path
 from typing import Any
+
+import yaml
 
 # ---------------------------------------------------------------------------
 # Deterministic Brand & Section Patterns
@@ -145,6 +148,55 @@ def find_all_matching_brands(text: str) -> list[str]:
     if not text:
         return []
     return _resolve_non_overlapping_brand_spans(text, get_brand_patterns())
+
+
+_CATEGORY_ALIASES_PATH = Path(__file__).resolve().parent.parent / "core" / "category_aliases.yaml"
+_CATEGORY_SYNONYM_CACHE: dict[str, Any] = {"mtime": None, "patterns": []}
+
+
+def get_category_synonym_patterns() -> list[tuple[re.Pattern[str], str]]:
+    """Build cached regex patterns from category_aliases.yaml user_query_synonyms, canonical names, and section-qualified aliases."""
+    try:
+        mtime = _CATEGORY_ALIASES_PATH.stat().st_mtime if _CATEGORY_ALIASES_PATH.exists() else None
+    except OSError:
+        mtime = None
+
+    if mtime is not None and _CATEGORY_SYNONYM_CACHE["mtime"] == mtime:
+        return _CATEGORY_SYNONYM_CACHE["patterns"]  # type: ignore[no-any-return]
+
+    phrase_pairs: dict[str, str] = {}
+    section_qualified_pairs: dict[str, str] = {}
+    if _CATEGORY_ALIASES_PATH.exists():
+        try:
+            with _CATEGORY_ALIASES_PATH.open("r", encoding="utf-8") as f:
+                cfg = yaml.safe_load(f) or {}
+            for canon in cfg.get("canonical_categories") or []:
+                c_clean = str(canon).strip()
+                if c_clean and c_clean != "Other":
+                    phrase_pairs[c_clean.lower()] = c_clean
+            for phrase, canon in (cfg.get("user_query_synonyms") or {}).items():
+                p_clean = str(phrase).strip().lower()
+                c_clean = str(canon).strip()
+                if p_clean and c_clean:
+                    phrase_pairs[p_clean] = c_clean
+            for phrase, canon in (cfg.get("printed_section_aliases") or {}).items():
+                p_clean = str(phrase).strip().lower()
+                c_clean = str(canon).strip()
+                if p_clean and c_clean and p_clean not in phrase_pairs:
+                    section_qualified_pairs[p_clean] = c_clean
+        except Exception:
+            pass
+
+    compiled: list[tuple[re.Pattern[str], str]] = []
+    for phrase, canon in sorted(phrase_pairs.items(), key=lambda kv: -len(kv[0])):
+        compiled.append((re.compile(rf"\b{re.escape(phrase)}\b", re.I), canon))
+    for phrase, canon in sorted(section_qualified_pairs.items(), key=lambda kv: -len(kv[0])):
+        compiled.append((re.compile(rf"\b{re.escape(phrase)}\s+(?:section|category|stories|news)\b", re.I), canon))
+
+    if mtime is not None:
+        _CATEGORY_SYNONYM_CACHE["mtime"] = mtime
+        _CATEGORY_SYNONYM_CACHE["patterns"] = compiled
+    return compiled
 
 
 _SECTION_PATTERNS: list[tuple[re.Pattern[str], str]] = [
@@ -319,7 +371,7 @@ def extract_parameters_from_query(query: str) -> dict[str, Any]:
     for pat, _ in brand_patterns:
         query_for_sections = pat.sub(" ", query_for_sections)
 
-    for pat, cat_name in _SECTION_PATTERNS:
+    for pat, cat_name in [*get_category_synonym_patterns(), *_SECTION_PATTERNS]:
         if pat.search(query_for_sections):
             params["category_filter"] = cat_name
             break
@@ -417,12 +469,22 @@ def is_archive_wide_newspaper_query(query: str) -> bool:
     if not query:
         return False
     q_low = query.lower()
+
+    # Exclude topic-specific prominence or coverage queries asking about news content
+    if any(term in q_low for term in ("prominence", "prioritize", "most prominent", "more prominent", "page number", "page numbers", "headlines on", "articles on", "stories on")):
+        return False
+    if re.search(r"\b(?:covered|reporting\s+on|reported\s+on|wrote\s+about|articles?\s+about)\s+([a-zA-Z0-9\"\'\s]{2,})\b", q_low):
+        if not re.search(r"\bcovered\s+(?:by|in)\s+(?:the\s+)?(?:archive|database|collection|system)\b", q_low):
+            return False
+
     patterns = [
         r"\b(?:list|show|get|find|display|tell\s+me|see)\b.*?\b(?:newspapers?|publications?|dailies)\b",
-        r"\b(?:which|what)\b.*?\b(?:newspapers?|publications?|dailies)\b",
+        r"\b(?:which|what)\b\s+(?:are\s+the\s+)?(?:available\s+)?(?:newspapers?|publications?|dailies)\b.*?\b(?:available|in\s+the\s+archive|database|exist|published|roster)\b",
+        r"\b(?:which|what)\b\s+(?:are\s+the\s+)?(?:available\s+)?(?:newspapers?|publications?|dailies)\b(?:\s+for\s+\d{4}-\d{2}-\d{2})?$",
+        r"\b(?:which|what)\b\s+(?:newspapers?|publications?|dailies)\s+do\s+you\s+have\b",
         r"\b(?:how\s+many|no\s+of|number\s+of|count\s+of|total)\b.*?\b(?:newspapers?|publications?|dailies|issues?)\b",
         r"\b(?:distinct|different|all|available)\b.*?\b(?:newspapers?|publications?|dailies)\b",
-        r"\b(?:newspapers?|publications?|dailies)\b.*?\b(?:names?|available|availability|published|covered)\b",
+        r"\b(?:newspapers?|publications?|dailies)\b.*?\b(?:names?|available|availability|published)\b",
         r"\b(?:is\s+(?:any\s+)?newspaper\s+available|are\s+there\s+(?:any\s+)?newspapers)\b",
     ]
     return any(bool(re.search(p, q_low, re.I)) for p in patterns)

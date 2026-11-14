@@ -75,6 +75,12 @@ _LISTING_CATALOG_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 
+_CATEGORY_SECTION_CATALOG_PATTERNS = re.compile(
+    r"\b(?:(?:sort|order|group|filter|categorize)\b.*\b(?:by\s+)?(?:section|category)|"
+    r"(?:show|list|get|display|summarize)\b.*\bsection)\b",
+    re.IGNORECASE,
+)
+
 _COVERAGE_AUDIT_PATTERNS = re.compile(
     r"\b(?:did\s+.+\s+(?:report\s+on|cover|publish|carry)|was\s+.+\s+(?:reported|covered|published|carried)\s+(?:in|by)|"
     r"(?:coverage|reporting)\s+(?:of|on)\s+.+\s+(?:in|by)|check\s+(?:if|whether)\s+.+\s+(?:reported|covered))\b",
@@ -276,7 +282,19 @@ class ToolDecisionPolicy:
                 rationale="Differential coverage query between two named publications.",
             )
 
-        if params.get("is_shared") and len(target_nps) >= 2:
+        is_shared_events = any(
+            phrase in q_low
+            for phrase in (
+                "major events",
+                "common events",
+                "common stories",
+                "shared stories",
+                "shared coverage",
+                "top news across",
+                "cross-newspaper stories",
+            )
+        )
+        if (params.get("is_shared") and len(target_nps) >= 2) or is_shared_events:
             return ToolDecision(
                 intent="shared_coverage",
                 archetype="cross_newspaper_comparison",
@@ -284,7 +302,7 @@ class ToolDecisionPolicy:
                 recommended_analysis_type="shared_coverage",
                 is_deterministic=True,
                 confidence=0.95,
-                rationale="Shared/syndicated coverage query between two named publications.",
+                rationale="Shared cross-newspaper coverage or major common events query.",
             )
 
         if len(target_pages) >= 2 and len(target_nps) <= 1 and _COMPARATIVE_PATTERNS.search(q_low):
@@ -328,6 +346,30 @@ class ToolDecisionPolicy:
                 is_deterministic=True,
                 confidence=0.92,
                 rationale="Single-newspaper topic presence or omission audit.",
+            )
+
+        # 3c. Topic Prominence Comparison ("Which newspaper gave the most prominence to X?")
+        if re.search(r"\b(?:most\s+prominen(?:ce|t)|more\s+prominen(?:ce|t)|prominence\s+to|highest\s+prominence)\b", q_low):
+            return ToolDecision(
+                intent="prominence_analysis",
+                archetype="cross_newspaper_comparison",
+                selected_tools=["sql_analytics", "hybrid_search"],
+                recommended_analysis_type="coverage_comparison",
+                is_deterministic=True,
+                confidence=0.94,
+                rationale="Comparative topic prominence ranking across publications.",
+            )
+
+        # 3d. Cross-Newspaper Topic Coverage ("Which newspapers covered X?")
+        if re.search(r"\b(?:which|what)\s+(?:newspapers?|publications?)\s+(?:covered|reported\s+on)\b", q_low):
+            return ToolDecision(
+                intent="coverage_analysis",
+                archetype="cross_newspaper_comparison",
+                selected_tools=["coverage_analysis", "hybrid_search"],
+                recommended_analysis_type="coverage_comparison",
+                is_deterministic=True,
+                confidence=0.92,
+                rationale="Audit which newspapers covered a specific topic or story.",
             )
 
         # 4. Chronological Timeline / Narrative Trajectory
@@ -400,8 +442,11 @@ class ToolDecisionPolicy:
                 rationale="Whole-edition executive briefing combining relational manifest and lead story excerpts.",
             )
 
-        # 6c. Page-Scoped or Issue-Wide Article Catalog / Listing
-        if _LISTING_CATALOG_PATTERNS.search(q_low):
+        # 6c. Page-Scoped or Issue-Wide Article Catalog / Listing (including category/section sorts)
+        if _LISTING_CATALOG_PATTERNS.search(q_low) or _CATEGORY_SECTION_CATALOG_PATTERNS.search(q_low) or (
+            params.get("category_filter")
+            and any(w in q_low for w in ("news", "articles", "stories", "headlines", "section", "category", "sort", "order", "group", "filter"))
+        ):
             tools = ["sql_analytics"]
             if target_pages:
                 tools.append("hybrid_search")
@@ -412,7 +457,7 @@ class ToolDecisionPolicy:
                 recommended_analysis_type="issue_summary",
                 is_deterministic=True,
                 confidence=0.90,
-                rationale="Article catalog or issue manifest listing request.",
+                rationale="Article catalog or category/section manifest listing request.",
             )
 
         # 7. Entity Deep Dive

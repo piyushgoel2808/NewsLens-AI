@@ -104,7 +104,17 @@ def _build_comparative_tool_calls(
         if any(w in query.lower() for w in ("omit", "miss", "exclusive", "gap", "audit", "coverage analysis", "unreported")):
             calls.append(build_coverage_analysis_tool(query=query, purpose="Archive-wide coverage comparison"))
     else:
-        calls.append(build_sql_summary_tool(newspaper_name=src_np, issue_date=target_dt, category_filter=category_filter, query=query, purpose=f"Manifest across all newspapers on {target_dt}" if not src_np else f"SQL article manifest for {src_np}"))
+        an_type = "shared_coverage" if is_shared else "issue_summary"
+        calls.append(
+            build_sql_summary_tool(
+                newspaper_name=src_np,
+                issue_date=target_dt,
+                category_filter=category_filter,
+                query=query,
+                purpose=f"Shared coverage manifest across newspapers on {target_dt}" if is_shared else (f"Manifest across all newspapers on {target_dt}" if not src_np else f"SQL article manifest for {src_np}"),
+                analysis_type=an_type,
+            )
+        )
         calls.append(
             build_hybrid_search_tool(
                 query=query,
@@ -185,7 +195,14 @@ def _enforce_direct_tool_completeness(
     if archetype == "cross_newspaper_comparison" and len(target_nps) < 2 and (extracted.get("issue_date") or active_issue_date):
         target_dt = extracted.get("issue_date") or active_issue_date
         has_summary = any(
-            c.tool_name == "sql_analytics" and c.arguments.get("analysis_type") == "issue_summary"
+            c.tool_name == "sql_analytics"
+            and c.arguments.get("analysis_type") in (
+                "issue_summary",
+                "shared_coverage",
+                "coverage_difference",
+                "common_events",
+                "top_events",
+            )
             for c in tool_calls
         )
         if not has_summary:
@@ -291,13 +308,57 @@ def _enforce_direct_tool_completeness(
             c.arguments["exclude_page_filter"] = ",".join(str(p) for p in extracted["exclude_pages"])
         if c.tool_name == "hybrid_search" and c.arguments.get("query"):
             q_val = str(c.arguments["query"]).strip()
-            cleaned_q = re.sub(
-                r"^(?:please\s+)?(?:compare|contrast|difference\s+between|list|show\s+me)\s+(?:all\s+)?(?:the\s+)?(?:available\s+)?(?:newspapers?|broadsheets?|dailies|papers?)\s+(?:available\s+)?(?:on|dated|for)?\s*(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})?\s*(?:regarding|about|on)?\s*",
+
+            # 1. Strip comparative instruction prefixes
+            cleaned = re.sub(
+                r"^(?:please\s+)?(?:compare|contrast|difference\s+between|list|show\s+me|examine|analyze)\s+",
                 "",
                 q_val,
                 flags=re.I,
             ).strip()
-            c.arguments["query"] = cleaned_q if cleaned_q and len(cleaned_q) >= 3 else "top lead stories front page headlines news"
+
+            # 2. Strip known/extracted newspaper names and conjunctions
+            known_pubs = [
+                "The Pioneer", "Pioneer", "Hindustan Times", "The Hindu", "Times of India",
+                "The Indian Express", "Indian Express", "Daily News", "Business Standard", "Mint"
+            ]
+            if extracted.get("target_newspapers"):
+                known_pubs.extend(extracted["target_newspapers"])
+            if extracted.get("newspapers"):
+                known_pubs.extend(extracted["newspapers"])
+
+            known_pubs = sorted(set(known_pubs), key=len, reverse=True)
+            for pub in known_pubs:
+                cleaned = re.sub(rf"(?i)\b{re.escape(pub)}\b", " ", cleaned)
+
+            # 3. Strip generic broadsheet and date tokens
+            cleaned = re.sub(
+                r"(?i)\b(?:all\s+)?(?:the\s+)?(?:available\s+)?(?:newspapers?|broadsheets?|dailies|papers?|coverage|reporting|stories|articles?|front\s+pages?)\b",
+                " ",
+                cleaned,
+            )
+            cleaned = re.sub(r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b", " ", cleaned)
+            cleaned = re.sub(r"\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b", " ", cleaned)
+            cleaned = re.sub(
+                r"(?i)\b\d{1,2}(?:st|nd|rd|th)?\s+(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b(?:\s*,?\s*\d{2,4})?",
+                " ",
+                cleaned,
+            )
+
+            # 4. Strip connective filler tokens
+            cleaned = re.sub(r"(?i)\b(?:and|vs|versus|between|with|regarding|about|on|for|dated|in|across|of)\b", " ", cleaned)
+            cleaned_topic = re.sub(r"\s+", " ", cleaned).strip()
+
+            # 5. Evaluate extracted topic
+            stopwords_short = {"on", "in", "at", "to", "by", "of", "or", "an", "as", "is", "the", "and"}
+            is_valid_topic = bool(cleaned_topic and len(cleaned_topic) >= 2 and cleaned_topic.lower() not in stopwords_short)
+
+            if is_valid_topic:
+                c.arguments["query"] = cleaned_topic
+            else:
+                c.arguments["query"] = "top lead stories front page headlines news"
+                c.arguments["order_by"] = "prominence_score"
+                c.arguments["is_empty_topic"] = True
 
 def _apply_post_plan_guardrails(
     tool_calls: list[PlannedToolCall],

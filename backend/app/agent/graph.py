@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import hashlib
+import json
 import re
 import time
+from collections.abc import AsyncIterator
 from typing import Any
 
 from langgraph.graph import END, START, StateGraph
@@ -27,7 +30,7 @@ from app.agent.planner import QueryPlanner
 from app.agent.sandbox import ASTSafetyScanner, SandboxedExecutor
 from app.agent.sql_dispatcher import SQLAnalyticsDispatcher
 from app.agent.state import AgentState, ToolExecutionRecord
-from app.agent.synthesizer import AnswerSynthesizer
+from app.agent.synthesizer import AnswerSynthesizer, parse_thought_and_answer
 from app.agent.tool_maker import ToolMaker
 from app.core.config import get_settings
 from app.core.logging import get_logger
@@ -58,6 +61,14 @@ _BYPASS_EXCLUDED_LISTING_WORDS: frozenset[str] = frozenset({
     "what articles", "what news", "articles on page", "news on page",
     "all the", "show me all", "what are all",
 })
+
+REASONING_START_REGEX = re.compile(
+    r"^(?:<think>|here's a thinking process:|thinking process:|let's analyze|let me analyze)",
+    re.IGNORECASE,
+)
+ANSWER_TRANSITION_REGEX = re.compile(
+    r"(?:\n\n(?=(?:#|##|###|\*\*|Based on|According to|In the|The|Summary|Analysis|Key Findings|Overview)))"
+)
 
 
 def _can_bypass_llm_planner(
@@ -801,6 +812,516 @@ class AgentWorkflow:
                 duration_seconds=dur,
             )
             raise e
+
+    async def run_stream(
+        self,
+        query: str,
+        chat_history: list[dict[str, Any]] | None = None,
+        effective_model: str | None = None,
+        enable_web_search: bool = False,
+        attached_article_id: int | None = None,
+        attached_photo_id: int | None = None,
+        attached_issue_date: str | None = None,
+        attached_newspaper_name: str | None = None,
+        user_id: str | None = None,
+    ) -> AsyncIterator[tuple[str, dict[str, Any]]]:
+        """Stream real-time agent execution progress, token deltas, and citations."""
+        t0 = time.monotonic()
+        history = chat_history or []
+
+        # 0. Ambiguity Guardrail for Clean Sessions
+        has_attached = bool(attached_photo_id or attached_article_id)
+        if is_ambiguous_standalone_query(query, history, has_attached_asset=has_attached):
+            yield ("stage", {"stage": "completed"})
+            yield ("token", {"delta": CLEAN_SESSION_CLARIFICATION_MESSAGE})
+            yield ("citations", {"citations": []})
+            done_payload = {
+                "latency_ms": round((time.monotonic() - t0) * 1000),
+                "cost_usd": 0.0,
+                "evidence_count": 0,
+            }
+            yield ("done", done_payload)
+            return
+
+        # 0A. Redis Query Cache Check
+        chat_digest = ""
+        if history:
+            recent_turns = history[-3:]
+            digest_src = "|".join(str(t.get("content", "")) for t in recent_turns)
+            chat_digest = hashlib.sha256(digest_src.encode("utf-8")).hexdigest()[:16]
+
+        cache_key = compute_query_cache_key(
+            query=f"{query}__web_{enable_web_search}__art_{attached_article_id}__ph_{attached_photo_id}",
+            model_id=effective_model or "",
+            date_filters=attached_issue_date or "",
+            newspaper_name=attached_newspaper_name or "",
+            chat_history_digest=chat_digest,
+        )
+        cached_result = await self._cache.get_query(cache_key)
+        if cached_result:
+            cached_ans = cached_result.get("synthesized_answer") or cached_result.get("answer") or ""
+            cached_citations = cached_result.get("citations") or []
+            cached_archetype = cached_result.get("archetype", "factual_lookup")
+            cached_blueprint = cached_result.get("answer_blueprint")
+            cached_plan = cached_result.get("plan") or []
+
+            yield ("stage", {"stage": "cache_hit", "ms": 0})
+            yield (
+                "plan",
+                {
+                    "archetype": cached_archetype,
+                    "plan": cached_plan,
+                    "answer_blueprint": cached_blueprint,
+                },
+            )
+            yield ("stage", {"stage": "synthesizing"})
+
+            words = cached_ans.split()
+            chunk_size = 12
+            for i in range(0, len(words), chunk_size):
+                chunk_str = " ".join(words[i : i + chunk_size]) + " "
+                yield ("token", {"delta": chunk_str})
+                await asyncio.sleep(0)
+
+            yield ("citations", {"citations": cached_citations})
+            latency_ms = round((time.monotonic() - t0) * 1000)
+            cached_cost_usd = float(cached_result.get("cost_usd", 0.0) or 0.0)
+            record_agent_query(
+                archetype=cached_archetype,
+                status="cached",
+                model=effective_model or "default",
+                duration_seconds=latency_ms / 1000.0,
+            )
+            yield (
+                "done",
+                {"latency_ms": latency_ms, "cost_usd": cached_cost_usd, "cached": True},
+            )
+            return
+
+        # 1. Query Condensation & Meta Queries
+        is_greeting = bool(
+            re.match(
+                r"^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|howdy|greetings|who\s+are\s+you|what\s+can\s+you\s+do|help|namaste)[!?.]*$",
+                query.strip(),
+                re.IGNORECASE,
+            )
+        )
+        is_meta = (is_in_context_meta_query(query, history) if history else False) or is_greeting
+        blueprint_dict: dict[str, Any] | None = None
+        tool_records: list[dict[str, Any]] = []
+        crag_verdict_dict: dict[str, Any] = {}
+        plan_res: Any = None
+
+        if is_meta:
+            effective_archetype = "conversational_meta_query"
+            planned_calls = []
+            yield ("plan", {"archetype": effective_archetype, "plan": []})
+            evidence: list[dict[str, Any]] = []
+            yield ("tool_results", {"evidence_count": 0, "tools": []})
+        else:
+            working_ctx = await resolve_conversation_working_context(
+                query=query,
+                chat_history=history,
+                attached_photo_id=attached_photo_id,
+                attached_article_id=attached_article_id,
+                attached_issue_date=attached_issue_date,
+                attached_newspaper_name=attached_newspaper_name,
+                session_factory=self._session_factory,
+            )
+            active_ctx = working_ctx.active_ctx
+            attached_ctx = working_ctx.attached_ctx
+            eff_attached_article_id = working_ctx.eff_attached_article_id
+            eff_attached_photo_id = working_ctx.eff_attached_photo_id
+            has_attached_asset = working_ctx.has_attached_asset
+            is_followup = working_ctx.is_followup
+
+            if is_followup:
+                yield ("stage", {"stage": "condensing_query"})
+                condensed = await condense_conversational_query(
+                    query=query,
+                    chat_history=history,
+                    model_override=effective_model,
+                    active_issue_id=active_ctx.get("issue_id"),
+                    active_newspaper_name=active_ctx.get("newspaper_name"),
+                    active_issue_date=active_ctx.get("issue_date"),
+                    attached_asset=attached_ctx,
+                )
+                query = condensed
+                yield ("query_condensed", {"condensed_query": condensed})
+
+            # Planning
+            q_params = extract_parameters_from_query(query)
+            explicit_q_date = q_params.get("issue_date")
+            explicit_q_nps = q_params.get("target_newspapers") or (
+                [q_params["newspaper_name"]] if q_params.get("newspaper_name") else []
+            )
+            has_implicit_page_ref = bool(
+                q_params.get("page_filter") and not explicit_q_date and not explicit_q_nps
+            )
+            should_inherit_active_ctx = bool(has_attached_asset or is_followup or has_implicit_page_ref)
+
+            base_active_date = (
+                (attached_ctx.get("issue_date") or active_ctx.get("issue_date"))
+                if has_attached_asset
+                else active_ctx.get("issue_date")
+            )
+            base_active_np = (
+                (attached_ctx.get("newspaper_name") or active_ctx.get("newspaper_name"))
+                if has_attached_asset
+                else active_ctx.get("newspaper_name")
+            )
+            planner_active_date = explicit_q_date or (
+                base_active_date if should_inherit_active_ctx else None
+            )
+            planner_active_nps = explicit_q_nps or (
+                [base_active_np] if (should_inherit_active_ctx and base_active_np) else None
+            )
+
+            if _can_bypass_llm_planner(query, history, has_attached_asset):
+                plan_res = self._planner._plan_query_heuristic(
+                    query,
+                    enable_web_search=enable_web_search,
+                )
+            else:
+                yield ("stage", {"stage": "planning"})
+                archive_context_str = await get_archive_and_schema_context(self._session_factory)
+                plan_res = await self._planner.plan_query_async(
+                    query,
+                    enable_web_search=enable_web_search,
+                    model_override=effective_model,
+                    archive_context=archive_context_str,
+                    active_issue_date=planner_active_date,
+                    active_newspapers=planner_active_nps,
+                    attached_article_id=eff_attached_article_id,
+                    attached_photo_id=eff_attached_photo_id,
+                    chat_history=history,
+                    extracted_params=q_params,
+                )
+            effective_archetype = plan_res.archetype
+            planned_calls = [
+                {"tool_name": c.tool_name, "arguments": c.arguments, "purpose": c.purpose}
+                for c in plan_res.tool_calls
+            ]
+            blueprint_dict = (
+                plan_res.answer_blueprint.model_dump()
+                if hasattr(plan_res.answer_blueprint, "model_dump")
+                else (plan_res.answer_blueprint if isinstance(plan_res.answer_blueprint, dict) else None)
+            )
+            yield (
+                "plan",
+                {
+                    "archetype": effective_archetype,
+                    "plan": planned_calls,
+                    "answer_blueprint": blueprint_dict,
+                },
+            )
+
+            # Tool Execution Stage
+            if any(c.get("tool_name") == "dynamic_analysis" for c in planned_calls):
+                yield ("stage", {"stage": "generating_analysis_tool"})
+            elif any(c.get("tool_name") == "inspect_visual_asset" for c in planned_calls):
+                yield ("stage", {"stage": "inspecting_visual_asset"})
+            elif any(c.get("tool_name") == "web_search" for c in planned_calls):
+                yield ("stage", {"stage": "web_search"})
+            else:
+                yield ("stage", {"stage": "tool_execution"})
+
+            exec_state = {
+                "query": query,
+                "original_query": query,
+                "chat_history": history,
+                "archetype": effective_archetype,
+                "plan": planned_calls,
+                "tool_executions": [],
+                "evidence_items": [],
+                "synthesized_answer": "",
+                "citations": [],
+                "cost_usd": 0.0,
+                "latency_ms": 0,
+                "user_id": user_id,
+                "model_override": effective_model,
+                "enable_web_search": enable_web_search,
+                "web_search_results": [],
+                "active_issue_id": (attached_ctx.get("issue_id") if has_attached_asset else active_ctx.get("issue_id")),
+                "active_newspaper_name": (attached_ctx.get("newspaper_name") if has_attached_asset else active_ctx.get("newspaper_name")),
+                "active_issue_date": (attached_ctx.get("issue_date") if has_attached_asset else active_ctx.get("issue_date")),
+                "attached_article_id": eff_attached_article_id,
+                "attached_photo_id": eff_attached_photo_id,
+                "extracted_params": q_params,
+                "is_condensed": bool(is_followup),
+                "recovery_attempts": 0,
+                "error": None,
+            }
+            tool_state = await self._execute_tools_node(exec_state)  # type: ignore[arg-type]
+            eval_input_state = {**exec_state, **tool_state}
+
+            eval_updates = await self._evaluate_and_fallback_node(eval_input_state)  # type: ignore[arg-type]
+            eval_state = {**eval_input_state, **eval_updates}
+            evidence = eval_state.get("evidence_items", [])
+            tool_records = [dict(t) for t in eval_state.get("tool_executions", [])]
+            crag_verdict_dict = eval_state.get("evaluation_verdict") or {}
+
+            route_action = self._route_after_evaluation(eval_state)  # type: ignore[arg-type]
+            if route_action != "synthesize_answer" and planned_calls:
+                with contextlib.suppress(Exception):
+                    if route_action == "execute_dynamic_code":
+                        rec_state = await self._execute_dynamic_code_node(eval_state)  # type: ignore[arg-type]
+                    else:
+                        rec_state = await self._execute_adaptive_replan_node(eval_state)  # type: ignore[arg-type]
+                    if rec_state.get("evidence_items"):
+                        evidence = self._evaluator.filter_evidence(
+                            rec_state["evidence_items"],
+                            query,
+                            effective_archetype,
+                        )
+                        tool_records = [dict(t) for t in rec_state.get("tool_executions", tool_records)]
+
+            yield ("tool_results", {"evidence_count": len(evidence), "tools": tool_records})
+
+        # Synthesis & Reasoning
+        yield ("stage", {"stage": "synthesizing"})
+        in_think = False
+        is_plain_think = False
+        raw_buffer = ""
+        think_chunks: list[str] = []
+        answer_chunks: list[str] = []
+        think_start_time: float | None = None
+        fallback_synth_cost_usd = 0.0
+
+        async for chunk in self._synthesizer.synthesize_stream(
+            query=query,
+            archetype=effective_archetype,
+            evidence_items=evidence,
+            model_override=effective_model,
+            chat_history=history,
+            answer_blueprint=blueprint_dict,
+        ):
+            raw_buffer += chunk
+
+            while raw_buffer:
+                if not in_think:
+                    if "<think>" in raw_buffer:
+                        pre, post = raw_buffer.split("<think>", 1)
+                        if pre:
+                            answer_chunks.append(pre)
+                            yield ("token", {"delta": pre})
+                        in_think = True
+                        is_plain_think = False
+                        think_start_time = time.monotonic()
+                        yield ("stage", {"stage": "thinking"})
+                        raw_buffer = post
+                    elif not answer_chunks and not think_chunks and REASONING_START_REGEX.match(raw_buffer):
+                        in_think = True
+                        is_plain_think = True
+                        think_start_time = time.monotonic()
+                        yield ("stage", {"stage": "thinking"})
+                    elif not answer_chunks and not think_chunks and len(raw_buffer.strip()) < 28 and any(
+                        p.startswith(raw_buffer.strip().lower())
+                        for p in ["here's a thinking process:", "thinking process:", "<think>"]
+                    ):
+                        break
+                    else:
+                        is_partial = any(
+                            raw_buffer.endswith("<think>"[:i])
+                            for i in range(1, len("<think>"))
+                        )
+                        if is_partial:
+                            break
+                        answer_chunks.append(raw_buffer)
+                        yield ("token", {"delta": raw_buffer})
+                        raw_buffer = ""
+                else:
+                    if not is_plain_think and "</think>" in raw_buffer:
+                        thought_piece, post = raw_buffer.split("</think>", 1)
+                        if thought_piece:
+                            think_chunks.append(thought_piece)
+                            yield ("thought", {"delta": thought_piece})
+                        in_think = False
+                        t_dur = round(time.monotonic() - (think_start_time or time.monotonic()), 1)
+                        full_th = "".join(think_chunks).strip()
+                        yield ("thought_done", {"thought": full_th, "duration_sec": t_dur})
+                        yield ("stage", {"stage": "synthesizing"})
+                        raw_buffer = post.lstrip("\n ")
+                    elif (match := ANSWER_TRANSITION_REGEX.search(raw_buffer)):
+                        split_idx = match.start()
+                        thought_piece = raw_buffer[:split_idx]
+                        post = raw_buffer[split_idx:].lstrip("\n ")
+                        post = re.sub(r"^draft:\s*\n*", "", post, flags=re.IGNORECASE)
+                        if thought_piece:
+                            think_chunks.append(thought_piece)
+                            yield ("thought", {"delta": thought_piece})
+                        in_think = False
+                        is_plain_think = False
+                        t_dur = round(time.monotonic() - (think_start_time or time.monotonic()), 1)
+                        full_th = "".join(think_chunks).strip()
+                        yield ("thought_done", {"thought": full_th, "duration_sec": t_dur})
+                        yield ("stage", {"stage": "synthesizing"})
+                        raw_buffer = post
+                    else:
+                        if not is_plain_think:
+                            is_partial = any(
+                                raw_buffer.endswith("</think>"[:i])
+                                for i in range(1, len("</think>"))
+                            )
+                            if is_partial:
+                                break
+                        else:
+                            if raw_buffer.endswith("\n") or any(
+                                raw_buffer.endswith(h)
+                                for h in ["\n#", "\n##", "\n###", "\nDraft", "\nSummary", "\nExecutive"]
+                            ):
+                                break
+                        think_chunks.append(raw_buffer)
+                        yield ("thought", {"delta": raw_buffer})
+                        raw_buffer = ""
+
+        # Flush any remaining buffer
+        if raw_buffer:
+            if in_think:
+                think_chunks.append(raw_buffer)
+                yield ("thought", {"delta": raw_buffer})
+            else:
+                answer_chunks.append(raw_buffer)
+                yield ("token", {"delta": raw_buffer})
+
+        if in_think and think_chunks:
+            t_dur = round(time.monotonic() - (think_start_time or t0), 1)
+            full_th = "".join(think_chunks).strip()
+            yield ("thought_done", {"thought": full_th, "duration_sec": t_dur})
+
+        full_thought_final = "".join(think_chunks).strip()
+        if not answer_chunks:
+            combined_raw = f"<think>\n{full_thought_final}\n</think>" if full_thought_final else ""
+            parsed_thought, parsed_ans = parse_thought_and_answer(combined_raw)
+            t_dur = round(time.monotonic() - (think_start_time or t0), 1)
+            if parsed_ans.strip():
+                full_thought = parsed_thought or full_thought_final
+                full_answer = parsed_ans
+                yield ("thought_done", {"thought": full_thought, "duration_sec": t_dur})
+                yield ("stage", {"stage": "synthesizing"})
+                yield ("token", {"delta": full_answer})
+            else:
+                synth_success = False
+                try:
+                    full_answer, _, fallback_synth_cost_usd = await self._synthesizer.synthesize(
+                        query=query,
+                        archetype=effective_archetype,
+                        evidence_items=evidence,
+                        model_override=effective_model,
+                        chat_history=history,
+                        answer_blueprint=blueprint_dict,
+                    )
+                    if full_answer and full_answer.strip():
+                        synth_success = True
+                        full_thought = full_thought_final
+                        yield ("thought_done", {"thought": full_thought, "duration_sec": t_dur})
+                        yield ("stage", {"stage": "synthesizing"})
+                        yield ("token", {"delta": full_answer})
+                except Exception as ex:
+                    logger.warning("Emergency non-streaming synthesis attempt failed", extra={"error": str(ex)})
+
+                if not synth_success:
+                    fallback_summary = self._synthesizer._generate_deterministic_summary(
+                        query, evidence, archetype=effective_archetype
+                    )
+                    full_thought = full_thought_final
+                    yield ("thought_done", {"thought": full_thought, "duration_sec": t_dur})
+                    yield ("stage", {"stage": "synthesizing"})
+                    for word in fallback_summary.split(" "):
+                        yield ("token", {"delta": word + " "})
+                    full_answer = fallback_summary
+        else:
+            full_answer = "".join(answer_chunks).strip()
+            full_answer = self._synthesizer.clean_synthesized_answer(
+                full_answer, query=query, archetype=effective_archetype, evidence_items=evidence
+            )
+
+        # Answer Verification
+        verify_state = {
+            "query": query,
+            "synthesized_answer": full_answer,
+            "evidence_items": evidence,
+            "archetype": effective_archetype,
+            "model_override": effective_model,
+            "answer_blueprint": blueprint_dict,
+            "evaluation_verdict": crag_verdict_dict or {"is_sufficient": True, "quality_score": 0.85},
+            "verification_attempts": 0,
+        }
+        verify_updates = await self._verify_answer_node(verify_state)  # type: ignore[arg-type]
+        if verify_updates.get("synthesized_answer"):
+            full_answer = verify_updates["synthesized_answer"]
+
+        target_page_num = None
+        p_val = extract_parameters_from_query(query).get("page_filter")
+        if p_val:
+            with contextlib.suppress(ValueError, TypeError):
+                target_page_num = int(p_val)
+
+        eff_arch = getattr(plan_res, "archetype", effective_archetype) if plan_res else effective_archetype
+        citations = self._synthesizer.extract_citations(
+            full_answer, evidence, target_page=target_page_num, archetype=eff_arch
+        )
+        citations = await self._synthesizer.resolve_authoritative_citations(citations, target_page=target_page_num)
+        citations_list = [dict(c) for c in citations]
+        yield ("citations", {"citations": citations_list})
+
+        latency_ms = round((time.monotonic() - t0) * 1000)
+        stream_cost_usd = round(
+            max(
+                float(getattr(self._synthesizer, "last_stream_cost_usd", 0.0) or 0.0),
+                float(fallback_synth_cost_usd or 0.0),
+            ),
+            6,
+        )
+
+        # Log Query
+        await self._log_query_node(
+            {
+                "user_id": user_id,
+                "query": query,
+                "archetype": eff_arch,
+                "plan": planned_calls,
+                "answer_blueprint": blueprint_dict,
+                "tool_executions": tool_records,
+                "synthesized_answer": full_answer,
+                "citations": citations_list,
+                "latency_ms": latency_ms,
+                "cost_usd": stream_cost_usd,
+            }  # type: ignore[arg-type]
+        )
+
+        # Cache in Redis
+        try:
+            cache_payload = {
+                "query": query,
+                "archetype": eff_arch,
+                "synthesized_answer": full_answer,
+                "citations": citations_list,
+                "plan": planned_calls,
+                "answer_blueprint": blueprint_dict,
+                "cost_usd": stream_cost_usd,
+                "latency_ms": latency_ms,
+            }
+            await self._cache.set_query(cache_key, cache_payload, ttl_seconds=3600)
+        except Exception as cache_err:
+            logger.warning("Failed to store stream query in cache", extra={"error": str(cache_err)})
+
+        record_agent_query(
+            archetype=eff_arch,
+            status="success",
+            model=effective_model or "default",
+            duration_seconds=latency_ms / 1000.0,
+        )
+
+        yield (
+            "done",
+            {
+                "latency_ms": latency_ms,
+                "cost_usd": stream_cost_usd,
+                "cached": False,
+                "evidence_count": len(evidence),
+            },
+        )
 
 
 __all__ = [

@@ -74,8 +74,11 @@ def format_coverage_matrix_snippet(cov_matrix: CoverageMatrix) -> str:
         f"• Confirmed Coverage: {cov_matrix.covered_count}",
         f"• Confirmed Omissions (Not Found): {cov_matrix.not_found_count}",
         f"• Uncertain / Borderline: {cov_matrix.uncertain_count}",
-        f"• Processing Errors / Incomplete: {cov_matrix.processing_error_count}\n",
+        f"• Processing Errors / Incomplete: {cov_matrix.processing_error_count}",
     ]
+    if cov_matrix.no_issue_uploaded:
+        lines.append(f"• Newspapers with no issue uploaded in this window: {', '.join(cov_matrix.no_issue_uploaded)}")
+    lines.append("")
     for pub_name, rep in cov_matrix.reports.items():
         hls = f" (Headlines: {', '.join(rep.matched_headlines[:2])})" if rep.matched_headlines else ""
         lines.append(f"• {pub_name}: [{rep.status}] Confidence {round(rep.confidence * 100, 1)}%{hls} - {rep.audit_notes}")

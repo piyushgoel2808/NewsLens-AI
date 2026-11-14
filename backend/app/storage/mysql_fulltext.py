@@ -59,12 +59,27 @@ class MySQLFullTextSearch:
         page_number = filters.get("page_number")
         raw_exclude_pages = filters.get("exclude_pages") or []
         exclude_pages = [int(p) for p in (raw_exclude_pages if isinstance(raw_exclude_pages, (list, tuple, set)) else [raw_exclude_pages]) if p is not None]
+        raw_categories = (
+            filters.get("category_names")
+            or filters.get("category_name")
+            or filters.get("category")
+        )
+        category_list: list[str] = []
+        if raw_categories:
+            if isinstance(raw_categories, (list, tuple, set)):
+                category_list = [str(c).strip().lower() for c in raw_categories if str(c).strip()]
+            else:
+                cand_cat = str(raw_categories).strip().lower()
+                if cand_cat:
+                    category_list = [cand_cat]
 
         join_clauses: list[str] = []
         if newspaper_id or date_from or date_to:
             join_clauses.append("JOIN issues i ON a.issue_id = i.id")
         if page_number is not None:
             join_clauses.append("JOIN article_pages ap ON a.id = ap.article_id")
+        if category_list:
+            join_clauses.append("LEFT JOIN article_categories ac ON a.category_id = ac.id")
 
         joins = " ".join(join_clauses)
         filter_conditions: list[str] = []
@@ -82,6 +97,16 @@ class MySQLFullTextSearch:
         if page_number is not None:
             filter_conditions.append("ap.page_number = :page_number")
             params["page_number"] = int(page_number)
+        if category_list:
+            cat_placeholders: list[str] = []
+            for idx, cname in enumerate(category_list):
+                c_key = f"cat_name_{idx}"
+                cat_placeholders.append(f":{c_key}")
+                params[c_key] = cname
+            ph_str = ", ".join(cat_placeholders)
+            filter_conditions.append(
+                f"(LOWER(COALESCE(ac.name, '')) IN ({ph_str}) OR LOWER(COALESCE(a.section, '')) IN ({ph_str}) OR LOWER(COALESCE(a.printed_section, '')) IN ({ph_str}))"
+            )
         if exclude_pages:
             excl_placeholders: list[str] = []
             for idx, ex_p in enumerate(exclude_pages):
@@ -115,23 +140,53 @@ class MySQLFullTextSearch:
             result = await session.execute(sql, params)
             rows = result.fetchall()
 
-            # Fallback: if FULLTEXT returned 0 hits (e.g. short acronym < 4 chars or exact substring),
-            # run a fast parameterized LIKE fallback on headline
+            # Fallback: if FULLTEXT returned 0 hits (e.g. short acronym <= 3 chars or stopword),
+            # run a fast parameterized fallback across BOTH headline and full_text with word boundaries
             if not rows and len(clean_q) >= 2:
                 like_params = dict(params)
-                like_params["like_pat"] = f"%{clean_q[:60]}%"
-                like_conditions = ["a.headline LIKE :like_pat", *filter_conditions]
+                words = [w.strip() for w in clean_q.split() if len(w.strip()) >= 2]
+
+                term_clauses: list[str] = []
+                score_cases: list[str] = []
+                for idx, w in enumerate(words[:5]):
+                    escaped_w = re.escape(w)
+                    if len(w) <= 3:
+                        r_key = f"reg_w_{idx}"
+                        like_params[r_key] = f"(?i)\\b{escaped_w}\\b"
+                        term_clauses.append(f"(a.headline REGEXP :{r_key} OR a.full_text REGEXP :{r_key})")
+                        score_cases.append(f"WHEN a.headline REGEXP :{r_key} THEN 2.0")
+                    else:
+                        l_key = f"like_w_{idx}"
+                        like_params[l_key] = f"%{w}%"
+                        term_clauses.append(f"(a.headline LIKE :{l_key} OR a.full_text LIKE :{l_key})")
+                        score_cases.append(f"WHEN a.headline LIKE :{l_key} THEN 2.0")
+
+                if len(words) > 1:
+                    like_params["like_phrase"] = f"%{clean_q[:60]}%"
+                    phrase_clause = "(a.headline LIKE :like_phrase OR a.full_text LIKE :like_phrase)"
+                    match_condition = f"({phrase_clause} OR ({' AND '.join(term_clauses)}))"
+                    score_cases.insert(0, "WHEN a.headline LIKE :like_phrase THEN 3.0")
+                elif term_clauses:
+                    match_condition = term_clauses[0]
+                else:
+                    like_params["like_phrase"] = f"%{clean_q[:60]}%"
+                    match_condition = "(a.headline LIKE :like_phrase OR a.full_text LIKE :like_phrase)"
+
+                case_expr = " ".join(score_cases)
+                score_sql = f"CASE {case_expr} ELSE 1.0 END" if score_cases else "1.0"
+
+                like_conditions = [match_condition, *filter_conditions]
                 like_where = " AND ".join(like_conditions)
                 like_sql = text(f"""
                     SELECT
                         a.id AS article_id,
                         a.headline,
                         LEFT(a.full_text, 200) AS snippet,
-                        1.0 AS score
+                        {score_sql} AS score
                     FROM articles a
                     {joins}
                     WHERE {like_where}
-                    ORDER BY a.prominence_score DESC
+                    ORDER BY score DESC, a.prominence_score DESC
                     LIMIT :limit
                 """)  # nosec
                 like_res = await session.execute(like_sql, like_params)

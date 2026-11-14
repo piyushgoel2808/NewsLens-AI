@@ -11,8 +11,10 @@ from __future__ import annotations
 import asyncio
 import contextlib
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
+import yaml
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import selectinload
@@ -29,6 +31,55 @@ from app.storage.mysql_fulltext import MySQLFullTextSearch
 from app.storage.qdrant_store import QdrantStore
 
 logger = get_logger(__name__)
+
+_ALIASES_CFG_PATH = Path(__file__).resolve().parent.parent / "core" / "category_aliases.yaml"
+_ALIAS_MAP_CACHE: dict[str, Any] = {
+    "mtime": None,
+    "canonical": [],
+    "synonyms": {},
+}
+
+
+def resolve_canonical_categories_for_query(raw_category: str | None) -> list[str]:
+    """Resolve a user category/section label into canonical newsroom category name(s)."""
+    if not raw_category or not raw_category.strip():
+        return []
+    cat_raw = raw_category.strip().lower()
+    if any(w in cat_raw for w in ("econom", "financ", "business", "market")):
+        return ["Business & Markets", "Economy & Policy"]
+
+    try:
+        mtime = _ALIASES_CFG_PATH.stat().st_mtime if _ALIASES_CFG_PATH.exists() else None
+    except OSError:
+        mtime = None
+
+    if mtime is not None and _ALIAS_MAP_CACHE["mtime"] != mtime:
+        try:
+            with _ALIASES_CFG_PATH.open("r", encoding="utf-8") as f:
+                cfg = yaml.safe_load(f) or {}
+            synonyms: dict[str, str] = {}
+            for k, v in (cfg.get("printed_section_aliases") or {}).items():
+                synonyms[str(k).strip().lower()] = str(v).strip()
+            for k, v in (cfg.get("user_query_synonyms") or {}).items():
+                synonyms[str(k).strip().lower()] = str(v).strip()
+            canonical = [str(c).strip() for c in (cfg.get("canonical_categories") or []) if str(c).strip()]
+            _ALIAS_MAP_CACHE["mtime"] = mtime
+            _ALIAS_MAP_CACHE["canonical"] = canonical
+            _ALIAS_MAP_CACHE["synonyms"] = synonyms
+        except Exception:
+            pass
+
+    synonyms_map: dict[str, str] = _ALIAS_MAP_CACHE["synonyms"]
+    canonical_list: list[str] = _ALIAS_MAP_CACHE["canonical"]
+    if cat_raw in synonyms_map:
+        return [synonyms_map[cat_raw]]
+    exact_canon = next((c for c in canonical_list if c.lower() == cat_raw), None)
+    if exact_canon:
+        return [exact_canon]
+    partial_canon = next((c for c in canonical_list if cat_raw in c.lower()), None)
+    if partial_canon:
+        return [partial_canon]
+    return [raw_category.strip()]
 
 
 @dataclass
@@ -90,6 +141,7 @@ class HybridSearchEngine:
         embed_provider: EmbeddingProvider | None = None,
         reranker: CrossEncoderReranker | None = None,
         cache: CacheStore | None = None,
+        ft_search: MySQLFullTextSearch | None = None,
         k: int = 60,
     ) -> None:
         self._session_factory = session_factory
@@ -97,7 +149,7 @@ class HybridSearchEngine:
         self._qdrant = qdrant or QdrantStore(self._settings.qdrant)
         self._provider = embed_provider
         self._reranker = reranker or CrossEncoderReranker()
-        self._ft_search = MySQLFullTextSearch(session_factory=session_factory)
+        self._ft_search = ft_search or MySQLFullTextSearch(session_factory=session_factory)
         self._cache = cache or CacheStore()
         self._k = k
 
@@ -158,6 +210,13 @@ class HybridSearchEngine:
             if filters.page_number:
                 search_filters_dict["page_numbers"] = filters.page_number
                 ft_filters["page_number"] = filters.page_number
+            if filters.category_name:
+                target_canons = resolve_canonical_categories_for_query(filters.category_name)
+                if target_canons:
+                    search_filters_dict["category"] = (
+                        target_canons[0] if len(target_canons) == 1 else target_canons
+                    )
+                    ft_filters["category_names"] = target_canons
             if filters.exclude_pages:
                 search_filters_dict["exclude_pages"] = [int(p) for p in filters.exclude_pages]
                 ft_filters["exclude_pages"] = [int(p) for p in filters.exclude_pages]
@@ -231,15 +290,19 @@ class HybridSearchEngine:
         scores: dict[int, dict[str, Any]] = {}
 
         for rank, v_res in enumerate(vector_results, start=1):
-            art_id = v_res.article_id
+            art_id = getattr(v_res, "article_id", None) or (v_res.payload.get("article_id") if getattr(v_res, "payload", None) else None)
             if art_id is None:
                 continue
+            chunk_item = dict(v_res.payload) if isinstance(v_res.payload, dict) else {}
+            chunk_item["_relevance_score"] = float(getattr(v_res, "score", 0.0))
+            chunk_item["_vector_rank"] = rank
+
             if art_id not in scores:
                 scores[art_id] = {
                     "vector_rank": rank,
                     "keyword_rank": None,
                     "rrf_score": dense_weight * (1.0 / (self._k + rank)),
-                    "chunks": [v_res.payload],
+                    "chunks": [chunk_item],
                     "vector_hits": 1,
                 }
             else:
@@ -248,7 +311,7 @@ class HybridSearchEngine:
                 if scores[art_id]["vector_hits"] <= 4:
                     # Dampened multi-chunk corroboration bonus so long articles do not drown out lead stories
                     scores[art_id]["rrf_score"] += 0.15 * dense_weight * (1.0 / (self._k + rank))
-                scores[art_id]["chunks"].append(v_res.payload)
+                scores[art_id]["chunks"].append(chunk_item)
 
         for rank, kw_res in enumerate(keyword_results, start=1):
             art_id = kw_res.article_id
@@ -319,12 +382,15 @@ class HybridSearchEngine:
             if filters and filters.category_id and article.category_id != filters.category_id:
                 continue
             if filters and filters.category_name:
+                target_canons = resolve_canonical_categories_for_query(filters.category_name)
                 cat_req = filters.category_name.strip().lower()
                 art_cat = (article.category.name if article.category else "").lower()
                 art_sec = (article.section or "").lower()
                 art_psec = (article.printed_section or "").lower()
                 combined_cat_meta = f"{art_cat} {art_sec} {art_psec}"
-                if any(w in cat_req for w in ["econom", "financ", "business", "market"]):
+                if any(tc.lower() == art_cat for tc in target_canons if art_cat):
+                    matched_cat = True
+                elif any(w in cat_req for w in ["econom", "financ", "business", "market"]):
                     matched_cat = any(
                         w in combined_cat_meta
                         for w in ["business", "market", "econom", "financ", "trade", "commerce", "money", "industry", "corporate"]
@@ -386,9 +452,14 @@ class HybridSearchEngine:
             # 2. Enrich with parent article text / full summary for non-truncated synthesis
             exact_match_snippet = ""
             if score_info["chunks"]:
+                sorted_chunks = sorted(
+                    score_info["chunks"],
+                    key=lambda c: float(c.get("_relevance_score") or 0.0),
+                    reverse=True,
+                )
                 chunk_texts = [
                     c.get("chunk_text") or c.get("raw_text") or c.get("text") or ""
-                    for c in score_info["chunks"]
+                    for c in sorted_chunks
                     if (c.get("chunk_text") or c.get("raw_text") or c.get("text"))
                 ]
                 exact_match_snippet = "\n\n".join(chunk_texts[:2]) if chunk_texts else ""

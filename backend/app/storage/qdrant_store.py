@@ -26,12 +26,15 @@ class QdrantStore:
         self,
         settings: QdrantSettings,
         embedding_dim: int = 768,
+        client: AsyncQdrantClient | None = None,
     ) -> None:
         self._settings = settings
         self._embedding_dim = embedding_dim
         self._collection = settings.collection_name
         self._collection_v2 = getattr(settings, "collection_name_v2", "article_chunks_v2")
-        if settings.host.startswith("http://") or settings.host.startswith("https://"):
+        if client is not None:
+            self._client = client
+        elif settings.host.startswith("http://") or settings.host.startswith("https://"):
             self._client = AsyncQdrantClient(
                 url=settings.host,
                 port=settings.port if settings.port not in (80, 443) else None,
@@ -83,11 +86,18 @@ class QdrantStore:
             # Ensure payload indexes for search filters
             indexed_fields: dict[str, qmodels.PayloadSchemaType] = {
                 "page_numbers": qmodels.PayloadSchemaType.INTEGER,
+                "newspaper_id": qmodels.PayloadSchemaType.INTEGER,
                 "newspaper_name": qmodels.PayloadSchemaType.KEYWORD,
                 "issue_date": qmodels.PayloadSchemaType.KEYWORD,
                 "issue_date_int": qmodels.PayloadSchemaType.INTEGER,
+                "category": qmodels.PayloadSchemaType.KEYWORD,
+                "section": qmodels.PayloadSchemaType.KEYWORD,
+                "author": qmodels.PayloadSchemaType.KEYWORD,
+                "location": qmodels.PayloadSchemaType.KEYWORD,
+                "article_type": qmodels.PayloadSchemaType.KEYWORD,
                 "has_photo": qmodels.PayloadSchemaType.BOOL,
                 "has_table": qmodels.PayloadSchemaType.BOOL,
+                "is_front_page": qmodels.PayloadSchemaType.BOOL,
                 "article_id": qmodels.PayloadSchemaType.INTEGER,
                 "issue_id": qmodels.PayloadSchemaType.INTEGER,
             }
@@ -275,6 +285,32 @@ class QdrantStore:
             for r in query_response.points
         ]
 
+    async def scroll(
+        self,
+        filters: dict[str, Any] | None = None,
+        collection_name: str | None = None,
+        limit: int = 1000,
+    ) -> list[VectorSearchResult]:
+        """Scroll points matching payload filters from target collection."""
+        target_collection = collection_name or self._collection_v2 or self._collection
+        qdrant_filter = self._build_filter(filters) if filters else None
+        res, _ = await self._client.scroll(
+            collection_name=target_collection,
+            scroll_filter=qdrant_filter,
+            limit=limit,
+            with_payload=True,
+            with_vectors=False,
+        )
+        return [
+            VectorSearchResult(
+                id=str(r.id),
+                score=1.0,
+                payload=r.payload or {},
+                article_id=r.payload.get("article_id") if r.payload else None,
+            )
+            for r in res
+        ]
+
     def _target_collections(self, collection_name: str | None = None) -> list[str]:
         """Return list of collections to operate on."""
         if collection_name:
@@ -383,3 +419,7 @@ class QdrantStore:
     async def close(self) -> None:
         """Close the Qdrant client connection."""
         await self._client.close()
+
+
+# Alias for backward compatibility
+QdrantArticleStore = QdrantStore

@@ -52,7 +52,13 @@ class HeuristicReranker:
             cand.setdefault("rerank_score", cand.get("rrf_score", 0.0))
             return [cand]
 
-        query_tokens = set(re.findall(r"\b[a-zA-Z0-9_-]{3,}\b", query.lower()))
+        query_lower = query.lower()
+        is_generic_lead_query = (
+            "top lead stories front page headlines news" in query_lower
+            or "front page headlines" in query_lower
+            or "lead stories" in query_lower
+        )
+        query_tokens = set(re.findall(r"\b[a-zA-Z0-9_-]{3,}\b", query_lower))
         scored: list[tuple[float, dict[str, Any]]] = []
 
         for cand in candidates:
@@ -62,10 +68,13 @@ class HeuristicReranker:
             overlap_score = overlap / max(1, len(query_tokens))
 
             base_rrf = cand.get("rrf_score", 0.0)
-            prominence = cand.get("prominence_score", 0.0)
+            prominence = float(cand.get("prominence_score", 0.0) or 0.0)
 
-            # Blended heuristic score
-            final_score = (overlap_score * 0.6) + (base_rrf * 0.3) + (min(1.0, prominence) * 0.1)
+            # Blended heuristic score: If generic empty-topic lead query, heavily weight prominence
+            if is_generic_lead_query:
+                final_score = (min(1.0, prominence) * 0.65) + (base_rrf * 0.25) + (overlap_score * 0.1)
+            else:
+                final_score = (overlap_score * 0.6) + (base_rrf * 0.3) + (min(1.0, prominence) * 0.1)
             cand_copy = dict(cand)
             cand_copy["rerank_score"] = round(final_score, 4)
             scored.append((final_score, cand_copy))
@@ -185,6 +194,14 @@ class CrossEncoderReranker:
             cand = dict(candidates[0])
             cand.setdefault("rerank_score", cand.get("rrf_score", 0.0))
             return [cand]
+
+        # For generic empty-topic lead queries, route directly to prominence-aware heuristic reranker
+        is_generic_lead_query = (
+            "top lead stories front page headlines news" in query.lower()
+            or "front page headlines" in query.lower()
+        )
+        if is_generic_lead_query:
+            return self._fallback.rerank(query, candidates, top_k=top_k)
 
         try:
             from app.core.config import get_settings

@@ -116,7 +116,7 @@ class AnswerVerifier:
             task_name="evaluator",
             model_override=model_override,
             injected_provider=self._provider,
-            fallback_task_keys=("query_planner", "synthesizer"),
+            fallback_task_keys=("query_planner", "synthesizer", "answerer"),
             prefer_local=False,
         )
 
@@ -268,6 +268,24 @@ class AnswerVerifier:
         answer_blueprint: dict[str, Any] | None = None,
     ) -> AnswerVerificationResult:
         """Critique and verify a synthesized answer against retrieved evidence ground truth."""
+        import dataclasses
+
+        normalized_items: list[dict[str, Any]] = []
+        for it in (evidence_items or []):
+            if isinstance(it, dict):
+                normalized_items.append(it)
+            elif hasattr(it, "__dataclass_fields__"):
+                d = dataclasses.asdict(it)
+                if "page_number" not in d and d.get("pages"):
+                    d["page_number"] = d["pages"][0]
+                normalized_items.append(d)
+            else:
+                try:
+                    normalized_items.append(dict(it))
+                except Exception:
+                    normalized_items.append(vars(it))
+        evidence_items = normalized_items
+
         t0 = time.monotonic()
 
         if not draft_answer or not draft_answer.strip():

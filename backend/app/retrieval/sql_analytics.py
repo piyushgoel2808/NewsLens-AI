@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import selectinload
 
 from app.core.logging import get_logger
-from app.models.article import Article, ArticlePage, Photo
+from app.models.article import Article, ArticleCategory, ArticlePage, Photo
 from app.models.entity import ArticleEntity, ArticleTopic, Entity
 from app.models.newspaper import Issue, Newspaper
 
@@ -174,7 +174,7 @@ class SQLAnalyticsEngine:
             stmt = (
                 select(Issue.issue_date, Newspaper.name, Issue.id)
                 .join(Newspaper, Issue.newspaper_id == Newspaper.id)
-                .where(Issue.ingestion_status.in_(("completed", "indexed", "ready")))
+                .where(Issue.ingestion_status.in_(("completed", "indexed", "ready", "needs_review")))
                 .order_by(Issue.issue_date.desc())
             )
             res = await db.execute(stmt)
@@ -232,26 +232,34 @@ class SQLAnalyticsEngine:
         self,
         newspaper_id: int | None = None,
     ) -> list[dict[str, Any]]:
-        """Compute article volume breakdown across topic categories."""
+        """Compute article volume breakdown across canonical categories and topic sections."""
         async with self._session_factory() as db:
-            stmt = select(
-                Article.section,
-                Article.article_type,
-                func.count(Article.id).label("count"),
-                func.avg(Article.prominence_score).label("avg_prominence"),
-            ).join(Issue, Article.issue_id == Issue.id)
+            stmt = (
+                select(
+                    ArticleCategory.name.label("category"),
+                    Article.section,
+                    Article.article_type,
+                    func.count(Article.id).label("count"),
+                    func.avg(Article.prominence_score).label("avg_prominence"),
+                )
+                .join(Issue, Article.issue_id == Issue.id)
+                .outerjoin(ArticleCategory, Article.category_id == ArticleCategory.id)
+            )
 
             if newspaper_id:
                 stmt = stmt.where(Issue.newspaper_id == newspaper_id)
 
-            stmt = stmt.group_by(Article.section, Article.article_type).order_by(desc("count"))
+            stmt = stmt.group_by(
+                ArticleCategory.name, Article.section, Article.article_type
+            ).order_by(desc("count"))
 
             res = await db.execute(stmt)
             rows = res.all()
 
             return [
                 {
-                    "section": r.section or "General",
+                    "category": r.category or (r.section if r.section and r.section != "Front Page" else "General"),
+                    "section": r.section or r.category or "General",
                     "article_type": r.article_type,
                     "count": r.count,
                     "avg_prominence": round(float(r.avg_prominence or 0.0), 3),
@@ -492,6 +500,7 @@ class SQLAnalyticsEngine:
                         "byline_author": clean_byline or a.byline_author,
                         "page_number": p_num,
                         "pages": art_pages,
+                        "is_front_page": 1 in art_pages,
                         "word_count": a.word_count,
                         "prominence_score": a.prominence_score,
                     }
@@ -538,6 +547,9 @@ class SQLAnalyticsEngine:
                 matched: list[dict[str, Any]] = []
                 matched_ids: set[int] = set()
 
+                canonical_set_lower = {c.lower() for c in _CANONICAL_CATEGORIES if c != "Other"}
+                target_canons_lower = {tc.lower() for tc in target_canons}
+
                 for m in filtered_manifest:
                     m_id = m.get("id")
                     m_cat = str(m.get("category", "")).lower()
@@ -553,7 +565,10 @@ class SQLAnalyticsEngine:
                         or any(tc.lower() in t for t in m_topics)
                         for tc in target_canons
                     )
-                    keyword_match = any(
+                    has_conflicting_canonical = (
+                        m_cat in canonical_set_lower and m_cat not in target_canons_lower
+                    )
+                    keyword_match = (not has_conflicting_canonical) and any(
                         re.search(r"\b" + re.escape(kw.lower()) + r"\b", hl_sub)
                         for kw in kw_cluster
                         if len(kw) >= 3
@@ -668,6 +683,7 @@ class SQLAnalyticsEngine:
         date_from: str | None = None,
         date_to: str | None = None,
         section: str | None = None,
+        category_filter: str | None = None,
         article_type: str | None = None,
         page_filter: str | int | None = None,
         limit: int = 30,
@@ -677,6 +693,7 @@ class SQLAnalyticsEngine:
 
         from app.models.article import ArticleCategory, ArticlePage
         from app.models.newspaper import Newspaper
+        from app.retrieval.hybrid_search import resolve_canonical_categories_for_query
 
         norm_date = normalize_date_to_iso(issue_date) if issue_date else None
         norm_from = normalize_date_to_iso(date_from) if date_from else None
@@ -686,6 +703,26 @@ class SQLAnalyticsEngine:
             digits = re.findall(r"\b\d{1,3}\b", str(page_filter))
             if digits:
                 page_num = int(digits[0])
+
+        effective_cat = category_filter or section
+        resolved_canons = (
+            resolve_canonical_categories_for_query(effective_cat) if effective_cat else []
+        )
+
+        def _apply_category_where(q_stmt: Any) -> Any:
+            if not effective_cat:
+                return q_stmt
+            conds = [
+                Article.section.ilike(f"%{effective_cat}%"),
+                ArticleCategory.name.ilike(f"%{effective_cat}%"),
+                Article.printed_section.ilike(f"%{effective_cat}%"),
+            ]
+            if resolved_canons:
+                conds.append(ArticleCategory.name.in_(resolved_canons))
+                conds.append(Article.section.in_(resolved_canons))
+            return q_stmt.outerjoin(ArticleCategory, Article.category_id == ArticleCategory.id).where(
+                or_(*conds)
+            )
 
         async with self._session_factory() as db:
             stmt = select(func.count(func.distinct(Article.id))).join(Issue, Article.issue_id == Issue.id)
@@ -704,10 +741,7 @@ class SQLAnalyticsEngine:
                     stmt = stmt.where(Issue.issue_date >= norm_from)
                 if norm_to:
                     stmt = stmt.where(Issue.issue_date <= norm_to)
-            if section:
-                stmt = stmt.outerjoin(ArticleCategory, Article.category_id == ArticleCategory.id).where(
-                    or_(Article.section.ilike(f"%{section}%"), ArticleCategory.name.ilike(f"%{section}%"))
-                )
+            stmt = _apply_category_where(stmt)
             if article_type:
                 stmt = stmt.where(Article.article_type == article_type)
 
@@ -720,6 +754,7 @@ class SQLAnalyticsEngine:
                     Article.id,
                     Article.headline,
                     Article.section,
+                    ArticleCategory.name.label("category_name"),
                     Article.article_type,
                     Article.word_count,
                     Issue.issue_date,
@@ -729,7 +764,10 @@ class SQLAnalyticsEngine:
                 .join(Issue, Article.issue_id == Issue.id)
                 .join(Newspaper, Issue.newspaper_id == Newspaper.id)
                 .outerjoin(ArticlePage, Article.id == ArticlePage.article_id)
+                .outerjoin(ArticleCategory, Article.category_id == ArticleCategory.id)
             )
+            if page_num is not None:
+                stmt_arts = stmt_arts.where(ArticlePage.page_number == page_num)
             if newspaper_name:
                 stmt_arts = stmt_arts.where(Newspaper.name.ilike(f"%{newspaper_name}%"))
             if norm_date:
@@ -739,10 +777,16 @@ class SQLAnalyticsEngine:
                     stmt_arts = stmt_arts.where(Issue.issue_date >= norm_from)
                 if norm_to:
                     stmt_arts = stmt_arts.where(Issue.issue_date <= norm_to)
-            if section:
-                stmt_arts = stmt_arts.outerjoin(ArticleCategory, Article.category_id == ArticleCategory.id).where(
-                    or_(Article.section.ilike(f"%{section}%"), ArticleCategory.name.ilike(f"%{section}%"))
-                )
+            if effective_cat:
+                conds_arts = [
+                    Article.section.ilike(f"%{effective_cat}%"),
+                    ArticleCategory.name.ilike(f"%{effective_cat}%"),
+                    Article.printed_section.ilike(f"%{effective_cat}%"),
+                ]
+                if resolved_canons:
+                    conds_arts.append(ArticleCategory.name.in_(resolved_canons))
+                    conds_arts.append(Article.section.in_(resolved_canons))
+                stmt_arts = stmt_arts.where(or_(*conds_arts))
             if article_type:
                 stmt_arts = stmt_arts.where(Article.article_type == article_type)
 
@@ -750,6 +794,7 @@ class SQLAnalyticsEngine:
                 Article.id,
                 Article.headline,
                 Article.section,
+                ArticleCategory.name,
                 Article.article_type,
                 Article.word_count,
                 Issue.issue_date,
@@ -764,6 +809,7 @@ class SQLAnalyticsEngine:
                     "article_id": r.id,
                     "headline": r.headline or "Untitled Article",
                     "section": r.section or "General",
+                    "category": r.category_name or r.section or "General",
                     "article_type": r.article_type,
                     "word_count": r.word_count,
                     "issue_date": str(r.issue_date),
@@ -782,6 +828,7 @@ class SQLAnalyticsEngine:
                     "date_from": norm_from,
                     "date_to": norm_to,
                     "section": section,
+                    "category_filter": category_filter,
                     "article_type": article_type,
                 },
             }

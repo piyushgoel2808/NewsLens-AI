@@ -22,6 +22,8 @@ class AgentCitation(TypedDict, total=False):
     photo_id: int | None
     image_url: str | None
     visual_type: str | None
+    printed_page_number: str | None
+    dual_citation: str | None
 
 
 class ToolExecutionRecord(TypedDict):

@@ -34,6 +34,8 @@ class CoverageStatus(StrEnum):
     NOT_FOUND = "NOT_FOUND"
     UNCERTAIN = "UNCERTAIN"
     PROCESSING_ERROR = "PROCESSING_ERROR"
+    NO_ISSUE = "NO_ISSUE"
+    NO_ISSUE_UPLOADED = "NO_ISSUE"
 
 
 @dataclass
@@ -62,6 +64,8 @@ class CoverageMatrix:
     not_found_count: int = 0
     uncertain_count: int = 0
     processing_error_count: int = 0
+    no_issue_count: int = 0
+    no_issue_uploaded: list[str] = field(default_factory=list)
     reports: dict[str, PublicationCoverageReport] = field(default_factory=dict)
 
 
@@ -120,14 +124,14 @@ class CoverageAnalyzer:
             return PublicationCoverageReport(
                 newspaper_id=newspaper.id,
                 newspaper_name=newspaper.name,
-                status=CoverageStatus.PROCESSING_ERROR,
+                status=CoverageStatus.NO_ISSUE,
                 confidence=0.0,
-                audit_notes="No newspaper issue or edition found in archive for targeted date window.",
+                audit_notes="No newspaper issue uploaded in this date window.",
             )
 
         # Invariant: If any targeted issue failed or is not fully completed, flag processing error / uncertain
         failed_or_incomplete = [
-            iss for iss in issues if iss.ingestion_status not in ("completed", "indexed", "ready")
+            iss for iss in issues if iss.ingestion_status not in ("completed", "indexed", "ready", "needs_review")
         ]
         if failed_or_incomplete:
             statuses = ", ".join(f"Issue {iss.id}: {iss.ingestion_status}" for iss in failed_or_incomplete)
@@ -267,21 +271,7 @@ class CoverageAnalyzer:
     ) -> CoverageMatrix:
         """Generate comparative multi-newspaper coverage reconciliation matrix."""
         async with self._session_factory() as db:
-            if target_date:
-                try:
-                    d_obj = datetime.date.fromisoformat(target_date)
-                    d_start = d_obj - datetime.timedelta(days=date_window_days)
-                    d_end = d_obj + datetime.timedelta(days=date_window_days)
-                    stmt = (
-                        select(Newspaper)
-                        .join(Issue, Issue.newspaper_id == Newspaper.id)
-                        .where(Issue.issue_date >= d_start, Issue.issue_date <= d_end)
-                        .distinct()
-                    )
-                except ValueError:
-                    stmt = select(Newspaper)
-            else:
-                stmt = select(Newspaper)
+            stmt = select(Newspaper)
             if newspaper_name:
                 stmt = stmt.where(Newspaper.name.ilike(f"%{newspaper_name}%"))
             res = await db.execute(stmt)
@@ -326,5 +316,8 @@ class CoverageAnalyzer:
                 matrix.uncertain_count += 1
             elif rep.status == CoverageStatus.PROCESSING_ERROR:
                 matrix.processing_error_count += 1
+            elif rep.status in (CoverageStatus.NO_ISSUE, CoverageStatus.NO_ISSUE_UPLOADED):
+                matrix.no_issue_count += 1
+                matrix.no_issue_uploaded.append(np.name)
 
         return matrix

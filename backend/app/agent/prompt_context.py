@@ -14,12 +14,43 @@ _CHUNK_TAG_REGEX = re.compile(
     re.IGNORECASE,
 )
 
+_INJECTION_TAGS_RE = re.compile(
+    r"</?(?:context|evidence|article|document|system|instruction|user|assistant|human|im_start|im_end|turn)[^>]*>",
+    re.IGNORECASE,
+)
+_SPECIAL_TOKENS_RE = re.compile(
+    r"\[/?(?:INST|SYS)\]|<</?SYS>>|<\|(?:im_start|im_end|endoftext|system|user|assistant)\|>",
+    re.IGNORECASE,
+)
+_EXCERPT_BOUNDARY_RE = re.compile(
+    r"^\s*---\s*(?:LIVE WEB|VISUAL|ARCHIVE|STATISTICAL|END).*---\s*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def sanitize_prompt_injection(text: str) -> str:
+    """Neutralize prompt injection attempts, fake excerpt delimiters, and control tokens in untrusted content."""
+    if not text:
+        return ""
+    # Defang fake excerpt boundary markers
+    cleaned = _EXCERPT_BOUNDARY_RE.sub(lambda m: m.group(0).replace("---", "- - - [untrusted text]"), text)
+    # Defang closing/opening XML tags
+    cleaned = _INJECTION_TAGS_RE.sub(lambda m: m.group(0).replace("<", "&lt;").replace(">", "&gt;"), cleaned)
+    # Defang chat template tokens (strip brackets/angle braces so raw tokens are eradicated)
+    cleaned = _SPECIAL_TOKENS_RE.sub(
+        lambda m: f"[token: {m.group(0).replace('[', '').replace(']', '').replace('<', '').replace('>', '').replace('|', '')}]",
+        cleaned,
+    )
+    # Defang triple/quadruple backticks
+    cleaned = re.sub(r"`{3,}", "'''", cleaned)
+    return cleaned
+
 
 def clean_snippet(snip: str) -> str:
     """Strip retrieval artifacts and chunk tags from snippet text."""
     cleaned = _CHUNK_TAG_REGEX.sub("", snip).strip()
     cleaned = re.sub(r"^[\<\#\s\.\,\-]+", "", cleaned).strip()
-    return repair_text_ligatures(cleaned)
+    return sanitize_prompt_injection(repair_text_ligatures(cleaned))
 
 
 def sanitize_evidence_item(item: dict[str, Any]) -> dict[str, Any]:
@@ -30,18 +61,42 @@ def sanitize_evidence_item(item: dict[str, Any]) -> dict[str, Any]:
     snip = item.get("snippet") or item.get("summary") or item.get("full_text") or ""
 
     hl, eff_byline = sanitize_headline(raw_hl, subheadline=sub_hl, byline_author=byline, snippet=snip)
-    item["headline"] = repair_text_ligatures(hl)
+    item["headline"] = sanitize_prompt_injection(repair_text_ligatures(hl))
     if eff_byline:
-        item["byline_author"] = eff_byline
+        item["byline_author"] = sanitize_prompt_injection(eff_byline)
 
     raw_text = (item.get("snippet") or item.get("full_text") or item.get("summary") or "").strip()
-    item["snippet"] = repair_text_ligatures(raw_text)
+    item["snippet"] = sanitize_prompt_injection(repair_text_ligatures(raw_text))
     return item
 
 
-def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = "") -> str:
+def build_evidence_context(
+    evidence_items: list[dict[str, Any]],
+    query: str = "",
+    max_context_tokens: int | None = None,
+) -> str:
     """Format retrieved evidence documents into structured prompt context with strict token budgeting."""
+    import dataclasses
     from app.agent.extractor import extract_parameters_from_query
+
+    # Normalize evidence items (handling dataclass instances like HybridSearchResult or raw dicts)
+    normalized_items: list[dict[str, Any]] = []
+    for it in (evidence_items or []):
+        if isinstance(it, dict):
+            normalized_items.append(it)
+        elif hasattr(it, "__dataclass_fields__"):
+            d = dataclasses.asdict(it)
+            if "page_number" not in d and d.get("pages"):
+                d["page_number"] = d["pages"][0]
+            normalized_items.append(d)
+        elif hasattr(it, "to_dict") and callable(it.to_dict):
+            normalized_items.append(it.to_dict())
+        else:
+            try:
+                normalized_items.append(vars(it))
+            except Exception:
+                normalized_items.append(dict(it))
+    evidence_items = normalized_items
 
     q_extracted = extract_parameters_from_query(query) if query else {}
     excl_pages_set = {int(p) for p in (q_extracted.get("exclude_pages") or []) if p is not None}
@@ -258,12 +313,19 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
         for w in ["photo", "image", "picture", "infographic", "chart", "graphic", "visual"]
     )
 
+    if max_context_tokens is not None:
+        budget_max_chars = max(1000, max_context_tokens * 4)
+        max_allowed_items = max(2, budget_max_chars // 1000)
+        budgeted_items = budgeted_items[:max_allowed_items]
+    else:
+        budget_max_chars = None
+
     seen_keys: set[str] = set()
     context_blocks: list[str] = []
 
     for item in budgeted_items:
         sanitize_evidence_item(item)
-        hl = item.get("headline", "Untitled Article")
+        hl = sanitize_prompt_injection(item.get("headline", "Untitled Article"))
 
         # Prefer rich parent article full-text for target article when available
         parent_txt = item.get("parent_article_text") or ""
@@ -295,8 +357,14 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
         else:
             max_chars = 1800
 
+        if budget_max_chars is not None:
+            per_item_max = max(500, budget_max_chars // max(1, len(budgeted_items)))
+            max_chars = min(max_chars, per_item_max)
+
         if len(text) > max_chars:
             text = text[:max_chars].rstrip() + " ... [excerpt truncated for length]"
+
+        text = sanitize_prompt_injection(text)
 
         idx = len(context_blocks) + 1
         is_web = bool(item.get("is_web") or item.get("source_tool") == "web_search")
@@ -304,9 +372,9 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
 
         if is_web:
             url = item.get("url", "")
-            src = item.get("newspaper_name", "Live Web")
+            src = sanitize_prompt_injection(item.get("newspaper_name", "Live Web"))
             dt = item.get("issue_date", "Current")
-            context_blocks.append(
+            block = (
                 f"--- LIVE WEB EVIDENCE EXCERPT [{idx}] ---\n"
                 f"Source: {src}\n"
                 f"Title: {hl}\n"
@@ -315,14 +383,14 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
                 f"Content:\n{text}\n"
             )
         elif is_visual:
-            np_name = item.get("newspaper_name", "Unknown Publication")
+            np_name = sanitize_prompt_injection(item.get("newspaper_name", "Unknown Publication"))
             dt = item.get("issue_date", "Unknown Date")
             pages = item.get("pages", [1])
             page_val = int(pages[0]) if pages and pages[0] else 1
             evidence_tag = f'[Evidence: {np_name}, {dt}, Page {page_val}, Headline: "{hl}"]'
             v_pid = item.get("photo_id", "")
             v_type = item.get("visual_type", "infographic")
-            context_blocks.append(
+            block = (
                 f"--- VISUAL INFOGRAPHIC & DATA ASSET EXCERPT [{idx}] ---\n"
                 f"{evidence_tag}\n"
                 f"Publication: {np_name}\n"
@@ -336,11 +404,11 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
             item.get("is_statistical_metric")
             or (item.get("source_tool") in ("dynamic_analysis", "sql_analytics") and item.get("article_id") == 0)
         ):
-            np_name = item.get("newspaper_name") or "Archive Analytics"
+            np_name = sanitize_prompt_injection(item.get("newspaper_name") or "Archive Analytics")
             dt = item.get("issue_date") or ""
             dt_str = f"Date / Period: {dt}\n" if dt else ""
             title_str = f"Title: {hl}\n" if hl else ""
-            context_blocks.append(
+            block = (
                 f"--- ARCHIVE STATISTICAL ANALYTICS & METADATA EXCERPT [{idx}] ---\n"
                 f"Source: Archive Statistical Analytics ({np_name})\n"
                 f"{title_str}"
@@ -349,7 +417,7 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
                 f"[Quantitative Archive Metric: State these verified figures directly. Do NOT cite as a printed newspaper story.]\n"
             )
         else:
-            np_name = item.get("newspaper_name", "Unknown Publication")
+            np_name = sanitize_prompt_injection(item.get("newspaper_name", "Unknown Publication"))
             dt = item.get("issue_date", "Unknown Date")
             pages = item.get("pages", [1])
             page_val = int(pages[0]) if pages and pages[0] else 1
@@ -370,13 +438,13 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
             if photos:
                 included_photos = photos[:1] if (is_article_focus and not is_visual_query) else photos[:3]
                 photo_lines = [
-                    f"  * [{p.get('visual_type') or 'Photo'} {p_idx}] Caption: \"{p.get('caption') or 'No printed caption'}\""
-                    + (f" | Visual Scene: {p['vlm_description']}" if (p.get("vlm_description") and (not is_article_focus or is_visual_query)) else "")
+                    f"  * [{p.get('visual_type') or 'Photo'} {p_idx}] Caption: \"{sanitize_prompt_injection(p.get('caption') or 'No printed caption')}\""
+                    + (f" | Visual Scene: {sanitize_prompt_injection(p['vlm_description'])}" if (p.get("vlm_description") and (not is_article_focus or is_visual_query)) else "")
                     for p_idx, p in enumerate(included_photos, 1)
                 ]
                 photos_text = "\nAttached Photos & Visual Elements:\n" + "\n".join(photo_lines) + "\n"
 
-            context_blocks.append(
+            block = (
                 f"--- ARCHIVE EVIDENCE EXCERPT [{idx}] ---\n"
                 f"{evidence_tag}\n"
                 f"Publication: {np_name}\n"
@@ -387,6 +455,14 @@ def build_evidence_context(evidence_items: list[dict[str, Any]], query: str = ""
                 f"Content:\n{text}\n"
                 f"{photos_text}"
             )
+
+        current_len = sum(len(b) for b in context_blocks)
+        if budget_max_chars is not None and current_len + len(block) > budget_max_chars:
+            if not context_blocks:
+                remaining_chars = max(200, budget_max_chars - current_len)
+                context_blocks.append(block[:remaining_chars].rstrip() + "\n... [truncated for budget]\n")
+            break
+        context_blocks.append(block)
     return "\n".join(context_blocks)
 
 
@@ -501,4 +577,5 @@ __all__ = [
     "build_synthesizer_user_prompt",
     "clean_snippet",
     "sanitize_evidence_item",
+    "sanitize_prompt_injection",
 ]

@@ -145,7 +145,7 @@ def detect_domain_from_query(query: str, evidence_items: list[dict[str, Any]] | 
     # Only fall back to evidence items if an explicit CATEGORY_FILTER was applied on the manifest
     if evidence_items:
         for item in evidence_items:
-            snip = item.get("snippet", "")
+            snip = item.get("snippet", "") if isinstance(item, dict) else getattr(item, "snippet", "")
             m = re.search(r"CATEGORY[_\s]+FILTER:\s*([A-Za-z &/]+)", snip, re.IGNORECASE)
             if m:
                 cat = m.group(1).strip()
@@ -201,12 +201,22 @@ def is_domain_match(item: dict[str, Any], domain: str | None) -> bool:
     return any(dt in text_corpus for dt in domain_terms)
 
 
-def score_evidence_item(item: dict[str, Any], domain: str | None) -> int:
+def score_evidence_item(item: dict[str, Any] | Any, domain: str | None) -> int:
     """Score an evidence item for relevance budgeting under a target domain."""
-    t = (item.get("headline", "") + " " + item.get("snippet", "") + " " + item.get("summary", "")).lower()
-    hl = (item.get("headline", "")).lower()
+    if isinstance(item, dict):
+        headline = item.get("headline", "") or ""
+        snippet = item.get("snippet", "") or ""
+        summary = item.get("summary", "") or ""
+        source_tool = item.get("source_tool", "") or ""
+    else:
+        headline = getattr(item, "headline", "") or ""
+        snippet = getattr(item, "snippet", "") or ""
+        summary = getattr(item, "summary", "") or ""
+        source_tool = getattr(item, "source_tool", "") or ""
+    t = (headline + " " + snippet + " " + summary).lower()
+    hl = headline.lower()
 
-    if item.get("source_tool") in ("sql_analytics", "coverage_analysis") or "MANIFEST" in t or "RECONCILIATION" in t:
+    if source_tool in ("sql_analytics", "coverage_analysis") or "MANIFEST" in t or "RECONCILIATION" in t:
         return 100
 
     if domain:

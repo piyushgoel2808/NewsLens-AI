@@ -238,7 +238,7 @@ async def get_archive_metadata(
                     func.min(Issue.issue_date),
                     func.max(Issue.issue_date),
                     func.count(Issue.id),
-                ).where(Issue.ingestion_status.in_(("completed", "indexed", "ready")))
+                ).where(Issue.ingestion_status.in_(("completed", "indexed", "ready", "needs_review")))
                 res = await db.execute(stmt)
                 row = res.one_or_none()
                 if inspect.isawaitable(row):
@@ -260,7 +260,7 @@ async def get_archive_metadata(
                         func.max(Issue.issue_date),
                     )
                     .join(Issue, Issue.newspaper_id == Newspaper.id)
-                    .where(Issue.ingestion_status.in_(("completed", "indexed", "ready")))
+                    .where(Issue.ingestion_status.in_(("completed", "indexed", "ready", "needs_review")))
                     .group_by(Newspaper.id, Newspaper.name)
                     .order_by(Newspaper.name)
                 )

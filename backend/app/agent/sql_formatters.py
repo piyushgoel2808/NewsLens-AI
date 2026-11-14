@@ -232,7 +232,8 @@ class SQLCountsAndComparisonMixin:
             "issue_date": args.get("issue_date"),
             "date_from": args.get("date_from"),
             "date_to": args.get("date_to"),
-            "section": args.get("section") or args.get("category_filter"),
+            "section": args.get("section"),
+            "category_filter": args.get("category_filter") or args.get("section"),
             "article_type": args.get("article_type"),
         }
         if args.get("page_filter") is not None:
@@ -241,6 +242,7 @@ class SQLCountsAndComparisonMixin:
             count_res = await self._sql_analytics.count_articles(**count_kwargs)
         except TypeError:
             count_kwargs.pop("page_filter", None)
+            count_kwargs.pop("category_filter", None)
             count_res = await self._sql_analytics.count_articles(**count_kwargs)
         c_val = count_res.get("count", 0)
         hits_count = c_val

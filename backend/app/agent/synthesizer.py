@@ -317,8 +317,13 @@ class AnswerSynthesizer:
             prefer_local=False,
         )
 
-    def _build_evidence_context(self, evidence_items: list[dict[str, Any]], query: str = "") -> str:
-        return build_evidence_context(evidence_items, query=query)
+    def _build_evidence_context(
+        self,
+        evidence_items: list[dict[str, Any]],
+        query: str = "",
+        max_context_tokens: int | None = None,
+    ) -> str:
+        return build_evidence_context(evidence_items, query=query, max_context_tokens=max_context_tokens)
 
     def _build_synthesizer_user_prompt(
         self,
@@ -377,9 +382,12 @@ class AnswerSynthesizer:
         evidence_items: list[dict[str, Any]],
         chat_history: list[dict[str, Any]] | None = None,
         answer_blueprint: AnswerBlueprint | dict[str, Any] | None = None,
+        max_context_tokens: int | None = None,
     ) -> list[Message]:
         """Build system, history, and user messages for both sync and streaming synthesis."""
-        context = self._build_evidence_context(evidence_items, query=query)
+        context = self._build_evidence_context(
+            evidence_items, query=query, max_context_tokens=max_context_tokens
+        )
         user_prompt = self._build_synthesizer_user_prompt(
             query=query, archetype=archetype, evidence_items=evidence_items, context=context,
         )
@@ -416,14 +424,6 @@ class AnswerSynthesizer:
         if not has_evidence and not is_conversational:
             return EMPTY_EVIDENCE_RESPONSE, [], 0.0
 
-        messages = self._prepare_messages(
-            query=query,
-            archetype=archetype,
-            evidence_items=evidence_items,
-            chat_history=chat_history,
-            answer_blueprint=answer_blueprint,
-        )
-
         cost_usd = 0.0
         for provider in self._get_provider_candidates(model_override=model_override):
             try:
@@ -432,6 +432,23 @@ class AnswerSynthesizer:
                     archetype=archetype,
                     answer_blueprint=answer_blueprint,
                     query=query,
+                )
+                capability = getattr(provider, "capability", None)
+                ctx_window = (
+                    capability.context_window
+                    if (isinstance(capability, ProviderCapability) and capability.context_window)
+                    else 8192
+                )
+                prompt_overhead = 1000
+                evidence_token_budget = max(1024, ctx_window - effective_max_tokens - prompt_overhead)
+
+                messages = self._prepare_messages(
+                    query=query,
+                    archetype=archetype,
+                    evidence_items=evidence_items,
+                    chat_history=chat_history,
+                    answer_blueprint=answer_blueprint,
+                    max_context_tokens=evidence_token_budget,
                 )
                 response = await provider.complete(
                     messages=messages,
@@ -499,15 +516,6 @@ class AnswerSynthesizer:
             yield EMPTY_EVIDENCE_RESPONSE
             return
 
-        messages = self._prepare_messages(
-            query=query,
-            archetype=archetype,
-            evidence_items=evidence_items,
-            chat_history=chat_history,
-            answer_blueprint=answer_blueprint,
-        )
-        est_input_tokens = max(1, sum(len(m.content or "") for m in messages) // 4)
-
         for provider in self._get_provider_candidates(model_override=model_override):
             try:
                 effective_max_tokens = resolve_dynamic_token_budget(
@@ -515,6 +523,23 @@ class AnswerSynthesizer:
                     archetype=archetype,
                     answer_blueprint=answer_blueprint,
                     query=query,
+                )
+                capability = getattr(provider, "capability", None)
+                ctx_window = (
+                    capability.context_window
+                    if (isinstance(capability, ProviderCapability) and capability.context_window)
+                    else 8192
+                )
+                prompt_overhead = 1000
+                evidence_token_budget = max(1024, ctx_window - effective_max_tokens - prompt_overhead)
+
+                messages = self._prepare_messages(
+                    query=query,
+                    archetype=archetype,
+                    evidence_items=evidence_items,
+                    chat_history=chat_history,
+                    answer_blueprint=answer_blueprint,
+                    max_context_tokens=evidence_token_budget,
                 )
                 stream_gen = provider.complete_stream(
                     messages=messages,

@@ -37,6 +37,16 @@ def make_citation(item: dict[str, Any], headline: str | None = None) -> AgentCit
     p_raw = item.get("page_number")
     pages = item.get("pages", [])
     page_val = int(p_raw) if p_raw is not None else (int(pages[0]) if pages and pages[0] else 1)
+    printed = item.get("printed_page_number")
+    dual_cit = None
+    if printed:
+        if str(printed).strip().lower() == "cover/ad wrap":
+            dual_cit = f"Page {page_val} (Cover/Ad Wrap)"
+        elif str(printed).strip() != str(page_val):
+            dual_cit = f"Page {page_val} (Printed: {printed})"
+        else:
+            dual_cit = f"Page {page_val}"
+
     return AgentCitation(
         newspaper_name=item.get("newspaper_name", "Daily News"),
         issue_date=item.get("issue_date", ""),
@@ -52,6 +62,8 @@ def make_citation(item: dict[str, Any], headline: str | None = None) -> AgentCit
         photo_id=item.get("photo_id"),
         image_url=item.get("image_url"),
         visual_type=item.get("visual_type"),
+        printed_page_number=str(printed) if printed else None,
+        dual_citation=dual_cit,
     )
 
 
@@ -96,6 +108,20 @@ async def resolve_authoritative_citations(
                         true_pages = sorted({ap.page_number for ap in art.article_pages}) if art.article_pages else []
                         if true_pages:
                             c["page_number"] = true_pages[0]
+                        if art.article_pages:
+                            matching_ap = next(
+                                (ap for ap in art.article_pages if ap.page_number == c.get("page_number")),
+                                art.article_pages[0],
+                            )
+                            if matching_ap and matching_ap.printed_page_number:
+                                printed = matching_ap.printed_page_number
+                                c["printed_page_number"] = printed
+                                if printed.strip().lower() == "cover/ad wrap":
+                                    c["dual_citation"] = f"Page {c['page_number']} (Cover/Ad Wrap)"
+                                elif printed.strip() != str(c["page_number"]):
+                                    c["dual_citation"] = f"Page {c['page_number']} (Printed: {printed})"
+                                else:
+                                    c["dual_citation"] = f"Page {c['page_number']}"
                         if art.issue:
                             c["issue_id"] = art.issue.id
                             if art.issue.issue_date:
@@ -120,6 +146,24 @@ def extract_citations_from_text(
     archetype: str | None = None,
 ) -> list[AgentCitation]:
     """Extract and structure verified citations mentioned in the text or used from evidence."""
+    import dataclasses
+
+    normalized_items: list[dict[str, Any]] = []
+    for it in (evidence_items or []):
+        if isinstance(it, dict):
+            normalized_items.append(it)
+        elif hasattr(it, "__dataclass_fields__"):
+            d = dataclasses.asdict(it)
+            if "page_number" not in d and d.get("pages"):
+                d["page_number"] = d["pages"][0]
+            normalized_items.append(d)
+        else:
+            try:
+                normalized_items.append(dict(it))
+            except Exception:
+                normalized_items.append(vars(it))
+    evidence_items = normalized_items
+
     citations: list[AgentCitation] = []
     seen_keys: set[str] = set()
     text_lower = (text or "").lower()

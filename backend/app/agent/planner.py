@@ -691,10 +691,41 @@ class QueryPlanner:
             calls.append(build_hybrid_search_tool(query=query, newspaper_name=newspaper, date_from=date_from, date_to=date_to, top_k=10, purpose="Multi-issue articles"))
 
         # 5. Cross-Newspaper Comparison or Cross-Page Comparison
-        elif comp_newspaper is not None or len(target_pages) >= 2 or is_diff or is_comparative_query(query):
+        elif (
+            comp_newspaper is not None
+            or len(target_pages) >= 2
+            or is_diff
+            or is_comparative_query(query)
+            or any(
+                w in q_lower
+                for w in (
+                    "major events",
+                    "common stories",
+                    "top news across",
+                    "shared coverage",
+                    "cross-newspaper",
+                    "across newspapers",
+                    "all newspapers",
+                )
+            )
+        ):
             archetype = "cross_newspaper_comparison"
             target_dt = issue_date or date_from
-            is_shared = params.get("is_shared", False) or any(w in q_lower for w in ("similar", "shared", "common", "same article", "same stories", "both"))
+            is_shared = params.get("is_shared", False) or any(
+                w in q_lower
+                for w in (
+                    "similar",
+                    "shared",
+                    "common",
+                    "same article",
+                    "same stories",
+                    "both",
+                    "major events",
+                    "common stories",
+                    "top news across",
+                    "shared coverage",
+                )
+            )
             calls = _build_comparative_tool_calls(
                 query=query,
                 src_np=newspaper,
@@ -724,7 +755,7 @@ class QueryPlanner:
             or any(w in q_lower for w in (
                 "how many", "count", "number of", "no of", "frequency", "trend", "distribution", "volume", "statistics", "summarize", "overview", "whole", "entire", "all articles", "list", "manifest", "today's paper", "edition", "what articles", "articles on", "is any newspaper available", "are there any newspapers", "available for dated", "newspaper available", "newspapers available", "paper available", "issues available",
             ))
-            or (category and any(w in q_lower for w in ("news", "articles", "stories", "headlines")))
+            or (category and any(w in q_lower for w in ("news", "articles", "stories", "headlines", "section", "category", "sort", "order", "group", "filter")))
         ):
             q_no_np = re.sub(r"\bnewspapers?\b", "", q_lower)
             has_article_words = bool(re.search(r"\b(articles?|story|stories|news)\b", q_no_np))
@@ -732,7 +763,7 @@ class QueryPlanner:
             is_availability = is_availability_query(query)
             is_count = is_availability or any(w in q_lower for w in ("how many", "total articles", "number of articles", "count of articles", "no of articles", "count of", "number of issues", "total issues", "no of newspaper", "how many issues", "count of pages", "number of pages"))
             is_whole_or_count = is_availability or is_count or any(w in q_lower for w in ("today's paper", "edition", "whole", "entire", "overview", "summarize", "how many", "count of", "number of", "no of", "distribution", "frequency", "trend", "statistics", "volume"))
-            is_catalog = (not is_availability) and (is_ordinal_page or any(w in q_lower for w in ("list", "catalog", "manifest", "all articles", "all news", "all stories", "headlines", "headings", "what articles", "articles on")) or bool(category) or (bool(page_filter) and not is_count))
+            is_catalog = (not is_availability) and (is_ordinal_page or any(w in q_lower for w in ("list", "catalog", "manifest", "all articles", "all news", "all stories", "headlines", "headings", "what articles", "articles on", "sort", "order", "group", "filter", "section", "category")) or bool(category) or (bool(page_filter) and not is_count))
 
             if is_ordinal_page:
                 archetype = "article_catalog"
