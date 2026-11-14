@@ -1,0 +1,625 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "issue_id": 1,
+  "source_file": "Hindustan Times_Delhi_20261110.pdf",
+  "page_number": 19,
+  "width_px": 1704,
+  "height_px": 1145,
+  "articles": [
+    {
+      "article_id": 1,
+      "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials",
+      "article_type": "news",
+      "section": "National",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          328.7,
+          20.4,
+          518.4,
+          70.6
+        ],
+        [
+          230.0,
+          135.1,
+          713.2,
+          169.4
+        ]
+      ]
+    },
+    {
+      "article_id": 2,
+      "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS",
+      "article_type": "news",
+      "section": "National",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          33.2,
+          157.2,
+          771.6,
+          176.4
+        ]
+      ]
+    },
+    {
+      "article_id": 3,
+      "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS",
+      "article_type": "news",
+      "section": "National",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          328.7,
+          157.4,
+          604.6,
+          189.1
+        ]
+      ]
+    },
+    {
+      "article_id": 4,
+      "headline": "Hindi Readers, State Govt Aspirants & General Readers",
+      "article_type": "news",
+      "section": "Opinion & Editorial",
+      "category": "Opinion/Editorial",
+      "bboxes": [
+        [
+          41.2,
+          187.4,
+          130.2,
+          205.1
+        ],
+        [
+          29.9,
+          288.0,
+          230.2,
+          317.2
+        ],
+        [
+          110.8,
+          217.0,
+          150.7,
+          274.7
+        ],
+        [
+          110.8,
+          279.1,
+          145.9,
+          292.7
+        ]
+      ]
+    },
+    {
+      "article_id": 5,
+      "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals",
+      "article_type": "news",
+      "section": "Corporate & Industry",
+      "category": "Business & Markets",
+      "bboxes": [
+        [
+          187.4,
+          188.5,
+          427.8,
+          209.0
+        ]
+      ]
+    },
+    {
+      "article_id": 6,
+      "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists",
+      "article_type": "news",
+      "section": "Corporate & Industry",
+      "category": "Business & Markets",
+      "bboxes": [
+        [
+          496.3,
+          196.0,
+          606.5,
+          213.5
+        ],
+        [
+          364.2,
+          298.8,
+          558.1,
+          326.2
+        ],
+        [
+          393.2,
+          310.5,
+          570.6,
+          323.3
+        ],
+        [
+          565.0,
+          225.3,
+          633.8,
+          269.0
+        ],
+        [
+          565.0,
+          270.5,
+          629.8,
+          299.1
+        ]
+      ]
+    },
+    {
+      "article_id": 7,
+      "headline": "Current Affairs, Knowledge, Business & Exam Preparation",
+      "article_type": "news",
+      "section": "International",
+      "category": "World/International",
+      "bboxes": [
+        [
+          663.7,
+          188.7,
+          758.3,
+          207.2
+        ],
+        [
+          572.3,
+          216.9,
+          762.3,
+          223.9
+        ],
+        [
+          732.8,
+          229.7,
+          784.8,
+          275.1
+        ],
+        [
+          733.3,
+          255.0,
+          780.3,
+          285.5
+        ],
+        [
+          671.5,
+          277.6,
+          705.5,
+          300.9
+        ]
+      ]
+    },
+    {
+      "article_id": 8,
+      "headline": "& Editorial Readers",
+      "article_type": "editorial",
+      "section": "Opinion & Editorial",
+      "category": "Opinion/Editorial",
+      "bboxes": [
+        [
+          356.8,
+          209.2,
+          418.9,
+          218.3
+        ],
+        [
+          406.1,
+          223.6,
+          449.3,
+          263.0
+        ],
+        [
+          406.1,
+          267.8,
+          445.3,
+          291.8
+        ]
+      ]
+    },
+    {
+      "article_id": 9,
+      "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE",
+      "article_type": "news",
+      "section": "National",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          41.8,
+          321.9,
+          751.3,
+          336.0
+        ],
+        [
+          119.1,
+          331.6,
+          132.9,
+          343.0
+        ],
+        [
+          89.8,
+          331.9,
+          107.1,
+          343.3
+        ],
+        [
+          39.4,
+          333.6,
+          62.1,
+          341.2
+        ],
+        [
+          119.1,
+          348.7,
+          137.3,
+          360.1
+        ],
+        [
+          88.5,
+          348.8,
+          108.3,
+          360.2
+        ],
+        [
+          37.0,
+          349.9,
+          63.4,
+          357.5
+        ],
+        [
+          119.1,
+          363.1,
+          136.8,
+          374.5
+        ],
+        [
+          89.0,
+          363.2,
+          108.2,
+          374.6
+        ],
+        [
+          42.0,
+          366.7,
+          59.2,
+          374.3
+        ],
+        [
+          271.5,
+          335.1,
+          286.2,
+          346.5
+        ],
+        [
+          236.3,
+          335.2,
+          253.6,
+          346.6
+        ],
+        [
+          180.8,
+          338.1,
+          203.5,
+          345.7
+        ],
+        [
+          271.5,
+          350.6,
+          290.6,
+          362.0
+        ],
+        [
+          235.0,
+          351.2,
+          254.8,
+          362.6
+        ],
+        [
+          179.2,
+          352.6,
+          205.6,
+          360.2
+        ],
+        [
+          271.5,
+          365.5,
+          290.8,
+          376.9
+        ],
+        [
+          235.0,
+          366.0,
+          254.8,
+          377.4
+        ],
+        [
+          183.8,
+          367.0,
+          201.0,
+          374.6
+        ],
+        [
+          385.8,
+          337.8,
+          402.6,
+          349.2
+        ],
+        [
+          421.3,
+          338.0,
+          435.8,
+          349.3
+        ],
+        [
+          336.7,
+          340.0,
+          359.4,
+          347.6
+        ],
+        [
+          421.3,
+          351.9,
+          440.2,
+          363.3
+        ],
+        [
+          384.5,
+          352.7,
+          404.3,
+          364.0
+        ],
+        [
+          334.9,
+          353.9,
+          361.2,
+          361.5
+        ],
+        [
+          384.5,
+          366.7,
+          404.3,
+          378.1
+        ],
+        [
+          421.3,
+          367.1,
+          440.3,
+          378.4
+        ],
+        [
+          340.5,
+          368.3,
+          357.7,
+          375.9
+        ],
+        [
+          546.9,
+          338.3,
+          566.2,
+          349.7
+        ],
+        [
+          488.2,
+          340.3,
+          510.9,
+          347.9
+        ],
+        [
+          547.0,
+          352.6,
+          566.8,
+          364.0
+        ],
+        [
+          486.4,
+          353.9,
+          512.8,
+          361.5
+        ],
+        [
+          546.9,
+          366.8,
+          568.6,
+          378.2
+        ],
+        [
+          491.8,
+          368.3,
+          509.0,
+          375.9
+        ],
+        [
+          662.8,
+          338.1,
+          685.5,
+          345.7
+        ],
+        [
+          596.9,
+          338.5,
+          613.8,
+          349.9
+        ],
+        [
+          595.5,
+          352.4,
+          615.2,
+          363.8
+        ],
+        [
+          661.0,
+          352.6,
+          687.4,
+          360.2
+        ],
+        [
+          595.9,
+          366.7,
+          614.9,
+          378.1
+        ],
+        [
+          665.4,
+          367.8,
+          682.7,
+          375.4
+        ],
+        [
+          715.5,
+          335.7,
+          734.8,
+          347.1
+        ],
+        [
+          751.0,
+          336.1,
+          768.7,
+          347.5
+        ],
+        [
+          715.3,
+          349.4,
+          735.0,
+          360.8
+        ],
+        [
+          750.2,
+          350.7,
+          769.5,
+          362.1
+        ],
+        [
+          714.4,
+          365.4,
+          735.9,
+          376.8
+        ],
+        [
+          750.3,
+          366.0,
+          769.4,
+          377.3
+        ]
+      ]
+    },
+    {
+      "article_id": 10,
+      "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE",
+      "article_type": "news",
+      "section": "National",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          50.1,
+          381.4,
+          744.5,
+          399.3
+        ]
+      ]
+    },
+    {
+      "article_id": 11,
+      "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place",
+      "article_type": "news",
+      "section": "National",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          67.6,
+          411.9,
+          669.8,
+          436.9
+        ]
+      ]
+    },
+    {
+      "article_id": 12,
+      "headline": "100% Safe Experience",
+      "article_type": "news",
+      "section": "National",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          523.0,
+          420.1,
+          554.7,
+          436.7
+        ],
+        [
+          450.1,
+          452.2,
+          668.0,
+          478.4
+        ]
+      ]
+    },
+    {
+      "article_id": 13,
+      "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS",
+      "article_type": "news",
+      "section": "Corporate & Industry",
+      "category": "Business & Markets",
+      "bboxes": [
+        [
+          34.8,
+          448.9,
+          304.8,
+          494.0
+        ]
+      ]
+    },
+    {
+      "article_id": 14,
+      "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands",
+      "article_type": "news",
+      "section": "Opinion & Editorial",
+      "category": "Opinion/Editorial",
+      "bboxes": [
+        [
+          70.0,
+          514.3,
+          762.4,
+          525.2
+        ],
+        [
+          77.7,
+          133.2,
+          90.3,
+          153.9
+        ],
+        [
+          259.2,
+          219.0,
+          304.3,
+          278.7
+        ],
+        [
+          259.4,
+          228.1,
+          293.9,
+          242.0
+        ],
+        [
+          259.2,
+          283.2,
+          294.2,
+          296.6
+        ],
+        [
+          574.9,
+          42.7,
+          775.2,
+          66.8
+        ]
+      ]
+    }
+  ],
+  "photo_bindings": [
+    {
+      "photo_id": 1,
+      "page_number": 19,
+      "photo_bbox": [
+        280.3,
+        64.6,
+        1510.0,
+        883.4
+      ],
+      "bound_article_id": 2,
+      "bound_article_headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS",
+      "bound_article_type": "news"
+    }
+  ]
+}

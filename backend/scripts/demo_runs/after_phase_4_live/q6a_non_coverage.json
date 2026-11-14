@@ -1,0 +1,116 @@
+{
+  "mode": "live_local_services",
+  "id": "q6a_non_coverage",
+  "query": "Which newspapers did NOT cover Scan to?",
+  "archetype": "quantitative_trend",
+  "latency_ms": 38359.13,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "coverage_analysis",
+      "arguments": {
+        "query": "Which newspapers Scan to"
+      },
+      "purpose": "Audit coverage presence for archive"
+    },
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "analysis_type": "count_issues",
+        "query": "Which newspapers did NOT cover Scan to?"
+      },
+      "purpose": "Retrieve total issues across the entire archive"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "coverage_analysis",
+      "tool_input": {
+        "query": "Which newspapers Scan to"
+      },
+      "results_count": 1,
+      "execution_time_ms": 2613
+    },
+    {
+      "tool_name": "sql_analytics",
+      "tool_input": {
+        "analysis_type": "count_issues",
+        "query": "Which newspapers did NOT cover Scan to?"
+      },
+      "results_count": 2,
+      "execution_time_ms": 42
+    }
+  ],
+  "evidence_count": 2,
+  "evidence_source_breakdown": {
+    "body_chunk": 2
+  },
+  "evidence_items": [
+    {
+      "article_id": 0,
+      "newspaper_name": "Multi-Newspaper Audit",
+      "issue_date": "Comparative Matrix",
+      "page_number": [
+        1
+      ],
+      "headline": "Coverage Matrix: Which newspapers Scan to",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1203,
+      "snippet_preview": "=== 3-TIER COVERAGE RECONCILIATION MATRIX: 'Which newspapers Scan to' ===\n\u2022 Total Publications Audited: 39\n\u2022 Confirmed Coverage: 1\n\u2022 Confirmed Omissions (Not Found): 1\n\u2022 Uncertain "
+    },
+    {
+      "article_id": 0,
+      "newspaper_name": "Archive",
+      "issue_date": "Overview",
+      "page_number": [
+        1
+      ],
+      "headline": "Issue & Newspaper Count Analysis: 2 newspapers (2 issues) found for Overview",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 377,
+      "snippet_preview": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER ===\n\u2022 Total Matching Issues: 2\n\u2022 Total Distinct Newspapers: 2\n\u2022 Distinct Publication Count: 2\n\u2022 Target Date / Range: Overview\n\u2022 News"
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "Multi-Newspaper Audit",
+      "issue_date": "Comparative Matrix",
+      "page_number": 1,
+      "headline": "Coverage Matrix: Which newspapers Scan to",
+      "article_id": 0,
+      "snippet": "=== 3-TIER COVERAGE RECONCILIATION MATRIX: 'Which newspapers Scan to' ===\n\u2022 Total Publications Audited: 39\n\u2022 Confirmed Coverage: 1\n\u2022 Confirmed Omissions (Not Found): 1\n\u2022 Uncertain / Borderline: 0\n\u2022 Processing Errors / Incomplete: 0\n\u2022 Newspapers with no issue uploaded in this window: InvTest NP, InvT",
+      "issue_id": 0,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": null,
+      "dual_citation": null
+    },
+    {
+      "newspaper_name": "Archive",
+      "issue_date": "Overview",
+      "page_number": 1,
+      "headline": "Issue & Newspaper Count Analysis: 2 newspapers (2 issues) found for Overview",
+      "article_id": 0,
+      "snippet": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER ===\n\u2022 Total Matching Issues: 2\n\u2022 Total Distinct Newspapers: 2\n\u2022 Distinct Publication Count: 2\n\u2022 Target Date / Range: Overview\n\u2022 Newspaper(s): Hindustan Times, The Pioneer\n\u2022 Active Filters: None\n\u2022 Publication Breakdown & Verified Dates:\n  - Hindustan Ti",
+      "issue_id": 0,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": null,
+      "dual_citation": null
+    }
+  ],
+  "answer": "### \u26a1 Direct Finding\n\nBased on the verified evidence, the following newspapers did NOT cover Scan to:\n\n* Hindustan Times (with a confidence level of 95.0%): Issue fully ingested and indexed without processing errors; 0 relevant coverage found (confirmed omission).\n* 38 InvTest NP and InvTest NP2 publications (with a confidence level of 0.0%): No newspaper issue uploaded in this date window.\n\n### \ud83d\udcca Key Computed Metrics\n\n* Total Publications Audited: 39\n* Confirmed Coverage: 1 (The Pioneer)\n* Confirmed Omissions (Not Found): 1 (Hindustan Times)\n* Uncertain / Borderline: 0\n* Processing Errors / Incomplete: 0"
+}

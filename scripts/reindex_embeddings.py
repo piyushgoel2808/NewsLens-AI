@@ -22,17 +22,19 @@ backend_dir = Path(__file__).resolve().parent.parent / "backend"
 if str(backend_dir) not in sys.path:
     sys.path.insert(0, str(backend_dir))
 
-from sqlalchemy import select
-from sqlalchemy.orm import selectinload
+from sqlalchemy import select  # noqa: E402
+from sqlalchemy.orm import selectinload  # noqa: E402
 
-from app.core.config import get_settings
-from app.core.logging import get_logger
-from app.models.article import Article, ArticleChunk, ArticlePage, Photo, ArticleTable
-from app.models.newspaper import Issue, Newspaper
-from app.providers.gemini_embedding_provider import GeminiEmbeddingProvider
-from app.storage.base import VectorPoint
-from app.models.base import close_db, get_session_factory
-from app.storage.qdrant_store import QdrantStore
+from app.core.config import get_settings  # noqa: E402
+from app.core.logging import get_logger  # noqa: E402
+from app.ingestion.metadata_extractor import extract_primary_location  # noqa: E402
+from app.models.article import Article, ArticleChunk  # noqa: E402
+from app.models.base import close_db, get_session_factory  # noqa: E402
+from app.models.entity import ArticleEntity  # noqa: E402
+from app.models.newspaper import Issue  # noqa: E402
+from app.providers.gemini_embedding_provider import GeminiEmbeddingProvider  # noqa: E402
+from app.storage.base import VectorPoint  # noqa: E402
+from app.storage.qdrant_store import QdrantStore  # noqa: E402
 
 logger = get_logger("reindex_embeddings")
 
@@ -73,6 +75,8 @@ async def reindex(
             select(ArticleChunk)
             .join(Article, ArticleChunk.article_id == Article.id)
             .options(
+                selectinload(ArticleChunk.article).selectinload(Article.category),
+                selectinload(ArticleChunk.article).selectinload(Article.article_entities).selectinload(ArticleEntity.entity),
                 selectinload(ArticleChunk.article).selectinload(Article.article_pages),
                 selectinload(ArticleChunk.article).selectinload(Article.photos),
                 selectinload(ArticleChunk.article).selectinload(Article.tables),
@@ -117,14 +121,35 @@ async def reindex(
 
             point_id = chunk.embedding_vector_id or f"chunk-{chunk.id}"
             pages = [ap.page_number for ap in art.article_pages] if art and art.article_pages else []
+            cat_name = (
+                art.category.name
+                if art and art.category
+                else (art.section if art and art.section and art.section != "Front Page" else None)
+            )
+            topical_section = (
+                art.section
+                if art and art.section and art.section != "Front Page"
+                else (cat_name or "General")
+            )
+            ent_proxies = [
+                type("_EntP", (), {"name": ae.entity.name, "type": ae.entity.type, "salience_score": ae.salience_score})()
+                for ae in (art.article_entities or [])
+                if art and ae.entity is not None
+            ]
+            art_location = extract_primary_location(entities=ent_proxies, full_text=art.full_text if art else None)
 
             payload = {
                 "article_id": chunk.article_id,
                 "issue_id": iss.id if iss else None,
+                "newspaper_id": iss.newspaper_id if iss else None,
                 "newspaper_name": np.name if np else "Daily",
                 "issue_date": str(iss.issue_date) if iss else "",
                 "headline": art.headline if art else "",
-                "section": (art.section if art else None) or "General",
+                "section": topical_section,
+                "category": cat_name,
+                "author": art.byline_author if art and art.byline_author else "",
+                "location": art_location,
+                "is_front_page": 1 in pages,
                 "article_type": (art.article_type if art else None) or "unknown",
                 "prominence_score": art.prominence_score if art else 0.0,
                 "has_photo": bool(art.photos) if art else False,

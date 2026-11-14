@@ -391,21 +391,60 @@ python ../scripts/reindex_embeddings.py --target-model gemini_embedding --dry-ru
 
 ---
 
+## 🚀 Running the Application
+
+### 1. Start Local Supporting Services (Docker)
+```bash
+docker compose -f docker-compose.local.yml up -d
+```
+Starts MySQL (`:3306`), Qdrant (`:6333`), Redis (`:6379`), and MinIO (`:9000`).
+
+### 2. Start the Backend API (FastAPI)
+```bash
+cd backend
+uv sync
+uv run alembic upgrade head
+uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+API Documentation is available at `http://localhost:8000/docs`.
+
+### 3. Start the Frontend UI (React / Vite)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173` in your browser.
+
+---
+
 ## 🧪 Testing & Code Quality
 
+NewsLens-AI features a rebuilt, fast, deterministic test suite (320 tests: 303 backend in `tests_v2/` + 17 frontend contract tests) replacing legacy hanging test suites.
+
 ```bash
-# Run backend linter & type checks
+# Initialize isolated test database schema (newslens_test)
+make test-db-init
+
+# Tier 1: Fast Offline Tests (Unit, Component, Regression — ~38s)
+make test-fast
+
+# Tier 2: Live Integration Tests (MySQL, Qdrant, MinIO, Redis — ~3s)
+make test-integration
+
+# Tier 3: Security & Boundaries (AST Sandbox, Auth, 413 Upload Limit, ZIP Bomb — ~6s)
+make test-security
+
+# Tier 4: Frontend Contract Tests (Node.js test runner — ~115ms)
+make test-frontend
+
+# Run All Tiers Combined (~45s)
+make test-all
+
+# Linting & Static Type Checking
 cd backend
 uv run ruff check .
 uv run mypy app/
-
-# Run complete test suite (574 unit & integration tests — 100% passing)
-uv run pytest tests/ -v
-
-
-# Verify frontend production build
-cd ../frontend
-npm run build
 ```
 ---
 

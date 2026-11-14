@@ -1,0 +1,607 @@
+{
+  "mode": "live_local_services",
+  "id": "q1b_page_excl_ht",
+  "query": "Show articles on page 5 but not page 6 in Hindustan Times",
+  "archetype": "article_catalog",
+  "latency_ms": 95853.87,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "newspaper_name": "Hindustan Times",
+        "page_filter": "5",
+        "analysis_type": "issue_summary",
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6",
+        "query": "Show articles on page 5 but not page 6 in Hindustan Times"
+      },
+      "purpose": "Retrieve relational manifest of articles on page 5"
+    },
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "newspaper_name": "Hindustan Times",
+        "page_filter": "5",
+        "top_k": 10,
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6",
+        "query": "Show page 5 but not page 6"
+      },
+      "purpose": "Retrieve article text excerpts for page 5"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "sql_analytics",
+      "tool_input": {
+        "newspaper_name": "Hindustan Times",
+        "page_filter": "5",
+        "analysis_type": "issue_summary",
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6",
+        "query": "Show articles on page 5 but not page 6 in Hindustan Times"
+      },
+      "results_count": 13,
+      "execution_time_ms": 89
+    },
+    {
+      "tool_name": "hybrid_search",
+      "tool_input": {
+        "newspaper_name": "Hindustan Times",
+        "page_filter": "5",
+        "top_k": 10,
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6",
+        "query": "Show page 5 but not page 6"
+      },
+      "results_count": 10,
+      "execution_time_ms": 484
+    }
+  ],
+  "evidence_count": 24,
+  "evidence_source_breakdown": {
+    "body_chunk": 22,
+    "manifest_stub": 2
+  },
+  "evidence_items": [
+    {
+      "article_id": 0,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Issue Manifest: Hindustan Times (2026-11-10)",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 2116,
+      "snippet_preview": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - PAGE 5 ===\n\u2022 Total Articles on Page 5: 13\n\u2022 Total Issue Pages: 19\n\nArticles on Page 5:\n1. [National] \"Spike in Pu"
+    },
+    {
+      "article_id": 987324,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 197,
+      "snippet_preview": "\"Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row\" published in Hindustan Times on Page 5 (2026-11-10). Section: National, Word count: 276. Summary: Spike in Punjab f\u00e4rm fires kick"
+    },
+    {
+      "article_id": 987331,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Is this Delhi's greatest monument?",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 172,
+      "snippet_preview": "\"Is this Delhi's greatest monument?\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 389. Summary: Is this Delhi's greatest monument?"
+    },
+    {
+      "article_id": 987326,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 192,
+      "snippet_preview": "\"DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 109. Summary: DFS RECEIVES 24 FIRE-RELATED CAL"
+    },
+    {
+      "article_id": 987327,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 196,
+      "snippet_preview": "\"DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS\" published in Hindustan Times on Page 5 (2026-11-10). Section: Health, Word count: 87. Summary: DEUHI GOVT-RUN HOSPITALS SET TO G"
+    },
+    {
+      "article_id": 987328,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Nearly 500 injured in fire-related mishaps",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 188,
+      "snippet_preview": "\"Nearly 500 injured in fire-related mishaps\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 199. Summary: Nearly 500 injured in fire-related"
+    },
+    {
+      "article_id": 987329,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "19 of 26 stations log higher noise levels",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 186,
+      "snippet_preview": "\"19 of 26 stations log higher noise levels\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 122. Summary: 19 of 26 stations log higher noise "
+    },
+    {
+      "article_id": 987332,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 281,
+      "snippet_preview": "\"Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 3"
+    },
+    {
+      "article_id": 987334,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "BRAND CHECK FEATURES CHECK SAFETY ???",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 176,
+      "snippet_preview": "\"BRAND CHECK FEATURES CHECK SAFETY ???\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 9. Summary: BRAND CHECK FEATURES CHECK SAFETY ???"
+    },
+    {
+      "article_id": 987336,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 302,
+      "snippet_preview": "\"ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly\" published in Hindustan Times on Page 5 (2026-11-10). Section: "
+    },
+    {
+      "article_id": 987325,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "SAURABH BHARADWAI, AP M iel",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 185,
+      "snippet_preview": "\"SAURABH BHARADWAI, AP M iel\" published in Hindustan Times on Page 5 (2026-11-10). Section: National, Word count: 61. Summary: SAURABH BHARADWAI, AP M iel Saagnarhad onosand 100, t"
+    },
+    {
+      "article_id": 987330,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Bheraat socn the Dee",
+      "source_tool": "",
+      "source_type": "manifest_stub",
+      "snippet_length": 148,
+      "snippet_preview": "\"Bheraat socn the Dee\" published in Hindustan Times on Page 5 (2026-11-10). Section: Health, Word count: 64. Summary: Bheraat socn the Dee Delhiwale"
+    },
+    {
+      "article_id": 987333,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Uumeeu of Medan Mande",
+      "source_tool": "",
+      "source_type": "manifest_stub",
+      "snippet_length": 157,
+      "snippet_preview": "\"Uumeeu of Medan Mande\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 12. Summary: Uumeeu of Medan Mande Dc  Drue AE"
+    },
+    {
+      "article_id": 987335,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "You Must Check BIS MARK",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 181,
+      "snippet_preview": "\"You Must Check BIS MARK\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 37. Summary: You Must Check BIS MARK How to verify BIS Quality Mark"
+    },
+    {
+      "article_id": 987328,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Nearly 500 injured in fire-related mishaps",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1270,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Nearly 500 injured in fire-related mishaps | Page(s): 5]\n\nNearly 500 injured in fire-related misha"
+    },
+    {
+      "article_id": 987324,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1677,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: National | Headline: Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row | Page(s): 5]\n\nSpike in Punjab f\u00e4rm fires kicks off "
+    },
+    {
+      "article_id": 987331,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Is this Delhi's greatest monument?",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 2410,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Is this Delhi's greatest monument? | Page(s): 5]\n\nj Ja Mo\u00dfd is \u00e9le ploer o pmper le ee of fr a oe "
+    },
+    {
+      "article_id": 987330,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Bheraat socn the Dee",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 485,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Health | Headline: Bheraat socn the Dee | Page(s): 5]\n\nBheraat socn the Dee\n\nDelhiwale\n\nEPBRENE YOURCTY IKE MEVBRBEORE\n\nda"
+    },
+    {
+      "article_id": 987336,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 444,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and "
+    },
+    {
+      "article_id": 987327,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 649,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Health | Headline: DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS | Page(s): 5]\n\nDEUHI GOVT-RUN HOSPITALS SET TO GET CH"
+    },
+    {
+      "article_id": 987326,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 747,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI | Page(s): 5]\n\nDFS RECEIVES 24 FIRE-RELATED CALLS ON "
+    },
+    {
+      "article_id": 987325,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "SAURABH BHARADWAI, AP M iel",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 481,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: National | Headline: SAURABH BHARADWAI, AP M iel | Page(s): 5]\n\nSAURABH BHARADWAI, AP M iel\n\nSaagnarhad onosand 100, th pm"
+    },
+    {
+      "article_id": 987329,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "19 of 26 stations log higher noise levels",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 802,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: 19 of 26 stations log higher noise levels | Page(s): 5]\n\n19 of 26 stations log higher noise levels"
+    },
+    {
+      "article_id": 987332,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 423,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer | Page(s"
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+      "article_id": 987324,
+      "snippet": "\"Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row\" published in Hindustan Times on Page 5 (2026-11-10). Section: National, Word count: 276. Summary: Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Is this Delhi's greatest monument?",
+      "article_id": 987331,
+      "snippet": "\"Is this Delhi's greatest monument?\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 389. Summary: Is this Delhi's greatest monument?",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI",
+      "article_id": 987326,
+      "snippet": "\"DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 109. Summary: DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS",
+      "article_id": 987327,
+      "snippet": "\"DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS\" published in Hindustan Times on Page 5 (2026-11-10). Section: Health, Word count: 87. Summary: DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Nearly 500 injured in fire-related mishaps",
+      "article_id": 987328,
+      "snippet": "\"Nearly 500 injured in fire-related mishaps\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 199. Summary: Nearly 500 injured in fire-related mishaps",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "19 of 26 stations log higher noise levels",
+      "article_id": 987329,
+      "snippet": "\"19 of 26 stations log higher noise levels\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 122. Summary: 19 of 26 stations log higher noise levels",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer",
+      "article_id": 987332,
+      "snippet": "\"Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 38. Summary: Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "BRAND CHECK FEATURES CHECK SAFETY ???",
+      "article_id": 987334,
+      "snippet": "\"BRAND CHECK FEATURES CHECK SAFETY ???\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 9. Summary: BRAND CHECK FEATURES CHECK SAFETY ???",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly",
+      "article_id": 987336,
+      "snippet": "\"ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 37. Summary: ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictor",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "SAURABH BHARADWAI, AP M iel",
+      "article_id": 987325,
+      "snippet": "\"SAURABH BHARADWAI, AP M iel\" published in Hindustan Times on Page 5 (2026-11-10). Section: National, Word count: 61. Summary: SAURABH BHARADWAI, AP M iel Saagnarhad onosand 100, th pmo",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Bheraat socn the Dee",
+      "article_id": 987330,
+      "snippet": "\"Bheraat socn the Dee\" published in Hindustan Times on Page 5 (2026-11-10). Section: Health, Word count: 64. Summary: Bheraat socn the Dee Delhiwale",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Uumeeu of Medan Mande",
+      "article_id": 987333,
+      "snippet": "\"Uumeeu of Medan Mande\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 12. Summary: Uumeeu of Medan Mande Dc  Drue AE",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "You Must Check BIS MARK",
+      "article_id": 987335,
+      "snippet": "\"You Must Check BIS MARK\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 37. Summary: You Must Check BIS MARK How to verify BIS Quality Mark?",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    }
+  ],
+  "answer": "### \u26a1 Executive Summary: Page 5 Article Catalog\n\nShowing articles from page 5 (excluding page 6) of Hindustan Times on 2026-11-10.\n\n### \ud83d\udccb Comprehensive Page 5 Articles Catalog\n\n| # | Publication | Issue Date | Page | Section | Headline | Author / Byline |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | Hindustan Times | 2026-11-10 | 5 | National | Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row | Peras Singh andl Kasare Tr\u00e1lkash |\n| 2 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | Is this Delhi's greatest monument? | Mayank Aurten Soofi |\n| 3 | Hindustan Times | 2026-11-10 | 5 | Health | Bheraat socn the Dee | Delhiwale |\n| 4 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly |  |\n| 5 | Hindustan Times | 2026-11-10 | 5 | Health | DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS |  |\n| 6 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI |  |\n| 7 | Hindustan Times | 2026-11-10 | 5 | National | SAURABH BHARADWAI, AP M iel |  |\n| 8 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | 19 of 26 stations log higher noise levels |  |\n| 9 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer |  |\n| 10 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | BRAND CHECK FEATURES CHECK SAFETY ??? |  |\n| 11 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | Uumeeu of Medan Mande |  |\n| 12 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | You Must Check BIS MARK |  |\n\n### \ud83d\udccc Key Featured Stories & Highlights\n\n* **Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row**: A spike in farm fires in Punjab has led to a row between the BJP and AAP, with the AAP accusing the BJP of politicizing the issue. (Hindustan Times, 2026-11-10, Page 5, National)\n* **Is this Delhi's greatest monument?**: A survey of the city's old monuments has sparked debate about which one is the greatest. (Hindustan Times, 2026-11-10, Page 5, Local/Metro)\n* **Bheraat socn the Dee**: The Delhi government is set to establish chest clinics in government-run hospitals to improve air pollution monitoring. (Hindustan Times, 2026-11-10, Page 5, Health)\n* **DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI**: The Delhi Fire Service received 24 fire-related calls on Diwali, with most of them being related to stubble burning. (Hindustan Times, 2026-11-10, Page 5, Local/Metro)\n* **19 of 26 stations log higher noise levels**: A report by the DPCC shows that 19 of 26 stations in Delhi logged higher noise levels last year. (Hindustan Times, 2026-11-10, Page 5, Local/Metro)\n\n### \ud83d\udd0d Explore Further\n\n* Investigate the spike in farm fires in Punjab and its impact on the BJP-AAP row.\n* Analyze the survey of Delhi's old monuments and its implications for the city's heritage.\n* Examine the Delhi government's plans to establish chest clinics in government-run hospitals and its potential impact on air pollution monitoring.\n* Investigate the reasons behind the high number of fire-related calls on Diwali and the measures being taken to prevent such incidents.\n* Analyze the report on noise levels in Delhi and its implications for the city's residents."
+}

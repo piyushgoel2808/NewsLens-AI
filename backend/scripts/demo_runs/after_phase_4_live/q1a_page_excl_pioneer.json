@@ -1,0 +1,692 @@
+{
+  "mode": "live_local_services",
+  "id": "q1a_page_excl_pioneer",
+  "query": "Show articles on page 5 but not page 6 in The Pioneer",
+  "archetype": "article_catalog",
+  "latency_ms": 139661.38,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "newspaper_name": "The Pioneer",
+        "page_filter": "5",
+        "analysis_type": "issue_summary",
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6",
+        "query": "Show articles on page 5 but not page 6 in The Pioneer"
+      },
+      "purpose": "Retrieve relational manifest of articles on page 5"
+    },
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "query": "page 5",
+        "newspaper_name": "The Pioneer",
+        "page_filter": "5",
+        "top_k": 10,
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6"
+      },
+      "purpose": "Retrieve article text excerpts for page 5"
+    },
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "query": "page 6",
+        "newspaper_name": "The Pioneer",
+        "page_filter": "5",
+        "top_k": 10,
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6"
+      },
+      "purpose": "Retrieve article text excerpts for page 6"
+    },
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "query": "page 5 but not page 6",
+        "newspaper_name": "The Pioneer",
+        "top_k": 10,
+        "page_filter": "5",
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6"
+      },
+      "purpose": "Compare articles on page 5 and page 6"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "sql_analytics",
+      "tool_input": {
+        "newspaper_name": "The Pioneer",
+        "page_filter": "5",
+        "analysis_type": "issue_summary",
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6",
+        "query": "Show articles on page 5 but not page 6 in The Pioneer"
+      },
+      "results_count": 12,
+      "execution_time_ms": 52
+    },
+    {
+      "tool_name": "hybrid_search",
+      "tool_input": {
+        "query": "page 5",
+        "newspaper_name": "The Pioneer",
+        "page_filter": "5",
+        "top_k": 10,
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6"
+      },
+      "results_count": 10,
+      "execution_time_ms": 16764
+    },
+    {
+      "tool_name": "hybrid_search",
+      "tool_input": {
+        "query": "page 6",
+        "newspaper_name": "The Pioneer",
+        "page_filter": "5",
+        "top_k": 10,
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6"
+      },
+      "results_count": 10,
+      "execution_time_ms": 16751
+    },
+    {
+      "tool_name": "hybrid_search",
+      "tool_input": {
+        "query": "page 5 but not page 6",
+        "newspaper_name": "The Pioneer",
+        "top_k": 10,
+        "page_filter": "5",
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6"
+      },
+      "results_count": 10,
+      "execution_time_ms": 16776
+    }
+  ],
+  "evidence_count": 43,
+  "evidence_source_breakdown": {
+    "body_chunk": 30
+  },
+  "evidence_items": [
+    {
+      "article_id": 0,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Issue Manifest: The Pioneer (2026-11-10)",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 2474,
+      "snippet_preview": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 ===\n\u2022 Total Articles on Page 5: 12\n\u2022 Total Issue Pages: 12\n\nArticles on Page 5:\n1. [Politics] \"Gaurav Bhatia s"
+    },
+    {
+      "article_id": 987713,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 195,
+      "snippet_preview": "\"Gaurav Bhatia slams Kharge over Diwali-Eid remark\" published in The Pioneer on Page 1 (2026-11-10). Section: Politics, Word count: 231. Summary: Gaurav Bhatia slams Kharge over Di"
+    },
+    {
+      "article_id": 987816,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "J&K warehouse market fire exposes CM-LG coordination lapses",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 215,
+      "snippet_preview": "\"J&K warehouse market fire exposes CM-LG coordination lapses\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count: 933. Summary: J&K warehouse market fir"
+    },
+    {
+      "article_id": 987807,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Delhi SIR: Three lakh applications filed after excluded from draft roll",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 239,
+      "snippet_preview": "\"Delhi SIR: Three lakh applications filed after excluded from draft roll\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count: 404. Summary: Delhi SIR: T"
+    },
+    {
+      "article_id": 987809,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 219,
+      "snippet_preview": "\"Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count: 518. Summary: Punjab Police deports "
+    },
+    {
+      "article_id": 987817,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Navy to pass out largest-ever Agniveer batch on November 13",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 215,
+      "snippet_preview": "\"Navy to pass out largest-ever Agniveer batch on November 13\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count: 531. Summary: Navy to pass out largest"
+    },
+    {
+      "article_id": 987808,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "No rasogollas for bullets: Bengal CM against 4th death in 6 months",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 227,
+      "snippet_preview": "\"No rasogollas for bullets: Bengal CM against 4th death in 6 months\" published in The Pioneer on Page 5 (2026-11-10). Section: Health, Word count: 216. Summary: No rasogollas for b"
+    },
+    {
+      "article_id": 987810,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "Hydro project on Siyang's tributary in Arunachal gets major approval",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 246,
+      "snippet_preview": "\"Hydro project on Siyang's tributary in Arunachal gets major approval\" published in The Pioneer on Page 5 (2026-11-10). Section: Science & Environment, Word count: 201. Summary: Hy"
+    },
+    {
+      "article_id": 987811,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "[Shorts] early  hours  of  Monday  \u2026  The  police team  had  gone  to  search  for  the accuse",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 288,
+      "snippet_preview": "\"[Shorts] early  hours  of  Monday  \u2026  The  police team  had  gone  to  search  for  the accuse\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: "
+    },
+    {
+      "article_id": 987812,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "[Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 288,
+      "snippet_preview": "\"[Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: "
+    },
+    {
+      "article_id": 987815,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "[Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 288,
+      "snippet_preview": "\"[Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: "
+    },
+    {
+      "article_id": 987813,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "[Shorts] On the same day the third person Samaul Haque was shot dead by the police near Dhuliy",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 287,
+      "snippet_preview": "\"[Shorts] On the same day the third person Samaul Haque was shot dead by the police near Dhuliy\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: "
+    },
+    {
+      "article_id": 987814,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        5
+      ],
+      "headline": "[Shorts] Meanwhile,  Bengal  Chief  Minister Suvendu Adhikari on Monday strongly defended the",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 285,
+      "snippet_preview": "\"[Shorts] Meanwhile,  Bengal  Chief  Minister Suvendu Adhikari on Monday strongly defended the\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: 3"
+    },
+    {
+      "article_id": 987808,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "No rasogollas for bullets: Bengal CM against 4th death in 6 months",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1544,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Health | Headline: No rasogollas for bullets: Bengal CM against 4th death in 6 months | Page(s): 5]\n\nNo rasogollas for bullets"
+    },
+    {
+      "article_id": 987809,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 3906,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: National | Headline: Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin | Page(s): 5]\n\norganised crime.\n\nAfridi,  d"
+    },
+    {
+      "article_id": 987815,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 920,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav | Page("
+    },
+    {
+      "article_id": 987817,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Navy to pass out largest-ever Agniveer batch on November 13",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 4129,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: National | Headline: Navy to pass out largest-ever Agniveer batch on November 13 | Page(s): 5]\n\nAwards will be presented to me"
+    },
+    {
+      "article_id": 987807,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Delhi SIR: Three lakh applications filed after excluded from draft roll",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 3165,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: National | Headline: Delhi SIR: Three lakh applications filed after excluded from draft roll | Page(s): 5]\n\nprovide  their  ne"
+    },
+    {
+      "article_id": 987812,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 794,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla | Page("
+    },
+    {
+      "article_id": 987810,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Hydro project on Siyang's tributary in Arunachal gets major approval",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1501,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Science & Environment | Headline: Hydro project on Siyang's tributary in Arunachal gets major approval | Page(s): 5]\n\nHydro pr"
+    },
+    {
+      "article_id": 987816,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "J&K warehouse market fire exposes CM-LG coordination lapses",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 6507,
+      "snippet_preview": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: National | Headline: J&K warehouse market fire exposes CM-LG coordination lapses | Page(s): 5]\n\nBhatia  a"
+    },
+    {
+      "article_id": 987811,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] early  hours  of  Monday  \u2026  The  police team  had  gone  to  search  for  the accuse",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 807,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] early  hours  of  Monday  \u2026  The  police team  had  gone  to  search  for  the accuse | Page("
+    },
+    {
+      "article_id": 987814,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] Meanwhile,  Bengal  Chief  Minister Suvendu Adhikari on Monday strongly defended the",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 447,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] Meanwhile,  Bengal  Chief  Minister Suvendu Adhikari on Monday strongly defended the | Page(s"
+    },
+    {
+      "article_id": 987808,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "No rasogollas for bullets: Bengal CM against 4th death in 6 months",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1544,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Health | Headline: No rasogollas for bullets: Bengal CM against 4th death in 6 months | Page(s): 5]\n\nNo rasogollas for bullets"
+    },
+    {
+      "article_id": 987812,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 794,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla | Page("
+    },
+    {
+      "article_id": 987807,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Delhi SIR: Three lakh applications filed after excluded from draft roll",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 3165,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: National | Headline: Delhi SIR: Three lakh applications filed after excluded from draft roll | Page(s): 5]\n\nDelhi SIR: Three l"
+    },
+    {
+      "article_id": 987809,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 3906,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: National | Headline: Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin | Page(s): 5]\n\norganised crime.\n\nAfridi,  d"
+    },
+    {
+      "article_id": 987817,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Navy to pass out largest-ever Agniveer batch on November 13",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 4129,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: National | Headline: Navy to pass out largest-ever Agniveer batch on November 13 | Page(s): 5]\n\nNavy to pass out largest-ever "
+    },
+    {
+      "article_id": 987815,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 920,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav | Page("
+    },
+    {
+      "article_id": 987810,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Hydro project on Siyang's tributary in Arunachal gets major approval",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1501,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Science & Environment | Headline: Hydro project on Siyang's tributary in Arunachal gets major approval | Page(s): 5]\n\nHydro pr"
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "J&K warehouse market fire exposes CM-LG coordination lapses",
+      "article_id": 987816,
+      "snippet": "\"J&K warehouse market fire exposes CM-LG coordination lapses\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count: 933. Summary: J&K warehouse market fire exposes CM-LG coordination lapses",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Delhi SIR: Three lakh applications filed after excluded from draft roll",
+      "article_id": 987807,
+      "snippet": "\"Delhi SIR: Three lakh applications filed after excluded from draft roll\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count: 404. Summary: Delhi SIR: Three lakh applications filed after excluded from draft roll",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin",
+      "article_id": 987809,
+      "snippet": "\"Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count: 518. Summary: Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Navy to pass out largest-ever Agniveer batch on November 13",
+      "article_id": 987817,
+      "snippet": "\"Navy to pass out largest-ever Agniveer batch on November 13\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count: 531. Summary: Navy to pass out largest-ever Agniveer batch on November 13",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "No rasogollas for bullets: Bengal CM against 4th death in 6 months",
+      "article_id": 987808,
+      "snippet": "\"No rasogollas for bullets: Bengal CM against 4th death in 6 months\" published in The Pioneer on Page 5 (2026-11-10). Section: Health, Word count: 216. Summary: No rasogollas for bullets: Bengal CM against 4th death in 6 months",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Hydro project on Siyang's tributary in Arunachal gets major approval",
+      "article_id": 987810,
+      "snippet": "\"Hydro project on Siyang's tributary in Arunachal gets major approval\" published in The Pioneer on Page 5 (2026-11-10). Section: Science & Environment, Word count: 201. Summary: Hydro project on Siyang's tributary in Arunachal gets major approval",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] early  hours  of  Monday  \u2026  The  police team  had  gone  to  search  for  the accuse",
+      "article_id": 987811,
+      "snippet": "\"[Shorts] early  hours  of  Monday  \u2026  The  police team  had  gone  to  search  for  the accuse\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: 108. Summary: [Shorts] early  hours  of  Monday  \u2026  The  police team  had  gone  to  search  for  the accuse",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla",
+      "article_id": 987812,
+      "snippet": "\"[Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: 112. Summary: [Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav",
+      "article_id": 987815,
+      "snippet": "\"[Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: 126. Summary: [Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] On the same day the third person Samaul Haque was shot dead by the police near Dhuliy",
+      "article_id": 987813,
+      "snippet": "\"[Shorts] On the same day the third person Samaul Haque was shot dead by the police near Dhuliy\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: 55. Summary: [Shorts] On the same day the third person Samaul Haque was shot dead by the police near Dhuliy",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "[Shorts] Meanwhile,  Bengal  Chief  Minister Suvendu Adhikari on Monday strongly defended the",
+      "article_id": 987814,
+      "snippet": "\"[Shorts] Meanwhile,  Bengal  Chief  Minister Suvendu Adhikari on Monday strongly defended the\" published in The Pioneer on Page 5 (2026-11-10). Section: News Briefs, Word count: 34. Summary: [Shorts] Meanwhile,  Bengal  Chief  Minister Suvendu Adhikari on Monday strongly defended the",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    }
+  ],
+  "answer": "### \u26a1 Executive Summary: Page 5 Article Catalog\n\nShowing articles from page 5 (excluding page 6) of The Pioneer on 2026-11-10.\n\n### \ud83d\udccb Comprehensive Page 5 Articles Catalog\n\n| # | Publication | Issue Date | Page | Section | Headline | Author / Byline |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | The Pioneer | 2026-11-10 | 5 | National | Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin |  |\n| 2 | The Pioneer | 2026-11-10 | 5 | Health | No rasogollas for bullets: Bengal CM against 4th death in 6 months | Saugat Sengupta |\n| 3 | The Pioneer | 2026-11-10 | 5 | News Briefs | [Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they hav |  |\n| 4 | The Pioneer | 2026-11-10 | 5 | National | Navy to pass out largest-ever Agniveer batch on November 13 |  |\n| 5 | The Pioneer | 2026-11-10 | 5 | National | Delhi SIR: Three lakh applications filed after excluded from draft roll |  |\n| 6 | The Pioneer | 2026-11-10 | 5 | News Briefs | [Shorts] The Monday's encounter was fourth in the past six months with the last two taking pla |  |\n| 7 | The Pioneer | 2026-11-10 | 5 | Science & Environment | Hydro project on Siyang's tributary in Arunachal gets major approval | Alind Chauhan |\n| 8 | The Pioneer | 2026-11-10 | 5 | National | J&K warehouse market fire exposes CM-LG coordination lapses |  |\n| 9 | The Pioneer | 2026-11-10 | 5 | News Briefs | [Shorts] early  hours  of  Monday  \u2026  The  police team  had  gone  to  search  for  the accuse |  |\n| 10 | The Pioneer | 2026-11-10 | 5 | News Briefs | [Shorts] Meanwhile,  Bengal  Chief  Minister Suvendu Adhikari on Monday strongly defended the |  |\n\n### \ud83d\udccc Key Featured Stories & Highlights\n\n* Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin: The article reports on the deportation of a key gang member by the Punjab Police, citing the gang's involvement in various crimes, including murder and extortion. [The Pioneer, 2026-11-10, Page 5, Section: National]\n* No rasogollas for bullets: Bengal CM against 4th death in 6 months: The article reports on the recent police encounter death in Bengal, where a rape and murder accused was shot dead by the police. [The Pioneer, 2026-11-10, Page 5, Section: Health]\n* Navy to pass out largest-ever Agniveer batch on November 13: The article reports on the upcoming passing out ceremony for the largest-ever batch of Agniveers from the Navy. [The Pioneer, 2026-11-10, Page 5, Section: National]\n* Delhi SIR: Three lakh applications filed after excluded from draft roll: The article reports on the recent surge in applications for fresh enrolment in the electoral roll in Delhi, following the exclusion of around 47.5 lakh voters from the draft roll. [The Pioneer, 2026-11-10, Page 5, Section: National]\n\n### \ud83d\udd0d Explore Further\n\n* Investigate the recent surge in police encounter deaths in Bengal and the government's response to the issue.\n* Analyze the implications of the Punjab Police's deportation of the key gang member on the state's law and order situation.\n* Examine the impact of the recent electoral roll exclusions in Delhi on the city's electoral landscape."
+}

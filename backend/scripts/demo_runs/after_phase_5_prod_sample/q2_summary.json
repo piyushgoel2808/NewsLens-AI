@@ -1,0 +1,1382 @@
+{
+  "query_slug": "q2_summary",
+  "query_text": "Summarize the Hindustan Times edition of 2026-11-10",
+  "description": "Summary: verify broadsheet synthesis grounded in HT front page & national stories",
+  "elapsed_ms": 13899.17,
+  "paid_calls_delta": {
+    "gemini": 2,
+    "gemini_embedding": 2
+  },
+  "plan": [
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "newspaper_name": "Hindustan Times",
+        "analysis_type": "issue_summary",
+        "issue_date": "2026-11-10",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "query": "Summarize the Hindustan Times edition of 2026-11-10"
+      },
+      "purpose": "Retrieve the complete article manifest for the Hindustan Times edition on 2026-11-10"
+    },
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "query": "Summarize the edition"
+      },
+      "purpose": "Retrieve article texts for summarization of the Hindustan Times edition on 2026-11-10"
+    }
+  ],
+  "evidence_count": 36,
+  "citations_count": 19,
+  "citations": [
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Delhi pollution monitors went dark as AQI surged on Diwali",
+      "article_id": 987930,
+      "snippet": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 169. Summary: Delhi pollution monitors went dark as AQI surged on Diwali",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+      "article_id": 987931,
+      "snippet": "\"SCRULESFLOUTEDAS CRACKERS SALES GO ON\" published in Hindustan Times on Page 1 (2026-11-10). Section: Science & Environment, Word count: 123. Summary: SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "NOSELEVELSEKCEED THOSE OF LAST YEAR",
+      "article_id": 987938,
+      "snippet": "\"NOSELEVELSEKCEED THOSE OF LAST YEAR\" published in Hindustan Times on Page 1 (2026-11-10). Section: Corporate & Industry, Word count: 169. Summary: NOSELEVELSEKCEED THOSE OF LAST YEAR",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+      "article_id": 987941,
+      "snippet": "\"BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray\" published in Hindustan Times on Page 1 (2026-11-10). Section: Sports, Word count: 39. Summary: BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+      "article_id": 987948,
+      "snippet": "\"Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row\" published in Hindustan Times on Page 5 (2026-11-10). Section: National, Word count: 276. Summary: Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Nearly 500 injured in fire-related mishaps",
+      "article_id": 987952,
+      "snippet": "\"Nearly 500 injured in fire-related mishaps\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 199. Summary: Nearly 500 injured in fire-related mishaps",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "19 of 26 stations log higher noise levels",
+      "article_id": 987953,
+      "snippet": "\"19 of 26 stations log higher noise levels\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 122. Summary: 19 of 26 stations log higher noise levels",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+      "article_id": 987935,
+      "snippet": "\"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\" published in Hindustan Times on Page 1 (2026-11-10). Section: News Briefs, Word count: 91. Summary: [Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+      "article_id": 987940,
+      "snippet": "\"EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word count: 97. Summary: EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Agmidee Bhattacharpe and Momsl Rerme",
+      "article_id": 987942,
+      "snippet": "\"Agmidee Bhattacharpe and Momsl Rerme\" published in Hindustan Times on Page 1 (2026-11-10). Section: Sports, Word count: 88. Summary: Agmidee Bhattacharpe and Momsl Rerme",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+      "article_id": 987943,
+      "snippet": "\"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 140. Summary: The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+      "article_id": 987927,
+      "snippet": "\"ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 10. Summary: ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Hindustan Times FIRST VOICE.LAST WORD",
+      "article_id": 987928,
+      "snippet": "\"Hindustan Times FIRST VOICE.LAST WORD\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 5. Summary: Hindustan Times FIRST VOICE.LAST WORD",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Nvidia rocked by CEO affair, China spy probe",
+      "article_id": 987929,
+      "snippet": "\"Nvidia rocked by CEO affair, China spy probe\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 10. Summary: Nvidia rocked by CEO affair, China spy probe",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "FARMFIRE COUNT SURGESIN PUNN AI",
+      "article_id": 987932,
+      "snippet": "\"FARMFIRE COUNT SURGESIN PUNN AI\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 5. Summary: FARMFIRE COUNT SURGESIN PUNN AI",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "12 members of 2 families killed in twin post-Diwali fires in MP",
+      "article_id": 987933,
+      "snippet": "\"12 members of 2 families killed in twin post-Diwali fires in MP\" published in Hindustan Times on Page 1 (2026-11-10). Section: National, Word count: 12. Summary: 12 members of 2 families killed in twin post-Diwali fires in MP",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+      "article_id": 987934,
+      "snippet": "\"2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 9. Summary: 2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+      "article_id": 987936,
+      "snippet": "\"NMDW SHAESRALLEN AS TECH STOCKS RALLY\" published in Hindustan Times on Page 1 (2026-11-10). Section: Corporate & Industry, Word count: 76. Summary: NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "routes: Modi to Zelensky Ready to help set up food",
+      "article_id": 987937,
+      "snippet": "\"routes: Modi to Zelensky Ready to help set up food\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word count: 57. Summary: routes: Modi to Zelensky Ready to help set up food",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    }
+  ],
+  "synthesized_answer": "### \u26a1 Direct Finding & Factual Context\n\nThe Hindustan Times edition of November 10, 2026, prominently features concerns over Delhi's air quality following Diwali, with pollution monitors going dark as the Air Quality Index (AQI) surged. The newspaper reports that 43 monitoring stations ceased functioning between 10 PM and 6 AM, coinciding with a significant rise in PM2.5 levels. This issue is compounded by widespread flouting of cracker sales rules and a notable increase in fire-related mishaps, injuring nearly 500 people in the city.\n\n### \ud83d\udccc Key Verified Details & Quotes\n\n*   43 Delhi pollution monitoring stations went dark between 10 PM and 6 AM on Diwali night as PM2.5 levels climbed, with the AQI reaching 344 at 4 PM and 370 at 9 AM on Monday.\n    [Hindustan Times, 2026-11-10, Page 1, \"Delhi pollution monitors went dark as AQI surged on Diwali\"]\n*   Rules regarding cracker sales were reportedly flouted, contributing to the surge in pollution.\n    [Hindustan Times, 2026-11-10, Page 1, \"SCRULESFLOUTEDAS CRACKERS SALES GO ON\"]\n*   Nearly 500 individuals sustained injuries in fire-related incidents during Diwali celebrations in Delhi, according to data from various city hospitals.\n    [Hindustan Times, 2026-11-10, Page 5, \"Nearly 500 injured in fire-related mishaps\"]\n*   Noise levels exceeded those of the previous year, with 19 out of 26 monitoring stations logging higher readings.\n    [Hindustan Times, 2026-11-10, Page 1, \"NOSELEVELSEKCEED THOSE OF LAST YEAR\"]\n\n### \ud83d\udd0d Related Angles & Coverage Context\n\n*   The issue of air pollution extends beyond Delhi, with a spike in farm fires in Punjab sparking a political dispute between the BJP and AAP.\n    [Hindustan Times, 2026-11-10, Page 5, \"Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row\"]\n*   In other news, the BCCI is reportedly considering adding two more IPL teams by 2028, with Pune and Vadodara being potential contenders.\n    [Hindustan Times, 2026-11-10, Page 1, \"BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray\"]",
+  "raw_result": {
+    "query": "Summarize the Hindustan Times edition of 2026-11-10",
+    "original_query": "Summarize the Hindustan Times edition of 2026-11-10",
+    "chat_history": [],
+    "archetype": "factual_lookup",
+    "tool_executions": [
+      {
+        "tool_name": "sql_analytics",
+        "tool_input": {
+          "newspaper_name": "Hindustan Times",
+          "analysis_type": "issue_summary",
+          "issue_date": "2026-11-10",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10",
+          "query": "Summarize the Hindustan Times edition of 2026-11-10"
+        },
+        "results_count": 44,
+        "execution_time_ms": 27
+      },
+      {
+        "tool_name": "hybrid_search",
+        "tool_input": {
+          "newspaper_name": "Hindustan Times",
+          "issue_date": "2026-11-10",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10",
+          "query": "Summarize the edition"
+        },
+        "results_count": 6,
+        "execution_time_ms": 8802
+      }
+    ],
+    "evidence_items": [
+      {
+        "article_id": 0,
+        "headline": "Issue Manifest: Hindustan Times (2026-11-10)",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "snippet": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) ===\n\u2022 Total Articles Ingested: 44\n\u2022 Total Issue Pages: 19\n\u2022 Sections Breakdown: Local/Metro: 25, Science & Environment: 1, News Briefs: 1, Sports: 2, Corporate & Industry: 4, International: 2, National: 4, Technology: 2, Health: 2, Crime & Law: 1\n\nArticle Manifest:\n1. [Local/Metro] \"Delhi pollution monitors went dark as AQI surged on Diwali\" (Page 1, 169 words) \u2014 Delhi pollution monitors went dark as AQI surged on Diwali\n2. [Science & Environment] \"SCRULESFLOUTEDAS CRACKERS SALES GO ON\" (Page 1, 123 words) \u2014 SCRULESFLOUTEDAS CRACKERS SALES GO ON\n3. [News Briefs] \"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\" (Page 1, 91 words) \u2014 [Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\n4. [Corporate & Industry] \"NOSELEVELSEKCEED THOSE OF LAST YEAR\" (Page 1 by Real Gold, 169 words) \u2014 NOSELEVELSEKCEED THOSE OF LAST YEAR\n5. [International] \"EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\" (Page 1, 97 words) \u2014 EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\n6. [Sports] \"Agmidee Bhattacharpe and Momsl Rerme\" (Page 1, 88 words) \u2014 Agmidee Bhattacharpe and Momsl Rerme\n7. [Local/Metro] \"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" (Page 1, 140 words) \u2014 The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\n8. [Local/Metro] \"ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\" (Page 1, 10 words) \u2014 ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\n9. [Local/Metro] \"Hindustan Times FIRST VOICE.LAST WORD\" (Page 1, 5 words) \u2014 Hindustan Times FIRST VOICE.LAST WORD\n10. [Technology] \"Nvidia rocked by CEO affair, China spy probe\" (Page 1, 10 words) \u2014 Nvidia rocked by CEO affair, China spy probe\n11. [Technology] \"FARMFIRE COUNT SURGESIN PUNN AI\" (Page 1, 5 words) \u2014 FARMFIRE COUNT SURGESIN PUNN AI\n12. [National] \"12 members of 2 families killed in twin post-Diwali fires in MP\" (Page 1, 12 words) \u2014 12 members of 2 families killed in twin post-Diwali fires in MP\n13. [Local/Metro] \"2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.\" (Page 1, 9 words) \u2014 2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.\n14. [Corporate & Industry] \"NMDW SHAESRALLEN AS TECH STOCKS RALLY\" (Page 1, 76 words) \u2014 NMDW SHAESRALLEN AS TECH STOCKS RALLY\n15. [International] \"routes: Modi to Zelensky Ready to help set up food\" (Page 1, 57 words) \u2014 routes: Modi to Zelensky Ready to help set up food\n16. [Sports] \"BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray\" (Page 1, 39 words) \u2014 BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray\n17. [Local/Metro] \"Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma\" (Page 1, 28 words) \u2014 Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma\n18. [Local/Metro] \"CONTEMPORARY ARTIST ARPITA SINGH DIES AT89\" (Page 1, 6 words) \u2014 CONTEMPORARY ARTIST ARPITA SINGH DIES AT89\n19. [Local/Metro] \"OF MAHA KIN KILLED BLAJEENGLEFSHOUSE\" (Page 1, 5 words) \u2014 OF MAHA KIN KILLED BLAJEENGLEFSHOUSE\n20. [Local/Metro] \"EXPLOOES IN HIS HAND BOY DIESASCRACKER\" (Page 1, 6 words) \u2014 EXPLOOES IN HIS HAND BOY DIESASCRACKER\n21. [Local/Metro] \"Shreti Tamar and Monika Pandey\" (Page 1, 73 words) \u2014 Shreti Tamar and Monika Pandey\n22. [National] \"Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row\" (Page 5, 276 words) \u2014 Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row\n23. [Local/Metro] \"Is this Delhi's greatest monument?\" (Page 5, 389 words) \u2014 Is this Delhi's greatest monument?\n24. [Local/Metro] \"DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI\" (Page 5, 109 words) \u2014 DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI\n25. [Health] \"DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS\" (Page 5 by Bidtima Gupta, 87 words) \u2014 DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS\n26. [Local/Metro] \"Nearly 500 injured in fire-related mishaps\" (Page 5 by hating dove ae-qalg moaloring stedom soroight snd spryig noter aend fhes. utioo data and emdasgringlivos We she illegol thet momitoring a og   ogs an wr ms, 199 words) \u2014 Nearly 500 injured in fire-related mishaps\n27. [Local/Metro] \"19 of 26 stations log higher noise levels\" (Page 5 by Rasas Mingh, 122 words) \u2014 19 of 26 stations log higher noise levels\n28. [Corporate & Industry] \"UPSC, SSC, Bank, MBA, Professionals & English Readers\" (Page 19 by All Categories Covered, 149 words) \u2014 UPSC, SSC, Bank, MBA, Professionals & English Readers\n29. [Local/Metro] \"Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer\" (Page 5, 38 words) \u2014 Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer\n30. [Local/Metro] \"BRAND CHECK FEATURES CHECK SAFETY ???\" (Page 5, 9 words) \u2014 BRAND CHECK FEATURES CHECK SAFETY ???\n31. [Local/Metro] \"ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly\" (Page 5, 37 words) \u2014 ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors.\n32. [Corporate & Industry] \"PERFECT FOR ASPIRANTS & PROFESSIONALS\" (Page 19, 37 words) \u2014 PERFECT FOR ASPIRANTS & PROFESSIONALS\n33. [Local/Metro] \"Mobile, Tablet & Desktop Encluded in Every Plan\" (Page 19, 14 words) \u2014 Mobile, Tablet & Desktop Encluded in Every Plan\n34. [Local/Metro] \"Save More with 6 Months & 1 Year Plans!\" (Page 19 by Trusted By Thousands, 22 words) \u2014 Save More with 6 Months & 1 Year Plans!\n35. [National] \"SAURABH BHARADWAI, AP M iel\" (Page 5, 61 words) \u2014 SAURABH BHARADWAI, AP M iel Saagnarhad onosand 100, th pmo\n36. [Health] \"Bheraat socn the Dee\" (Page 5, 64 words) \u2014 Bheraat socn the Dee Delhiwale\n37. [Local/Metro] \"Uumeeu of Medan Mande\" (Page 5, 12 words) \u2014 Uumeeu of Medan Mande Dc  Drue AE\n38. [Local/Metro] \"You Must Check BIS MARK\" (Page 5, 37 words) \u2014 You Must Check BIS MARK How to verify BIS Quality Mark?\n39. [Local/Metro] \"Digital reading platform\" (Page 19 by DIGITAL READING PLATFORM, 14 words) \u2014 DIGITAL READING PLATFORM Newspapers .\n40. [Local/Metro] \"15K+ Happy Users in Paid Plan\" (Page 19, 16 words) \u2014 15K+ Happy Users in Paid Plan 7 Million+ Readers on Websites\n41. [Crime & Law] \"Perfect For\" (Page 19 by Business Line, 33 words) \u2014 Perfect For One Subscription.\n42. [Local/Metro] \"All english pass\" (Page 19 by ALL ENGLISH PASS, 8 words) \u2014 ALL ENGLISH PASS Fcionoie\n43. [National] \"Special Feature: All Hindi Pass\" (Page 19 by Daily Editorial, 56 words) \u2014 ALL HINDI PASS Hindi Readers, State Govt Aspirants & General Readers\n44. [Local/Metro] \"EASY TO READ\" (Page 19, 10 words) \u2014 EASY TO READ DAILY EDITORIALS",
+        "prominence_score": 1.0,
+        "source_tool": "sql_analytics"
+      },
+      {
+        "article_id": 987930,
+        "headline": "Delhi pollution monitors went dark as AQI surged on Diwali",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Delhi pollution monitors went dark as AQI surged on Diwali",
+        "snippet": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 169. Summary: Delhi pollution monitors went dark as AQI surged on Diwali",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987931,
+        "headline": "SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+        "snippet": "\"SCRULESFLOUTEDAS CRACKERS SALES GO ON\" published in Hindustan Times on Page 1 (2026-11-10). Section: Science & Environment, Word count: 123. Summary: SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987935,
+        "headline": "[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+        "snippet": "\"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\" published in Hindustan Times on Page 1 (2026-11-10). Section: News Briefs, Word count: 91. Summary: [Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987938,
+        "headline": "NOSELEVELSEKCEED THOSE OF LAST YEAR",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "NOSELEVELSEKCEED THOSE OF LAST YEAR",
+        "snippet": "\"NOSELEVELSEKCEED THOSE OF LAST YEAR\" published in Hindustan Times on Page 1 (2026-11-10). Section: Corporate & Industry, Word count: 169. Summary: NOSELEVELSEKCEED THOSE OF LAST YEAR",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987940,
+        "headline": "EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+        "snippet": "\"EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word count: 97. Summary: EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987942,
+        "headline": "Agmidee Bhattacharpe and Momsl Rerme",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Agmidee Bhattacharpe and Momsl Rerme",
+        "snippet": "\"Agmidee Bhattacharpe and Momsl Rerme\" published in Hindustan Times on Page 1 (2026-11-10). Section: Sports, Word count: 88. Summary: Agmidee Bhattacharpe and Momsl Rerme",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987943,
+        "headline": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+        "snippet": "\"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 140. Summary: The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987927,
+        "headline": "ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+        "snippet": "\"ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 10. Summary: ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987928,
+        "headline": "Hindustan Times FIRST VOICE.LAST WORD",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Hindustan Times FIRST VOICE.LAST WORD",
+        "snippet": "\"Hindustan Times FIRST VOICE.LAST WORD\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 5. Summary: Hindustan Times FIRST VOICE.LAST WORD",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987929,
+        "headline": "Nvidia rocked by CEO affair, China spy probe",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Nvidia rocked by CEO affair, China spy probe",
+        "snippet": "\"Nvidia rocked by CEO affair, China spy probe\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 10. Summary: Nvidia rocked by CEO affair, China spy probe",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987932,
+        "headline": "FARMFIRE COUNT SURGESIN PUNN AI",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "FARMFIRE COUNT SURGESIN PUNN AI",
+        "snippet": "\"FARMFIRE COUNT SURGESIN PUNN AI\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 5. Summary: FARMFIRE COUNT SURGESIN PUNN AI",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987933,
+        "headline": "12 members of 2 families killed in twin post-Diwali fires in MP",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "12 members of 2 families killed in twin post-Diwali fires in MP",
+        "snippet": "\"12 members of 2 families killed in twin post-Diwali fires in MP\" published in Hindustan Times on Page 1 (2026-11-10). Section: National, Word count: 12. Summary: 12 members of 2 families killed in twin post-Diwali fires in MP",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987934,
+        "headline": "2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+        "snippet": "\"2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 9. Summary: 2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987936,
+        "headline": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+        "snippet": "\"NMDW SHAESRALLEN AS TECH STOCKS RALLY\" published in Hindustan Times on Page 1 (2026-11-10). Section: Corporate & Industry, Word count: 76. Summary: NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987937,
+        "headline": "routes: Modi to Zelensky Ready to help set up food",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "routes: Modi to Zelensky Ready to help set up food",
+        "snippet": "\"routes: Modi to Zelensky Ready to help set up food\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word count: 57. Summary: routes: Modi to Zelensky Ready to help set up food",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987941,
+        "headline": "BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+        "snippet": "\"BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray\" published in Hindustan Times on Page 1 (2026-11-10). Section: Sports, Word count: 39. Summary: BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987944,
+        "headline": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "snippet": "\"Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 28. Summary: Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987945,
+        "headline": "CONTEMPORARY ARTIST ARPITA SINGH DIES AT89",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "CONTEMPORARY ARTIST ARPITA SINGH DIES AT89",
+        "snippet": "\"CONTEMPORARY ARTIST ARPITA SINGH DIES AT89\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 6. Summary: CONTEMPORARY ARTIST ARPITA SINGH DIES AT89",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987946,
+        "headline": "OF MAHA KIN KILLED BLAJEENGLEFSHOUSE",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "OF MAHA KIN KILLED BLAJEENGLEFSHOUSE",
+        "snippet": "\"OF MAHA KIN KILLED BLAJEENGLEFSHOUSE\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 5. Summary: OF MAHA KIN KILLED BLAJEENGLEFSHOUSE",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987947,
+        "headline": "EXPLOOES IN HIS HAND BOY DIESASCRACKER",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "EXPLOOES IN HIS HAND BOY DIESASCRACKER",
+        "snippet": "\"EXPLOOES IN HIS HAND BOY DIESASCRACKER\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 6. Summary: EXPLOOES IN HIS HAND BOY DIESASCRACKER",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987939,
+        "headline": "Shreti Tamar and Monika Pandey",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Shreti Tamar and Monika Pandey",
+        "snippet": "\"Shreti Tamar and Monika Pandey\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 73. Summary: Shreti Tamar and Monika Pandey",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987948,
+        "headline": "Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          5
+        ],
+        "summary": "Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+        "snippet": "\"Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row\" published in Hindustan Times on Page 5 (2026-11-10). Section: National, Word count: 276. Summary: Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987955,
+        "headline": "Is this Delhi's greatest monument?",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          5
+        ],
+        "summary": "Is this Delhi's greatest monument?",
+        "snippet": "\"Is this Delhi's greatest monument?\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 389. Summary: Is this Delhi's greatest monument?",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987950,
+        "headline": "DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          5
+        ],
+        "summary": "DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI",
+        "snippet": "\"DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 109. Summary: DFS RECEIVES 24 FIRE-RELATED CALLS ON DIWALI",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987951,
+        "headline": "DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          5
+        ],
+        "summary": "DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS",
+        "snippet": "\"DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS\" published in Hindustan Times on Page 5 (2026-11-10). Section: Health, Word count: 87. Summary: DEUHI GOVT-RUN HOSPITALS SET TO GET CHEST CLINICS",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987952,
+        "headline": "Nearly 500 injured in fire-related mishaps",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          5
+        ],
+        "summary": "Nearly 500 injured in fire-related mishaps",
+        "snippet": "\"Nearly 500 injured in fire-related mishaps\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 199. Summary: Nearly 500 injured in fire-related mishaps",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987953,
+        "headline": "19 of 26 stations log higher noise levels",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          5
+        ],
+        "summary": "19 of 26 stations log higher noise levels",
+        "snippet": "\"19 of 26 stations log higher noise levels\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 122. Summary: 19 of 26 stations log higher noise levels",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987965,
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          19
+        ],
+        "summary": "UPSC, SSC, Bank, MBA, Professionals & English Readers",
+        "snippet": "\"UPSC, SSC, Bank, MBA, Professionals & English Readers\" published in Hindustan Times on Page 19 (2026-11-10). Section: Corporate & Industry, Word count: 149. Summary: UPSC, SSC, Bank, MBA, Professionals & English Readers",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987956,
+        "headline": "Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          5
+        ],
+        "summary": "Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer",
+        "snippet": "\"Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 38. Summary: Mosswhile, the -dportmont of plastic, recomtractine ant birm vorgory st Ale Del c  Neveer",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987958,
+        "headline": "BRAND CHECK FEATURES CHECK SAFETY ???",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          5
+        ],
+        "summary": "BRAND CHECK FEATURES CHECK SAFETY ???",
+        "snippet": "\"BRAND CHECK FEATURES CHECK SAFETY ???\" published in Hindustan Times on Page 5 (2026-11-10). Section: Local/Metro, Word count: 9. Summary: BRAND CHECK FEATURES CHECK SAFETY ???",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987930,
+        "issue_id": 987092,
+        "headline": "Delhi pollution monitors went dark as AQI surged on Diwali",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                18.904823243540292,
+                267.61381361219634,
+                677.9418265226085,
+                399.3468390570747
+              ],
+              [
+                23.816899977135723,
+                407.68436855740026,
+                119.60240423320684,
+                431.02946811252167
+              ],
+              [
+                22.17954150765726,
+                443.5357835557727,
+                147.43750749046103,
+                566.0975138346355
+              ],
+              [
+                23.816899977135723,
+                672.8179507785375,
+                84.39918322523947,
+                690.3267754448785
+              ],
+              [
+                27.910298138571942,
+                657.8103807237413,
+                82.76182078028089,
+                677.8204600016277
+              ],
+              [
+                21.36086161033801,
+                561.095004611545,
+                148.25618076198006,
+                615.2889675564235
+              ],
+              [
+                91.76729567531254,
+                700.3317938910591,
+                146.61882361766163,
+                712.0043436686199
+              ],
+              [
+                83.58050465308025,
+                611.9539472791886,
+                147.43750749046103,
+                701.9993252224392
+              ],
+              [
+                22.17954150765726,
+                709.5030890570747,
+                147.43750749046103,
+                792.044660780165
+              ],
+              [
+                167.0858144248427,
+                689.4930097791885,
+                202.28903013216996,
+                722.8431277804906
+              ],
+              [
+                256.32186890107954,
+                680.3217146131728,
+                308.71736112695095,
+                720.3418731689453
+              ],
+              [
+                259.5965831897164,
+                714.505598280165,
+                287.4316864469705,
+                726.1781480577257
+              ],
+              [
+                281.7009311412159,
+                712.8381093343099,
+                327.54699478981365,
+                727.0119137234158
+              ],
+              [
+                348.8326482672335,
+                691.1604987250435,
+                404.5028759843024,
+                731.180657280816
+              ],
+              [
+                351.2886892843513,
+                681.9892035590278,
+                392.2226496961528,
+                696.9967736138238
+              ],
+              [
+                453.62361151641574,
+                682.8229692247179,
+                502.7443894536504,
+                719.5081075032552
+              ],
+              [
+                553.5025139339231,
+                691.1604987250435,
+                607.5353739053934,
+                731.180657280816
+              ],
+              [
+                556.7772494251207,
+                681.9892035590278,
+                597.7112098369222,
+                696.9967736138238
+              ],
+              [
+                626.3649863656954,
+                704.5005798339844,
+                653.3814163514304,
+                716.1731296115453
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Delhi pollution monitors went dark as AQI surged on Diwali | Page(s): 1]\n\n[Visual Data Asset: Data Chart]\n[Visual Summary: Delhi pollution monitors went dark as AQI surged on Diwali]\n\n| Metric | Value |\n|---|---|\n| Stations went dark between 10pm and 6am | 43 |\n| Delhi's AQI at 4pm on Monday | 344 |\n| Monday's 4pm AQI with some missing data | 360 |\n| Delhi's AQI at 9am on Monday | 370 |\n| Monday's 9am AQI with some missing data | 384 |\n\nKey Metrics:\n\u2022 43 stations went dark\n\u2022 AQI 344 at 4pm\n\u2022 AQI 360 with missing data\n\u2022 AQI 370 at 9am\n\u2022 AQI 384 with missing data\n\n[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Delhi pollution monitors went dark as AQI surged on Diwali | Page(s): 1]\n\nDelhi pollution monitors went dark as AQI surged on Diwali\n\nBineyak Deogmote and Jasioev Canthink\n\nHEW OELRE PM25 scatings. which capture levoleof emsoks. at mony-ofelenir monitor Eng tatio wc bam n Domal wight m they dimbod tonhs Lo00 miregromo per cubie rrise poling dowe e Enes  lor the dag allev the Cnal Pallenon Canasol Paasd (CPCi) choens.\n\nBREATHE\n\nAllR WE\n\nporsally an Moady emeningle the Dclhi Pollation Contnol Cmmnitee (DPCC), onc of fthe The misting heuns, Niled three agrmcies thot ron the sto\n\nCPCB_did\n\nfoms, show the seake resch Ing, a peah level af 3.240 24-bar dasd e 60. R caone the matienal\n\nnet cxplbin the mutage. A Dehi goveresent ocis, whe aolod nots beremnl. sdsevloy oar dt saoas ate glag dia\" s glodh lot gave mo deall govng howry dala Thev were sapped jast as thiy ceazod while 13 seni moe lor 79t.5. 1 , and n nadog ia CPCifs neoords Eor the aight\n\n43\n\n344\n\nscond\n\nding to 0P(B\n\n360\n\nATT LLAST\n\n370\n\n384\n\nAFLEAST\n\ng data\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 1]",
+        "prominence_score": 0.8,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 169,
+        "photos": [
+          {
+            "id": 244,
+            "caption": "Delhi pollution monitors went dark as AQI surged on Diwali",
+            "visual_type": "data_chart",
+            "vlm_description": "| Metric | Value |\n|---|---|\n| Stations went dark between 10pm and 6am | 43 |\n| Delhi's AQI at 4pm on Monday | 344 |\n| Monday's 4pm AQI with some missing data | 360 |\n| Delhi's AQI at 9am on Monday | 370 |\n| Monday's 9am AQI with some missing data | 384 |\n\nKey Metrics:\n\u2022 43 stations went dark\n\u2022 AQI 344 at 4pm\n\u2022 AQI 360 with missing data\n\u2022 AQI 370 at 9am\n\u2022 AQI 384 with missing data",
+            "object_key": "photos/987178/photo_1.png",
+            "bbox": {
+              "bbox": [
+                154,
+                404,
+                665,
+                747
+              ]
+            }
+          }
+        ],
+        "has_visual_data": true,
+        "visual_type": "data_chart",
+        "parent_article_text": "Delhi pollution monitors went dark as AQI surged on Diwali\n\nBineyak Deogmote and Jasioev Canthink\n\nHEW OELRE PM25 scatings. which capture levoleof emsoks. at mony-ofelenir monitor Eng tatio wc bam n Domal wight m they dimbod tonhs Lo00 miregromo per cubie rrise poling dowe e Enes  lor the dag allev the Cnal Pallenon Canasol Paasd (CPCi) choens.\n\nBREATHE\n\nAllR WE\n\nporsally an Moady emeningle the Dclhi Pollation Contnol Cmmnitee (DPCC), onc of fthe The misting heuns, Niled three agrmcies thot ron the sto\n\nCPCB_did\n\nfoms, show the seake resch Ing, a peah level af 3.240 24-bar dasd e 60. R caone the matienal\n\nnet cxplbin the mutage. A Dehi goveresent ocis, whe aolod nots beremnl. sdsevloy oar dt saoas ate glag dia\" s glodh lot gave mo deall govng howry dala Thev were sapped jast as thiy ceazod while 13 seni moe lor 79t.5. 1 , and n nadog ia CPCifs neoords Eor the aight\n\n43\n\n344\n\nscond\n\nding to 0P(B\n\n360\n\nATT LLAST\n\n370\n\n384\n\nAFLEAST\n\ng data\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 1]"
+      },
+      {
+        "article_id": 987944,
+        "issue_id": 987092,
+        "headline": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                413.50832437613326,
+                1120.5435011121965,
+                537.1289212881782,
+                1234.7676595052085
+              ]
+            ]
+          }
+        ],
+        "snippet": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "prominence_score": 0.75,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 28,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma"
+      },
+      {
+        "article_id": 987943,
+        "issue_id": 987092,
+        "headline": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                21.36086161033801,
+                1441.5384928385415,
+                534.672901473621,
+                1507.4050903320312
+              ],
+              [
+                23.816899977135723,
+                1509.0725368923613,
+                111.41560791033442,
+                1522.4126180013022
+              ],
+              [
+                19.72350314085955,
+                1532.417636447483,
+                147.43750749046103,
+                1657.480706108941
+              ],
+              [
+                282.5196256152956,
+                1534.918891059028,
+                407.77756907037866,
+                1678.3243815104167
+              ],
+              [
+                29.547657933210445,
+                1652.4780273437502,
+                148.25618076198006,
+                1669.1531711154514
+              ],
+              [
+                153.98693606773472,
+                1604.9541897243926,
+                236.6735619666978,
+                1619.127909342448
+              ],
+              [
+                153.98693606773472,
+                1604.9541897243926,
+                236.6735619666978,
+                1619.127909342448
+              ],
+              [
+                414.3269976476524,
+                1604.9541897243926,
+                474.90928619639624,
+                1619.127909342448
+              ]
+            ]
+          }
+        ],
+        "snippet": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\n\nViremansthen Anand Sasan Niman\n\nW yhan I was grwring up. beceiting \u00e0 G a For Endiams, We were all comvery real challmge peting to bocwme the first Gram\u00e9manter and I spent twe yors chelng fhot tle I sup hwo yrors Seoomse I bevame an and  louk an thas abvious cest0p.\n\nmGA: A nogaar salary and a aofrrate onginoer'\u00e0 casoer lay heoee Aa Shrhnai rmn fire. He tarned doms the aheran imrnhip vih aGer job offer foer chen. osure bom leng the grefeate tak wwM toke Hs lrst omch dind Iedhen De Corpwatlen's hroe dets. His fither, a railwa\u0119\n\npooeg ne sooogrr enough so feltil the momme pgem g son m p mtimmlen +i school losches amsys sead ses 7w'000\n\n[Photo Caption]: Viywsnatun. Emnt\n\n[Photo Caption]: Viywsnatun. Emnt\n\n[Photo Caption]: AkmjSkrivwtrl",
+        "prominence_score": 0.8,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 140,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\n\nViremansthen Anand Sasan Niman\n\nW yhan I was grwring up. beceiting \u00e0 G a For Endiams, We were all comvery real challmge peting to bocwme the first Gram\u00e9manter and I spent twe yors chelng fhot tle I sup hwo yrors Seoomse I bevame an and  louk an thas abvious cest0p.\n\nmGA: A nogaar salary and a aofrrate onginoer'\u00e0 casoer lay heoee Aa Shrhnai rmn fire. He tarned doms the aheran imrnhip vih aGer job offer foer chen. osure bom leng the grefeate tak wwM toke Hs lrst omch dind Iedhen De Corpwatlen's hroe dets. His fither, a railwa\u0119\n\npooeg ne sooogrr enough so feltil the momme pgem g son m p mtimmlen +i school losches amsys sead ses 7w'000\n\n[Photo Caption]: Viywsnatun. Emnt\n\n[Photo Caption]: Viywsnatun. Emnt\n\n[Photo Caption]: AkmjSkrivwtrl"
+      },
+      {
+        "article_id": 987966,
+        "issue_id": 987092,
+        "headline": "Special Feature: All Hindi Pass",
+        "byline_author": "Daily Editorial",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 19,
+        "pages": [
+          19
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                69.13247930795572,
+                337.82192792362304,
+                285.9784176516934,
+                363.2960027828668
+              ],
+              [
+                85.9216507473494,
+                395.188148158244,
+                271.438361516035,
+                426.1104126222324
+              ],
+              [
+                107.75464541846472,
+                454.75170790597986,
+                183.47245825417625,
+                473.4717989829371
+              ],
+              [
+                64.95761892829762,
+                485.6805540331266,
+                149.72865012951354,
+                500.3310600933541
+              ],
+              [
+                103.63954712527168,
+                507.6563131234677,
+                185.1184912100144,
+                523.934653190387
+              ],
+              [
+                109.40068367550212,
+                565.4444203610315,
+                190.05661128232575,
+                580.0949264212588
+              ],
+              [
+                232.69770157684587,
+                476.7714973201284,
+                295.39004774200697,
+                486.10177527142537
+              ],
+              [
+                233.18416331468984,
+                490.9980393526085,
+                294.91534125105096,
+                500.32831730390546
+              ],
+              [
+                231.0684286085562,
+                533.6626549973328,
+                314.1413973722346,
+                571.4460170135899
+              ],
+              [
+                231.0684286085562,
+                585.2388955746719,
+                304.0300348092168,
+                594.5691735259688
+              ],
+              [
+                231.0684286085562,
+                599.465437607152,
+                281.8772253481391,
+                608.7957155584489
+              ],
+              [
+                89.31148105572555,
+                612.420940659176,
+                159.49481606257666,
+                646.2040906215839
+              ],
+              [
+                62.22814299982648,
+                642.6595392794645,
+                178.6629762589511,
+                653.9560332192325
+              ],
+              [
+                104.3970799471813,
+                802.8631850832518,
+                245.78922577605385,
+                824.9650210523631
+              ],
+              [
+                68.249698092972,
+                851.129288535466,
+                129.97618044266656,
+                908.9173957730296
+              ],
+              [
+                72.56870280757315,
+                1018.9796812235056,
+                119.96055510622244,
+                1028.2508064604913
+              ],
+              [
+                140.91009110790932,
+                859.9172254932755,
+                228.67568288066053,
+                873.7579631781396
+              ],
+              [
+                140.91178335736444,
+                879.2048418988917,
+                215.0471544568664,
+                909.5279248806702
+              ],
+              [
+                379.1977039011152,
+                896.0241555086901,
+                433.5780076709487,
+                909.4551493846078
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: National | Headline: ALL HINDI PASS | Page(s): 19]\n\nALL HINDI PASS\n\nHindi Readers, State Govt Aspirants & General Readers\n\nPEGGEda INCLUDES\n\n3HR351\n\nH\n\nR\n\n24+ All Hindi\n\nNewspapers\n\nFull Edition - Single Edition (All Major Cities)\n\nEasy to Read &\n\nDownload\n\n24+\n\nHINDI NEWSPAPERS\n\n### CLICK HERE\n\n\u5355\n\n[Photo Caption]: UPSC/IAS\n\nSingle editions Daily UPDATES\n\nAll Papers In One Place After 6 AM\n\nEveryday",
+        "prominence_score": 0.3,
+        "source_tool": "hybrid_search",
+        "section": "National",
+        "word_count": 56,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "ALL HINDI PASS\n\nHindi Readers, State Govt Aspirants & General Readers\n\nPEGGEda INCLUDES\n\n3HR351\n\nH\n\nR\n\n24+ All Hindi\n\nNewspapers\n\nFull Edition - Single Edition (All Major Cities)\n\nEasy to Read &\n\nDownload\n\n24+\n\nHINDI NEWSPAPERS\n\n\n### CLICK HERE\n\n\n\u5355\n\n[Photo Caption]: UPSC/IAS\n\nSingle editions Daily UPDATES\n\nAll Papers In One Place After 6 AM\n\nEveryday"
+      },
+      {
+        "article_id": 987952,
+        "issue_id": 987092,
+        "headline": "Nearly 500 injured in fire-related mishaps",
+        "byline_author": "hating dove ae-qalg moaloring stedom soroight snd spryig noter aend fhes. utioo data and emdasgringlivos We she illegol thet momitoring a og   ogs an wr ms",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 5,
+        "pages": [
+          5
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                410.7741269659497,
+                506.0672760009766,
+                789.3323199998621,
+                599.4476318359375
+              ],
+              [
+                414.9617175030391,
+                604.4501834445532,
+                480.2881638057319,
+                616.1226908365886
+              ],
+              [
+                411.6116705164403,
+                629.4627719455298,
+                540.5894336157232,
+                732.8481886121963
+              ],
+              [
+                282.6338650120361,
+                422.6919386121961,
+                407.4240799793509,
+                487.72468566894537
+              ],
+              [
+                281.7963426641061,
+                492.72723727756073,
+                408.26158112472024,
+                625.2939860026042
+              ],
+              [
+                281.7963426641061,
+                631.1302608913844,
+                407.4240799793509,
+                713.671832614475
+              ],
+              [
+                542.2644783115833,
+                601.1151631673177,
+                671.2422838159875,
+                723.6768934461807
+              ],
+              [
+                281.7963426641061,
+                798.7147013346355,
+                407.4240799793509,
+                890.4275682237413
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Nearly 500 injured in fire-related mishaps | Page(s): 5]\n\nNearly 500 injured in fire-related mishaps\n\nind\u00e9ma tiapta\n\nNTWDEUH: Aromd S00 lindo \u53f7 B dering Dialiccktratos, ith o ijario, buras, and enbd dat finvige particie emergiog , ng data fsomn rarioms hoepitals im dhecity\n\nda\u00e1med char tare had boe n umprooodemnad riso in Delhis air for fhe deeriomtion in sir qub pollatian on the moriog ahor beal. inodgdac finenck\n\nEvery pewr, the omptml gon the Pumpergme w ler mar daes She somy gor Te Fap\u00e9 gorwar chould soll ua he snd alloi that pepleaoci fire as port of a conepiracy. He aho srmolte Pamph govm ing ttcoorrte spto pre\n\nThe CA deta shome thet Rpr (2, Raa (22) and Sagar p0s, iaksar nponad tob iacdena, whic Patiala addod  and Moga K\n\ncmeles wl sie to dyn 3of dhe potients were ch\u00e9ldsen potients had mior beme, of which 129 were rehand oe fire Selonw  peirs. The heplal incladiag he facndore dyos. Of the seven adninel pitent. oe was bclom yean.\n\nEalanocent figuns ala aherwed an incsose in action agpimt obton. Einviromanal compotion had bem inge in1.442om.up fhm 122 a dy oefies The narher ofifanoc frwm 884 tn 935, while sod mntries in fiemers' lend rmbs Emorrsend vom 10ET in LN0",
+        "prominence_score": 0.45,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 199,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "Nearly 500 injured in fire-related mishaps\n\nind\u00e9ma tiapta\n\nNTWDEUH: Aromd S00 lindo \u53f7 B dering Dialiccktratos, ith o ijario, buras, and enbd dat finvige particie emergiog , ng data fsomn rarioms hoepitals im dhecity\n\nda\u00e1med char tare had boe n umprooodemnad riso in Delhis air for fhe deeriomtion in sir qub pollatian on the moriog ahor beal. inodgdac finenck\n\nEvery pewr, the omptml gon the Pumpergme w ler mar daes She somy gor Te Fap\u00e9 gorwar chould soll ua he snd alloi that pepleaoci fire as port of a conepiracy. He aho srmolte Pamph govm ing ttcoorrte spto pre\n\nThe CA deta shome thet Rpr (2, Raa (22) and Sagar p0s, iaksar nponad tob iacdena, whic Patiala addod  and Moga K\n\ncmeles wl sie to dyn 3of dhe potients were ch\u00e9ldsen potients had mior beme, of which 129 were rehand oe fire Selonw  peirs. The heplal incladiag he facndore dyos. Of the seven adninel pitent. oe was bclom yean.\n\nEalanocent figuns ala aherwed an incsose in action agpimt obton. Einviromanal compotion had bem inge in1.442om.up fhm 122 a dy oefies The narher ofifanoc frwm 884 tn 935, while sod mntries in fiemers' lend rmbs Emorrsend vom 10ET in LN0"
+      }
+    ],
+    "cost_usd": 0.000797,
+    "latency_ms": 13898,
+    "user_id": null,
+    "model_override": null,
+    "enable_web_search": false,
+    "web_search_results": [],
+    "active_issue_id": 987092,
+    "active_newspaper_name": "Hindustan Times",
+    "active_issue_date": "2026-11-10",
+    "attached_article_id": null,
+    "attached_photo_id": null,
+    "attached_asset": {
+      "photo_id": null,
+      "article_id": null,
+      "issue_date": null,
+      "newspaper_name": null,
+      "issue_id": null,
+      "headline": null,
+      "caption": null,
+      "visual_type": null,
+      "page_number": null
+    },
+    "error": null,
+    "evaluation_verdict": {
+      "is_sufficient": true,
+      "quality_score": 0.98,
+      "gap_reason": null,
+      "detected_gaps": [],
+      "recommended_action": "proceed_to_synthesis",
+      "corrective_hints": {}
+    },
+    "recovery_attempts": 0,
+    "gap_diagnosis": null,
+    "answer_blueprint": {
+      "user_intent": "targeted_factual_lookup",
+      "overall_tone": "authoritative_journalistic",
+      "target_word_count": null,
+      "sections": [
+        {
+          "title": "### \u26a1 Direct Finding & Factual Context",
+          "format_type": "narrative",
+          "content_focus": "Direct answer to the user's specific question, citing authoritative reporting.",
+          "target_length": "1 to 2 concise paragraphs"
+        },
+        {
+          "title": "### \ud83d\udccc Key Verified Details & Quotes",
+          "format_type": "bullet_list",
+          "content_focus": "Specific facts, statistics, direct quotes, and operational specifics.",
+          "target_length": "3 to 4 bullets"
+        },
+        {
+          "title": "### \ud83d\udd0d Related Angles & Coverage Context",
+          "format_type": "bullet_list",
+          "content_focus": "Wider reporting context, related angles, and follow-up paths.",
+          "target_length": "2 concise prompts"
+        }
+      ],
+      "table_columns": null,
+      "prohibited_elements": [
+        "speculative ungrounded claims",
+        "conversational filler"
+      ]
+    },
+    "answer_verification": {
+      "is_valid": true,
+      "quality_score": 0.98,
+      "recommended_action": "accept",
+      "factual_errors": [],
+      "critique": "Fast-floor deterministic check passed with high-confidence evidence."
+    },
+    "verification_attempts": 1,
+    "extracted_params": {
+      "target_newspapers": [
+        "Hindustan Times"
+      ],
+      "newspaper_name": "Hindustan Times",
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "is_condensed": true
+  }
+}

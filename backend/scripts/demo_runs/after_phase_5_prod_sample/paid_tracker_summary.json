@@ -1,0 +1,11 @@
+{
+  "total_paid_calls": 46,
+  "max_total_calls_cap": 40,
+  "max_calls_per_page_cap": 5,
+  "calls_by_provider": {
+    "gemini": 30,
+    "gemini_embedding": 16
+  },
+  "calls_by_page": {},
+  "providers_by_page": {}
+}

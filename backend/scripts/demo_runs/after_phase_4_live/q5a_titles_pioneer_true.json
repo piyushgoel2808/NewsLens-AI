@@ -1,0 +1,978 @@
+{
+  "mode": "live_local_services",
+  "id": "q5a_titles_pioneer_true",
+  "query": "List all article titles from Pioneer on 2026-11-10",
+  "archetype": "article_catalog",
+  "latency_ms": 55700.97,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "analysis_type": "issue_summary",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "query": "List all article titles from Pioneer on 2026-11-10"
+      },
+      "purpose": "Retrieve the issue manifest for The Pioneer on 2026-11-10"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "sql_analytics",
+      "tool_input": {
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "analysis_type": "issue_summary",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "query": "List all article titles from Pioneer on 2026-11-10"
+      },
+      "results_count": 171,
+      "execution_time_ms": 48
+    }
+  ],
+  "evidence_count": 31,
+  "evidence_source_breakdown": {
+    "body_chunk": 28,
+    "manifest_stub": 2
+  },
+  "evidence_items": [
+    {
+      "article_id": 0,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Issue Manifest: The Pioneer (2026-11-10)",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 10943,
+      "snippet_preview": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) ===\n\u2022 Total Articles Ingested: 171\n\u2022 Total Issue Pages: 12\n\u2022 Sections Breakdown: Technology: 8, Sports: 7, Politics: 1,"
+    },
+    {
+      "article_id": 987716,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Cotton, cables and code: Lessons for digital sovereignty",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 211,
+      "snippet_preview": "\"Cotton, cables and code: Lessons for digital sovereignty\" published in The Pioneer on Page 1 (2026-11-10). Section: Technology, Word count: 686. Summary: Cotton, cables and code: "
+    },
+    {
+      "article_id": 987723,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Atiqa Mir finishes sixth on FIA World C'ship debut",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 195,
+      "snippet_preview": "\"Atiqa Mir finishes sixth on FIA World C'ship debut\" published in The Pioneer on Page 1 (2026-11-10). Section: Sports, Word count: 546. Summary: Atiqa Mir finishes sixth on FIA Wor"
+    },
+    {
+      "article_id": 987732,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Bullying epidemic grips young minds: UNESCO",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 185,
+      "snippet_preview": "\"Bullying epidemic grips young minds: UNESCO\" published in The Pioneer on Page 1 (2026-11-10). Section: Technology, Word count: 515. Summary: Bullying epidemic grips young minds: U"
+    },
+    {
+      "article_id": 987713,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 195,
+      "snippet_preview": "\"Gaurav Bhatia slams Kharge over Diwali-Eid remark\" published in The Pioneer on Page 1 (2026-11-10). Section: Politics, Word count: 231. Summary: Gaurav Bhatia slams Kharge over Di"
+    },
+    {
+      "article_id": 987715,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Public servant in custody over 48 hrs deemed suspended: SC",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 216,
+      "snippet_preview": "\"Public servant in custody over 48 hrs deemed suspended: SC\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 323. Summary: Public servant in cust"
+    },
+    {
+      "article_id": 987721,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "SC QUESTIONS DELHI, STATES OVER VEHICLE EMISSIONS",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 198,
+      "snippet_preview": "\"SC QUESTIONS DELHI, STATES OVER VEHICLE EMISSIONS\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 389. Summary: SC QUESTIONS DELHI, STATES OVER"
+    },
+    {
+      "article_id": 987722,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Nvidia probes alleged Chinese spy link to CEO",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 189,
+      "snippet_preview": "\"Nvidia probes alleged Chinese spy link to CEO\" published in The Pioneer on Page 1 (2026-11-10). Section: Technology, Word count: 320. Summary: Nvidia probes alleged Chinese spy li"
+    },
+    {
+      "article_id": 987726,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "JNU student loses eye in friendship-fuelled attack",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 200,
+      "snippet_preview": "\"JNU student loses eye in friendship-fuelled attack\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 343. Summary: JNU student loses eye in frien"
+    },
+    {
+      "article_id": 987731,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Monsoon Session remains unprorogued for record 88 days",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 205,
+      "snippet_preview": "\"Monsoon Session remains unprorogued for record 88 days\" published in The Pioneer on Page 1 (2026-11-10). Section: National, Word count: 320. Summary: Monsoon Session remains unpro"
+    },
+    {
+      "article_id": 987714,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Union Minister Rijiju attends Hajj Conference in Saudi",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 216,
+      "snippet_preview": "\"Union Minister Rijiju attends Hajj Conference in Saudi\" published in The Pioneer on Page 1 (2026-11-10). Section: World/International, Word count: 179. Summary: Union Minister Rij"
+    },
+    {
+      "article_id": 987727,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Diwali tragedy: Boy dies as firecracker explodes in hand",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 212,
+      "snippet_preview": "\"Diwali tragedy: Boy dies as firecracker explodes in hand\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 211. Summary: Diwali tragedy: Boy dies"
+    },
+    {
+      "article_id": 987718,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "PIONEER NEWS SERVICE n New Delhi",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 169,
+      "snippet_preview": "\"PIONEER NEWS SERVICE n New Delhi\" published in The Pioneer on Page 1 (2026-11-10). Section: Economy & Policy, Word count: 107. Summary: PIONEER NEWS SERVICE n New Delhi"
+    },
+    {
+      "article_id": 987719,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "PM MODI AND ZELENSKYY HOLD TALKS AMID CONFLICT",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 189,
+      "snippet_preview": "\"PM MODI AND ZELENSKYY HOLD TALKS AMID CONFLICT\" published in The Pioneer on Page 1 (2026-11-10). Section: National, Word count: 104. Summary: PM MODI AND ZELENSKYY HOLD TALKS AMID"
+    },
+    {
+      "article_id": 987725,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "attempt to ensnare Nvidia CEO J e n s e n   Huang,  saying  the spying allegations were unsubstantiated  and  a  smear campaign against Beijing. Nvidia CEO Jensen Huang AP",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 441,
+      "snippet_preview": "\"attempt to ensnare Nvidia CEO J e n s e n   Huang,  saying  the spying allegations were unsubstantiated  and  a  smear campaign against Beijing. Nvidia CEO Jensen Huang AP\" publis"
+    },
+    {
+      "article_id": 987733,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "White House lockdown after crash; two arrested",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 192,
+      "snippet_preview": "\"White House lockdown after crash; two arrested\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 151. Summary: White House lockdown after crash; "
+    },
+    {
+      "article_id": 987720,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "[News Brief]",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 299,
+      "snippet_preview": "\"[News Brief]\" published in The Pioneer on Page 1 (2026-11-10). Section: Health, Word count: 152. Summary: [News Brief] PM2.5 readings at many of Delhi's  air  monitoring  stations"
+    },
+    {
+      "article_id": 987724,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Joymalya Bagchi and V Mohana, hearing a suo motu case examining the regulatory framework governing air pollution, noted that 'Delhi and the NCR, by virtue of their geographical and economic interconnectedness, bear the cumulative burden of vehicular traffic originating not merely within their own boundaries but also from the neighbouring States of Uttar Pradesh, Haryana and Rajasthan.'",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 872,
+      "snippet_preview": "\"Joymalya Bagchi and V Mohana, hearing a suo motu case examining the regulatory framework governing air pollution, noted that 'Delhi and the NCR, by virtue of their geographical an"
+    },
+    {
+      "article_id": 987728,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "[Shorts] The  incident  started around 3 pm in Room 119",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 209,
+      "snippet_preview": "\"[Shorts] The  incident  started around 3 pm in Room 119\" published in The Pioneer on Page 1 (2026-11-10). Section: News Briefs, Word count: 47. Summary: [Shorts] The  incident  st"
+    },
+    {
+      "article_id": 987729,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "[Shorts] According to the police, Bhadauria took out a meat cleaver and began attacking Saurab",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 287,
+      "snippet_preview": "\"[Shorts] According to the police, Bhadauria took out a meat cleaver and began attacking Saurab\" published in The Pioneer on Page 1 (2026-11-10). Section: News Briefs, Word count: "
+    },
+    {
+      "article_id": 987730,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "[Shorts] Saurabh was rushed to the AIIMS Trauma Centre in a  critical  condition",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 259,
+      "snippet_preview": "\"[Shorts] Saurabh was rushed to the AIIMS Trauma Centre in a  critical  condition\" published in The Pioneer on Page 1 (2026-11-10). Section: News Briefs, Word count: 60. Summary: ["
+    },
+    {
+      "article_id": 987717,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Delhi turns into a gas chamber",
+      "source_tool": "",
+      "source_type": "manifest_stub",
+      "snippet_length": 159,
+      "snippet_preview": "\"Delhi turns into a gas chamber\" published in The Pioneer on Page 1 (2026-11-10). Section: Local/Metro, Word count: 26. Summary: Delhi turns into a gas chamber"
+    },
+    {
+      "article_id": 987744,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        2
+      ],
+      "headline": "Two women held at IGI with ganja worth ` 3.33 crore",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 211,
+      "snippet_preview": "\"Two women held at IGI with ganja worth ` 3.33 crore\" published in The Pioneer on Page 2 (2026-11-10). Section: Corporate & Industry, Word count: 556. Summary: Two women held at IG"
+    },
+    {
+      "article_id": 987790,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        3
+      ],
+      "headline": "Ayear after Red Fort blast, Old Delhi returns to bustle, survivors battle scars",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 253,
+      "snippet_preview": "\"Ayear after Red Fort blast, Old Delhi returns to bustle, survivors battle scars\" published in The Pioneer on Page 3 (2026-11-10). Section: Sports, Word count: 694. Summary: Ayear "
+    },
+    {
+      "article_id": 987712,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Scan to",
+      "source_tool": "",
+      "source_type": "manifest_stub",
+      "snippet_length": 123,
+      "snippet_preview": "\"Scan to\" published in The Pioneer on Page 1 (2026-11-10). Section: Local/Metro, Word count: 32. Summary: Scan to Subscribe"
+    },
+    {
+      "article_id": 987734,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        2
+      ],
+      "headline": "Delhi notifies new law; officials face ` 5,000 penalty for service delays",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 243,
+      "snippet_preview": "\"Delhi notifies new law; officials face ` 5,000 penalty for service delays\" published in The Pioneer on Page 2 (2026-11-10). Section: National, Word count: 354. Summary: Delhi noti"
+    },
+    {
+      "article_id": 987745,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        2
+      ],
+      "headline": "Delhi plans 150-seat medical college, 1,322-bed hospital complex",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 223,
+      "snippet_preview": "\"Delhi plans 150-seat medical college, 1,322-bed hospital complex\" published in The Pioneer on Page 2 (2026-11-10). Section: Health, Word count: 252. Summary: Delhi plans 150-seat "
+    },
+    {
+      "article_id": 987746,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        2
+      ],
+      "headline": "All contractors who intend to participate in the e-auctions conducted through EAuction Leasing module of IREPS should fulfil following mandatory requirements before they can submit their bids:",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 493,
+      "snippet_preview": "\"All contractors who intend to participate in the e-auctions conducted through EAuction Leasing module of IREPS should fulfil following mandatory requirements before they can submi"
+    },
+    {
+      "article_id": 987761,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        3
+      ],
+      "headline": "Iss Diwali, Aapka Gift Sabse Pehle!",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 170,
+      "snippet_preview": "\"Iss Diwali, Aapka Gift Sabse Pehle!\" published in The Pioneer on Page 3 (2026-11-10). Section: Crime & Law, Word count: 319. Summary: Iss Diwali, Aapka Gift Sabse Pehle!"
+    },
+    {
+      "article_id": 987762,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": [
+        3
+      ],
+      "headline": "Nearly 400 treated for burn injuries at hospitals during Diwali",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 221,
+      "snippet_preview": "\"Nearly 400 treated for burn injuries at hospitals during Diwali\" published in The Pioneer on Page 3 (2026-11-10). Section: Health, Word count: 220. Summary: Nearly 400 treated for"
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Cotton, cables and code: Lessons for digital sovereignty",
+      "article_id": 987716,
+      "snippet": "\"Cotton, cables and code: Lessons for digital sovereignty\" published in The Pioneer on Page 1 (2026-11-10). Section: Technology, Word count: 686. Summary: Cotton, cables and code: Lessons for digital sovereignty",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Atiqa Mir finishes sixth on FIA World C'ship debut",
+      "article_id": 987723,
+      "snippet": "\"Atiqa Mir finishes sixth on FIA World C'ship debut\" published in The Pioneer on Page 1 (2026-11-10). Section: Sports, Word count: 546. Summary: Atiqa Mir finishes sixth on FIA World C'ship debut",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Bullying epidemic grips young minds: UNESCO",
+      "article_id": 987732,
+      "snippet": "\"Bullying epidemic grips young minds: UNESCO\" published in The Pioneer on Page 1 (2026-11-10). Section: Technology, Word count: 515. Summary: Bullying epidemic grips young minds: UNESCO",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark",
+      "article_id": 987713,
+      "snippet": "\"Gaurav Bhatia slams Kharge over Diwali-Eid remark\" published in The Pioneer on Page 1 (2026-11-10). Section: Politics, Word count: 231. Summary: Gaurav Bhatia slams Kharge over Diwali-Eid remark",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Public servant in custody over 48 hrs deemed suspended: SC",
+      "article_id": 987715,
+      "snippet": "\"Public servant in custody over 48 hrs deemed suspended: SC\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 323. Summary: Public servant in custody over 48 hrs deemed suspended: SC",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "SC QUESTIONS DELHI, STATES OVER VEHICLE EMISSIONS",
+      "article_id": 987721,
+      "snippet": "\"SC QUESTIONS DELHI, STATES OVER VEHICLE EMISSIONS\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 389. Summary: SC QUESTIONS DELHI, STATES OVER VEHICLE EMISSIONS",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Nvidia probes alleged Chinese spy link to CEO",
+      "article_id": 987722,
+      "snippet": "\"Nvidia probes alleged Chinese spy link to CEO\" published in The Pioneer on Page 1 (2026-11-10). Section: Technology, Word count: 320. Summary: Nvidia probes alleged Chinese spy link to CEO",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "JNU student loses eye in friendship-fuelled attack",
+      "article_id": 987726,
+      "snippet": "\"JNU student loses eye in friendship-fuelled attack\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 343. Summary: JNU student loses eye in friendship-fuelled attack",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Monsoon Session remains unprorogued for record 88 days",
+      "article_id": 987731,
+      "snippet": "\"Monsoon Session remains unprorogued for record 88 days\" published in The Pioneer on Page 1 (2026-11-10). Section: National, Word count: 320. Summary: Monsoon Session remains unprorogued for record 88 days",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Union Minister Rijiju attends Hajj Conference in Saudi",
+      "article_id": 987714,
+      "snippet": "\"Union Minister Rijiju attends Hajj Conference in Saudi\" published in The Pioneer on Page 1 (2026-11-10). Section: World/International, Word count: 179. Summary: Union Minister Rijiju attends Hajj Conference in Saudi",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Diwali tragedy: Boy dies as firecracker explodes in hand",
+      "article_id": 987727,
+      "snippet": "\"Diwali tragedy: Boy dies as firecracker explodes in hand\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 211. Summary: Diwali tragedy: Boy dies as firecracker explodes in hand",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "PIONEER NEWS SERVICE n New Delhi",
+      "article_id": 987718,
+      "snippet": "\"PIONEER NEWS SERVICE n New Delhi\" published in The Pioneer on Page 1 (2026-11-10). Section: Economy & Policy, Word count: 107. Summary: PIONEER NEWS SERVICE n New Delhi",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "PM MODI AND ZELENSKYY HOLD TALKS AMID CONFLICT",
+      "article_id": 987719,
+      "snippet": "\"PM MODI AND ZELENSKYY HOLD TALKS AMID CONFLICT\" published in The Pioneer on Page 1 (2026-11-10). Section: National, Word count: 104. Summary: PM MODI AND ZELENSKYY HOLD TALKS AMID CONFLICT",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "attempt to ensnare Nvidia CEO J e n s e n   Huang,  saying  the spying allegations were unsubstantiated  and  a  smear campaign against Beijing. Nvidia CEO Jensen Huang AP",
+      "article_id": 987725,
+      "snippet": "\"attempt to ensnare Nvidia CEO J e n s e n   Huang,  saying  the spying allegations were unsubstantiated  and  a  smear campaign against Beijing. Nvidia CEO Jensen Huang AP\" published in The Pioneer on Page 1 (2026-11-10). Section: Technology, Word count: 129. Summary: attempt to ensnare Nvidia CEO ",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "White House lockdown after crash; two arrested",
+      "article_id": 987733,
+      "snippet": "\"White House lockdown after crash; two arrested\" published in The Pioneer on Page 1 (2026-11-10). Section: Crime & Law, Word count: 151. Summary: White House lockdown after crash; two arrested",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "[News Brief]",
+      "article_id": 987720,
+      "snippet": "\"[News Brief]\" published in The Pioneer on Page 1 (2026-11-10). Section: Health, Word count: 152. Summary: [News Brief] PM2.5 readings at many of Delhi's  air  monitoring  stations climbed towards 1,000 micrograms per cubic metre on Diwali night, and then 36 of  59  monitoring  stations went blank.",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Joymalya Bagchi and V Mohana, hearing a suo motu case examining the regulatory framework governing air pollution, noted that 'Delhi and the NCR, by virtue of their geographical and economic interconnectedness, bear the cumulative burden of vehicular traffic originating not merely within their own boundaries but also from the neighbouring States of Uttar Pradesh, Haryana and Rajasthan.'",
+      "article_id": 987724,
+      "snippet": "\"Joymalya Bagchi and V Mohana, hearing a suo motu case examining the regulatory framework governing air pollution, noted that 'Delhi and the NCR, by virtue of their geographical and economic interconnectedness, bear the cumulative burden of vehicular traffic originating not merely within their own b",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "[Shorts] The  incident  started around 3 pm in Room 119",
+      "article_id": 987728,
+      "snippet": "\"[Shorts] The  incident  started around 3 pm in Room 119\" published in The Pioneer on Page 1 (2026-11-10). Section: News Briefs, Word count: 47. Summary: [Shorts] The  incident  started around 3 pm in Room 119",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "[Shorts] According to the police, Bhadauria took out a meat cleaver and began attacking Saurab",
+      "article_id": 987729,
+      "snippet": "\"[Shorts] According to the police, Bhadauria took out a meat cleaver and began attacking Saurab\" published in The Pioneer on Page 1 (2026-11-10). Section: News Briefs, Word count: 68. Summary: [Shorts] According to the police, Bhadauria took out a meat cleaver and began attacking Saurab",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "[Shorts] Saurabh was rushed to the AIIMS Trauma Centre in a  critical  condition",
+      "article_id": 987730,
+      "snippet": "\"[Shorts] Saurabh was rushed to the AIIMS Trauma Centre in a  critical  condition\" published in The Pioneer on Page 1 (2026-11-10). Section: News Briefs, Word count: 60. Summary: [Shorts] Saurabh was rushed to the AIIMS Trauma Centre in a  critical  condition",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Delhi turns into a gas chamber",
+      "article_id": 987717,
+      "snippet": "\"Delhi turns into a gas chamber\" published in The Pioneer on Page 1 (2026-11-10). Section: Local/Metro, Word count: 26. Summary: Delhi turns into a gas chamber",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 2,
+      "headline": "Two women held at IGI with ganja worth ` 3.33 crore",
+      "article_id": 987744,
+      "snippet": "\"Two women held at IGI with ganja worth ` 3.33 crore\" published in The Pioneer on Page 2 (2026-11-10). Section: Corporate & Industry, Word count: 556. Summary: Two women held at IGI with ganja worth ` 3.33 crore",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 2 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 3,
+      "headline": "Ayear after Red Fort blast, Old Delhi returns to bustle, survivors battle scars",
+      "article_id": 987790,
+      "snippet": "\"Ayear after Red Fort blast, Old Delhi returns to bustle, survivors battle scars\" published in The Pioneer on Page 3 (2026-11-10). Section: Sports, Word count: 694. Summary: Ayear after Red Fort blast, Old Delhi returns to bustle, survivors battle scars",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 3 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Scan to",
+      "article_id": 987712,
+      "snippet": "\"Scan to\" published in The Pioneer on Page 1 (2026-11-10). Section: Local/Metro, Word count: 32. Summary: Scan to Subscribe",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 2,
+      "headline": "Delhi notifies new law; officials face ` 5,000 penalty for service delays",
+      "article_id": 987734,
+      "snippet": "\"Delhi notifies new law; officials face ` 5,000 penalty for service delays\" published in The Pioneer on Page 2 (2026-11-10). Section: National, Word count: 354. Summary: Delhi notifies new law; officials face ` 5,000 penalty for service delays",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 2 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 2,
+      "headline": "Delhi plans 150-seat medical college, 1,322-bed hospital complex",
+      "article_id": 987745,
+      "snippet": "\"Delhi plans 150-seat medical college, 1,322-bed hospital complex\" published in The Pioneer on Page 2 (2026-11-10). Section: Health, Word count: 252. Summary: Delhi plans 150-seat medical college, 1,322-bed hospital complex",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 2 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 2,
+      "headline": "All contractors who intend to participate in the e-auctions conducted through EAuction Leasing module of IREPS should fulfil following mandatory requirements before they can submit their bids:",
+      "article_id": 987746,
+      "snippet": "\"All contractors who intend to participate in the e-auctions conducted through EAuction Leasing module of IREPS should fulfil following mandatory requirements before they can submit their bids:\" published in The Pioneer on Page 2 (2026-11-10). Section: Corporate & Industry, Word count: 253. Summary:",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 2 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 3,
+      "headline": "Iss Diwali, Aapka Gift Sabse Pehle!",
+      "article_id": 987761,
+      "snippet": "\"Iss Diwali, Aapka Gift Sabse Pehle!\" published in The Pioneer on Page 3 (2026-11-10). Section: Crime & Law, Word count: 319. Summary: Iss Diwali, Aapka Gift Sabse Pehle!",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 3 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 3,
+      "headline": "Nearly 400 treated for burn injuries at hospitals during Diwali",
+      "article_id": 987762,
+      "snippet": "\"Nearly 400 treated for burn injuries at hospitals during Diwali\" published in The Pioneer on Page 3 (2026-11-10). Section: Health, Word count: 220. Summary: Nearly 400 treated for burn injuries at hospitals during Diwali",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 3 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 3,
+      "headline": "Stubble-burning spike triggers blame game over Delhi pollution",
+      "article_id": 987772,
+      "snippet": "\"Stubble-burning spike triggers blame game over Delhi pollution\" published in The Pioneer on Page 3 (2026-11-10). Section: National, Word count: 396. Summary: Stubble-burning spike triggers blame game over Delhi pollution",
+      "issue_id": 987094,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 3 (Printed: 26)"
+    }
+  ],
+  "answer": "### \u26a1 Executive Summary: Archive Article Catalog\n\nThe Pioneer newspaper published on 2026-11-10 contains a total of 171 articles across various sections. The top sections with the most articles are News Briefs (64) and Technology (8). The article catalog includes a diverse range of topics, from politics and crime to sports and technology.\n\n### \ud83d\udccb Comprehensive Archive Articles Catalog\n\n| # | Publication | Issue Date | Page | Section | Headline | Author / Byline |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | The Pioneer | 2026-11-10 | 1 | Technology | Cotton, cables and code: Lessons for digital sovereignty |  |\n| 2 | The Pioneer | 2026-11-10 | 1 | Sports | Atiqa Mir finishes sixth on FIA World C'ship debut | An Indian This Weekend. |\n| 3 | The Pioneer | 2026-11-10 | 1 | Technology | Bullying epidemic grips young minds: UNESCO |  |\n| 4 | The Pioneer | 2026-11-10 | 1 | Politics | Gaurav Bhatia slams Kharge over Diwali-Eid remark |  |\n| 5 | The Pioneer | 2026-11-10 | 1 | Crime & Law | Public servant in custody over 48 hrs deemed suspended: SC |  |\n| 6 | The Pioneer | 2026-11-10 | 1 | Crime & Law | SC QUESTIONS DELHI, STATES OVER VEHICLE EMISSIONS |  |\n| 7 | The Pioneer | 2026-11-10 | 1 | Technology | Nvidia probes alleged Chinese spy link to CEO |  |\n| 8 | The Pioneer | 2026-11-10 | 1 | Crime & Law | JNU student loses eye in friendship-fuelled attack |  |\n| ... | ... | ... | ... | ... | ... | ... |\n\n### \ud83d\udccc Key Featured Stories & Highlights\n\n* The Pioneer reported on various significant events, including the alleged Chinese spy link to Nvidia's CEO, the SC questioning Delhi and states over vehicle emissions, and a JNU student losing an eye in a friendship-fuelled attack.\n* The newspaper also covered the FIA World C'ship debut, where Atiqa Mir finished sixth.\n* The article \"Cotton, cables and code: Lessons for digital sovereignty\" was published in The Pioneer on Page 1, discussing the importance of digital sovereignty.\n* The article \"Bullying epidemic grips young minds: UNESCO\" was published in The Pioneer on Page 1, highlighting the issue of bullying among young minds.\n\n### \ud83d\udd0d Explore Further\n\n* For more information on the alleged Chinese spy link to Nvidia's CEO, refer to the article \"Nvidia probes alleged Chinese spy link to CEO\" published in The Pioneer on Page 1.\n* For more information on the SC questioning Delhi and states over vehicle emissions, refer to the article \"SC QUESTIONS DELHI, STATES OVER VEHICLE EMISSIONS\" published in The Pioneer on Page 1.\n* For more information on the JNU student losing an eye in a friendship-fuelled attack, refer to the article \"JNU student loses eye in friendship-fuelled attack\" published in The Pioneer on Page 1."
+}

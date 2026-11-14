@@ -1,0 +1,142 @@
+{
+  "query_slug": "q8_events",
+  "query_text": "What were the top events and key developments reported on 2026-11-10?",
+  "description": "Event extraction: verify cross-newspaper event clustering and temporal timeline",
+  "elapsed_ms": 37.93,
+  "paid_calls_delta": {
+    "gemini": 4,
+    "gemini_embedding": 2
+  },
+  "plan": [
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "query": "What were the top events and key developments reported on 2026-11-10?",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "top_k": 6
+      },
+      "purpose": "Search for factual evidence"
+    }
+  ],
+  "evidence_count": 0,
+  "citations_count": 0,
+  "citations": [],
+  "synthesized_answer": "I could not find any evidence or articles matching this query in the database. Please try adjusting your search terms.",
+  "raw_result": {
+    "query": "What were the top events and key developments reported on 2026-11-10?",
+    "original_query": "What were the top events and key developments reported on 2026-11-10?",
+    "chat_history": [],
+    "archetype": "factual_lookup",
+    "tool_executions": [
+      {
+        "tool_name": "hybrid_search",
+        "tool_input": {
+          "query": "What were the top events and key developments reported on 2026-11-10?",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10",
+          "top_k": 6
+        },
+        "results_count": 0,
+        "execution_time_ms": 4
+      },
+      {
+        "tool_name": "hybrid_search",
+        "tool_input": {
+          "query": "What were the top events and key developments reported on 2026-11-10?",
+          "top_k": 8
+        },
+        "results_count": 0,
+        "execution_time_ms": 3,
+        "is_recovery": true
+      }
+    ],
+    "evidence_items": [],
+    "cost_usd": 0.0,
+    "latency_ms": 37,
+    "user_id": null,
+    "model_override": null,
+    "enable_web_search": false,
+    "web_search_results": [],
+    "active_issue_id": null,
+    "active_newspaper_name": null,
+    "active_issue_date": null,
+    "attached_article_id": null,
+    "attached_photo_id": null,
+    "attached_asset": {
+      "photo_id": null,
+      "article_id": null,
+      "issue_date": null,
+      "newspaper_name": null,
+      "issue_id": null,
+      "headline": null,
+      "caption": null,
+      "visual_type": null,
+      "page_number": null
+    },
+    "error": null,
+    "evaluation_verdict": {
+      "is_sufficient": false,
+      "quality_score": 0.0,
+      "gap_reason": "Static retrieval returned 0 grounded evidence records, encountered tool execution errors, or returned invalid NaN calculations.",
+      "detected_gaps": [
+        "empty_retrieval"
+      ],
+      "recommended_action": "replan_static_tools",
+      "corrective_hints": {}
+    },
+    "recovery_attempts": 1,
+    "gap_diagnosis": "Static retrieval returned 0 grounded evidence records, encountered tool execution errors, or returned invalid NaN calculations.",
+    "answer_blueprint": {
+      "user_intent": "targeted_factual_lookup",
+      "overall_tone": "authoritative_journalistic",
+      "target_word_count": null,
+      "sections": [
+        {
+          "title": "### \u26a1 Direct Finding & Factual Context",
+          "format_type": "narrative",
+          "content_focus": "Direct answer to the user's specific question, citing authoritative reporting.",
+          "target_length": "1 to 2 concise paragraphs"
+        },
+        {
+          "title": "### \ud83d\udccc Key Verified Details & Quotes",
+          "format_type": "bullet_list",
+          "content_focus": "Specific facts, statistics, direct quotes, and operational specifics.",
+          "target_length": "3 to 4 bullets"
+        },
+        {
+          "title": "### \ud83d\udd0d Related Angles & Coverage Context",
+          "format_type": "bullet_list",
+          "content_focus": "Wider reporting context, related angles, and follow-up paths.",
+          "target_length": "2 concise prompts"
+        }
+      ],
+      "table_columns": null,
+      "prohibited_elements": [
+        "speculative ungrounded claims",
+        "conversational filler"
+      ]
+    },
+    "answer_verification": {
+      "is_valid": true,
+      "has_hallucination": false,
+      "has_contradiction": false,
+      "evidence_gap_detected": false,
+      "quality_score": 0.9,
+      "factual_errors": [],
+      "critique": "Fast fallback verification accepted without LLM judge critique.",
+      "recommended_action": "accept",
+      "refined_answer": null,
+      "dynamic_tool_hint": null,
+      "latency_ms": 2
+    },
+    "verification_attempts": 1,
+    "extracted_params": {
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "is_condensed": true
+  }
+}

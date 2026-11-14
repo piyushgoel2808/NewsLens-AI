@@ -1,0 +1,1585 @@
+{
+  "query_slug": "q4_category",
+  "query_text": "List business news articles across the newspapers on 2026-11-10",
+  "description": "Category retrieval: verify canonical business classification routing",
+  "elapsed_ms": 7318.21,
+  "paid_calls_delta": {
+    "gemini": 3,
+    "gemini_embedding": 2
+  },
+  "plan": [
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "analysis_type": "count_issues",
+        "issue_date": "2026-11-10",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "category_filter": "Business & Markets",
+        "query": "List business news articles across the newspapers on 2026-11-10"
+      },
+      "purpose": "Retrieve manifests of all articles across all newspapers on 2026-11-10 with a 'Business & Markets' category filter"
+    },
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "issue_date": "2026-11-10",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "category_filter": "Business & Markets",
+        "query": "business news"
+      },
+      "purpose": "Retrieve article text excerpts for business news across all newspapers on 2026-11-10"
+    }
+  ],
+  "evidence_count": 6,
+  "citations_count": 5,
+  "citations": [
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "NOSELEVELSEKCEED THOSE OF LAST YEAR",
+      "article_id": 987938,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: NOSELEVELSEKCEED THOSE OF LAST YEAR | Page(s): 1]\n\nNOSELEVELSEKCEED THOSE OF LAST YEAR\n\nGold ETF. It's Aaj Ka Gold.\n\nandinnt moue lmekuc met burnting af cadws aconti Ninetoen of 25statiors in the rite rmeonbed",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              545.3157388136113,
+              758.6945427788629,
+              653.3814163514304,
+              780.3721110026042
+            ],
+            [
+              543.6783922705732,
+              787.8758748372396,
+              664.8429269629397,
+              890.4275682237413
+            ],
+            [
+              591.1617812596485,
+              977.971649169922,
+              821.2107091664744,
+              1048.0069478352866
+            ],
+            [
+              591.9804545311674,
+              1048.0069478352866,
+              887.523753020973,
+              1099.69965616862
+            ],
+            [
+              932.5511221954912,
+              1248.1077406141494,
+              1001.3201858645468,
+              1289.7954305013022
+            ],
+            [
+              635.3704771626475,
+              1270.6191168891062,
+              696.7714389829104,
+              1297.2991943359375
+            ],
+            [
+              635.3704771626475,
+              1293.9641316731772,
+              697.5901122544295,
+              1332.31684366862
+            ],
+            [
+              932.5511221954912,
+              1328.1480577256946,
+              1007.8696568469418,
+              1370.6694708930124
+            ],
+            [
+              931.732448923972,
+              1412.357160780165,
+              1013.6003697475752,
+              1451.5435112847222
+            ],
+            [
+              804.0184856543318,
+              847.0723470052084,
+              928.457755837896,
+              890.4275682237413
+            ],
+            [
+              965.2983074869808,
+              917.107645670573,
+              1034.8860444275556,
+              961.2965901692708
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+      "article_id": 987936,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: NMDW SHAESRALLEN AS TECH STOCKS RALLY | Page(s): 1]\n\nNMDW SHAESRALLEN AS TECH STOCKS RALLY\n\nHoong, 6 mn\u00e1d in the mem. a M what dd E om dorp\u0142y soery chidr Thereoesrme koe Beiping dlmisel allopations\n\nHasng disc",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              933.36979546701,
+              528.5786098904081,
+              1056.171719107536,
+              553.5911983913846
+            ],
+            [
+              672.2110712168537,
+              580.2713182237412,
+              799.106361214975,
+              645.3040652804906
+            ],
+            [
+              673.848417759892,
+              483.5559421115451,
+              799.106361214975,
+              584.4401041666667
+            ],
+            [
+              803.1997275725703,
+              588.6088477240668,
+              928.457755837896,
+              643.6365763346355
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "PIONEER NEWS SERVICE n New Delhi",
+      "article_id": 987977,
+      "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Economy & Policy | Headline: PIONEER NEWS SERVICE n New Delhi | Page(s): 1]\n\nPIONEER NEWS SERVICE n New Delhi\n\nrecorded  AQI  levels  above 1,000  at  9  pm  on  Sunday, according to the platform.\n\nDelhi woke up on Monday to a  grey,  toxic  morn",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              20.27377296726505,
+              1303.072522422162,
+              195.64171495923972,
+              1342.1828937203031
+            ],
+            [
+              259.7166684510243,
+              1304.069354874663,
+              478.5016736186066,
+              1358.4621533484744
+            ],
+            [
+              20.27377296726505,
+              1362.8236925930269,
+              239.07544175533255,
+              1730.543853599637
+            ],
+            [
+              16.93756328825798,
+              1761.773053473395,
+              241.7452238862341,
+              1803.657650179476
+            ],
+            [
+              87.76737677450963,
+              1806.7602631440031,
+              234.0463310008064,
+              1837.7860536317569
+            ],
+            [
+              98.54582469474258,
+              1833.1321341849664,
+              243.28500670205116,
+              1861.055311708192
+            ],
+            [
+              55.43202771539632,
+              1867.260368058488,
+              135.50050630606384,
+              1904.4912148965368
+            ],
+            [
+              64.67069811822662,
+              2050.311989284206,
+              113.94361046559791,
+              2068.927327913851
+            ],
+            [
+              155.51762992754155,
+              2121.671069995777,
+              246.36457233368537,
+              2157.3506103515624
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 19,
+      "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers",
+      "article_id": 987965,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: UPSC, SSC, Bank, MBA, Professionals & English Readers | Page(s): 19]\n\nUPSC, SSC, Bank, MBA, Professionals & English Readers\n\nTHE HINDU\n\nINCLUDES\n\nTHE TIMES OF INDIA\n\nThe Indian EXPRESS\n\nBusinessLine\n\nmint\n\n25+",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              390.6057872757519,
+              397.49270711395144,
+              594.959327597096,
+              427.86170494999135
+            ],
+            [
+              370.2979250061001,
+              440.1012018457524,
+              457.5380215446709,
+              458.8212929227097
+            ],
+            [
+              549.9628243221969,
+              457.17146828732774,
+              605.0484356512734,
+              468.8121761518891
+            ],
+            [
+              354.66055361244617,
+              470.2161309695532,
+              488.8127643319788,
+              486.4944710364726
+            ],
+            [
+              377.7050998133679,
+              506.02847911677577,
+              497.0429821231616,
+              522.3068191836951
+            ],
+            [
+              373.5900121225733,
+              542.6547442673443,
+              492.9278520227734,
+              564.6305033576855
+            ],
+            [
+              406.5107984681177,
+              573.5835903944911,
+              469.0602840427333,
+              598.0011004948701
+            ],
+            [
+              540.7992083440578,
+              478.83285258440566,
+              612.6261117418771,
+              488.1677348302088
+            ],
+            [
+              540.7992083440578,
+              493.915385477465,
+              602.5700160033736,
+              503.25026772326805
+            ],
+            [
+              540.2603608683693,
+              542.3642959895726,
+              634.3518429520976,
+              551.7089786366836
+            ],
+            [
+              540.2603608683693,
+              556.3695051045563,
+              576.3690126015156,
+              565.7141877516673
+            ],
+            [
+              540.2603608683693,
+              570.3747142195399,
+              623.4561539957305,
+              579.719396866651
+            ],
+            [
+              540.2603608683693,
+              593.6371603987526,
+              613.3300777852938,
+              602.9818430458636
+            ],
+            [
+              540.2603608683693,
+              607.6423695137363,
+              591.1445760626642,
+              616.9870521608473
+            ],
+            [
+              379.8803830047436,
+              617.1368887024236,
+              449.029097204828,
+              650.8896581342898
+            ],
+            [
+              355.0227340189153,
+              648.9635910456105,
+              479.9230030094839,
+              659.5866498917035
+            ],
+            [
+              1089.1445003130198,
+              295.6415701821575,
+              1213.8322088742852,
+              309.1612237864466
+            ],
+            [
+              1135.2159292612755,
+              323.9485106781057,
+              1156.8111290513968,
+              351.539609167948
+            ],
+            [
+              1021.1720778183674,
+              357.76588535142974,
+              1260.344607806644,
+              383.97415636543207
+            ],
+            [
+              1034.555095284267,
+              413.1090787150455,
+              1264.1945643141612,
+              443.4780765510854
+            ],
+            [
+              1193.053627295766,
+              452.66937428635595,
+              1248.1392386248428,
+              464.3100821509173
+            ],
+            [
+              1177.8240687479822,
+              473.0745395464615,
+              1312.0313471147365,
+              482.40942179226465
+            ],
+            [
+              1177.8240687479822,
+              493.1584169315532,
+              1321.1228267685317,
+              502.49329917735633
+            ],
+            [
+              1177.8240687479822,
+              550.115612266197,
+              1303.0000077710272,
+              559.4504945120001
+            ],
+            [
+              1177.8240687479822,
+              567.2372097291432,
+              1312.8650125242584,
+              576.5720919749461
+            ],
+            [
+              1177.8240687479822,
+              582.3197426222024,
+              1260.950883741912,
+              591.6546248680055
+            ],
+            [
+              1180.1043211799183,
+              598.8330515818662,
+              1283.0754338251395,
+              607.795518577968
+            ],
+            [
+              1180.1043211799183,
+              613.3769225858878,
+              1275.456755876278,
+              622.3393895819895
+            ],
+            [
+              966.1641663423728,
+              511.7258981401976,
+              1038.5899132664078,
+              527.190321203771
+            ],
+            [
+              977.6865136596224,
+              463.7047949427855,
+              1046.8201734671843,
+              479.9831350097048
+            ],
+            [
+              1063.280524230363,
+              469.4022139662073,
+              1146.4055330781391,
+              501.1449770967
+            ],
+            [
+              1068.218612495479,
+              487.30838803981857,
+              1146.4055330781391,
+              520.6789851770033
+            ],
+            [
+              1073.9797861541035,
+              511.7258981401976,
+              1137.352272303041,
+              538.5851592506145
+            ],
+            [
+              1078.91787441922,
+              454.75170790597986,
+              1129.122096921452,
+              479.1692180063589
+            ],
+            [
+              1070.6876990376309,
+              541.0269102606524,
+              1104.4314859574968,
+              563.8165863543395
+            ],
+            [
+              1111.8386607647644,
+              539.3990762539605,
+              1143.113445961666,
+              559.7470013376096
+            ],
+            [
+              1083.511251004999,
+              630.4713042096101,
+              1163.277976757513,
+              647.2179432318704
+            ],
+            [
+              1092.3395125207155,
+              654.6249078782944,
+              1133.1883443057902,
+              676.8962947424362
+            ],
+            [
+              1161.6892868676305,
+              657.8363841667818,
+              1189.4390660021097,
+              671.8681816326084
+            ],
+            [
+              1383.558284243636,
+              398.14406486977714,
+              1580.5933495033164,
+              430.3215533799281
+            ],
+            [
+              1432.8163488386194,
+              445.7986208691742,
+              1496.1889198067436,
+              465.3326289494774
+            ],
+            [
+              1533.9548053222209,
+              454.5986050150548,
+              1589.0404166512976,
+              466.2393128796162
+            ],
+            [
+              1344.753251725727,
+              448.2403718792121,
+              1433.639434232128,
+              466.96046295616935
+            ],
+            [
+              1338.9921628862894,
+              480.7970520130508,
+              1413.0639109589677,
+              490.5640560532024
+            ],
+            [
+              1431.1703476899763,
+              466.1465459528234,
+              1506.065096336976,
+              493.8197240665863
+            ],
+            [
+              1397.4265607701104,
+              507.6563131234677,
+              1437.7545219229223,
+              522.3068191836951
+            ],
+            [
+              1451.745870963137,
+              503.5867281067379,
+              1506.065096336976,
+              532.8877402271927
+            ],
+            [
+              1466.5602205776725,
+              517.4233171636193,
+              1501.1270928910471,
+              542.6547442673443
+            ],
+            [
+              1529.93035594587,
+              481.6673695615024,
+              1625.8614040144707,
+              489.6938982326968
+            ],
+            [
+              1529.93035594587,
+              502.1821411195016,
+              1611.4158847550425,
+              510.2086697906959
+            ],
+            [
+              1529.93035594587,
+              515.1100264564095,
+              1574.8887135862162,
+              523.1365551276041
+            ],
+            [
+              1528.9420867457775,
+              547.4754295831258,
+              1601.2658213163884,
+              555.5019582543204
+            ],
+            [
+              1527.4697928499218,
+              564.2194420667574,
+              1636.026490683523,
+              572.2459707379518
+            ],
+            [
+              1399.781910210528,
+              590.3566479561067,
+              1470.5714309817847,
+              622.8840693227897
+            ],
+            [
+              1342.292484581685,
+              622.3166755812431,
+              1534.0716831417417,
+              650.0951980086338
+            ],
+            [
+              411.1359116795684,
+              803.4668119782772,
+              552.528057508441,
+              825.5686479473886
+            ],
+            [
+              725.2362545815614,
+              804.4792465944073,
+              866.6284004104339,
+              826.5810825635186
+            ],
+            [
+              1061.44893844044,
+              805.8273536053894,
+              1202.841084269313,
+              827.9291895745007
+            ],
+            [
+              1410.611471653155,
+              807.2129659118855,
+              1552.0036174820275,
+              829.3148018809968
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "Unnumbered (PDF p.19)",
+      "dual_citation": "Page 19 (Printed: Unnumbered (PDF p.19))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 19,
+      "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS",
+      "article_id": 987968,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: PERFECT FOR ASPIRANTS & PROFESSIONALS | Page(s): 19]\n\nPERFECT FOR ASPIRANTS & PROFESSIONALS\n\n[Photo Caption]: SSC\n\n[Photo Caption]: SSC\n\n[Photo Caption]: BANKING\n\n[Photo Caption]: PCS/STATE PCS\n\n[Photo Caption",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              148.2412479282893,
+              940.4081446083816,
+              469.2227468100751,
+              954.408505766364
+            ],
+            [
+              164.25994941196927,
+              1018.9796812235056,
+              183.90657351627087,
+              1028.2508064604913
+            ],
+            [
+              164.25994941196927,
+              1018.9796812235056,
+              183.90657351627087,
+              1028.2508064604913
+            ],
+            [
+              223.30418635324216,
+              1018.9796812235056,
+              269.1983401519228,
+              1028.2508064604913
+            ],
+            [
+              286.61486417358446,
+              1018.9796812235056,
+              359.40223419027313,
+              1028.2508064604913
+            ],
+            [
+              286.61486417358446,
+              1018.9796812235056,
+              359.40223419027313,
+              1028.2508064604913
+            ],
+            [
+              371.9356216337832,
+              1017.9023207735852,
+              423.1115173319939,
+              1027.173446010571
+            ],
+            [
+              444.3761083683311,
+              1017.9023207735852,
+              486.09588875489374,
+              1027.173446010571
+            ],
+            [
+              502.99683285965466,
+              1017.9023207735852,
+              569.4448429681387,
+              1027.173446010571
+            ],
+            [
+              586.6743660835469,
+              1017.9023207735852,
+              635.4642219236894,
+              1027.173446010571
+            ],
+            [
+              586.6743660835469,
+              1017.9023207735852,
+              635.4642219236894,
+              1027.173446010571
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.19)",
+      "dual_citation": "Page 19 (Printed: Unnumbered (PDF p.19))"
+    }
+  ],
+  "synthesized_answer": "### \u26a1 Direct Finding & Factual Context\n\nOn November 10, 2026, business news coverage in the Hindustan Times included reports on gold ETF investments and a rally in tech stocks. One article highlighted that \"NOSELEVELSEKCEED THOSE OF LAST YEAR,\" which, despite OCR challenges, appears to be an advertisement for Gold ETFs, promoting them as an easy and regulated way for beginners to invest in gold with a low entry point. Another brief mentioned \"NMDW SHAESRALLEN AS TECH STOCKS RALLY,\" indicating positive movement in the technology sector. The Pioneer, on the same date, did not feature specific business news articles in the provided excerpts, with its primary front-page content focusing on air quality issues in Delhi.\n\n### \ud83d\udccc Key Verified Details & Quotes\n\n*   The Hindustan Times featured an advertisement for Gold ETFs, emphasizing their accessibility for beginners with an investment as low as \u20b9200, and highlighting their regulated and backed nature. [Hindustan Times, 2026-11-10, Page 1, \"NOSELEVELSEKCEED THOSE OF LAST YEAR\"]\n*   An article in the Hindustan Times reported on a rally in tech stocks, under the headline \"NMDW SHAESRALLEN AS TECH STOCKS RALLY.\" [Hindustan Times, 2026-11-10, Page 1, \"NMDW SHAESRALLEN AS TECH STOCKS RALLY\"]\n*   The Pioneer's front-page coverage on this date focused on environmental issues, specifically Delhi's Air Quality Index (AQI) reaching alarmingly high levels after Diwali, rather than business or economic news. [The Pioneer, 2026-11-10, Page 1, \"PIONEER NEWS SERVICE n New Delhi\"]\n*   The Hindustan Times also carried an advertisement for a subscription service offering access to multiple English and Hindi newspapers and magazines, targeting UPSC, SSC, Bank, MBA aspirants, and professionals. [Hindustan Times, 2026-11-10, Page 19, \"UPSC, SSC, Bank, MBA, Professionals & English Readers\"]\n\n### \ud83d\udd0d Related Angles & Coverage Context\n\n*   Further analysis could explore the specific performance metrics of the Gold ETF market and the broader implications of tech stock rallies on the overall market sentiment and investor behavior. [Hindustan Times, 2026-11-10, Page 1, \"NOSELEVELSEKCEED THOSE OF LAST YEAR\"]\n*   It would be relevant to investigate if the tech stock rally mentioned in the Hindustan Times was a localized event or part of a wider global trend, and which specific tech companies or sub-sectors were driving this growth. [Hindustan Times, 2026-11-10, Page 1, \"NMDW SHAESRALLEN AS TECH STOCKS RALLY\"]",
+  "raw_result": {
+    "query": "List business news articles across the newspapers on 2026-11-10",
+    "original_query": "List business news articles across the newspapers on 2026-11-10",
+    "chat_history": [],
+    "archetype": "factual_lookup",
+    "tool_executions": [
+      {
+        "tool_name": "sql_analytics",
+        "tool_input": {
+          "analysis_type": "count_issues",
+          "issue_date": "2026-11-10",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10",
+          "category_filter": "Business & Markets",
+          "query": "List business news articles across the newspapers on 2026-11-10"
+        },
+        "results_count": 3,
+        "execution_time_ms": 12
+      },
+      {
+        "tool_name": "hybrid_search",
+        "tool_input": {
+          "issue_date": "2026-11-10",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10",
+          "category_filter": "Business & Markets",
+          "query": "business news"
+        },
+        "results_count": 5,
+        "execution_time_ms": 698
+      }
+    ],
+    "evidence_items": [
+      {
+        "article_id": 987938,
+        "issue_id": 987092,
+        "headline": "NOSELEVELSEKCEED THOSE OF LAST YEAR",
+        "byline_author": "Real Gold",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                545.3157388136113,
+                758.6945427788629,
+                653.3814163514304,
+                780.3721110026042
+              ],
+              [
+                543.6783922705732,
+                787.8758748372396,
+                664.8429269629397,
+                890.4275682237413
+              ],
+              [
+                591.1617812596485,
+                977.971649169922,
+                821.2107091664744,
+                1048.0069478352866
+              ],
+              [
+                591.9804545311674,
+                1048.0069478352866,
+                887.523753020973,
+                1099.69965616862
+              ],
+              [
+                932.5511221954912,
+                1248.1077406141494,
+                1001.3201858645468,
+                1289.7954305013022
+              ],
+              [
+                635.3704771626475,
+                1270.6191168891062,
+                696.7714389829104,
+                1297.2991943359375
+              ],
+              [
+                635.3704771626475,
+                1293.9641316731772,
+                697.5901122544295,
+                1332.31684366862
+              ],
+              [
+                932.5511221954912,
+                1328.1480577256946,
+                1007.8696568469418,
+                1370.6694708930124
+              ],
+              [
+                931.732448923972,
+                1412.357160780165,
+                1013.6003697475752,
+                1451.5435112847222
+              ],
+              [
+                804.0184856543318,
+                847.0723470052084,
+                928.457755837896,
+                890.4275682237413
+              ],
+              [
+                965.2983074869808,
+                917.107645670573,
+                1034.8860444275556,
+                961.2965901692708
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: NOSELEVELSEKCEED THOSE OF LAST YEAR | Page(s): 1]\n\nNOSELEVELSEKCEED THOSE OF LAST YEAR\n\nGold ETF. It's Aaj Ka Gold.\n\nandinnt moue lmekuc met burnting af cadws aconti Ninetoen of 25statiors in the rite rmeonbed vigh ver sompef to 30. mzodn Cint oal Camt le (EPCC beleveth the sid in a phone caill on konaday with Dkzisias President Wob dmer Zolemly, who progeand Prine Mnistar Naonadra Mod Noe Deti tiker dhe load nm through the Mack Soa\n\nAn easy way for beginners to invest in gold with just 200/-\n\nDiversify and balance the portfolo\n\nGOLD\n\nETF\n\nRegulated and backedl\n\nBuy arywhere with just a Demat accournt\n\ncme a d ahesd of-hoetol posce tllo becom Fes\u00e9aan\u00e9 Urstoe le Nu hubs The Mod- Zckmnke phome coall j  o houm lerly Phoka, mhid re esinalion The mowe w dsmisoed +in Recaal H Lackar iantemij \u00e9an\u00e1ssduntimas sem ME  Pares pie a kaw Shel Haa n Selay Banglash h\u00e1gh comnison in saght a nre pooput and o mog pro op propm plasnod retum bome from seff enllein Indin in Dooomber\n\nWORLD GOLD COUNCIL",
+        "prominence_score": 0.8,
+        "source_tool": "hybrid_search",
+        "section": "Corporate & Industry",
+        "word_count": 169,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "NOSELEVELSEKCEED THOSE OF LAST YEAR\n\nGold ETF. It's Aaj Ka Gold.\n\nandinnt moue lmekuc met burnting af cadws aconti Ninetoen of 25statiors in the rite rmeonbed vigh ver sompef to 30. mzodn Cint oal Camt le (EPCC beleveth the sid in a phone caill on konaday with Dkzisias President Wob dmer Zolemly, who progeand Prine Mnistar Naonadra Mod Noe Deti tiker dhe load nm through the Mack Soa\n\nAn easy way for beginners to invest in gold with just 200/-\n\nDiversify and balance the portfolo\n\nGOLD\n\nETF\n\nRegulated and backedl\n\nBuy arywhere with just a Demat accournt\n\ncme a d ahesd of-hoetol posce tllo becom Fes\u00e9aan\u00e9 Urstoe le Nu hubs The Mod- Zckmnke phome coall j  o houm lerly Phoka, mhid re esinalion The mowe w dsmisoed +in Recaal H Lackar iantemij \u00e9an\u00e1ssduntimas sem ME  Pares pie a kaw Shel Haa n Selay Banglash h\u00e1gh comnison in saght a nre pooput and o mog pro op propm plasnod retum bome from seff enllein Indin in Dooomber\n\nWORLD GOLD COUNCIL"
+      },
+      {
+        "article_id": 987936,
+        "issue_id": 987092,
+        "headline": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                933.36979546701,
+                528.5786098904081,
+                1056.171719107536,
+                553.5911983913846
+              ],
+              [
+                672.2110712168537,
+                580.2713182237412,
+                799.106361214975,
+                645.3040652804906
+              ],
+              [
+                673.848417759892,
+                483.5559421115451,
+                799.106361214975,
+                584.4401041666667
+              ],
+              [
+                803.1997275725703,
+                588.6088477240668,
+                928.457755837896,
+                643.6365763346355
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: NMDW SHAESRALLEN AS TECH STOCKS RALLY | Page(s): 1]\n\nNMDW SHAESRALLEN AS TECH STOCKS RALLY\n\nHoong, 6 mn\u00e1d in the mem. a M what dd E om dorp\u0142y soery chidr Thereoesrme koe Beiping dlmisel allopations\n\nHasng disclosed fhe rwmen te Sivida and won lmwhing an isvosga\u00f1on. Be had peevi Perpo sn as p sprepriaae abos hk ni somhip with the weaa, who workand fer a Sisgaporo-bosnd cananar.\n\nThe so-cilled Ohisese opy olcgtien  emtsetso\u0107. Guo fiaun sod ot a rrgolar Poerign Mhstvory spokesmon sas rei pimsarin",
+        "prominence_score": 0.75,
+        "source_tool": "hybrid_search",
+        "section": "Corporate & Industry",
+        "word_count": 76,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "NMDW SHAESRALLEN AS TECH STOCKS RALLY\n\nHoong, 6 mn\u00e1d in the mem. a M what dd E om dorp\u0142y soery chidr Thereoesrme koe Beiping dlmisel allopations\n\nHasng disclosed fhe rwmen te Sivida and won lmwhing an isvosga\u00f1on. Be had peevi Perpo sn as p sprepriaae abos hk ni somhip with the weaa, who workand fer a Sisgaporo-bosnd cananar.\n\nThe so-cilled Ohisese opy olcgtien  emtsetso\u0107. Guo fiaun sod ot a rrgolar Poerign Mhstvory spokesmon sas rei pimsarin"
+      },
+      {
+        "article_id": 987977,
+        "issue_id": 987094,
+        "headline": "PIONEER NEWS SERVICE n New Delhi",
+        "byline_author": "TheByStander",
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                20.27377296726505,
+                1303.072522422162,
+                195.64171495923972,
+                1342.1828937203031
+              ],
+              [
+                259.7166684510243,
+                1304.069354874663,
+                478.5016736186066,
+                1358.4621533484744
+              ],
+              [
+                20.27377296726505,
+                1362.8236925930269,
+                239.07544175533255,
+                1730.543853599637
+              ],
+              [
+                16.93756328825798,
+                1761.773053473395,
+                241.7452238862341,
+                1803.657650179476
+              ],
+              [
+                87.76737677450963,
+                1806.7602631440031,
+                234.0463310008064,
+                1837.7860536317569
+              ],
+              [
+                98.54582469474258,
+                1833.1321341849664,
+                243.28500670205116,
+                1861.055311708192
+              ],
+              [
+                55.43202771539632,
+                1867.260368058488,
+                135.50050630606384,
+                1904.4912148965368
+              ],
+              [
+                64.67069811822662,
+                2050.311989284206,
+                113.94361046559791,
+                2068.927327913851
+              ],
+              [
+                155.51762992754155,
+                2121.671069995777,
+                246.36457233368537,
+                2157.3506103515624
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Economy & Policy | Headline: PIONEER NEWS SERVICE n New Delhi | Page(s): 1]\n\nPIONEER NEWS SERVICE n New Delhi\n\nrecorded  AQI  levels  above 1,000  at  9  pm  on  Sunday, according to the platform.\n\nDelhi woke up on Monday to a  grey,  toxic  morning, recording its most polluted Diwali  in  five  years,  as people  burst  firecrackers beyond permitted hours and pushed air quality to alarmingly  high  levels.  IQAir,  a Swiss forecaster specialising in  protection  against  airborne pollutants, recorded Air  Quality  Index  (AQI)  of 1,603 and 1,175 at 10 pm in Shahdara and south Delhi's Defence Colony, respectively. However, real-time readi ngs  show  Delhi's  AQI climbed to 2,283 after Diwali. Six other Indian cities also\n\nAll operations\n\nwill continue..\n\nTariffs\n\nResu\n\nESwresh",
+        "prominence_score": 0.8,
+        "source_tool": "hybrid_search",
+        "section": "Economy & Policy",
+        "word_count": 107,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "PIONEER NEWS SERVICE n New Delhi\n\nrecorded  AQI  levels  above 1,000  at  9  pm  on  Sunday, according to the platform.\n\nDelhi woke up on Monday to a  grey,  toxic  morning, recording its most polluted Diwali  in  five  years,  as people  burst  firecrackers beyond permitted hours and pushed air quality to alarmingly  high  levels.  IQAir,  a Swiss forecaster specialising in  protection  against  airborne pollutants, recorded Air  Quality  Index  (AQI)  of 1,603 and 1,175 at 10 pm in Shahdara and south Delhi's Defence Colony, respectively. However, real-time readi ngs  show  Delhi's  AQI climbed to 2,283 after Diwali. Six other Indian cities also\n\nAll operations\n\nwill continue..\n\nTariffs\n\nResu\n\nESwresh"
+      },
+      {
+        "article_id": 0,
+        "headline": "Issue & Newspaper Count Analysis: 3 newspapers (3 issues) found for 2026-11-10 to 2026-11-10",
+        "newspaper_name": "Archive",
+        "issue_date": "2026-11-10 to 2026-11-10",
+        "pages": [
+          1
+        ],
+        "snippet": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER ===\n\u2022 Total Matching Issues: 3\n\u2022 Total Distinct Newspapers: 3\n\u2022 Distinct Publication Count: 3\n\u2022 Target Date / Range: 2026-11-10 to 2026-11-10\n\u2022 Newspaper(s): Hindustan Times, The Pioneer, The Smoke Herald\n\u2022 Active Filters: issue_date: 2026-11-10, date_from: 2026-11-10, date_to: 2026-11-10\n\u2022 Publication Breakdown & Verified Dates:\n  - Hindustan Times: 1 issue (Dates: 2026-11-10)\n  - The Pioneer: 1 issue (Dates: 2026-11-10)\n  - The Smoke Herald: 1 issue (Dates: 2026-11-10)",
+        "prominence_score": 1.0,
+        "source_tool": "sql_analytics",
+        "metadata": {
+          "count": 3,
+          "total_issues": 3,
+          "distinct_newspapers_count": 3,
+          "target_date": "2026-11-10 to 2026-11-10",
+          "newspapers": [
+            "Hindustan Times",
+            "The Pioneer",
+            "The Smoke Herald"
+          ],
+          "archive_range": null,
+          "archive_newspapers": [],
+          "filters": {
+            "newspaper_name": null,
+            "issue_date": "2026-11-10",
+            "date_from": "2026-11-10",
+            "date_to": "2026-11-10"
+          }
+        }
+      },
+      {
+        "article_id": 987965,
+        "issue_id": 987092,
+        "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers",
+        "byline_author": "All Categories Covered",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 19,
+        "pages": [
+          19
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                390.6057872757519,
+                397.49270711395144,
+                594.959327597096,
+                427.86170494999135
+              ],
+              [
+                370.2979250061001,
+                440.1012018457524,
+                457.5380215446709,
+                458.8212929227097
+              ],
+              [
+                549.9628243221969,
+                457.17146828732774,
+                605.0484356512734,
+                468.8121761518891
+              ],
+              [
+                354.66055361244617,
+                470.2161309695532,
+                488.8127643319788,
+                486.4944710364726
+              ],
+              [
+                377.7050998133679,
+                506.02847911677577,
+                497.0429821231616,
+                522.3068191836951
+              ],
+              [
+                373.5900121225733,
+                542.6547442673443,
+                492.9278520227734,
+                564.6305033576855
+              ],
+              [
+                406.5107984681177,
+                573.5835903944911,
+                469.0602840427333,
+                598.0011004948701
+              ],
+              [
+                540.7992083440578,
+                478.83285258440566,
+                612.6261117418771,
+                488.1677348302088
+              ],
+              [
+                540.7992083440578,
+                493.915385477465,
+                602.5700160033736,
+                503.25026772326805
+              ],
+              [
+                540.2603608683693,
+                542.3642959895726,
+                634.3518429520976,
+                551.7089786366836
+              ],
+              [
+                540.2603608683693,
+                556.3695051045563,
+                576.3690126015156,
+                565.7141877516673
+              ],
+              [
+                540.2603608683693,
+                570.3747142195399,
+                623.4561539957305,
+                579.719396866651
+              ],
+              [
+                540.2603608683693,
+                593.6371603987526,
+                613.3300777852938,
+                602.9818430458636
+              ],
+              [
+                540.2603608683693,
+                607.6423695137363,
+                591.1445760626642,
+                616.9870521608473
+              ],
+              [
+                379.8803830047436,
+                617.1368887024236,
+                449.029097204828,
+                650.8896581342898
+              ],
+              [
+                355.0227340189153,
+                648.9635910456105,
+                479.9230030094839,
+                659.5866498917035
+              ],
+              [
+                1089.1445003130198,
+                295.6415701821575,
+                1213.8322088742852,
+                309.1612237864466
+              ],
+              [
+                1135.2159292612755,
+                323.9485106781057,
+                1156.8111290513968,
+                351.539609167948
+              ],
+              [
+                1021.1720778183674,
+                357.76588535142974,
+                1260.344607806644,
+                383.97415636543207
+              ],
+              [
+                1034.555095284267,
+                413.1090787150455,
+                1264.1945643141612,
+                443.4780765510854
+              ],
+              [
+                1193.053627295766,
+                452.66937428635595,
+                1248.1392386248428,
+                464.3100821509173
+              ],
+              [
+                1177.8240687479822,
+                473.0745395464615,
+                1312.0313471147365,
+                482.40942179226465
+              ],
+              [
+                1177.8240687479822,
+                493.1584169315532,
+                1321.1228267685317,
+                502.49329917735633
+              ],
+              [
+                1177.8240687479822,
+                550.115612266197,
+                1303.0000077710272,
+                559.4504945120001
+              ],
+              [
+                1177.8240687479822,
+                567.2372097291432,
+                1312.8650125242584,
+                576.5720919749461
+              ],
+              [
+                1177.8240687479822,
+                582.3197426222024,
+                1260.950883741912,
+                591.6546248680055
+              ],
+              [
+                1180.1043211799183,
+                598.8330515818662,
+                1283.0754338251395,
+                607.795518577968
+              ],
+              [
+                1180.1043211799183,
+                613.3769225858878,
+                1275.456755876278,
+                622.3393895819895
+              ],
+              [
+                966.1641663423728,
+                511.7258981401976,
+                1038.5899132664078,
+                527.190321203771
+              ],
+              [
+                977.6865136596224,
+                463.7047949427855,
+                1046.8201734671843,
+                479.9831350097048
+              ],
+              [
+                1063.280524230363,
+                469.4022139662073,
+                1146.4055330781391,
+                501.1449770967
+              ],
+              [
+                1068.218612495479,
+                487.30838803981857,
+                1146.4055330781391,
+                520.6789851770033
+              ],
+              [
+                1073.9797861541035,
+                511.7258981401976,
+                1137.352272303041,
+                538.5851592506145
+              ],
+              [
+                1078.91787441922,
+                454.75170790597986,
+                1129.122096921452,
+                479.1692180063589
+              ],
+              [
+                1070.6876990376309,
+                541.0269102606524,
+                1104.4314859574968,
+                563.8165863543395
+              ],
+              [
+                1111.8386607647644,
+                539.3990762539605,
+                1143.113445961666,
+                559.7470013376096
+              ],
+              [
+                1083.511251004999,
+                630.4713042096101,
+                1163.277976757513,
+                647.2179432318704
+              ],
+              [
+                1092.3395125207155,
+                654.6249078782944,
+                1133.1883443057902,
+                676.8962947424362
+              ],
+              [
+                1161.6892868676305,
+                657.8363841667818,
+                1189.4390660021097,
+                671.8681816326084
+              ],
+              [
+                1383.558284243636,
+                398.14406486977714,
+                1580.5933495033164,
+                430.3215533799281
+              ],
+              [
+                1432.8163488386194,
+                445.7986208691742,
+                1496.1889198067436,
+                465.3326289494774
+              ],
+              [
+                1533.9548053222209,
+                454.5986050150548,
+                1589.0404166512976,
+                466.2393128796162
+              ],
+              [
+                1344.753251725727,
+                448.2403718792121,
+                1433.639434232128,
+                466.96046295616935
+              ],
+              [
+                1338.9921628862894,
+                480.7970520130508,
+                1413.0639109589677,
+                490.5640560532024
+              ],
+              [
+                1431.1703476899763,
+                466.1465459528234,
+                1506.065096336976,
+                493.8197240665863
+              ],
+              [
+                1397.4265607701104,
+                507.6563131234677,
+                1437.7545219229223,
+                522.3068191836951
+              ],
+              [
+                1451.745870963137,
+                503.5867281067379,
+                1506.065096336976,
+                532.8877402271927
+              ],
+              [
+                1466.5602205776725,
+                517.4233171636193,
+                1501.1270928910471,
+                542.6547442673443
+              ],
+              [
+                1529.93035594587,
+                481.6673695615024,
+                1625.8614040144707,
+                489.6938982326968
+              ],
+              [
+                1529.93035594587,
+                502.1821411195016,
+                1611.4158847550425,
+                510.2086697906959
+              ],
+              [
+                1529.93035594587,
+                515.1100264564095,
+                1574.8887135862162,
+                523.1365551276041
+              ],
+              [
+                1528.9420867457775,
+                547.4754295831258,
+                1601.2658213163884,
+                555.5019582543204
+              ],
+              [
+                1527.4697928499218,
+                564.2194420667574,
+                1636.026490683523,
+                572.2459707379518
+              ],
+              [
+                1399.781910210528,
+                590.3566479561067,
+                1470.5714309817847,
+                622.8840693227897
+              ],
+              [
+                1342.292484581685,
+                622.3166755812431,
+                1534.0716831417417,
+                650.0951980086338
+              ],
+              [
+                411.1359116795684,
+                803.4668119782772,
+                552.528057508441,
+                825.5686479473886
+              ],
+              [
+                725.2362545815614,
+                804.4792465944073,
+                866.6284004104339,
+                826.5810825635186
+              ],
+              [
+                1061.44893844044,
+                805.8273536053894,
+                1202.841084269313,
+                827.9291895745007
+              ],
+              [
+                1410.611471653155,
+                807.2129659118855,
+                1552.0036174820275,
+                829.3148018809968
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: UPSC, SSC, Bank, MBA, Professionals & English Readers | Page(s): 19]\n\nUPSC, SSC, Bank, MBA, Professionals & English Readers\n\nTHE HINDU\n\nINCLUDES\n\nTHE TIMES OF INDIA\n\nThe Indian EXPRESS\n\nBusinessLine\n\nmint\n\n25+ All English\n\nNewspapers\n\nFull Edition -Single\n\nEdition\n\n(All Major Cities)\n\nEasy to Read &\n\nDownload\n\n25+\n\nENGLISH NEWSPAPERS\n\n### MOST POPULAR\n\n4\n\n### ALL IN ONE PASS\n\nUPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists\n\nINCLUDES\n\nAll Hindi Newspapers (24+)\n\nAll English Newspapers (25+)\n\n(Top Global Newspapers)\n\nFull Edition - Single Edition\n\n(All Major Cities)\n\n2-Year Backup IN PDF\n\n(only in Yearly Plan)\n\nHROR\n\n3PR 3311\n\nTE NA\n\nThe Indian EXPRISS\n\nBusinessLine\n\nTHE HINDU\n\nmint\n\naznk\n\n### 3-DAY TRIAL\n\n\u20b929\n\n\u20b969\n\nCurrent Affairs, Knowledge, Business & Exam Preparation\n\nFRONTLINE\n\nINCLUDES\n\nYOJANA\n\nFRONTLINE\n\nCompetition\n\nTOOAY\n\nBusiniess\n\nToday\n\n125+ Indian Magazines\n\n150+ International\n\nMagazines\n\n(New Magazines)\n\nEasy to Read & Download\n\n125+\n\nINDIAN MAGAZINES 150+ INTERNATIONAL MAGAZINES\n\n### CLICK HERE\n\n### CLICK HERE\n\n### CLICK HERE\n\n### CLICK HERE\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 19]",
+        "prominence_score": 0.45,
+        "source_tool": "hybrid_search",
+        "section": "Corporate & Industry",
+        "word_count": 149,
+        "photos": [
+          {
+            "id": 249,
+            "caption": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists",
+            "visual_type": "photo",
+            "vlm_description": "A stylized image of a blue globe with various newspaper mastheads and headlines orbiting it, symbolizing comprehensive global news coverage. The globe is positioned within a section advertising an 'ALL IN ONE PASS' subscription.",
+            "object_key": "photos/987196/photo_1.png",
+            "bbox": {
+              "bbox": [
+                962,
+                442,
+                1151,
+                624
+              ]
+            }
+          }
+        ],
+        "has_visual_data": true,
+        "visual_type": "photo",
+        "parent_article_text": "UPSC, SSC, Bank, MBA, Professionals & English Readers\n\nTHE HINDU\n\nINCLUDES\n\nTHE TIMES OF INDIA\n\nThe Indian EXPRESS\n\nBusinessLine\n\nmint\n\n25+ All English\n\nNewspapers\n\nFull Edition -Single\n\nEdition\n\n(All Major Cities)\n\nEasy to Read &\n\nDownload\n\n25+\n\nENGLISH NEWSPAPERS\n\n\n### MOST POPULAR\n\n\n4\n\n\n### ALL IN ONE PASS\n\n\nUPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists\n\nINCLUDES\n\nAll Hindi Newspapers (24+)\n\nAll English Newspapers (25+)\n\n(Top Global Newspapers)\n\nFull Edition - Single Edition\n\n(All Major Cities)\n\n2-Year Backup IN PDF\n\n(only in Yearly Plan)\n\nHROR\n\n3PR 3311\n\nTE NA\n\nThe Indian EXPRISS\n\nBusinessLine\n\nTHE HINDU\n\nmint\n\naznk\n\n\n### 3-DAY TRIAL\n\n\n\u20b929\n\n\u20b969\n\nCurrent Affairs, Knowledge, Business & Exam Preparation\n\nFRONTLINE\n\nINCLUDES\n\nYOJANA\n\nFRONTLINE\n\nCompetition\n\nTOOAY\n\nBusiniess\n\nToday\n\n125+ Indian Magazines\n\n150+ International\n\nMagazines\n\n(New Magazines)\n\nEasy to Read & Download\n\n125+\n\nINDIAN MAGAZINES 150+ INTERNATIONAL MAGAZINES\n\n\n### CLICK HERE\n\n\n\n### CLICK HERE\n\n\n\n### CLICK HERE\n\n\n\n### CLICK HERE\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 19]"
+      },
+      {
+        "article_id": 987968,
+        "issue_id": 987092,
+        "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 19,
+        "pages": [
+          19
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                148.2412479282893,
+                940.4081446083816,
+                469.2227468100751,
+                954.408505766364
+              ],
+              [
+                164.25994941196927,
+                1018.9796812235056,
+                183.90657351627087,
+                1028.2508064604913
+              ],
+              [
+                164.25994941196927,
+                1018.9796812235056,
+                183.90657351627087,
+                1028.2508064604913
+              ],
+              [
+                223.30418635324216,
+                1018.9796812235056,
+                269.1983401519228,
+                1028.2508064604913
+              ],
+              [
+                286.61486417358446,
+                1018.9796812235056,
+                359.40223419027313,
+                1028.2508064604913
+              ],
+              [
+                286.61486417358446,
+                1018.9796812235056,
+                359.40223419027313,
+                1028.2508064604913
+              ],
+              [
+                371.9356216337832,
+                1017.9023207735852,
+                423.1115173319939,
+                1027.173446010571
+              ],
+              [
+                444.3761083683311,
+                1017.9023207735852,
+                486.09588875489374,
+                1027.173446010571
+              ],
+              [
+                502.99683285965466,
+                1017.9023207735852,
+                569.4448429681387,
+                1027.173446010571
+              ],
+              [
+                586.6743660835469,
+                1017.9023207735852,
+                635.4642219236894,
+                1027.173446010571
+              ],
+              [
+                586.6743660835469,
+                1017.9023207735852,
+                635.4642219236894,
+                1027.173446010571
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: PERFECT FOR ASPIRANTS & PROFESSIONALS | Page(s): 19]\n\nPERFECT FOR ASPIRANTS & PROFESSIONALS\n\n[Photo Caption]: SSC\n\n[Photo Caption]: SSC\n\n[Photo Caption]: BANKING\n\n[Photo Caption]: PCS/STATE PCS\n\n[Photo Caption]: PCS/STATE PCS\n\n[Photo Caption]: JUDICIARY\n\n[Photo Caption]: DEFENCE\n\n[Photo Caption]: RESEARCHERS\n\n[Photo Caption]: STUDENTS\n\n[Photo Caption]: STUDENTS",
+        "prominence_score": 0.4,
+        "source_tool": "hybrid_search",
+        "section": "Corporate & Industry",
+        "word_count": 37,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "PERFECT FOR ASPIRANTS & PROFESSIONALS\n\n[Photo Caption]: SSC\n\n[Photo Caption]: SSC\n\n[Photo Caption]: BANKING\n\n[Photo Caption]: PCS/STATE PCS\n\n[Photo Caption]: PCS/STATE PCS\n\n[Photo Caption]: JUDICIARY\n\n[Photo Caption]: DEFENCE\n\n[Photo Caption]: RESEARCHERS\n\n[Photo Caption]: STUDENTS\n\n[Photo Caption]: STUDENTS"
+      }
+    ],
+    "cost_usd": 0.000583,
+    "latency_ms": 7316,
+    "user_id": null,
+    "model_override": null,
+    "enable_web_search": false,
+    "web_search_results": [],
+    "active_issue_id": null,
+    "active_newspaper_name": null,
+    "active_issue_date": null,
+    "attached_article_id": null,
+    "attached_photo_id": null,
+    "attached_asset": {
+      "photo_id": null,
+      "article_id": null,
+      "issue_date": null,
+      "newspaper_name": null,
+      "issue_id": null,
+      "headline": null,
+      "caption": null,
+      "visual_type": null,
+      "page_number": null
+    },
+    "error": null,
+    "evaluation_verdict": {
+      "is_sufficient": true,
+      "quality_score": 0.83,
+      "gap_reason": null,
+      "detected_gaps": [],
+      "recommended_action": "proceed_to_synthesis",
+      "corrective_hints": {}
+    },
+    "recovery_attempts": 0,
+    "gap_diagnosis": null,
+    "answer_blueprint": {
+      "user_intent": "targeted_factual_lookup",
+      "overall_tone": "authoritative_journalistic",
+      "target_word_count": null,
+      "sections": [
+        {
+          "title": "### \u26a1 Direct Finding & Factual Context",
+          "format_type": "narrative",
+          "content_focus": "Direct answer to the user's specific question, citing authoritative reporting.",
+          "target_length": "1 to 2 concise paragraphs"
+        },
+        {
+          "title": "### \ud83d\udccc Key Verified Details & Quotes",
+          "format_type": "bullet_list",
+          "content_focus": "Specific facts, statistics, direct quotes, and operational specifics.",
+          "target_length": "3 to 4 bullets"
+        },
+        {
+          "title": "### \ud83d\udd0d Related Angles & Coverage Context",
+          "format_type": "bullet_list",
+          "content_focus": "Wider reporting context, related angles, and follow-up paths.",
+          "target_length": "2 concise prompts"
+        }
+      ],
+      "table_columns": null,
+      "prohibited_elements": [
+        "speculative ungrounded claims",
+        "conversational filler"
+      ]
+    },
+    "answer_verification": {
+      "is_valid": true,
+      "has_hallucination": false,
+      "has_contradiction": false,
+      "evidence_gap_detected": false,
+      "quality_score": 0.9,
+      "factual_errors": [],
+      "critique": "The draft accurately summarizes the business news articles found in the Hindustan Times and correctly notes the absence of specific business news in The Pioneer's provided excerpt for the given date. It also correctly identifies the nature of the articles (e.g., advertisement for Gold ETFs, report on tech stocks). The 'Related Angles & Coverage Context' section, while speculative, is clearly marked as such and does not present itself as factual information from the evidence.",
+      "recommended_action": "accept",
+      "refined_answer": null,
+      "dynamic_tool_hint": null,
+      "latency_ms": 1402
+    },
+    "verification_attempts": 1,
+    "extracted_params": {
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10",
+      "category_filter": "Business & Markets"
+    },
+    "is_condensed": true
+  }
+}

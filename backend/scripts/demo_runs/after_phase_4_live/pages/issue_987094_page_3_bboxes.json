@@ -1,0 +1,954 @@
+{
+  "mode": "live_local_services",
+  "issue_id": 987094,
+  "source_file": "Pioneer English Delhi 10-11.pdf",
+  "page_number": 3,
+  "width_px": 1973,
+  "height_px": 3084,
+  "articles": [
+    {
+      "article_id": 987761,
+      "headline": "Iss Diwali, Aapka Gift Sabse Pehle!",
+      "article_type": "news",
+      "section": "Crime & Law",
+      "category": "Crime & Law",
+      "word_count": 319,
+      "bboxes": [
+        [
+          414.2500897373628,
+          259.6230230382972,
+          1003.3395479196228,
+          381.40098464553415
+        ],
+        [
+          120.20206580586688,
+          335.00938728951115,
+          326.8304055149142,
+          403.6303009858004
+        ],
+        [
+          485.77529362615087,
+          384.3004846521327,
+          930.8209549052244,
+          460.6533206424197
+        ],
+        [
+          40.72962704866296,
+          536.0396848936341,
+          227.4898610422201,
+          550.5370577425571
+        ],
+        [
+          41.72303206951675,
+          525.4082837903823,
+          127.1559062502578,
+          538.9391849002322
+        ],
+        [
+          42.71643709037053,
+          515.7433544262035,
+          83.4460641390335,
+          527.3412696632179
+        ],
+        [
+          264.24587330588236,
+          524.4417696566193,
+          370.5402476261385,
+          542.8051142512139
+        ],
+        [
+          381.46769755711574,
+          528.307741402291,
+          421.2039407785826,
+          542.8051142512139
+        ],
+        [
+          620.8784612368968,
+          516.709868559966,
+          812.605699141065,
+          536.0396848936341
+        ],
+        [
+          1791.1100950472712,
+          552.4700436153927,
+          1921.2462746426493,
+          563.1014447186445
+        ],
+        [
+          19.142058500527984,
+          612.463389223784,
+          1932.574945489127,
+          672.3377605686488
+        ],
+        [
+          19.142058500527984,
+          695.9981664762162,
+          194.51000049250268,
+          736.8961694594595
+        ],
+        [
+          19.142058500527988,
+          755.7460029681079,
+          243.1511086903908,
+          1064.716539548056
+        ],
+        [
+          19.142058500527988,
+          1069.073235502055,
+          243.15110869039077,
+          1182.213835085299
+        ],
+        [
+          263.8089990065681,
+          696.9915219176761,
+          487.8230482825759,
+          868.8816025955164
+        ],
+        [
+          263.8089990065681,
+          873.2382985495153,
+          493.2370585783952,
+          1123.4593540348678
+        ],
+        [
+          508.4726067885111,
+          971.150767069948,
+          732.4816569783738,
+          1064.7082062883271
+        ],
+        [
+          263.8089990065681,
+          1127.816049988867,
+          487.8280473687225,
+          1182.2088351294624
+        ]
+      ]
+    },
+    {
+      "article_id": 987762,
+      "headline": "Nearly 400 treated for burn injuries at hospitals during Diwali",
+      "article_type": "news",
+      "section": "Health",
+      "category": "Health",
+      "word_count": 220,
+      "bboxes": [
+        [
+          19.142058500527984,
+          1222.1138187048648,
+          721.1899628026185,
+          1308.746494044973
+        ],
+        [
+          19.142058500527984,
+          1322.6557140437835,
+          194.51000049250268,
+          1363.5558008108108
+        ],
+        [
+          19.142058500527988,
+          1382.4056343194593,
+          243.15777413858515,
+          1554.2957149972976
+        ],
+        [
+          19.142058500527988,
+          1558.6524109512966,
+          243.15110869039088,
+          1691.3761708994057
+        ],
+        [
+          19.142058500527988,
+          1695.7328668534044,
+          243.16110686268232,
+          1887.2044412441617
+        ],
+        [
+          19.142058500527988,
+          1891.5611371981608,
+          243.157774138585,
+          2200.538340385891
+        ],
+        [
+          19.142058500527988,
+          2204.900036295728,
+          243.14777596629364,
+          2259.281154872702
+        ],
+        [
+          19.142058500527988,
+          2263.642850782539,
+          243.1494423283423,
+          2337.6121296802153
+        ]
+      ]
+    },
+    {
+      "article_id": 987763,
+      "headline": "[Shorts] am and 2 pm, while 16 calls came in  between  midnight and 7 am",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 29,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          696.96,
+          1955.8180258706252,
+          712.9
+        ]
+      ]
+    },
+    {
+      "article_id": 987764,
+      "headline": "[Shorts] Of the 214 fire-related calls, 84 were received between 8 pm and 10 pm, followed by 6",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 60,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          713.39,
+          1955.8180258706252,
+          770.87
+        ]
+      ]
+    },
+    {
+      "article_id": 987765,
+      "headline": "[Shorts] The department recorded 24  cracker-related  fire  calls during the day",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 78,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          771.35,
+          1955.8180258706252,
+          856.61
+        ]
+      ]
+    },
+    {
+      "article_id": 987766,
+      "headline": "[Shorts] The  department  also attended  17  animal  rescue calls, accounting for around 6",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 39,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          857.09,
+          1955.8180258706252,
+          897.43
+        ]
+      ]
+    },
+    {
+      "article_id": 987767,
+      "headline": "[Shorts] Five  human  rescue  calls were  recorded,  making  up around  1",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 38,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          897.91,
+          1955.8180258706252,
+          937.52
+        ]
+      ]
+    },
+    {
+      "article_id": 987768,
+      "headline": "[Shorts] The  report  also  listed injuries  to  five  Delhi  Fire Service personnel, includin",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 41,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          938.01,
+          1955.8180258706252,
+          980.51
+        ]
+      ]
+    },
+    {
+      "article_id": 987769,
+      "headline": "[Shorts] The  department  also recorded several  major  fire incidents  categorised  as Make-4",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 69,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          981.0,
+          1955.8180258706252,
+          1070.6
+        ]
+      ]
+    },
+    {
+      "article_id": 987770,
+      "headline": "[Shorts] Among  the  major  incidents,  a  medium-category fire was reported at around 5",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 39,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          1071.09,
+          1955.8180258706252,
+          1110.46
+        ]
+      ]
+    },
+    {
+      "article_id": 987771,
+      "headline": "[Shorts] OTHER MAKE: 04 incidents included a house fire at",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Business & Markets",
+      "word_count": 60,
+      "bboxes": [
+        [
+          1242.4684292204856,
+          1110.94,
+          1955.8180258706252,
+          1182.19
+        ]
+      ]
+    },
+    {
+      "article_id": 987772,
+      "headline": "Stubble-burning spike triggers blame game over Delhi pollution",
+      "article_type": "news",
+      "section": "National",
+      "category": "Politics",
+      "word_count": 396,
+      "bboxes": [
+        [
+          1242.4633110876457,
+          1220.074409305135,
+          1949.598388755988,
+          1326.5466089161644
+        ],
+        [
+          1242.4633110876457,
+          1342.239322422162,
+          1417.8312530796206,
+          1361.8942875656232
+        ],
+        [
+          1242.4633110876457,
+          1358.272753777297,
+          1326.3496429749318,
+          1383.1392008108105
+        ],
+        [
+          1242.4633110876457,
+          1401.989034319459,
+          1470.474962918183,
+          1789.2905457069185
+        ],
+        [
+          1242.4633110876457,
+          1793.6472416609174,
+          1466.4873585359442,
+          2337.6123693153504
+        ],
+        [
+          263.8089990065681,
+          1597.8153983771335,
+          487.8230482825769,
+          1848.0364538624851
+        ],
+        [
+          263.8089990065681,
+          1852.393149816484,
+          487.8247146446253,
+          2063.447884572106
+        ],
+        [
+          263.8089990065681,
+          2067.804580526105,
+          487.82471464462503,
+          2200.535007081998
+        ],
+        [
+          263.8089990065681,
+          2204.896702991835,
+          487.82471464462446,
+          2337.6087963763225
+        ]
+      ]
+    },
+    {
+      "article_id": 987773,
+      "headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "article_type": "news",
+      "section": "Entertainment",
+      "category": "Entertainment",
+      "word_count": 168,
+      "bboxes": [
+        [
+          19.142058500527984,
+          2375.1250810045944,
+          463.4854980491028,
+          2468.1767843570087
+        ],
+        [
+          19.142058500527984,
+          2654.2960740437834,
+          194.51000049250268,
+          2695.2003283783783
+        ],
+        [
+          19.142058500527988,
+          2714.0584951467563,
+          233.53953239421335,
+          2885.946909172649
+        ],
+        [
+          254.19242362424495,
+          2655.300680792432,
+          468.57989934563903,
+          2729.291626165406
+        ],
+        [
+          19.142058500527988,
+          2890.3086050824863,
+          233.53786603216463,
+          2983.8660443008653
+        ],
+        [
+          19.142058500527988,
+          2988.2277402107024,
+          233.5295342219219,
+          3062.1970191083788
+        ]
+      ]
+    },
+    {
+      "article_id": 987774,
+      "headline": "[Shorts] while 34 patients suffered eye injuries  and  were  treated  at the eye department",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 27,
+      "bboxes": [
+        [
+          508.4726067885111,
+          1636.98,
+          1955.8095750136888,
+          1654.94
+        ]
+      ]
+    },
+    {
+      "article_id": 987775,
+      "headline": "[Shorts] The remaining patients primarily suffered skin burns",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Health",
+      "word_count": 36,
+      "bboxes": [
+        [
+          508.4726067885111,
+          1655.38,
+          1955.8095750136888,
+          1698.45
+        ]
+      ]
+    },
+    {
+      "article_id": 987776,
+      "headline": "[Shorts] The  combined  number  of burn injury cases reported by the  four  hospitals  stood",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Health",
+      "word_count": 101,
+      "bboxes": [
+        [
+          508.4726067885111,
+          1698.88,
+          1955.8095750136888,
+          1833.94
+        ]
+      ]
+    },
+    {
+      "article_id": 987777,
+      "headline": "[Shorts] The majority of those affected  were  children  and  young adults, hospital said",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Health",
+      "word_count": 42,
+      "bboxes": [
+        [
+          508.4726067885111,
+          1834.38,
+          1955.8095750136888,
+          1881.13
+        ]
+      ]
+    },
+    {
+      "article_id": 987778,
+      "headline": "[Shorts] increase  by  more  than  10 times?  This  is  a  matter  of serious concern",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 27,
+      "bboxes": [
+        [
+          508.4726067885111,
+          1881.56,
+          1955.8095750136888,
+          1898.44
+        ]
+      ]
+    },
+    {
+      "article_id": 987779,
+      "headline": "[Shorts] Mishra appealed to Punjab Chief Minister Bhagwant Mann to order an inquiry and regist",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Politics",
+      "word_count": 54,
+      "bboxes": [
+        [
+          508.4726067885111,
+          1898.88,
+          1955.8095750136888,
+          1951.04
+        ]
+      ]
+    },
+    {
+      "article_id": 987780,
+      "headline": "[Shorts] against  Diwali,  disrespect towards  Hindu  festivals  and campaigns  against  Sanat",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 25,
+      "bboxes": [
+        [
+          508.4726067885111,
+          1951.47,
+          1955.8095750136888,
+          1977.01
+        ]
+      ]
+    },
+    {
+      "article_id": 987781,
+      "headline": "[Shorts] Referring to pollution levels in  various  cities  of  Punjab, Mishra said that repor",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Economy & Policy",
+      "word_count": 102,
+      "bboxes": [
+        [
+          508.4726067885111,
+          1977.45,
+          1955.8095750136888,
+          2094.76
+        ]
+      ]
+    },
+    {
+      "article_id": 987782,
+      "headline": "[Shorts] Mishra  alleged  that  even before Diwali, leaders of the Aam  Aadmi  Party  had  bee",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Politics",
+      "word_count": 111,
+      "bboxes": [
+        [
+          508.4726067885111,
+          2095.19,
+          1955.8095750136888,
+          2245.84
+        ]
+      ]
+    },
+    {
+      "article_id": 987783,
+      "headline": "[Shorts] 'Even if your Punjab theory is  believed,  smoke  takes  2-3 days to travel from Punj",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Lifestyle",
+      "word_count": 83,
+      "bboxes": [
+        [
+          508.4726067885111,
+          2246.27,
+          1955.8095750136888,
+          2337.61
+        ]
+      ]
+    },
+    {
+      "article_id": 987784,
+      "headline": "[Shorts] calls in 2026, against 269 in  2025,  318  in  2024,  208  in 2023, 201 in 2022 and 1",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 76,
+      "bboxes": [
+        [
+          770.8513095088489,
+          696.98,
+          1221.8188707145498,
+          838.93
+        ]
+      ]
+    },
+    {
+      "article_id": 987785,
+      "headline": "[Shorts] data  showed  that  the maximum number of emergency calls came between 8 pm and 10 pm",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 50,
+      "bboxes": [
+        [
+          770.8513095088489,
+          839.89,
+          1221.8188707145498,
+          930.18
+        ]
+      ]
+    },
+    {
+      "article_id": 987786,
+      "headline": "[Shorts] The department received 61 calls between 10 pm and midnight,  accounting  for another",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 58,
+      "bboxes": [
+        [
+          770.8513095088489,
+          931.14,
+          1221.8188707145498,
+          1062.95
+        ]
+      ]
+    },
+    {
+      "article_id": 987787,
+      "headline": "[Shorts] Between 6 pm and 8 pm, the department received 32 calls,  while  13  calls  were reco",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 49,
+      "bboxes": [
+        [
+          770.8513095088489,
+          1063.91,
+          1221.8188707145498,
+          1143.09
+        ]
+      ]
+    },
+    {
+      "article_id": 987788,
+      "headline": "[Shorts] The hourly breakup of the During  the  morning,  36 calls were received between",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Local/Metro",
+      "word_count": 27,
+      "bboxes": [
+        [
+          770.8513095088489,
+          1144.06,
+          1221.8188707145498,
+          1182.2
+        ]
+      ]
+    },
+    {
+      "article_id": 987789,
+      "headline": "Sonowal to launch Delhi's first recreational Yamuna cruise",
+      "article_type": "news",
+      "section": "National",
+      "category": "Politics",
+      "word_count": 393,
+      "bboxes": [
+        [
+          772.3632472016897,
+          1219.5116032686487,
+          1196.4502676409704,
+          1300.9761555028265
+        ],
+        [
+          772.3632472016897,
+          1303.072522422162,
+          947.7311891936648,
+          1322.727487565623
+        ],
+        [
+          772.3632472016897,
+          1319.105745398919,
+          856.2512454510244,
+          1343.9721924324324
+        ],
+        [
+          772.3632472016897,
+          1362.8236925930269,
+          976.2343120345312,
+          1848.0410058048103
+        ],
+        [
+          772.3632472016897,
+          1852.3977017588093,
+          976.239311120677,
+          2220.127719345026
+        ],
+        [
+          772.3632472016897,
+          2224.4677487795657,
+          976.2426438447736,
+          2337.6133483186477
+        ],
+        [
+          996.8888696266104,
+          1578.2284566948624,
+          1200.7616008215011,
+          1887.1989932748088
+        ],
+        [
+          996.8888696266104,
+          1891.5556892288075,
+          1200.7616008215,
+          2200.5312257645915
+        ],
+        [
+          996.8888696266104,
+          2204.8929216744286,
+          1200.7582680974022,
+          2337.6050150589167
+        ]
+      ]
+    },
+    {
+      "article_id": 987790,
+      "headline": "Ayear after Red Fort blast, Old Delhi returns to bustle, survivors battle scars",
+      "article_type": "news",
+      "section": "Sports",
+      "category": "Sports",
+      "word_count": 694,
+      "bboxes": [
+        [
+          508.4704345300951,
+          2375.1880112748645,
+          1940.2863243185836,
+          2414.4195853338574
+        ],
+        [
+          508.4704345300951,
+          2438.895135935675,
+          683.83837652207,
+          2458.5501010791368
+        ],
+        [
+          508.4704345300951,
+          2454.93252648,
+          592.3567664173812,
+          2479.7989735135134
+        ],
+        [
+          508.4704345300951,
+          2498.63714045854,
+          732.4828174440536,
+          2827.2091705747575
+        ],
+        [
+          508.4704345300951,
+          2831.5708664845943,
+          732.4928156163448,
+          3062.202094997298
+        ],
+        [
+          753.1357086740867,
+          2851.1423602858376,
+          977.1547570362396,
+          3062.207094953136
+        ],
+        [
+          997.8009828180782,
+          2753.2282251134593,
+          1221.816698456136,
+          2885.961984973244
+        ],
+        [
+          997.8009828180782,
+          2890.3236808830807,
+          1221.8133657320393,
+          3062.2120949089735
+        ],
+        [
+          1242.4645906000212,
+          2870.7405205182154,
+          1466.470308065787,
+          3062.2170948648113
+        ],
+        [
+          1487.1298647440126,
+          2674.912250173459,
+          1711.1339158477329,
+          2905.56514516146
+        ],
+        [
+          1487.1298647440126,
+          2909.926841071297,
+          1711.135582209781,
+          3062.227094776487
+        ],
+        [
+          1731.7951388880042,
+          2557.436621111513,
+          1955.819186336308,
+          3062.2370946881624
+        ]
+      ]
+    }
+  ],
+  "photo_bindings": [
+    {
+      "photo_id": 143,
+      "page_number": 3,
+      "photo_bbox": [
+        13,
+        214,
+        1962,
+        576
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null,
+      "object_key": "photos/987143/photo_1.png"
+    },
+    {
+      "photo_id": 144,
+      "page_number": 3,
+      "photo_bbox": [
+        505,
+        695,
+        977,
+        963
+      ],
+      "bound_article_id": 987761,
+      "bound_article_headline": "Iss Diwali, Aapka Gift Sabse Pehle!",
+      "bound_article_type": "news",
+      "object_key": "photos/987143/photo_2.png"
+    },
+    {
+      "photo_id": 145,
+      "page_number": 3,
+      "photo_bbox": [
+        260,
+        1323,
+        729,
+        1539
+      ],
+      "bound_article_id": 987762,
+      "bound_article_headline": "Nearly 400 treated for burn injuries at hospitals during Diwali",
+      "bound_article_type": "news",
+      "object_key": "photos/987143/photo_3.png"
+    },
+    {
+      "photo_id": 146,
+      "page_number": 3,
+      "photo_bbox": [
+        1483,
+        1333,
+        1955,
+        1571
+      ],
+      "bound_article_id": 987772,
+      "bound_article_headline": "Stubble-burning spike triggers blame game over Delhi pollution",
+      "bound_article_type": "news",
+      "object_key": "photos/987143/photo_4.png"
+    },
+    {
+      "photo_id": 147,
+      "page_number": 3,
+      "photo_bbox": [
+        17,
+        2469,
+        468,
+        2639
+      ],
+      "bound_article_id": 987773,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news",
+      "object_key": "photos/987143/photo_5.png"
+    },
+    {
+      "photo_id": 148,
+      "page_number": 3,
+      "photo_bbox": [
+        750,
+        2429,
+        1466,
+        2744
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null,
+      "object_key": "photos/987143/photo_6.png"
+    },
+    {
+      "photo_id": 149,
+      "page_number": 3,
+      "photo_bbox": [
+        0,
+        200,
+        1961,
+        577
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null,
+      "object_key": "photos/987143/photo_7.png"
+    },
+    {
+      "photo_id": 150,
+      "page_number": 3,
+      "photo_bbox": [
+        17,
+        159,
+        408,
+        545
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null,
+      "object_key": "photos/987143/photo_8.png"
+    },
+    {
+      "photo_id": 151,
+      "page_number": 3,
+      "photo_bbox": [
+        88,
+        291,
+        360,
+        429
+      ],
+      "bound_article_id": 987761,
+      "bound_article_headline": "Iss Diwali, Aapka Gift Sabse Pehle!",
+      "bound_article_type": "news",
+      "object_key": "photos/987143/photo_9.png"
+    }
+  ]
+}

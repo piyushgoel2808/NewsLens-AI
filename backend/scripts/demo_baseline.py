@@ -801,6 +801,18 @@ async def run_demo_baseline(
     tracker = PaidCallTracker(max_total_calls=80, max_calls_per_page=5)
     install_paid_call_instrumentation(tracker)
 
+    print("=" * 60)
+    print("STAGE C LIVE SPEND PLAN & PROVIDER ROUTING")
+    print("=" * 60)
+    print("  OCR Provider: Docling RapidOCR (local CPU/Metal ONNX, 0 paid calls)")
+    print("  OCR Fallback: Google Cloud Vision OCR (capped at <= 1 call/page if needed)")
+    print("  Embedding Provider: Ollama embeddinggemma-2 (local 768-dim, 0 paid calls)")
+    print("  LLM Planner/Synthesizer: Ollama llama3.1:8b (local, 0 paid calls)")
+    print("  Estimated Ingestion Paid Calls: 0 - 18 calls (Hindustan Times scanned pages)")
+    print("  Estimated Query Paid Calls: 0 calls (local Ollama inference)")
+    print(f"  Hard Budget Cap: {tracker.max_total_calls} calls total, {tracker.max_calls_per_page} calls/page max")
+    print("=" * 60)
+
     import pymysql
     from sqlalchemy import func, select
     from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
@@ -1204,11 +1216,13 @@ async def run_demo_baseline(
     queries_to_run = [
         ("q1a_page_excl_pioneer", f"Show articles on page 5 but not page 6 in {pioneer_detected}"),
         ("q1b_page_excl_ht", "Show articles on page 5 but not page 6 in Hindustan Times"),
+        ("q1c_page_excl_pioneer_stream", f"Show articles on page 5 but not page 6 in {pioneer_detected}"),
         ("q2a_summarize_pioneer_true_name", "Summarize the Pioneer edition of 2026-11-10"),
         ("q2b_summarize_pioneer_detected_name", f"Summarize the {pioneer_detected} edition of 2026-11-10"),
         ("q2c_summarize_ht", "Summarize the Hindustan Times edition of 2026-11-10"),
         ("q3a_compare_true_names", "Compare Hindustan Times and Pioneer on 2026-11-10"),
         ("q3b_compare_detected_names", f"Compare Hindustan Times and {pioneer_detected} on 2026-11-10"),
+        ("q3c_compare_front_pages", f"Compare the front pages of Hindustan Times and {pioneer_detected} on 2026-11-10"),
         ("q4a_sports", "Show all Sports articles on 2026-11-10"),
         ("q4b_business", "Show all Business articles on 2026-11-10"),
         ("q4c_politics", "Show all Politics articles on 2026-11-10"),
@@ -1218,16 +1232,51 @@ async def run_demo_baseline(
         ("q6a_non_coverage", f"Which newspapers did NOT cover {unique_topic}?"),
         ("q6b_coverage_pages", f"Which newspapers covered {unique_topic}, with page numbers?"),
         ("q7_prominence", "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?"),
+        ("q8_top_events", "What were the top events of the day on 2026-11-10?"),
+        ("q9_follow_up", "Which newspaper was this from?"),
     ]
 
     workflow = AgentWorkflow(session_factory=session_maker)
     query_outputs = []
+    last_pioneer_summary_text = ""
     for q_slug, q_text in queries_to_run:
         print(f"  [LIVE_QUERY] {q_slug}: {q_text}")
         before_q_calls = dict(tracker.by_provider)
         t0 = time.perf_counter()
         try:
-            res = await workflow.run(query=q_text)
+            if q_slug.endswith("_stream"):
+                # Stream testing: consume streaming generator from AgentWorkflow
+                tokens: list[str] = []
+                citations: list[dict[str, Any]] = []
+                stream_plan: list[Any] = []
+                ev_items: list[dict[str, Any]] = []
+                async for event_name, payload in workflow.run_stream(query=q_text):
+                    if event_name == "token":
+                        tokens.append(payload.get("delta", ""))
+                    elif event_name == "citations":
+                        citations = payload.get("citations", [])
+                    elif event_name == "plan":
+                        stream_plan = payload.get("plan", [])
+                    elif event_name == "evidence":
+                        ev_items = payload.get("evidence", [])
+                res = {
+                    "archetype": "page_exclusion",
+                    "plan": stream_plan,
+                    "evidence_items": ev_items,
+                    "citations": citations,
+                    "synthesized_answer": "".join(tokens),
+                    "is_streamed": True,
+                }
+            elif q_slug == "q9_follow_up":
+                chat_history = [
+                    {"role": "user", "content": "Summarize the Pioneer edition of 2026-11-10"},
+                    {"role": "assistant", "content": last_pioneer_summary_text or "The Pioneer reported on local elections and city developments."},
+                ]
+                res = await workflow.run(query=q_text, chat_history=chat_history)
+            else:
+                res = await workflow.run(query=q_text)
+                if q_slug in ("q2a_summarize_pioneer_true_name", "q2b_summarize_pioneer_detected_name"):
+                    last_pioneer_summary_text = str(res.get("synthesized_answer", ""))
             elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
             ev_items = res.get("evidence_items", []) or []
             formatted_ev = []

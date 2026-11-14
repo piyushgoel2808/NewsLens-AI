@@ -1,0 +1,374 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "issue_id": 2,
+  "source_file": "Pioneer English Delhi 10-11.pdf",
+  "page_number": 1,
+  "width_px": 1973,
+  "height_px": 3084,
+  "articles": [
+    {
+      "article_id": 15,
+      "headline": "Scan to Subscribe",
+      "article_type": "news",
+      "section": "Front Page",
+      "category": "Local/Metro",
+      "bboxes": [
+        [
+          23.0,
+          38.0,
+          95.8,
+          51.6
+        ],
+        [
+          34.3,
+          132.4,
+          83.7,
+          152.9
+        ]
+      ]
+    },
+    {
+      "article_id": 16,
+      "headline": "PAGE 5 NATION Gaurav Bhatia slams Kharge over",
+      "article_type": "news",
+      "section": "Front Page",
+      "category": "Politics",
+      "bboxes": [
+        [
+          91.6,
+          197.7,
+          185.6,
+          251.7
+        ],
+        [
+          92.9,
+          253.7,
+          184.3,
+          265.7
+        ],
+        [
+          11.0,
+          606.0,
+          345.4,
+          617.2
+        ],
+        [
+          124.7,
+          625.3,
+          229.7,
+          652.1
+        ],
+        [
+          124.7,
+          653.5,
+          229.7,
+          774.2
+        ],
+        [
+          9.7,
+          653.5,
+          114.8,
+          830.6
+        ],
+        [
+          136.1,
+          896.3,
+          243.9,
+          1056.2
+        ]
+      ]
+    },
+    {
+      "article_id": 17,
+      "headline": "PAGE 8 GLOBAL Union Minister Rijiju attends Hajj Conference in Saudi",
+      "article_type": "news",
+      "section": "Front Page",
+      "category": "World/International",
+      "bboxes": [
+        [
+          281.9,
+          197.7,
+          384.8,
+          265.7
+        ],
+        [
+          9.2,
+          337.6,
+          741.8,
+          399.6
+        ]
+      ]
+    },
+    {
+      "article_id": 18,
+      "headline": "SPORTS Atiqa Mir finishes sixth on FIA World",
+      "article_type": "news",
+      "section": "Front Page",
+      "category": "Sports",
+      "bboxes": [
+        [
+          748.9,
+          212.7,
+          843.2,
+          251.7
+        ],
+        [
+          765.1,
+          253.7,
+          827.0,
+          265.7
+        ],
+        [
+          763.7,
+          341.2,
+          938.7,
+          511.1
+        ],
+        [
+          764.5,
+          512.5,
+          938.7,
+          586.3
+        ],
+        [
+          764.5,
+          700.5,
+          941.1,
+          821.2
+        ],
+        [
+          720.9,
+          879.0,
+          824.6,
+          1009.2
+        ],
+        [
+          713.4,
+          1057.6,
+          938.7,
+          1252.9
+        ],
+        [
+          713.4,
+          1253.3,
+          821.3,
+          1469.7
+        ]
+      ]
+    },
+    {
+      "article_id": 19,
+      "headline": "[Shorts] PUBLISHED FROM",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Health",
+      "bboxes": [
+        [
+          9.4,
+          431.4,
+          941.0,
+          614.8
+        ]
+      ]
+    },
+    {
+      "article_id": 20,
+      "headline": "[Shorts] pm\non\nNovember 8, when the boy,\nidentified as Rishi, was burst-\ning a flower-pot firecrack",
+      "article_type": "news",
+      "section": "News Briefs",
+      "category": "Technology",
+      "bboxes": [
+        [
+          9.4,
+          614.8,
+          941.0,
+          1471.2
+        ]
+      ]
+    }
+  ],
+  "photo_bindings": [
+    {
+      "photo_id": 2,
+      "page_number": 1,
+      "photo_bbox": [
+        20.9,
+        1799.3,
+        244.9,
+        2156.0
+      ],
+      "bound_article_id": 20,
+      "bound_article_headline": "[Shorts] pm\non\nNovember 8, when the boy,\nidentified as Rishi, was burst-\ning a flower-pot firecrack",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 3,
+      "page_number": 1,
+      "photo_bbox": [
+        20.6,
+        849.9,
+        717.1,
+        1258.1
+      ],
+      "bound_article_id": 20,
+      "bound_article_headline": "[Shorts] pm\non\nNovember 8, when the boy,\nidentified as Rishi, was burst-\ning a flower-pot firecrack",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 4,
+      "page_number": 1,
+      "photo_bbox": [
+        1284.4,
+        848.8,
+        1550.8,
+        1186.6
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 5,
+      "page_number": 1,
+      "photo_bbox": [
+        1593.1,
+        1232.3,
+        1956.8,
+        1436.8
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 6,
+      "page_number": 1,
+      "photo_bbox": [
+        1264.7,
+        2200.4,
+        1720.7,
+        2470.6
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 7,
+      "page_number": 1,
+      "photo_bbox": [
+        752.8,
+        2573.7,
+        1210.8,
+        2853.8
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 8,
+      "page_number": 1,
+      "photo_bbox": [
+        1264.6,
+        1833.3,
+        1483.3,
+        2003.5
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 9,
+      "page_number": 1,
+      "photo_bbox": [
+        527.7,
+        1871.3,
+        754.6,
+        2108.5
+      ],
+      "bound_article_id": 20,
+      "bound_article_headline": "[Shorts] pm\non\nNovember 8, when the boy,\nidentified as Rishi, was burst-\ning a flower-pot firecrack",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 10,
+      "page_number": 1,
+      "photo_bbox": [
+        18.4,
+        2523.6,
+        245.9,
+        2703.2
+      ],
+      "bound_article_id": 16,
+      "bound_article_headline": "PAGE 5 NATION Gaurav Bhatia slams Kharge over",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 11,
+      "page_number": 1,
+      "photo_bbox": [
+        1108.7,
+        486.6,
+        1406.9,
+        697.2
+      ],
+      "bound_article_id": 18,
+      "bound_article_headline": "SPORTS Atiqa Mir finishes sixth on FIA World",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 12,
+      "page_number": 1,
+      "photo_bbox": [
+        1722.2,
+        427.7,
+        1949.2,
+        696.5
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 13,
+      "page_number": 1,
+      "photo_bbox": [
+        18.0,
+        429.4,
+        245.7,
+        697.1
+      ],
+      "bound_article_id": 16,
+      "bound_article_headline": "PAGE 5 NATION Gaurav Bhatia slams Kharge over",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 14,
+      "page_number": 1,
+      "photo_bbox": [
+        406.5,
+        437.1,
+        670.8,
+        695.8
+      ],
+      "bound_article_id": 19,
+      "bound_article_headline": "[Shorts] PUBLISHED FROM",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 15,
+      "page_number": 1,
+      "photo_bbox": [
+        1732.2,
+        2616.7,
+        1956.3,
+        2856.7
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    }
+  ]
+}

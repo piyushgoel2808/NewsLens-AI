@@ -1,0 +1,365 @@
+{
+  "mode": "live_local_services",
+  "id": "q2b_summarize_pioneer_detected_name",
+  "query": "Summarize the The Pioneer edition of 2026-11-10",
+  "archetype": "factual_lookup",
+  "latency_ms": 55671.8,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "top_k": 10,
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "query": "Summarize the edition"
+      },
+      "purpose": "Retrieve the edition's manifest and article text for synthesis"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "hybrid_search",
+      "tool_input": {
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "top_k": 10,
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "query": "Summarize the edition"
+      },
+      "results_count": 10,
+      "execution_time_ms": 572
+    }
+  ],
+  "evidence_count": 10,
+  "evidence_source_breakdown": {
+    "body_chunk": 10
+  },
+  "evidence_items": [
+    {
+      "article_id": 987724,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Joymalya Bagchi and V Mohana, hearing a suo motu case examining the regulatory framework governing air pollution, noted that 'Delhi and the NCR, by virtue of their geographical and economic interconnectedness, bear the cumulative burden of vehicular traffic originating not merely within their own boundaries but also from the neighbouring States of Uttar Pradesh, Haryana and Rajasthan.'",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 408,
+      "snippet_preview": "Joymalya Bagchi and V Mohana, hearing a suo motu case examining the regulatory framework governing air pollution, noted that 'Delhi and the NCR, by virtue of their geographical and"
+    },
+    {
+      "article_id": 987729,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "[Shorts] According to the police, Bhadauria took out a meat cleaver and began attacking Saurab",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 584,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] According to the police, Bhadauria took out a meat cleaver and began attacking Saurab | Page("
+    },
+    {
+      "article_id": 987725,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "attempt to ensnare Nvidia CEO J e n s e n   Huang,  saying  the spying allegations were unsubstantiated  and  a  smear campaign against Beijing. Nvidia CEO Jensen Huang AP",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 891,
+      "snippet_preview": "attempt to ensnare Nvidia CEO J e n s e n   Huang,  saying  the spying allegations were unsubstantiated  and  a  smear campaign against Beijing. Nvidia CEO Jensen Huang AP\n\nNvidia "
+    },
+    {
+      "article_id": 987730,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "[Shorts] Saurabh was rushed to the AIIMS Trauma Centre in a  critical  condition",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 374,
+      "snippet_preview": "[Shorts] Saurabh was rushed to the AIIMS Trauma Centre in a  critical  condition\n\nSaurabh was rushed to the AIIMS Trauma Centre in a  critical  condition.  They found  extensive  i"
+    },
+    {
+      "article_id": 987865,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "Delhi High court allows Rana Kapoor book, bars derogatory parts",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 6579,
+      "snippet_preview": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: Delhi High court allows Rana Kapoor book, bars derogatory parts | Page(s): 11]\n\n'"
+    },
+    {
+      "article_id": 987800,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 4,
+      "headline": "[Shorts] Officials familiar with the discussion noted that the conversation  was  constructive",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 530,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] Officials familiar with the discussion noted that the conversation  was  constructive | Page("
+    },
+    {
+      "article_id": 987878,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "[Shorts] Williamson  also  racked up 7256 ODI runs and 2775 T20 runs",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 293,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] Williamson  also  racked up 7256 ODI runs and 2775 T20 runs | Page(s): 12]\n\n[Shorts] Williams"
+    },
+    {
+      "article_id": 987788,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 3,
+      "headline": "[Shorts] The hourly breakup of the During  the  morning,  36 calls were received between",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 351,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] The hourly breakup of the During  the  morning,  36 calls were received between | Page(s): 3]"
+    },
+    {
+      "article_id": 987787,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 3,
+      "headline": "[Shorts] Between 6 pm and 8 pm, the department received 32 calls,  while  13  calls  were reco",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 448,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] Between 6 pm and 8 pm, the department received 32 calls,  while  13  calls  were reco | Page("
+    },
+    {
+      "article_id": 987802,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 4,
+      "headline": "[Shorts] The  telephone  conversation follows  previous  contacts between  Modi  and  Zelensky",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 619,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] The  telephone  conversation follows  previous  contacts between  Modi  and  Zelensky | Page("
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "Delhi High court allows Rana Kapoor book, bars derogatory parts",
+      "article_id": 987865,
+      "snippet": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: Delhi High court allows Rana Kapoor book, bars derogatory parts | Page(s): 11]\n\n'The  restraint,  therefore, ought to be confined to the material in respect of which the  prima  facie  finding  has bee",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              508.4704345300951,
+              2103.5356735394594,
+              1953.2756296127757,
+              2144.097538651621
+            ],
+            [
+              508.4672017685534,
+              2164.7071833694,
+              683.8351437605285,
+              2184.3621485128615
+            ],
+            [
+              508.4704345300951,
+              2180.7688856691893,
+              592.3567664173812,
+              2205.6353327027023
+            ],
+            [
+              508.4704345300951,
+              2224.4734996477296,
+              732.4828174440536,
+              2376.7954198282173
+            ],
+            [
+              508.4704345300951,
+              2381.157115738054,
+              732.4878165302014,
+              2513.869209122542
+            ],
+            [
+              1487.1298647440126,
+              2263.6631535047045,
+              1711.1389149338772,
+              2494.294382017408
+            ],
+            [
+              1731.7951388880042,
+              2165.7490183323266,
+              1955.8075218019644,
+              2357.2255926789226
+            ],
+            [
+              1012.542766631468,
+              2185.889189189189,
+              1123.6585709257306,
+              2244.235135135135
+            ],
+            [
+              1173.660682858149,
+              2184.4999999999995,
+              1334.0841253079902,
+              2241.456756756757
+            ],
+            [
+              997.8009828180782,
+              2381.163782345839,
+              1221.8050339217966,
+              2513.8758757303262
+            ],
+            [
+              1504.843293320359,
+              2498.6560779272454,
+              1711.1422476579726,
+              2513.882542338111
+            ],
+            [
+              753.1357086740867,
+              2165.7356851167574,
+              977.1514243121426,
+              2298.469444976542
+            ],
+            [
+              753.1357086740867,
+              2302.8094744110817,
+              977.149757950094,
+              2513.87420907838
+            ],
+            [
+              19.142058500527984,
+              2541.243071685405,
+              1214.702761485745,
+              2606.3048885643243
+            ],
+            [
+              19.142058500527984,
+              2615.1419851248647,
+              194.51000049250268,
+              2656.046031081081
+            ],
+            [
+              19.142058500527988,
+              2674.884198026108,
+              243.15110869039063,
+              2885.948932693406
+            ],
+            [
+              19.142058500527988,
+              2890.310628603243,
+              243.1594405006335,
+              3062.1990426291354
+            ],
+            [
+              263.8089990065681,
+              2792.3981600828106,
+              487.8280473687218,
+              3042.6175489162165
+            ],
+            [
+              281.5224275829145,
+              3046.9792448260537,
+              487.80305193799376,
+              3062.205709236919
+            ],
+            [
+              643.7771911298839,
+              2669.327027027027,
+              883.3706441393877,
+              2759.624324324324
+            ],
+            [
+              753.1378809325026,
+              2890.3206285149186,
+              966.6888429055124,
+              2905.547092925784
+            ],
+            [
+              508.4726067885111,
+              2968.649936670486,
+              732.4899887886171,
+              3062.2073758888655
+            ],
+            [
+              753.1378809325026,
+              2909.908788835621,
+              977.1535965705598,
+              3062.209042540811
+            ],
+            [
+              997.803155076494,
+              2674.9008645455674,
+              1221.815537990455,
+              2885.965599212865
+            ],
+            [
+              997.803155076494,
+              2890.3272951227023,
+              1221.8105389043085,
+              3062.215709148595
+            ],
+            [
+              1731.7951388880042,
+              2361.587288588759,
+              1960.523326399432,
+              2513.8875422939495
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "48",
+      "dual_citation": "Page 11 (Printed: 48)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 4,
+      "headline": "[Shorts] The  telephone  conversation follows  previous  contacts between  Modi  and  Zelensky",
+      "article_id": 987802,
+      "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] The  telephone  conversation follows  previous  contacts between  Modi  and  Zelensky | Page(s): 4]\n\n[Shorts] The  telephone  conversation follows  previous  contacts between  Modi  and  Zelensky\n\nThe  telephone  ",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              1219.3172378867582,
+              1505.31,
+              1466.427065156009,
+              1652.2
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 4 (Printed: 26)"
+    }
+  ],
+  "answer": "### \u26a1 Direct Finding & Factual Context\n\nThe Pioneer edition of 2026-11-10 reports on various national and international news stories. The most significant development is the Delhi High Court's decision to allow Rana Kapoor's book, while barring derogatory parts. The court's restraint is confined to specific imputations found to be prima facie sustained, protecting Rana Kapoor's reputation against further dissemination.\n\n### \ud83d\udccc Key Verified Details & Quotes\n\n*   The Delhi High Court allows Rana Kapoor's book, but bars derogatory parts. [{The Pioneer}, 2026-11-10, Page 11, Section: Crime & Law, Word Count: 735 words, Headline: \"Delhi High court allows Rana Kapoor book, bars derogatory parts\"]\n*   The Enforcement Directorate (ED) attaches assets worth over \u20b910 crore in Jammu and Kashmir in a money laundering case linked to alleged irregularities in the Prime Minister's Employment Generation Programme (PMEGP). [{The Pioneer}, 2026-11-10, Page 11, Section: Crime & Law, Word Count: 735 words, Headline: \"PMEGP: ED attaches assets worth over ` 10 crore in J&K\"]\n*   A telephone conversation between Prime Minister Modi and Ukrainian President Zelensky follows previous contacts between the two leaders. The conversation is constructive and forward-looking, with no immediate breakthroughs on the conflict announced. [{The Pioneer}, 2026-11-10, Page 4, Section: News Briefs, Word Count: 55 words, Headline: \"[Shorts] The  telephone  conversation follows  previous  contacts between  Modi  and  Zelensky\"]\n\n### \ud83d\udd0d Related Angles & Coverage Context\n\n*   The Delhi High Court's decision to allow Rana Kapoor's book while barring derogatory parts highlights the importance of protecting individuals' reputations against false or defamatory statements.\n*   The Enforcement Directorate's attachment of assets worth over \u20b910 crore in Jammu and Kashmir in a money laundering case underscores the need for effective regulation and oversight of government programs like the Prime Minister's Employment Generation Programme (PMEGP).\n*   The telephone conversation between Prime Minister Modi and Ukrainian President Zelensky demonstrates the ongoing efforts to maintain communication and explore pathways toward deescalation in the conflict."
+}

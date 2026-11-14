@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-14T09:48:47Z",
+  "c1_concurrency": {
+    "status": "PASSED",
+    "issues_processed": 10,
+    "wall_clock_seconds": 16.44,
+    "peak_memory_mb": 1762.02,
+    "active_db_connections": 5,
+    "invariants": {
+      "total_articles": 95,
+      "total_chunks": 105,
+      "total_vectors": 105,
+      "orphan_vectors": 0,
+      "is_valid": true
+    }
+  },
+  "c2_kill_and_resume": {
+    "status": "PASSED",
+    "issue_id": 987131,
+    "articles": 2,
+    "duplicates": 0,
+    "invariants": {
+      "total_articles": 97,
+      "total_chunks": 107,
+      "total_vectors": 107,
+      "orphan_vectors": 0,
+      "is_valid": true
+    }
+  },
+  "c3_large_upload_and_zip": {
+    "status": "PASSED",
+    "zip_30_issues_created": 30,
+    "caught_413": true,
+    "rejected_bomb": true,
+    "peak_memory_mb": 1946.23
+  },
+  "c4_query_concurrency": {
+    "status": "PASSED",
+    "total_queries": 20,
+    "total_seconds": 10.95,
+    "p50_ms": 10643.88,
+    "p90_ms": 10896.66,
+    "p95_ms": 10921.34,
+    "p99_ms": 10921.34,
+    "cross_contamination_detected": false
+  }
+}

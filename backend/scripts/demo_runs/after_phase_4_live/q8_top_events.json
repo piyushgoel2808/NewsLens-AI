@@ -1,0 +1,439 @@
+{
+  "mode": "live_local_services",
+  "id": "q8_top_events",
+  "query": "What were the top events of the day on 2026-11-10?",
+  "archetype": "factual_lookup",
+  "latency_ms": 49977.75,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "query": "top events the day",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "top_k": 5,
+        "issue_date": "2026-11-10"
+      },
+      "purpose": "Retrieve top-ranked articles for the specified date"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "hybrid_search",
+      "tool_input": {
+        "query": "top events the day",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "top_k": 5,
+        "issue_date": "2026-11-10"
+      },
+      "results_count": 5,
+      "execution_time_ms": 418
+    }
+  ],
+  "evidence_count": 5,
+  "evidence_source_breakdown": {
+    "body_chunk": 5
+  },
+  "evidence_items": [
+    {
+      "article_id": 987319,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 4,
+      "headline": "Wit Chath janl a lew days",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1048,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Wit Chath janl a lew days | Page(s): 4]\n\nWit Chath janl a lew days\n\naround 10 boomosparom or 00, l"
+    },
+    {
+      "article_id": 987284,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 2,
+      "headline": "Events of Jan 6 should haunt Trump: Biden",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 180,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Events of Jan 6 should haunt Trump: Biden | Page(s): 2]\n\nEvents of Jan 6 should haunt Trump: Biden"
+    },
+    {
+      "article_id": 987882,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "Asian dominance first, then global glory, says Craig Fulton",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 2473,
+      "snippet_preview": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: International | Headline: Asian dominance first, then global glory, says Craig Fulton | Page(s): 12]\n\nInd"
+    },
+    {
+      "article_id": 987873,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "Lakshya looks to build on Germany triumph, boost World Tour Finals chances",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1800,
+      "snippet_preview": "Lakshya looks to build on Germany triumph, boost World Tour Finals chances\n\nPRESS TRUST OF INDIA n Kumamoto (Japan)\n\nBolstered by a timely win at Germany, India ace shuttler Lakshy"
+    },
+    {
+      "article_id": 987870,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "England pick Patterson-White, Bethell for South Africa Tests",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1800,
+      "snippet_preview": "England pick Patterson-White, Bethell for South Africa Tests\n\nASSOCIATED PRESS n London\n\nSpinner  Liam  PattersonWhite earned his first test call-up  for  the  three-test cricket  "
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "Asian dominance first, then global glory, says Craig Fulton",
+      "article_id": 987882,
+      "snippet": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: International | Headline: Asian dominance first, then global glory, says Craig Fulton | Page(s): 12]\n\nIndia bounced back from the  World  Cup  disappointment,  with  both  the  men's and women's teams winning gold at the Asia",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              19.142058500527984,
+              2552.916891042162,
+              1940.278819543273,
+              2618.920110090162
+            ],
+            [
+              19.142058500527984,
+              2634.757876481841,
+              222.92647250684303,
+              2675.612552432432
+            ],
+            [
+              19.142058500527988,
+              2694.4707192008104,
+              248.9833758604014,
+              2866.3591332267033
+            ],
+            [
+              19.142058500527988,
+              2870.72082913654,
+              243.15277505243924,
+              3042.609243162434
+            ],
+            [
+              36.85548707687435,
+              3046.9709390722696,
+              243.1394441560505,
+              3062.197403483136
+            ],
+            [
+              263.8089990065682,
+              2811.984681257513,
+              487.80638466209086,
+              2944.6967746420005
+            ],
+            [
+              263.8089990065682,
+              2949.058470551837,
+              487.80471830004234,
+              3062.2040700909197
+            ],
+            [
+              508.47260678851114,
+              2714.0722127370805,
+              732.4899887886181,
+              2885.9606267629733
+            ],
+            [
+              508.47260678851114,
+              2890.32232267281,
+              732.481656978374,
+              3003.4679222118925
+            ],
+            [
+              508.47260678851114,
+              3007.8296181217293,
+              732.4733251681309,
+              3062.210736698703
+            ],
+            [
+              1242.468429220486,
+              2714.078879344864,
+              1466.4858112205925,
+              2866.3791330500544
+            ],
+            [
+              1242.468429220486,
+              2870.7408289598916,
+              1466.4808121344483,
+              3003.474588819676
+            ],
+            [
+              1242.468429220486,
+              3007.836284729513,
+              1471.8881569820692,
+              3062.217403306486
+            ],
+            [
+              1487.1337033644772,
+              2655.32106499054,
+              1714.728764682875,
+              2866.385799657838
+            ],
+            [
+              1487.1337033644772,
+              2870.7474955676753,
+              1711.1527517266352,
+              3023.0694157481626
+            ],
+            [
+              1487.1337033644772,
+              3027.4094451827023,
+              1711.156084450728,
+              3062.2240699142703
+            ],
+            [
+              1731.7973111464205,
+              2772.835027047243,
+              1955.806361336284,
+              2925.1569472277297
+            ],
+            [
+              1731.7973111464205,
+              2929.4969766622694,
+              1955.8046949742377,
+              3062.230736522054
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "26",
+      "dual_citation": "Page 12 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "Lakshya looks to build on Germany triumph, boost World Tour Finals chances",
+      "article_id": 987873,
+      "snippet": "Lakshya looks to build on Germany triumph, boost World Tour Finals chances\n\nPRESS TRUST OF INDIA n Kumamoto (Japan)\n\nBolstered by a timely win at Germany, India ace shuttler Lakshya  Sen  will  look  to strengthen his bid for a place in  the  season-ending  BWF World Tour Finals when he competes  at",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              19.142058500527984,
+              2022.8973301159456,
+              1443.2654035050498,
+              2071.0005276010097
+            ],
+            [
+              19.138249797993485,
+              2086.409811742541,
+              187.07421705332612,
+              2127.3056918918915
+            ],
+            [
+              19.142058500527988,
+              2146.1438588369188,
+              239.58842663053875,
+              2337.6204331835147
+            ],
+            [
+              19.142058500527988,
+              2341.982129093352,
+              239.58176118234437,
+              2513.8705431192448
+            ],
+            [
+              260.23965149852165,
+              2087.4077109578925,
+              480.6810205423867,
+              2318.038939470596
+            ],
+            [
+              260.2396514985217,
+              2322.4006353804334,
+              480.6843532664833,
+              2474.7225555609216
+            ],
+            [
+              260.2396514985217,
+              2479.062584995461,
+              480.662690559852,
+              2513.87720972703
+            ],
+            [
+              734.7532558958114,
+              2081.7,
+              966.7074973600844,
+              2152.5486486486484
+            ],
+            [
+              983.5340968545514,
+              2204.900006539299,
+              1203.9871304327562,
+              2396.3765808858952
+            ],
+            [
+              983.5340968545514,
+              2400.7382767957324,
+              1203.9771322604638,
+              2513.8838763348144
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "26",
+      "dual_citation": "Page 12 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "England pick Patterson-White, Bethell for South Africa Tests",
+      "article_id": 987870,
+      "snippet": "England pick Patterson-White, Bethell for South Africa Tests\n\nASSOCIATED PRESS n London\n\nSpinner  Liam  PattersonWhite earned his first test call-up  for  the  three-test cricket  series  away  to South  Africa  while  Jacob Bethell is recalled following a knee injury.\n\nEngland named its squad on Mo",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              1262.020178775079,
+              223.9450100756752,
+              1947.537005877139,
+              326.5286764706755
+            ],
+            [
+              1263.1287672650476,
+              339.95283242594587,
+              1477.189636024921,
+              364.8192794594593
+            ],
+            [
+              1263.1271009029992,
+              383.66744631616194,
+              1480.2557421943,
+              516.3928729162183
+            ],
+            [
+              1263.1271009029992,
+              520.7495688702172,
+              1480.252409470203,
+              653.4733288183273
+            ],
+            [
+              1263.1271009029992,
+              657.8300247723264,
+              1480.254075832249,
+              908.0527469096268
+            ],
+            [
+              1616.7349524815206,
+              551.5081081081082,
+              1676.4596972896868,
+              599.4351351351347
+            ],
+            [
+              1500.9036343381842,
+              638.2451977555176,
+              1718.0306092674352,
+              810.1352784333577
+            ],
+            [
+              1738.6818341354176,
+              618.6587040867626,
+              1955.7988108923744,
+              751.3841306868188
+            ],
+            [
+              1500.9036343381842,
+              814.4919743873568,
+              1718.010612922853,
+              908.0494136057368
+            ],
+            [
+              997.8031550764944,
+              403.24093979968495,
+              1221.8122052663568,
+              457.63205828833486
+            ],
+            [
+              997.8031550764944,
+              461.9887542423339,
+              1221.815537990454,
+              614.2940079033629
+            ],
+            [
+              997.8031550764944,
+              618.6507038573619,
+              1221.8188707145512,
+              790.5407845352021
+            ],
+            [
+              997.8031550764944,
+              794.8974804892011,
+              1221.8222034386492,
+              908.0380800724462
+            ],
+            [
+              1738.6818341354176,
+              755.7391599888716,
+              1955.8071427026216,
+              908.0460803018468
+            ],
+            [
+              753.1378809325028,
+              403.24593975551875,
+              977.146931122366,
+              535.9696997036289
+            ],
+            [
+              753.1378809325028,
+              540.3263956576279,
+              977.150263846461,
+              673.050155605738
+            ],
+            [
+              753.1378809325028,
+              677.406851559737,
+              977.1552629326068,
+              908.0464133321724
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "26",
+      "dual_citation": "Page 12 (Printed: 26)"
+    }
+  ],
+  "answer": "### \u26a1 Direct Finding & Factual Context\n\nOn 2026-11-10, the top events of the day, as reported by Hindustan Times and The Pioneer, include:\n\n* India's hockey teams winning gold at the Asian Games and securing direct qualification for the 2028 Los Angeles Olympics, as reported by The Pioneer.\n* Lakshya Sen, an Indian ace shuttler, looking to build on his Germany triumph and boost his chances of reaching the World Tour Finals, as reported by The Pioneer.\n* England picking Liam Patterson-White and Jacob Bethell for the South Africa Tests, as reported by The Pioneer.\n\n### \ud83d\udccc Key Verified Details & Quotes\n\n* **Hockey Teams' Success**: India's men's and women's hockey teams won gold at the Asian Games, securing direct qualification for the 2028 Los Angeles Olympics. (The Pioneer, 2026-11-10, Page 12, Section: International)\n* **Lakshya Sen's Performance**: Lakshya Sen will look to strengthen his bid for a place in the season-ending BWF World Tour Finals with a strong showing at the Kumamoto Masters Japan Super 500 tournament. (The Pioneer, 2026-11-10, Page 12, Section: Sports)\n* **England's Selection**: England picked Liam Patterson-White and Jacob Bethell for the South Africa Tests, with Patterson-White earning his first test call-up. (The Pioneer, 2026-11-10, Page 12, Section: Sports)\n\n### \ud83d\udd0d Related Angles & Coverage Context\n\n* **Asian Dominance**: The Pioneer's coverage highlights India's focus on establishing continental supremacy in hockey, with Craig Fulton, Indian men's hockey chief coach, emphasizing the importance of dominating Asia before taking on the world. (The Pioneer, 2026-11-10, Page 12, Section: International)\n* **Sports News**: The Pioneer's sports section provides in-depth coverage of various events, including Lakshya Sen's performance and England's selection for the South Africa Tests. (The Pioneer, 2026-11-10, Page 12, Section: Sports)"
+}

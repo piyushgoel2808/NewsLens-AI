@@ -1,0 +1,475 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "issue_id": 2,
+  "source_file": "Pioneer English Delhi 10-11.pdf",
+  "page_number": 8,
+  "width_px": 1973,
+  "height_px": 3084,
+  "articles": [
+    {
+      "article_id": 17,
+      "headline": "PAGE 8 GLOBAL Union Minister Rijiju attends Hajj Conference in Saudi",
+      "article_type": "news",
+      "section": "Front Page",
+      "category": "World/International",
+      "bboxes": [
+        [
+          713.8,
+          112.7,
+          926.1,
+          148.3
+        ],
+        [
+          713.8,
+          332.5,
+          821.3,
+          511.4
+        ],
+        [
+          713.8,
+          512.2,
+          922.4,
+          599.6
+        ],
+        [
+          713.8,
+          727.2,
+          820.4,
+          924.9
+        ],
+        [
+          831.2,
+          333.7,
+          937.9,
+          483.2
+        ],
+        [
+          831.2,
+          484.0,
+          936.0,
+          549.0
+        ],
+        [
+          831.2,
+          728.4,
+          938.0,
+          924.9
+        ]
+      ]
+    },
+    {
+      "article_id": 42,
+      "headline": "COP31 MUST ACCELERATE CLIMATE SOLUTIONS, SAYS STIELL",
+      "article_type": "news",
+      "section": "Science & Environment",
+      "category": "Science & Environment",
+      "bboxes": [
+        [
+          586.4,
+          386.6,
+          682.0,
+          479.5
+        ],
+        [
+          586.4,
+          586.0,
+          693.4,
+          708.5
+        ],
+        [
+          586.4,
+          709.9,
+          696.0,
+          924.6
+        ]
+      ]
+    },
+    {
+      "article_id": 43,
+      "headline": "Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel ASSOCIATED PRESS  n  Krakow",
+      "article_type": "news",
+      "section": "International",
+      "category": "World/International",
+      "bboxes": [
+        [
+          136.1,
+          939.6,
+          938.0,
+          993.6
+        ],
+        [
+          136.1,
+          991.8,
+          265.2,
+          1206.5
+        ],
+        [
+          136.1,
+          1223.4,
+          934.5,
+          1248.4
+        ],
+        [
+          136.1,
+          1253.3,
+          261.6,
+          1385.1
+        ],
+        [
+          136.1,
+          1386.5,
+          261.6,
+          1469.7
+        ],
+        [
+          275.1,
+          1095.2,
+          404.2,
+          1206.5
+        ],
+        [
+          414.2,
+          973.0,
+          545.4,
+          1206.5
+        ],
+        [
+          565.3,
+          999.6,
+          747.1,
+          1206.5
+        ],
+        [
+          542.4,
+          1254.9,
+          670.0,
+          1469.7
+        ],
+        [
+          757.0,
+          1114.0,
+          938.7,
+          1140.8
+        ],
+        [
+          757.0,
+          1142.2,
+          938.7,
+          1206.5
+        ],
+        [
+          677.8,
+          1254.9,
+          803.3,
+          1469.7
+        ],
+        [
+          813.2,
+          1254.9,
+          938.8,
+          1469.7
+        ],
+        [
+          9.2,
+          114.2,
+          683.0,
+          149.2
+        ],
+        [
+          9.2,
+          183.6,
+          115.0,
+          370.1
+        ],
+        [
+          9.2,
+          384.9,
+          560.3,
+          413.9
+        ],
+        [
+          9.2,
+          416.9,
+          141.0,
+          558.1
+        ],
+        [
+          9.2,
+          559.5,
+          141.0,
+          652.1
+        ],
+        [
+          9.2,
+          666.4,
+          111.0,
+          750.8
+        ],
+        [
+          9.2,
+          813.2,
+          565.3,
+          936.3
+        ],
+        [
+          9.2,
+          944.8,
+          116.7,
+          1028.0
+        ],
+        [
+          9.2,
+          1029.4,
+          116.7,
+          1272.3
+        ],
+        [
+          9.2,
+          1273.7,
+          119.1,
+          1469.7
+        ],
+        [
+          124.9,
+          155.4,
+          223.8,
+          163.4
+        ],
+        [
+          124.9,
+          164.8,
+          230.6,
+          276.2
+        ],
+        [
+          124.9,
+          277.6,
+          230.6,
+          370.1
+        ],
+        [
+          136.6,
+          632.9,
+          563.7,
+          691.9
+        ],
+        [
+          136.2,
+          698.8,
+          272.7,
+          877.6
+        ],
+        [
+          136.2,
+          879.0,
+          272.6,
+          924.6
+        ],
+        [
+          136.1,
+          936.6,
+          541.1,
+          965.3
+        ],
+        [
+          240.6,
+          155.4,
+          346.3,
+          163.4
+        ],
+        [
+          240.6,
+          164.8,
+          347.9,
+          257.4
+        ],
+        [
+          240.6,
+          258.8,
+          346.3,
+          370.1
+        ],
+        [
+          282.6,
+          822.6,
+          419.0,
+          924.6
+        ],
+        [
+          471.9,
+          333.9,
+          577.7,
+          370.1
+        ],
+        [
+          356.2,
+          333.9,
+          462.0,
+          370.1
+        ],
+        [
+          434.3,
+          418.5,
+          567.9,
+          595.7
+        ],
+        [
+          434.3,
+          597.1,
+          566.1,
+          652.1
+        ],
+        [
+          428.9,
+          700.5,
+          565.4,
+          811.8
+        ],
+        [
+          587.6,
+          155.4,
+          695.2,
+          257.3
+        ],
+        [
+          587.6,
+          258.7,
+          696.0,
+          370.1
+        ]
+      ]
+    }
+  ],
+  "photo_bindings": [
+    {
+      "photo_id": 51,
+      "page_number": 8,
+      "photo_bbox": [
+        1486.1,
+        316.6,
+        1956.8,
+        680.1
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 52,
+      "page_number": 8,
+      "photo_bbox": [
+        1486.9,
+        1258.7,
+        1956.6,
+        1503.6
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 53,
+      "page_number": 8,
+      "photo_bbox": [
+        738.5,
+        323.4,
+        1202.9,
+        680.6
+      ],
+      "bound_article_id": 17,
+      "bound_article_headline": "PAGE 8 GLOBAL Union Minister Rijiju attends Hajj Conference in Saudi",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 54,
+      "page_number": 8,
+      "photo_bbox": [
+        312.3,
+        875.6,
+        884.3,
+        1308.8
+      ],
+      "bound_article_id": 43,
+      "bound_article_headline": "Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel ASSOCIATED PRESS  n  Krakow",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 55,
+      "page_number": 8,
+      "photo_bbox": [
+        587.9,
+        1457.9,
+        875.3,
+        1697.3
+      ],
+      "bound_article_id": 43,
+      "bound_article_headline": "Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel ASSOCIATED PRESS  n  Krakow",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 56,
+      "page_number": 8,
+      "photo_bbox": [
+        1576.1,
+        2084.9,
+        1956.8,
+        2309.8
+      ],
+      "bound_article_id": null,
+      "bound_article_headline": null,
+      "bound_article_type": null
+    },
+    {
+      "photo_id": 57,
+      "page_number": 8,
+      "photo_bbox": [
+        570.0,
+        2027.7,
+        845.4,
+        2266.0
+      ],
+      "bound_article_id": 43,
+      "bound_article_headline": "Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel ASSOCIATED PRESS  n  Krakow",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 58,
+      "page_number": 8,
+      "photo_bbox": [
+        17.9,
+        1575.1,
+        244.4,
+        1917.8
+      ],
+      "bound_article_id": 43,
+      "bound_article_headline": "Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel ASSOCIATED PRESS  n  Krakow",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 59,
+      "page_number": 8,
+      "photo_bbox": [
+        1220.8,
+        1011.8,
+        1445.8,
+        1207.0
+      ],
+      "bound_article_id": 43,
+      "bound_article_headline": "Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel ASSOCIATED PRESS  n  Krakow",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 60,
+      "page_number": 8,
+      "photo_bbox": [
+        564.9,
+        2622.9,
+        1111.1,
+        3063.6
+      ],
+      "bound_article_id": 43,
+      "bound_article_headline": "Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel ASSOCIATED PRESS  n  Krakow",
+      "bound_article_type": "news"
+    }
+  ]
+}

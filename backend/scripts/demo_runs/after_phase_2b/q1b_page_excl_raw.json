@@ -1,0 +1,52 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "id": "q1b_page_excl_raw",
+  "query": "Show articles on page 5 but not page 6",
+  "latency_ms": 1.38,
+  "extracted_parameters": {
+    "target_pages": [
+      "5"
+    ],
+    "include_pages": [
+      5
+    ],
+    "page_filter": "5",
+    "page_number": 5,
+    "exclude_pages": [
+      6
+    ],
+    "exclude_page_filter": "6"
+  },
+  "enforced_tool_plan": [
+    {
+      "tool": "hybrid_search",
+      "arguments": {
+        "query": "Show articles on page 5 but not page 6",
+        "target_pages": [
+          "5"
+        ],
+        "include_pages": [
+          5
+        ],
+        "page_filter": "5",
+        "page_number": 5,
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6"
+      },
+      "purpose": "Initial search"
+    }
+  ],
+  "matched_article_count": 1,
+  "matched_pages_distribution": {
+    "5": 1
+  },
+  "sample_matched_headlines": [
+    {
+      "page": 5,
+      "newspaper": "The Pioneer",
+      "headline": "Gaurav Bhatia slams Kharge over Diwali-Eid remark"
+    }
+  ]
+}

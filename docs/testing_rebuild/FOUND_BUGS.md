@@ -1,9 +1,9 @@
 # Genuine Application Defects Discovered During Test Suite Rebuild (`FOUND_BUGS.md`)
 
-**Branch:** `tests/rebuild-from-scratch`  
+**Branch:** `tests/rebuild-from-scratch` -> Resolved on `fix/audit-phase-2b`  
 **Date:** 2026-11-11
 
-Per Section 8 of the Argon Prompt, the following genuine application defects were uncovered while inspecting the codebase and building the behavioral test suite from scratch. Application code was **not** modified to mask these defects.
+Per Section 8 of the Argon Prompt, the following genuine application defects were uncovered while inspecting the codebase and building the behavioral test suite from scratch. All 5 defects (`BUG-1` through `BUG-5`) were subsequently fixed test-first on branch `fix/audit-phase-2b` with dedicated regression tests in `backend/tests_v2/regression/test_verified_regressions.py` and `frontend/src/__tests__/frontend_contracts.test.mjs`.
 
 ---
 

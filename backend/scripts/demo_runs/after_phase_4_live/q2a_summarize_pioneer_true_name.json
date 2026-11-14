@@ -1,0 +1,548 @@
+{
+  "mode": "live_local_services",
+  "id": "q2a_summarize_pioneer_true_name",
+  "query": "Summarize the Pioneer edition of 2026-11-10",
+  "archetype": "factual_lookup",
+  "latency_ms": 76110.57,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "query": "edition",
+        "newspaper_name": "The Pioneer",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "top_k": 10,
+        "issue_date": "2026-11-10"
+      },
+      "purpose": "Retrieve the edition's manifest and article text for synthesis"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "hybrid_search",
+      "tool_input": {
+        "query": "edition",
+        "newspaper_name": "The Pioneer",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "top_k": 10,
+        "issue_date": "2026-11-10"
+      },
+      "results_count": 10,
+      "execution_time_ms": 541
+    }
+  ],
+  "evidence_count": 10,
+  "evidence_source_breakdown": {
+    "body_chunk": 10
+  },
+  "evidence_items": [
+    {
+      "article_id": 987846,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 9,
+      "headline": "Lucknow set to host AgroTech 2026 in December",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 541,
+      "snippet_preview": "Lucknow set to host AgroTech 2026 in December\n\nPIONEER NEWS SERVICE n New Delhi\n\nLucknow  is  set  to  host  an unprecedented gathering of national  and  international agricultural"
+    },
+    {
+      "article_id": 987712,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Scan to",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 310,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Local/Metro | Headline: Scan to | Page(s): 1]\n\nScan to\n\nSubscribe\n\nRNI No. 53466/91. Vol.36 Issue 311\n\nPUBLISHED FROM: \u2014\n\nDELH"
+    },
+    {
+      "article_id": 987714,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Union Minister Rijiju attends Hajj Conference in Saudi",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1353,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: World/International | Headline: Union Minister Rijiju attends Hajj Conference in Saudi | Page(s): 1, 8]\n\nUnion Minister Rijiju"
+    },
+    {
+      "article_id": 987873,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "Lakshya looks to build on Germany triumph, boost World Tour Finals chances",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 2256,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Sports | Headline: Lakshya looks to build on Germany triumph, boost World Tour Finals chances | Page(s): 12]\n\nLakshya looks to"
+    },
+    {
+      "article_id": 987820,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 6,
+      "headline": "How Iran sank Netanyahu and Trump",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 6400,
+      "snippet_preview": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: How Iran sank Netanyahu and Trump | Page(s): 6]\n\nPerhaps  the  most  deva"
+    },
+    {
+      "article_id": 987865,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "Delhi High court allows Rana Kapoor book, bars derogatory parts",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 6579,
+      "snippet_preview": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: Delhi High court allows Rana Kapoor book, bars derogatory parts | Page(s): 11]\n\n'"
+    },
+    {
+      "article_id": 987864,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "Legal Affairs department reviews over 27,000 files in special drive",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 4214,
+      "snippet_preview": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: National | Headline: Legal Affairs department reviews over 27,000 files in special drive | Page(s): 11]\n\n"
+    },
+    {
+      "article_id": 987878,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 12,
+      "headline": "[Shorts] Williamson  also  racked up 7256 ODI runs and 2775 T20 runs",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 293,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] Williamson  also  racked up 7256 ODI runs and 2775 T20 runs | Page(s): 12]\n\n[Shorts] Williams"
+    },
+    {
+      "article_id": 987824,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 6,
+      "headline": "IAF scales new heights in Ladakh",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 919,
+      "snippet_preview": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: IAF scales new heights in Ladakh | Page(s): 6]\n\nIAF scales new heights in Ladakh\n\nThe ability "
+    },
+    {
+      "article_id": 987817,
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Navy to pass out largest-ever Agniveer batch on November 13",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 1800,
+      "snippet_preview": "Navy to pass out largest-ever Agniveer batch on November 13\n\nPIONEER NEWS SERVICE\n\nn New Delhi\n\nThe Indian Navy will hold the passing  out  parade  of  the ninth batch of its Agniv"
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Union Minister Rijiju attends Hajj Conference in Saudi",
+      "article_id": 987714,
+      "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: World/International | Headline: Union Minister Rijiju attends Hajj Conference in Saudi | Page(s): 1, 8]\n\nUnion Minister Rijiju attends Hajj Conference in Saudi\n\nPRESS TRUST OF INDIA n Dubai\n\nUnion Minister for Minority Affairs Kiren Rijiju attend",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              654.3434707497361,
+              412.3195375654054,
+              728.718752753432,
+              435.3710068394595
+            ],
+            [
+              587.4068158053221,
+              443.5702513491893,
+              801.7633434695668,
+              553.3633309103869
+            ]
+          ]
+        },
+        {
+          "bboxes": [
+            [
+              1487.1282282998943,
+              239.21811082054043,
+              1929.5276871991557,
+              307.9823124031345
+            ],
+            [
+              1487.1282282998943,
+              695.9981664762162,
+              1655.0641955552278,
+              736.8961694594595
+            ],
+            [
+              1487.1282282998943,
+              755.0508447794592,
+              1711.0563614887412,
+              928.2689033853449
+            ],
+            [
+              1731.7914277312566,
+              696.3056522369193,
+              1954.060999826016,
+              830.3567075071829
+            ],
+            [
+              1487.1282282998943,
+              931.302359789758,
+              1706.296392900927,
+              1065.35341506002
+            ],
+            [
+              1731.7914277312566,
+              833.3901639115961,
+              1952.36580793476,
+              1006.6082225174808
+            ],
+            [
+              1487.1282282998943,
+              1068.3868714644332,
+              1706.033872187876,
+              1143.687421731263
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "Delhi High court allows Rana Kapoor book, bars derogatory parts",
+      "article_id": 987865,
+      "snippet": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: Delhi High court allows Rana Kapoor book, bars derogatory parts | Page(s): 11]\n\n'The  restraint,  therefore, ought to be confined to the material in respect of which the  prima  facie  finding  has bee",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              508.4704345300951,
+              2103.5356735394594,
+              1953.2756296127757,
+              2144.097538651621
+            ],
+            [
+              508.4672017685534,
+              2164.7071833694,
+              683.8351437605285,
+              2184.3621485128615
+            ],
+            [
+              508.4704345300951,
+              2180.7688856691893,
+              592.3567664173812,
+              2205.6353327027023
+            ],
+            [
+              508.4704345300951,
+              2224.4734996477296,
+              732.4828174440536,
+              2376.7954198282173
+            ],
+            [
+              508.4704345300951,
+              2381.157115738054,
+              732.4878165302014,
+              2513.869209122542
+            ],
+            [
+              1487.1298647440126,
+              2263.6631535047045,
+              1711.1389149338772,
+              2494.294382017408
+            ],
+            [
+              1731.7951388880042,
+              2165.7490183323266,
+              1955.8075218019644,
+              2357.2255926789226
+            ],
+            [
+              1012.542766631468,
+              2185.889189189189,
+              1123.6585709257306,
+              2244.235135135135
+            ],
+            [
+              1173.660682858149,
+              2184.4999999999995,
+              1334.0841253079902,
+              2241.456756756757
+            ],
+            [
+              997.8009828180782,
+              2381.163782345839,
+              1221.8050339217966,
+              2513.8758757303262
+            ],
+            [
+              1504.843293320359,
+              2498.6560779272454,
+              1711.1422476579726,
+              2513.882542338111
+            ],
+            [
+              753.1357086740867,
+              2165.7356851167574,
+              977.1514243121426,
+              2298.469444976542
+            ],
+            [
+              753.1357086740867,
+              2302.8094744110817,
+              977.149757950094,
+              2513.87420907838
+            ],
+            [
+              19.142058500527984,
+              2541.243071685405,
+              1214.702761485745,
+              2606.3048885643243
+            ],
+            [
+              19.142058500527984,
+              2615.1419851248647,
+              194.51000049250268,
+              2656.046031081081
+            ],
+            [
+              19.142058500527988,
+              2674.884198026108,
+              243.15110869039063,
+              2885.948932693406
+            ],
+            [
+              19.142058500527988,
+              2890.310628603243,
+              243.1594405006335,
+              3062.1990426291354
+            ],
+            [
+              263.8089990065681,
+              2792.3981600828106,
+              487.8280473687218,
+              3042.6175489162165
+            ],
+            [
+              281.5224275829145,
+              3046.9792448260537,
+              487.80305193799376,
+              3062.205709236919
+            ],
+            [
+              643.7771911298839,
+              2669.327027027027,
+              883.3706441393877,
+              2759.624324324324
+            ],
+            [
+              753.1378809325026,
+              2890.3206285149186,
+              966.6888429055124,
+              2905.547092925784
+            ],
+            [
+              508.4726067885111,
+              2968.649936670486,
+              732.4899887886171,
+              3062.2073758888655
+            ],
+            [
+              753.1378809325026,
+              2909.908788835621,
+              977.1535965705598,
+              3062.209042540811
+            ],
+            [
+              997.803155076494,
+              2674.9008645455674,
+              1221.815537990455,
+              2885.965599212865
+            ],
+            [
+              997.803155076494,
+              2890.3272951227023,
+              1221.8105389043085,
+              3062.215709148595
+            ],
+            [
+              1731.7951388880042,
+              2361.587288588759,
+              1960.523326399432,
+              2513.8875422939495
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "48",
+      "dual_citation": "Page 11 (Printed: 48)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Navy to pass out largest-ever Agniveer batch on November 13",
+      "article_id": 987817,
+      "snippet": "Navy to pass out largest-ever Agniveer batch on November 13\n\nPIONEER NEWS SERVICE\n\nn New Delhi\n\nThe Indian Navy will hold the passing  out  parade  of  the ninth batch of its Agniveers at INS Chilka on November 13, making it the largest batch to pass  out  from  the  premier naval training establish",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              508.6350248152059,
+              2493.123415101081,
+              1941.9480507130324,
+              2542.589453767469
+            ],
+            [
+              508.6350248152059,
+              2556.399703503243,
+              684.002966807181,
+              2576.054668646704
+            ],
+            [
+              508.6350248152059,
+              2572.4166729664867,
+              592.5213567024921,
+              2597.28312
+            ],
+            [
+              508.6350248152059,
+              2616.141286768378,
+              732.652406815312,
+              2768.441540473568
+            ],
+            [
+              508.6350248152059,
+              2772.8032363834054,
+              732.649074091215,
+              2846.7941817563787
+            ],
+            [
+              508.6350248152059,
+              2851.134211190919,
+              732.6540731773595,
+              3023.044291692109
+            ],
+            [
+              508.6350248152059,
+              3027.3843211266485,
+              732.6357431948259,
+              3062.1989458582166
+            ],
+            [
+              753.3002989591974,
+              2811.9828903287025,
+              977.3193473213504,
+              3062.2022791621084
+            ],
+            [
+              997.9639067411404,
+              2949.0600129269183,
+              1221.9762896551006,
+              3062.2056124660003
+            ],
+            [
+              1242.629180885132,
+              2576.97829934254,
+              1466.639897437045,
+              2709.712059202325
+            ],
+            [
+              1242.629180885132,
+              2714.0737551121615,
+              1466.6249001786068,
+              2768.4548736891356
+            ],
+            [
+              1242.629180885132,
+              2772.8165695989724,
+              1466.6382310749923,
+              2866.374008817352
+            ],
+            [
+              1242.629180885132,
+              2870.7357047271885,
+              1466.6415637990913,
+              3003.469464586973
+            ],
+            [
+              1242.629180885132,
+              3007.8311604968103,
+              1466.6382310749937,
+              3062.212279073784
+            ],
+            [
+              1487.2944550291234,
+              2714.080421719945,
+              1711.3068379430856,
+              2925.1451563872433
+            ],
+            [
+              1487.2944550291234,
+              2929.485185821783,
+              1711.3085043051312,
+              3042.6307853608646
+            ],
+            [
+              1505.0078836054695,
+              3046.992481270702,
+              1711.305171581036,
+              3062.218945681567
+            ],
+            [
+              1731.959729173115,
+              2831.5943837766476,
+              1955.9704457250289,
+              3062.2256122893514
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "26",
+      "dual_citation": "Page 5 (Printed: 26)"
+    }
+  ],
+  "answer": "### \u26a1 Executive Summary\n\nThe Pioneer edition of 2026-11-10 reports on various national and international developments. The edition highlights the Indian Navy's preparations for the passing out parade of its largest-ever Agniveer batch on November 13. Additionally, it covers the Union Minister for Minority Affairs, Kiren Rijiju, attending the sixth Hajj Conference and Exhibition in Saudi Arabia. The edition also reports on the Delhi High Court allowing Rana Kapoor's book, while barring derogatory parts. Furthermore, it covers the Enforcement Directorate attaching assets worth over \u20b910 crore in Jammu and Kashmir in a money laundering case linked to alleged irregularities in the Prime Minister's Employment Generation Programme (PMEGP).\n\n### \ud83d\udccc Key Verified Details & Quotes\n\n*   The Indian Navy will hold the passing out parade of its largest-ever Agniveer batch on November 13, with Navy Chief Admiral Krishna Swaminathan as the chief guest and reviewing officer. [The Pioneer, 2026-11-10, Page 5, Section: National]\n*   Union Minister for Minority Affairs Kiren Rijiju attended the sixth Hajj Conference and Exhibition in Saudi Arabia, reaffirming India's commitment to pilgrims' welfare and the successful conduct of Hajj 2027. [The Pioneer, 2026-11-10, Page 3, Section: World/International]\n*   The Delhi High Court allowed Rana Kapoor's book, while barring derogatory parts. [The Pioneer, 2026-11-10, Page 11, Section: Crime & Law]\n*   The Enforcement Directorate attached assets worth over \u20b910 crore in Jammu and Kashmir in a money laundering case linked to alleged irregularities in the Prime Minister's Employment Generation Programme (PMEGP). [The Pioneer, 2026-11-10, Page 11, Section: Crime & Law]\n\n### \ud83d\udd0d Related Angles & Coverage Context\n\n*   The passing out parade of the Indian Navy's largest-ever Agniveer batch on November 13 is a significant event, highlighting the Navy's preparations and commitment to training its personnel. This development is part of the broader context of the Indian military's efforts to enhance its capabilities and preparedness.\n*   The Union Minister for Minority Affairs, Kiren Rijiju's, attendance at the sixth Hajj Conference and Exhibition in Saudi Arabia underscores India's commitment to pilgrims' welfare and the successful conduct of Hajj 2027. This development is part of the broader context of India's diplomatic efforts and its engagement with the international community.\n*   The Delhi High Court's decision to allow Rana Kapoor's book, while barring derogatory parts, is a significant development in the context of freedom of expression and the limits of such freedom. This decision highlights the complexities of balancing individual rights with the need to protect society from harmful content.\n*   The Enforcement Directorate's attachment of assets worth over \u20b910 crore in Jammu and Kashmir in a money laundering case linked to alleged irregularities in the Prime Minister's Employment Generation Programme (PMEGP) is a significant development in the context of corruption and financial irregularities. This development highlights the need for effective oversight and accountability in government programs and the importance of addressing corruption in all its forms."
+}

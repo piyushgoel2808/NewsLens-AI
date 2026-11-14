@@ -1,0 +1,125 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "id": "q2b_summarize_pioneer_detected_name",
+  "query": "Summarize the The Pioneer edition of 2026-11-10",
+  "latency_ms": 1.35,
+  "extracted_parameters": {
+    "target_newspapers": [
+      "The Pioneer"
+    ],
+    "newspaper_name": "The Pioneer",
+    "target_dates": [
+      "2026-11-10"
+    ],
+    "issue_date": "2026-11-10"
+  },
+  "enforced_tool_plan": [
+    {
+      "tool": "hybrid_search",
+      "arguments": {
+        "query": "Summarize the The Pioneer edition of 2026-11-10",
+        "target_newspapers": [
+          "The Pioneer"
+        ],
+        "newspaper_name": "The Pioneer",
+        "target_dates": [
+          "2026-11-10"
+        ],
+        "issue_date": "2026-11-10"
+      },
+      "purpose": "Initial search"
+    }
+  ],
+  "matched_article_count": 50,
+  "matched_pages_distribution": {
+    "19": 14,
+    "1": 6,
+    "3": 8,
+    "4": 2,
+    "5": 1,
+    "6": 6,
+    "7": 3,
+    "8": 2,
+    "9": 2,
+    "10": 2,
+    "11": 1,
+    "12": 3
+  },
+  "sample_matched_headlines": [
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "INDIA\u2019S MOST TRUSTED DIGITAL READING PLATFORM Newspapers . Magazines . Editorials"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "ALL HINDI PASS ALL ENGLISH PASS MAGAZINE PASS"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "PREMIUM NEWSPAPER PASS ALL IN ONE PASS"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "Hindi Readers, State Govt Aspirants & General Readers"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "UPSC, SSC, Bank, MBA, Professionals & English Readers UPSC, IAS, Professionals"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "UPSC, SSC, Banking, PCS, Judiciary, CUET, Researchers & Journalists"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "Current Affairs, Knowledge, Business & Exam Preparation"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "& Editorial Readers"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "DURATION DURATION DURATION DURATION DURATION PRICE PRICE PRICE PRICE PRICE"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "CLICK HERE CLICK HERE CLICK HERE CLICK HERE CLICK HERE"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "Single editions Daily UPDATES EASY TO READ DAILY EDITORIALS SECURE & AD-FREE 24X7 SUPPORT All Papers In One Place"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "100% Safe Experience"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "PERFECT FOR ASPIRANTS & PROFESSIONALS UPSC/IAS SSC BANKING PCS/STATE PCS JUDICIARY DEFENCE RESEARCHERS STUDENTS"
+    },
+    {
+      "page": 19,
+      "newspaper": "Hindustan Times",
+      "headline": "One Subscription Endless Benefits Unmatched Collection Daily Updates 7Million+ Reader on Website Trusted By Thousands"
+    },
+    {
+      "page": 1,
+      "newspaper": "The Pioneer",
+      "headline": "Scan to Subscribe"
+    }
+  ]
+}

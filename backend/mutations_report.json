@@ -1,0 +1,235 @@
+{
+  "extractor.py": {
+    "total": 15,
+    "killed": 2,
+    "survived": 13,
+    "score": 13.3,
+    "survivors": [
+      "Line 63: BoolOp: And -> Or",
+      "Line 80: GtE (>=) -> Lt (<)",
+      "Line 116: Constant: False -> True",
+      "Line 172: BoolOp: Or -> And",
+      "Line 177: BoolOp: Or -> And",
+      "Line 185: NotIn -> In",
+      "Line 253: Constant: True -> False",
+      "Line 283: BoolOp: And -> Or",
+      "Line 311: In -> NotIn",
+      "Line 327: GtE (>=) -> Lt (<)",
+      "Line 356: BoolOp: Or -> And",
+      "Line 420: NotIn -> In",
+      "Line 434: BoolOp: And -> Or"
+    ]
+  },
+  "plan_enforcer.py": {
+    "total": 15,
+    "killed": 2,
+    "survived": 13,
+    "score": 13.3,
+    "survivors": [
+      "Line 124: BoolOp: And -> Or",
+      "Line 152: BoolOp: Or -> And",
+      "Line 166: BoolOp: And -> Or",
+      "Line 175: NotIn -> In",
+      "Line 195: Eq (==) -> NotEq (!=)",
+      "Line 209: Eq (==) -> NotEq (!=)",
+      "Line 237: Eq (==) -> NotEq (!=)",
+      "Line 249: NotIn -> In",
+      "Line 273: Eq (==) -> NotEq (!=)",
+      "Line 278: Constant: False -> True",
+      "Line 354: NotIn -> In",
+      "Line 388: BoolOp: Or -> And",
+      "Line 421: In -> NotIn"
+    ]
+  },
+  "prompt_context.py": {
+    "total": 15,
+    "killed": 1,
+    "survived": 14,
+    "score": 6.7,
+    "survivors": [
+      "Line 61: BoolOp: Or -> And",
+      "Line 107: Eq (==) -> NotEq (!=)",
+      "Line 132: In -> NotIn",
+      "Line 155: BoolOp: And -> Or",
+      "Line 164: BoolOp: And -> Or",
+      "Line 207: In -> NotIn",
+      "Line 215: NotIn -> In",
+      "Line 271: BoolOp: And -> Or",
+      "Line 298: NotIn -> In",
+      "Line 346: In -> NotIn",
+      "Line 371: BoolOp: Or -> And",
+      "Line 436: BoolOp: Or -> And",
+      "Line 478: NotIn -> In",
+      "Line 518: Eq (==) -> NotEq (!=)"
+    ]
+  },
+  "hybrid_search.py": {
+    "total": 15,
+    "killed": 5,
+    "survived": 10,
+    "score": 33.3,
+    "survivors": [
+      "Line 61: BoolOp: Or -> And",
+      "Line 126: Constant: False -> True",
+      "Line 185: BoolOp: And -> Or",
+      "Line 227: BoolOp: Or -> And",
+      "Line 339: BoolOp: Or -> And",
+      "Line 392: Constant: True -> False",
+      "Line 405: BoolOp: Or -> And",
+      "Line 416: GtE (>=) -> Lt (<)",
+      "Line 434: Gt (>) -> LtE (<=)",
+      "Line 477: Gt (>) -> LtE (<=)"
+    ]
+  },
+  "sql_analytics.py": {
+    "total": 15,
+    "killed": 1,
+    "survived": 14,
+    "score": 6.7,
+    "survivors": [
+      "Line 30: BoolOp: Or -> And",
+      "Line 133: Eq (==) -> NotEq (!=)",
+      "Line 245: Eq (==) -> NotEq (!=)",
+      "Line 329: BoolOp: And -> Or",
+      "Line 465: BoolOp: Or -> And",
+      "Line 550: NotEq (!=) -> Eq (==)",
+      "Line 593: In -> NotIn",
+      "Line 723: Eq (==) -> NotEq (!=)",
+      "Line 774: Eq (==) -> NotEq (!=)",
+      "Line 941: Eq (==) -> NotEq (!=)",
+      "Line 1037: BoolOp: Or -> And",
+      "Line 1156: BoolOp: Or -> And",
+      "Line 1192: GtE (>=) -> Lt (<)",
+      "Line 1311: NotIn -> In"
+    ]
+  },
+  "media_extractor.py": {
+    "total": 15,
+    "killed": 3,
+    "survived": 12,
+    "score": 20.0,
+    "survivors": [
+      "Line 60: BoolOp: Or -> And",
+      "Line 126: BoolOp: Or -> And",
+      "Line 157: In -> NotIn",
+      "Line 180: BoolOp: And -> Or",
+      "Line 185: LtE (<=) -> Gt (>)",
+      "Line 217: BoolOp: Or -> And",
+      "Line 328: Gt (>) -> LtE (<=)",
+      "Line 339: BoolOp: Or -> And",
+      "Line 561: BoolOp: Or -> And",
+      "Line 586: GtE (>=) -> Lt (<)",
+      "Line 635: BoolOp: Or -> And",
+      "Line 692: In -> NotIn"
+    ]
+  },
+  "classifier.py": {
+    "total": 15,
+    "killed": 15,
+    "survived": 0,
+    "score": 100.0,
+    "survivors": []
+  },
+  "chunker.py": {
+    "total": 11,
+    "killed": 4,
+    "survived": 7,
+    "score": 36.4,
+    "survivors": [
+      "Line 96: BoolOp: And -> Or",
+      "Line 113: BoolOp: And -> Or",
+      "Line 124: BoolOp: And -> Or",
+      "Line 124: Gt (>) -> LtE (<=)",
+      "Line 160: Gt (>) -> LtE (<=)",
+      "Line 162: BoolOp: And -> Or",
+      "Line 163: LtE (<=) -> Gt (>)"
+    ]
+  },
+  "detector.py": {
+    "total": 15,
+    "killed": 2,
+    "survived": 13,
+    "score": 13.3,
+    "survivors": [
+      "Line 97: Constant: True -> False",
+      "Line 163: BoolOp: And -> Or",
+      "Line 194: BoolOp: And -> Or",
+      "Line 281: Lt (<) -> GtE (>=)",
+      "Line 293: Constant: False -> True",
+      "Line 500: GtE (>=) -> Lt (<)",
+      "Line 513: BoolOp: And -> Or",
+      "Line 546: GtE (>=) -> Lt (<)",
+      "Line 564: BoolOp: And -> Or",
+      "Line 675: Gt (>) -> LtE (<=)",
+      "Line 748: In -> NotIn",
+      "Line 845: Lt (<) -> GtE (>=)",
+      "Line 872: BoolOp: And -> Or"
+    ]
+  },
+  "folio_detector.py": {
+    "total": 15,
+    "killed": 7,
+    "survived": 8,
+    "score": 46.7,
+    "survivors": [
+      "Line 76: BoolOp: And -> Or",
+      "Line 130: LtE (<=) -> Gt (>)",
+      "Line 150: LtE (<=) -> Gt (>)",
+      "Line 174: Constant: False -> True",
+      "Line 204: LtE (<=) -> Gt (>)",
+      "Line 222: BoolOp: And -> Or",
+      "Line 235: IsNot -> Is",
+      "Line 246: IsNot -> Is"
+    ]
+  },
+  "sandbox.py": {
+    "total": 15,
+    "killed": 11,
+    "survived": 4,
+    "score": 73.3,
+    "survivors": [
+      "Line 141: Constant: False -> True",
+      "Line 173: BoolOp: Or -> And",
+      "Line 203: BoolOp: And -> Or",
+      "Line 268: BoolOp: Or -> And"
+    ]
+  },
+  "coverage_analyzer.py": {
+    "total": 15,
+    "killed": 1,
+    "survived": 14,
+    "score": 6.7,
+    "survivors": [
+      "Line 110: Eq (==) -> NotEq (!=)",
+      "Line 116: LtE (<=) -> Gt (>)",
+      "Line 168: BoolOp: Or -> And",
+      "Line 185: IsNot -> Is",
+      "Line 193: GtE (>=) -> Lt (<)",
+      "Line 195: IsNot -> Is",
+      "Line 200: BoolOp: And -> Or",
+      "Line 200: Is -> IsNot",
+      "Line 202: GtE (>=) -> Lt (<)",
+      "Line 209: BoolOp: Or -> And",
+      "Line 214: GtE (>=) -> Lt (<)",
+      "Line 228: GtE (>=) -> Lt (<)",
+      "Line 228: GtE (>=) -> Lt (<)",
+      "Line 243: BoolOp: Or -> And"
+    ]
+  },
+  "event_clustering.py": {
+    "total": 15,
+    "killed": 7,
+    "survived": 8,
+    "score": 46.7,
+    "survivors": [
+      "Line 95: BoolOp: And -> Or",
+      "Line 108: BoolOp: Or -> And",
+      "Line 211: Eq (==) -> NotEq (!=)",
+      "Line 213: Eq (==) -> NotEq (!=)",
+      "Line 216: BoolOp: And -> Or",
+      "Line 221: LtE (<=) -> Gt (>)",
+      "Line 241: BoolOp: Or -> And",
+      "Line 265: Eq (==) -> NotEq (!=)"
+    ]
+  }
+}

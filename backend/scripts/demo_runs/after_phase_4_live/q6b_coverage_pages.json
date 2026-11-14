@@ -1,0 +1,72 @@
+{
+  "mode": "live_local_services",
+  "id": "q6b_coverage_pages",
+  "query": "Which newspapers covered Scan to, with page numbers?",
+  "archetype": "quantitative_trend",
+  "latency_ms": 15932.84,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "analysis_type": "count_issues",
+        "category_filter": "Scan to",
+        "query": "Which newspapers covered Scan to, with page numbers?"
+      },
+      "purpose": "Count total issues covering the topic 'Scan to' with page numbers"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "sql_analytics",
+      "tool_input": {
+        "analysis_type": "count_issues",
+        "category_filter": "Scan to",
+        "query": "Which newspapers covered Scan to, with page numbers?"
+      },
+      "results_count": 2,
+      "execution_time_ms": 16
+    }
+  ],
+  "evidence_count": 1,
+  "evidence_source_breakdown": {
+    "body_chunk": 1
+  },
+  "evidence_items": [
+    {
+      "article_id": 0,
+      "newspaper_name": "Archive",
+      "issue_date": "Overview",
+      "page_number": [
+        1
+      ],
+      "headline": "Issue & Newspaper Count Analysis: 2 newspapers (2 issues) found for Overview",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 377,
+      "snippet_preview": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER ===\n\u2022 Total Matching Issues: 2\n\u2022 Total Distinct Newspapers: 2\n\u2022 Distinct Publication Count: 2\n\u2022 Target Date / Range: Overview\n\u2022 News"
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "Archive",
+      "issue_date": "Overview",
+      "page_number": 1,
+      "headline": "Issue & Newspaper Count Analysis: 2 newspapers (2 issues) found for Overview",
+      "article_id": 0,
+      "snippet": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER ===\n\u2022 Total Matching Issues: 2\n\u2022 Total Distinct Newspapers: 2\n\u2022 Distinct Publication Count: 2\n\u2022 Target Date / Range: Overview\n\u2022 Newspaper(s): Hindustan Times, The Pioneer\n\u2022 Active Filters: None\n\u2022 Publication Breakdown & Verified Dates:\n  - Hindustan Ti",
+      "issue_id": 0,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": null,
+      "dual_citation": null
+    }
+  ],
+  "answer": "### \u26a1 Direct Finding\n\nAccording to the Archive Statistical Analytics, 2 newspapers (Hindustan Times and The Pioneer) covered the topic \"Scan to\" on November 10, 2026, with a total of 2 issues.\n\n### \ud83d\udcca Key Computed Metrics\n\n\u2022 **Total Matching Issues:** 2\n\u2022 **Total Distinct Newspapers:** 2\n\u2022 **Distinct Publication Count:** 2\n\u2022 **Target Date / Range:** Overview (November 10, 2026)\n\u2022 **Newspaper(s):** Hindustan Times, The Pioneer"
+}

@@ -1,0 +1,1861 @@
+{
+  "query_slug": "q5_non_coverage",
+  "query_text": "Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?",
+  "description": "Non-coverage & absence: verify graceful archival silence without hallucination",
+  "elapsed_ms": 15493.58,
+  "paid_calls_delta": {
+    "gemini": 5,
+    "gemini_embedding": 4
+  },
+  "plan": [
+    {
+      "tool_name": "coverage_analysis",
+      "arguments": {
+        "issue_date": "2026-11-10",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "target_date": "2026-11-10",
+        "query": "Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?"
+      },
+      "purpose": "Audit coverage presence for all newspapers regarding the Mars Rover landing on 2026-11-10"
+    }
+  ],
+  "evidence_count": 18,
+  "citations_count": 8,
+  "citations": [
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 6,
+      "headline": "Fighting Naxalism requires more than force",
+      "article_id": 987998,
+      "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: Fighting Naxalism requires more than force | Page(s): 6]\n\nFighting Naxalism requires more than force\n\nThe Government's campaign against armed Naxalism cannot be considered a success merely by eliminating  its  arme",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              614.8918044350581,
+              2540.1557983167563,
+              1024.3035490841964,
+              2562.3886862762524
+            ],
+            [
+              614.8918044350581,
+              2582.0512735897296,
+              1039.6258279100546,
+              2803.5160080655874
+            ],
+            [
+              614.8918044350581,
+              2812.9609957438634,
+              1039.620828823905,
+              2940.673109957386
+            ],
+            [
+              614.8918044350581,
+              2950.118097635662,
+              1039.6241615480028,
+              3040.3422179622817
+            ],
+            [
+              828.4345738120381,
+              3048.02754677027,
+              1046.2879330881517,
+              3060.8524687725685
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 6 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 6,
+      "headline": "How Iran sank Netanyahu and Trump",
+      "article_id": 987995,
+      "snippet": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: How Iran sank Netanyahu and Trump | Page(s): 6]\n\nHow Iran sank Netanyahu and Trump\n\nThe electoral setbacks suffered by Trump and Netanyahu expose the limits of muscular nationalism and manufact",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              671.6879533262936,
+              239.77543713081067,
+              1899.576154369491,
+              309.6289369086486
+            ],
+            [
+              638.3032099260823,
+              327.13009220756777,
+              1943.1837601871475,
+              415.5663297673013
+            ],
+            [
+              828.8179233368534,
+              544.2057506724327,
+              983.0409449836964,
+              590.0508244438523
+            ],
+            [
+              614.8918044350581,
+              638.2477492654052,
+              977.1572474330962,
+              908.0506817936224
+            ],
+            [
+              614.8918044350581,
+              912.4072577486812,
+              977.1489156228496,
+              1103.8804437918714
+            ],
+            [
+              614.8918044350581,
+              1108.237146412478,
+              977.1455828987528,
+              1319.2919711673064
+            ],
+            [
+              614.8918044350581,
+              1323.6486737879134,
+              977.1622465192386,
+              1613.0361666686326
+            ],
+            [
+              614.8918044350581,
+              1617.3928692892396,
+              977.1589137951416,
+              1710.9520018259964
+            ],
+            [
+              1802.159450897571,
+              825.1783783783783,
+              1947.304470256952,
+              887.6918918918918
+            ],
+            [
+              1011.2202055398388,
+              1631.584203495405,
+              1210.6880969693343,
+              1695.479344905574
+            ],
+            [
+              1242.4633110876457,
+              1049.49240278073,
+              1588.8233283320394,
+              1358.463062692922
+            ],
+            [
+              1242.4633110876457,
+              1362.819765313529,
+              1588.823328332042,
+              1652.2072581942482
+            ],
+            [
+              1242.4633110876457,
+              1656.5639608148551,
+              1588.8233283320371,
+              1710.955104303284
+            ],
+            [
+              1609.461188976392,
+              990.7348117577692,
+              1955.8145407725915,
+              1280.1223046384882
+            ],
+            [
+              1609.461188976392,
+              1284.4790072590952,
+              1955.8262053069288,
+              1534.7018210622514
+            ],
+            [
+              1609.461188976392,
+              1539.056868697476,
+              1955.81784850126,
+              1691.3638473432684
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "26",
+      "dual_citation": "Page 6 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 6,
+      "headline": "IAF scales new heights in Ladakh",
+      "article_id": 987999,
+      "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: IAF scales new heights in Ladakh | Page(s): 6]\n\nIAF scales new heights in Ladakh\n\nThe ability to operate heavy military transport aircraft at such altitudes will considerably strengthen India's logistical preparedn",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              1072.9807360084478,
+              2540.1557983167563,
+              1386.5582984580778,
+              2562.3886862762524
+            ],
+            [
+              1072.9807360084478,
+              2792.3930716893137,
+              1498.239663528742,
+              3042.6124388562444
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "26",
+      "dual_citation": "Page 6 (Printed: 26)"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+      "article_id": 987944,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma | Page(s): 1]\n\nPe lo e enl Gal Bsekal lors a d agtera raiog soltie fo",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              413.50832437613326,
+              1120.5435011121965,
+              537.1289212881782,
+              1234.7676595052085
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Atiqa Mir finishes sixth on FIA World C'ship debut",
+      "article_id": 987982,
+      "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Sports | Headline: Atiqa Mir finishes sixth on FIA World C'ship debut | Page(s): 1]\n\nAtiqa Mir finishes sixth on FIA World C'ship debut\n\nSheikh Hasina seeks new passport to return from India\n\nASHOKE RAJ n New Delhi\n\nFormer  Bangladeshi  prime  mi",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              1614.762994192186,
+              412.3195375654054,
+              1702.2235627315204,
+              466.62172062324333
+            ],
+            [
+              1560.1921198751793,
+              471.8906316843241,
+              1756.7920415060746,
+              553.363365909786
+            ],
+            [
+              1591.1849149947202,
+              717.2144563321623,
+              1947.1370157119743,
+              869.4803873291722
+            ],
+            [
+              1592.858110665259,
+              872.2450156654056,
+              1769.6340386047286,
+              891.8999808088665
+            ],
+            [
+              1592.8579873544672,
+              912.41134256257,
+              1955.8066387924227,
+              1064.718194542815
+            ],
+            [
+              1592.8579873544672,
+              1069.0748971634214,
+              1955.803306068321,
+              1221.381875809214
+            ],
+            [
+              1592.8579873544672,
+              1460.7364628085527,
+              1955.796615624694,
+              1534.7107733284545
+            ],
+            [
+              1592.8579873544672,
+              1539.0674759490612,
+              1960.6374223712355,
+              1710.9576216263265
+            ],
+            [
+              1815.6927308342135,
+              1719.235391215135,
+              1954.0979416363257,
+              1731.6093870997188
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 5,
+      "headline": "Is this Delhi's greatest monument?",
+      "article_id": 987955,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Is this Delhi's greatest monument? | Page(s): 5]\n\nj Ja Mo\u00dfd is \u00e9le ploer o pmper le ee of fr a oe t ta dal fr  al b ely RILAD: toties ly For are Austen Soof. san fhe (loode\n\nMayank Aurten Soofi TheCmorsl PolleerOostel ",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              31.37843278666783,
+              986.3092210557726,
+              210.60730353358505,
+              1128.0472649468315
+            ],
+            [
+              34.72850627646744,
+              1132.216050889757,
+              151.9810466156128,
+              1168.0674235026042
+            ],
+            [
+              46.453760840445995,
+              1171.4024013943144,
+              108.43009654885805,
+              1198.0825636121965
+            ],
+            [
+              38.07857711594696,
+              1190.5787150065105,
+              120.99286816012643,
+              1218.0926005045574
+            ],
+            [
+              120.15535641347674,
+              1171.4024013943144,
+              214.79489407067453,
+              1216.4250691731772
+            ],
+            [
+              87.49214916405083,
+              1218.9264085557727,
+              217.30746111446464,
+              1373.1707255045574
+            ],
+            [
+              87.49214916405083,
+              1389.0120612250437,
+              216.4699387665346,
+              1441.5384928385415
+            ],
+            [
+              88.3296662113407,
+              1487.3948838975696,
+              277.60875212701654,
+              1539.9214002821182
+            ],
+            [
+              86.65463211676098,
+              1436.5359836154514,
+              215.63241641860455,
+              1491.5637546115452
+            ],
+            [
+              87.49214916405083,
+              1544.9239095052085,
+              276.77125098164726,
+              1579.941643608941
+            ],
+            [
+              281.7963426641061,
+              1487.3948838975696,
+              472.7504838769223,
+              1569.9364556206597
+            ],
+            [
+              86.65463211676098,
+              1575.7727728949656,
+              278.4462744749466,
+              1668.3193630642363
+            ],
+            [
+              280.9588415187367,
+              1604.9541897243926,
+              473.5879850222917,
+              1659.148152669271
+            ],
+            [
+              455.16262058319506,
+              932.9489813910592,
+              523.8390714673653,
+              962.130313449436
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.5)",
+      "dual_citation": "Page 5 (Printed: Unnumbered (PDF p.5))"
+    },
+    {
+      "newspaper_name": "The Pioneer",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "White House lockdown after crash; two arrested",
+      "article_id": 987992,
+      "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: White House lockdown after crash; two arrested | Page(s): 1]\n\nWhite House lockdown after crash; two arrested\n\nSAGAR KULKARNI n Washington\n\nThe White House was briefly placed  under  lockdown  on Monday morning after a car ",
+      "issue_id": 987094,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              1486.3344447729671,
+              2517.096045377027,
+              1941.864273153696,
+              2608.0227421024815
+            ],
+            [
+              1486.388613727561,
+              2615.1419851248647,
+              1710.6726552811622,
+              2634.796950268326
+            ],
+            [
+              1486.3886053957506,
+              2655.2966387918,
+              1711.067533129141,
+              2788.0304019848886
+            ],
+            [
+              1486.3886053957506,
+              2792.3920962280736,
+              1711.067533129141,
+              2944.692334933396
+            ],
+            [
+              1486.3886053957506,
+              2949.054029176581,
+              1711.0658667670923,
+              3062.1996237157073
+            ],
+            [
+              1731.7320555662711,
+              2870.726382673004,
+              1956.4059842135164,
+              2944.695654904073
+            ],
+            [
+              1731.7320555662711,
+              2949.057349147258,
+              1956.407650575564,
+              3063.2768362889083
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": "photo",
+      "printed_page_number": "15",
+      "dual_citation": "Page 1 (Printed: 15)"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+      "article_id": 987936,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: NMDW SHAESRALLEN AS TECH STOCKS RALLY | Page(s): 1]\n\nNMDW SHAESRALLEN AS TECH STOCKS RALLY\n\nHoong, 6 mn\u00e1d in the mem. a M what dd E om dorp\u0142y soery chidr Thereoesrme koe Beiping dlmisel allopations\n\nHasng disc",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              933.36979546701,
+              528.5786098904081,
+              1056.171719107536,
+              553.5911983913846
+            ],
+            [
+              672.2110712168537,
+              580.2713182237412,
+              799.106361214975,
+              645.3040652804906
+            ],
+            [
+              673.848417759892,
+              483.5559421115451,
+              799.106361214975,
+              584.4401041666667
+            ],
+            [
+              803.1997275725703,
+              588.6088477240668,
+              928.457755837896,
+              643.6365763346355
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    }
+  ],
+  "synthesized_answer": "### \u26a1 Executive Summary: Broadsheet Comparison\n\nOn November 10, 2026, neither the *Hindustan Times* nor *The Pioneer* covered the Mars Rover landing. A comprehensive audit of 52 publications confirmed zero coverage of this event across all audited newspapers, with both *Hindustan Times* and *The Pioneer* explicitly noted as confirmed omissions. Instead, the newspapers focused on domestic and international political developments, social commentary, and local news. *The Pioneer* dedicated significant space to opinion pieces on geopolitics, national security, and urban planning, while the *Hindustan Times* featured local news and corporate updates, albeit with some OCR-related content legibility issues.\n\nThe absence of reporting on a significant international scientific event like a Mars Rover landing suggests a prioritization of other news agendas by these Indian broadsheets on this particular date. *The Pioneer* notably carried multiple opinion articles discussing topics ranging from Naxalism and the Israel-Iran conflict to urban ethics and military achievements in Ladakh. The *Hindustan Times*, on the other hand, presented a mix of local news, including a piece on Delhi's monuments and a brief corporate update on tech stocks.\n\n### \ud83d\udcca Cross-Newspaper Comparison Matrix\n\n| Publication | Issue Date | Top Headline & Page | Core Findings | Editorial Angle |\n|:------------|:-----------|:--------------------|:--------------|:----------------|\n| Hindustan Times | 2026-11-10 | NMDW SHAESRALLEN AS TECH STOCKS RALLY (Page 1) | Tech stocks rallied; other local news headlines were largely illegible due to OCR errors. | Focus on local news and economic updates, with some content legibility issues. |\n| The Pioneer | 2026-11-10 | Atiqa Mir finishes sixth on FIA World C'ship debut (Page 1) | Atiqa Mir's sports achievement; White House lockdown after a car crash; Sheikh Hasina seeking a new passport. | Strong emphasis on opinion and editorial content, covering geopolitics, national security, and social issues. |\n\n### \ud83d\udccc Key Verified Highlights & Policies\n\n*   An audit of 52 publications confirmed that none covered the Mars Rover landing on November 10, 2026, with *Hindustan Times* and *The Pioneer* explicitly listed as confirmed omissions. [Multi-Newspaper Audit, Comparative Matrix, Page 1, \"Coverage Matrix: Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?\"]\n*   *The Pioneer* reported on the Indian Air Force successfully landing an IL-76 MD military transport aircraft at the Nyoma Advanced Landing Ground in Eastern Ladakh, highlighting its significance for India's logistical preparedness along northern borders. [The Pioneer, 2026-11-10, Page 6, \"IAF scales new heights in Ladakh\"]\n*   *The Pioneer* featured an opinion piece discussing the Government's campaign against Naxalism, arguing that it requires addressing underlying causes like poverty and deprivation, not just eliminating armed cadres. [The Pioneer, 2026-11-10, Page 6, \"Fighting Naxalism requires more than force\"]\n*   *The Pioneer* also covered the political fortunes of Benjamin Netanyahu and Donald Trump, attributing their electoral setbacks to \"muscular nationalism\" and \"manufactured enemies\" in the context of the war against Iran. [The Pioneer, 2026-11-10, Page 6, \"How Iran sank Netanyahu and Trump\"]\n*   *Hindustan Times* included a brief report on tech stocks rallying under the headline \"NMDW SHAESRALLEN AS TECH STOCKS RALLY.\" [Hindustan Times, 2026-11-10, Page 1, \"NMDW SHAESRALLEN AS TECH STOCKS RALLY\"]\n\n### \ud83c\udfaf Editorial Framing & Divergence\n\n*   *Hindustan Times* presented a fragmented view of local and corporate news, with several headlines affected by OCR errors, making a clear editorial stance on major events difficult to discern beyond a general focus on domestic affairs. [Hindustan Times, 2026-11-10, Page 1, \"NMDW SHAESRALLEN AS TECH STOCKS RALLY\"]\n*   *The Pioneer* adopted a strong editorial and opinion-driven approach, dedicating significant space to analytical pieces on geopolitical conflicts, national policy, and social philosophy, indicating a focus on in-depth commentary over breaking international science news. [The Pioneer, 2026-11-10, Page 6, \"How Iran sank Netanyahu and Trump\"]\n\n### \ud83d\udd0d Explore Further\n\n*   Investigate the specific reasons why a major international scientific event like the Mars Rover landing received no coverage in these Indian broadsheets on this date. [Multi-Newspaper Audit, Comparative Matrix, Page 1, \"Coverage Matrix: Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?\"]\n*   Analyze the full content of the *Hindustan Times* articles with OCR issues to determine if any relevant information was obscured. [Hindustan Times, 2026-11-10, Page 1, \"Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma\"]\n*   Compare the editorial priorities of *The Pioneer* and *Hindustan Times* on this date with their coverage patterns on other significant international science events. [The Pioneer, 2026-11-10, Page 6, \"How Iran sank Netanyahu and Trump\"]",
+  "raw_result": {
+    "query": "Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?",
+    "original_query": "Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?",
+    "chat_history": [],
+    "archetype": "factual_lookup",
+    "tool_executions": [
+      {
+        "tool_name": "coverage_analysis",
+        "tool_input": {
+          "issue_date": "2026-11-10",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10",
+          "target_date": "2026-11-10",
+          "query": "Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?"
+        },
+        "results_count": 0,
+        "execution_time_ms": 909
+      },
+      {
+        "tool_name": "hybrid_search",
+        "tool_input": {
+          "query": "Mars Rover landing",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10",
+          "top_k": 100,
+          "issue_date": "2026-11-10"
+        },
+        "results_count": 16,
+        "execution_time_ms": 896,
+        "is_recovery": true
+      },
+      {
+        "tool_name": "sql_analytics",
+        "tool_input": {
+          "analysis_type": "coverage_difference",
+          "issue_date": "2026-11-10",
+          "query": "Mars Rover landing",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10"
+        },
+        "results_count": 0,
+        "execution_time_ms": 0,
+        "is_recovery": true
+      }
+    ],
+    "evidence_items": [
+      {
+        "article_id": 987998,
+        "issue_id": 987094,
+        "headline": "Fighting Naxalism requires more than force",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 6,
+        "pages": [
+          6
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                614.8918044350581,
+                2540.1557983167563,
+                1024.3035490841964,
+                2562.3886862762524
+              ],
+              [
+                614.8918044350581,
+                2582.0512735897296,
+                1039.6258279100546,
+                2803.5160080655874
+              ],
+              [
+                614.8918044350581,
+                2812.9609957438634,
+                1039.620828823905,
+                2940.673109957386
+              ],
+              [
+                614.8918044350581,
+                2950.118097635662,
+                1039.6241615480028,
+                3040.3422179622817
+              ],
+              [
+                828.4345738120381,
+                3048.02754677027,
+                1046.2879330881517,
+                3060.8524687725685
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: Fighting Naxalism requires more than force | Page(s): 6]\n\nFighting Naxalism requires more than force\n\nThe Government's campaign against armed Naxalism cannot be considered a success merely by eliminating  its  armed  cadres.  The  Prime  Minister must  also  address  the  underlying  causes  of  the movement, particularly poverty, deprivation, unemployment and alienation among tribal communities  inhabiting  the  country's  neglected forest regions. His Diwali visit to Bastar, surrounded by CRPF personnel, was conspicuous for the absence of the very tribal people whose lives remain affected by  the  conflict.  Promises  of  acche  din,  employment and ease of living have largely remained unfulfilled.\n\nNow, the Prime Minister has coined the term 'Dimagi Naxals' to target ideological opponents and political dissenters. This raises troubling questions about the Government's understanding of democracy. Intellectual disagreements must be countered through debate, dialogue and reason, not intimidation or political labelling.\n\nA  democracy  cannot  afford  to  equate  dissent  with disloyalty.  If  the  Government  genuinely  wants  to defeat  extremism,  it  must  address  injustice  and exclusion  rather  than  expand  the  definition  of  its enemies.\n\nG DAVID MILTON | MARUTHANCODE, The Indian Air Force has achieved a remarkable milestone by successfully landing an IL-76 MD military transport aircraft at the Nyoma Advanced Landing Ground in Eastern Ladakh. Located at an altitude of 13,629 feet near the Line of Actual Control, the airstrip presents formidable operational  challenges  because  of  its  difficult  terrain,  thin atmosphere and unpredictable weather. The successful landing demonstrates the exceptional professionalism, technical expertise and courage of our air force personnel. This achievement is significant not merely as an aviation record but also for its strategic implications.",
+        "prominence_score": 0.5,
+        "source_tool": "hybrid_search",
+        "section": "Opinion & Editorial",
+        "word_count": 255,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "Fighting Naxalism requires more than force\n\nThe Government's campaign against armed Naxalism cannot be considered a success merely by eliminating  its  armed  cadres.  The  Prime  Minister must  also  address  the  underlying  causes  of  the movement, particularly poverty, deprivation, unemployment and alienation among tribal communities  inhabiting  the  country's  neglected forest regions. His Diwali visit to Bastar, surrounded by CRPF personnel, was conspicuous for the absence of the very tribal people whose lives remain affected by  the  conflict.  Promises  of  acche  din,  employment and ease of living have largely remained unfulfilled.\n\nNow, the Prime Minister has coined the term 'Dimagi Naxals' to target ideological opponents and political dissenters. This raises troubling questions about the Government's understanding of democracy. Intellectual disagreements must be countered through debate, dialogue and reason, not intimidation or political labelling.\n\nA  democracy  cannot  afford  to  equate  dissent  with disloyalty.  If  the  Government  genuinely  wants  to defeat  extremism,  it  must  address  injustice  and exclusion  rather  than  expand  the  definition  of  its enemies.\n\nG DAVID MILTON | MARUTHANCODE, The Indian Air Force has achieved a remarkable milestone by successfully landing an IL-76 MD military transport aircraft at the Nyoma Advanced Landing Ground in Eastern Ladakh. Located at an altitude of 13,629 feet near the Line of Actual Control, the airstrip presents formidable operational  challenges  because  of  its  difficult  terrain,  thin atmosphere and unpredictable weather. The successful landing demonstrates the exceptional professionalism, technical expertise and courage of our air force personnel. This achievement is significant not merely as an aviation record but also for its strategic implications."
+      },
+      {
+        "article_id": 987996,
+        "issue_id": 987094,
+        "headline": "The silent ethics of concrete and steel",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 6,
+        "pages": [
+          6
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                831.5305379091869,
+                1771.197510505946,
+                1739.7732395298865,
+                1817.2907150748647
+              ],
+              [
+                895.9668011615629,
+                1957.0305352670268,
+                1043.3261347410776,
+                2002.873065832108
+              ],
+              [
+                615.4876629355862,
+                2106.989204670811,
+                1048.486842171511,
+                2259.289631707803
+              ],
+              [
+                615.4876629355862,
+                2263.651357617375,
+                1048.4835094474108,
+                2376.797088821961
+              ],
+              [
+                633.2010665165018,
+                2381.158814731533,
+                1048.4684871935474,
+                2396.3852791423983
+              ],
+              [
+                1069.144674165016,
+                2244.0667972648757,
+                1502.128856142501,
+                2318.036147828586
+              ],
+              [
+                1522.8016437353945,
+                1832.8239545715792,
+                1955.8141538677085,
+                1867.6319310285355
+              ],
+              [
+                1522.8016437353945,
+                1871.9886336491425,
+                1955.7858257128803,
+                1926.3814321229536
+              ],
+              [
+                1522.8016437353945,
+                1930.7381347435607,
+                1955.8124875056617,
+                2024.295612294935
+              ],
+              [
+                1522.8016437353945,
+                2028.6523149155416,
+                1955.815820229763,
+                2122.2214940302283
+              ],
+              [
+                1522.8016437353945,
+                2126.5615351313313,
+                1955.782492988784,
+                2239.7072663359177
+              ],
+              [
+                1522.8016437353945,
+                2244.068992245489,
+                1955.824113713673,
+                2318.0383428091995
+              ],
+              [
+                1069.144674165016,
+                2322.397873738158,
+                1502.1271897804525,
+                2396.3889091103374
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: The silent ethics of concrete and steel | Page(s): 6]\n\nThe silent ethics of concrete and steel\n\nSIDDHARTH ROY\n\nWe rarely look at a concrete flyover and see a moral argument. To most of us, a road is just a road, and a bridge is merely a math problem solved in steel and cement. Civil engineers are trained to think this way too. We measure soil bearing capacity, calculate traffic loads, and design curves for safe speeds. Numbers feel objective. Yet every blueprint is a quiet declaration of who matters in a city and who does not.\n\nWhen  a  city  administration  decides  to  build  a massive elevated corridor through a bustling neighborhood, the justification is always efficiency. The goal is to save ten minutes for the thousands of commuters driving from one end of town to the other. That sounds like a fair goal.\n\nIn philosophy, this is classic utilitarianism, which seeks the greatest good for the greatest number of people. If ten thousand drivers save time, the project is declared a triumph of modern planning.\n\nHowever, step beneath the shadow of that same flyover  and  the  math  looks  very  different.  For  the people living and working on the ground, a neighborhood has been sliced in two.\n\nspace under the concrete pillars becomes dark, dusty, and forgotten.\n\nIn saving ten minutes for the person inside an air conditioned car, the design steals the daily comfort and safety of the person walking on the street.\n\nThe American thinker Langdon Winner once argued that physical structures have politics built right into them. You do not need to pass an unfair law to exclude people when a missing sidewalk or a high divider does the job silently.\n\nWhen we design streets solely to move vehicles as fast as possible, we are making a value judgment. We are saying that speed is more important than community, and that the citizen who owns a car deserves more public space than the citizen who walks or cycles.\n\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: The silent ethics of concrete and steel | Page(s): 6]\n\nWhen we design streets solely to move vehicles as fast as possible, we are making a value judgment. We are saying that speed is more important than community, and that the citizen who owns a car deserves more public space than the citizen who walks or cycles.\n\nA truly fair city requires a different kind of philosophy, one rooted in justice rather than raw speed. The philosopher John Rawls suggested that a fair society is one you would gladly enter even if you did not know whether you would end up rich or poor. Applied to civil engineering, the test is simple.\n\nWould you approve a city master plan if you did not know whether you would be the person driving over the flyover or the vendor trying to push a cart underneath it?\n\nThe local grocer loses customers because crossing the road now requires climbing a steep footbridge. Elderly residents stay indoors because the footpaths were shaved away to add an extra lane for cars. The\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 6]",
+        "prominence_score": 0.55,
+        "source_tool": "hybrid_search",
+        "section": "Opinion & Editorial",
+        "word_count": 441,
+        "photos": [
+          {
+            "id": 256,
+            "caption": "2ND OPINION",
+            "visual_type": "photo",
+            "vlm_description": "A headshot of Siddharth Roy, a man with short dark hair and glasses, wearing a light-colored collared shirt.",
+            "object_key": "photos/987202/photo_5.png",
+            "bbox": {
+              "bbox": [
+                681,
+                1833,
+                873,
+                2022
+              ]
+            }
+          },
+          {
+            "id": 257,
+            "caption": "The silent ethics of concrete and steel",
+            "visual_type": "photo",
+            "vlm_description": "A photograph showing the underside of a large concrete flyover or bridge structure, with multiple support beams and columns visible. The perspective emphasizes the scale and geometric patterns of the urban infrastructure.",
+            "object_key": "photos/987202/photo_6.png",
+            "bbox": {
+              "bbox": [
+                1067,
+                1834,
+                1501,
+                2168
+              ]
+            }
+          }
+        ],
+        "has_visual_data": true,
+        "visual_type": "photo",
+        "parent_article_text": "The silent ethics of concrete and steel\n\nSIDDHARTH ROY\n\nWe rarely look at a concrete flyover and see a moral argument. To most of us, a road is just a road, and a bridge is merely a math problem solved in steel and cement. Civil engineers are trained to think this way too. We measure soil bearing capacity, calculate traffic loads, and design curves for safe speeds. Numbers feel objective. Yet every blueprint is a quiet declaration of who matters in a city and who does not.\n\nWhen  a  city  administration  decides  to  build  a massive elevated corridor through a bustling neighborhood, the justification is always efficiency. The goal is to save ten minutes for the thousands of commuters driving from one end of town to the other. That sounds like a fair goal.\n\nIn philosophy, this is classic utilitarianism, which seeks the greatest good for the greatest number of people. If ten thousand drivers save time, the project is declared a triumph of modern planning.\n\nHowever, step beneath the shadow of that same flyover  and  the  math  looks  very  different.  For  the people living and working on the ground, a neighborhood has been sliced in two.\n\nspace under the concrete pillars becomes dark, dusty, and forgotten.\n\nIn saving ten minutes for the person inside an air conditioned car, the design steals the daily comfort and safety of the person walking on the street.\n\nThe American thinker Langdon Winner once argued that physical structures have politics built right into them. You do not need to pass an unfair law to exclude people when a missing sidewalk or a high divider does the job silently.\n\nWhen we design streets solely to move vehicles as fast as possible, we are making a value judgment. We are saying that speed is more important than community, and that the citizen who owns a car deserves more public space than the citizen who walks or cycles.\n\nA truly fair city requires a different kind of philosophy, one rooted in justice rather than raw speed. The philosopher John Rawls suggested that a fair society is one you would gladly enter even if you did not know whether you would end up rich or poor. Applied to civil engineering, the test is simple.\n\nWould you approve a city master plan if you did not know whether you would be the person driving over the flyover or the vendor trying to push a cart underneath it?\n\nThe local grocer loses customers because crossing the road now requires climbing a steep footbridge. Elderly residents stay indoors because the footpaths were shaved away to add an extra lane for cars. The\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 6]"
+      },
+      {
+        "article_id": 987995,
+        "issue_id": 987094,
+        "headline": "How Iran sank Netanyahu and Trump",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 6,
+        "pages": [
+          6
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                671.6879533262936,
+                239.77543713081067,
+                1899.576154369491,
+                309.6289369086486
+              ],
+              [
+                638.3032099260823,
+                327.13009220756777,
+                1943.1837601871475,
+                415.5663297673013
+              ],
+              [
+                828.8179233368534,
+                544.2057506724327,
+                983.0409449836964,
+                590.0508244438523
+              ],
+              [
+                614.8918044350581,
+                638.2477492654052,
+                977.1572474330962,
+                908.0506817936224
+              ],
+              [
+                614.8918044350581,
+                912.4072577486812,
+                977.1489156228496,
+                1103.8804437918714
+              ],
+              [
+                614.8918044350581,
+                1108.237146412478,
+                977.1455828987528,
+                1319.2919711673064
+              ],
+              [
+                614.8918044350581,
+                1323.6486737879134,
+                977.1622465192386,
+                1613.0361666686326
+              ],
+              [
+                614.8918044350581,
+                1617.3928692892396,
+                977.1589137951416,
+                1710.9520018259964
+              ],
+              [
+                1802.159450897571,
+                825.1783783783783,
+                1947.304470256952,
+                887.6918918918918
+              ],
+              [
+                1011.2202055398388,
+                1631.584203495405,
+                1210.6880969693343,
+                1695.479344905574
+              ],
+              [
+                1242.4633110876457,
+                1049.49240278073,
+                1588.8233283320394,
+                1358.463062692922
+              ],
+              [
+                1242.4633110876457,
+                1362.819765313529,
+                1588.823328332042,
+                1652.2072581942482
+              ],
+              [
+                1242.4633110876457,
+                1656.5639608148551,
+                1588.8233283320371,
+                1710.955104303284
+              ],
+              [
+                1609.461188976392,
+                990.7348117577692,
+                1955.8145407725915,
+                1280.1223046384882
+              ],
+              [
+                1609.461188976392,
+                1284.4790072590952,
+                1955.8262053069288,
+                1534.7018210622514
+              ],
+              [
+                1609.461188976392,
+                1539.056868697476,
+                1955.81784850126,
+                1691.3638473432684
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Exact Chunk Match]:\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: How Iran sank Netanyahu and Trump | Page(s): 6]\n\nHow Iran sank Netanyahu and Trump\n\nThe electoral setbacks suffered by Trump and Netanyahu expose the limits of muscular nationalism and manufactured enemies. When military bravado fails to deliver decisive victories and domestic concerns go unanswered, even the strongest leaders must reckon with the verdict of voters.\n\nBHOPINDER SINGH\n\nThe electoral setbacks suffered by Netanyahu and Trump expose the diminishing returns of muscular nationalism, manufactured enemies and perpetual war. There is a peculiar irony in the political fortunes of Benjamin Netanyahu and Donald Trump. Both built their political identities around muscular nationalism, uncompromising security postures and the promise that only their brand of  strongman  leadership  could  protect  their nations.  Both  presented  Iran  as  an  existential adversary, a convenient embodiment of everything their politics claimed to resist. Both have discovered that permanent confrontation carries an electoral price.\n\nThe war against Iran, launched jointly by the United States and Israel in February 2026, was supposed to demonstrate military superiority and decisive  leadership.  Instead,  it  increasingly resembled a conflict high on bluster, boast and testosterone, but low on credibility, rationality and winnability. Victory was repeatedly proclaimed, yet the conflict dragged on. Iran was supposedly being crushed, yet strategic closure remained elusive.\n\nVoters began asking an inconvenient question: What, precisely, has this war achieved, and at what cost? In America, the answer arrived with extraordinary electoral clarity. The Democrats' capture  of  both  chambers  of  Congress  in  the November 3 midterms represented a repudiation of Trump's presidency. Republican losses demonstrated that even Trump's formidable political machinery could not insulate his party from public anger over an unpopular war and economic anxieties.\n\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: How Iran sank Netanyahu and Trump | Page(s): 6]\n\nPerhaps  the  most  devastating  indictment came from within Trump's own administration. Vice-President JD Vance declared: 'The reason we lost is the war. The president himself said so last night.' It was an extraordinary admission. The war that was supposed to demonstrate Republican strength  had  become  an  electoral  liability. Trump remained defiant, insisting that he had done the right thing and would do it again. His justification  rested  on  the  argument  that  Iran could not be allowed to acquire nuclear weapons. But the distinction between a legitimate security objective and an open-ended military adventure was precisely what American voters were beginning to scrutinise.\n\nDemocratic opposition leader Chuck Schumer was categorical, 'This war must end.' His argument was also about democratic accountability-  a  president  cannot  treat  Congress,  public opinion and the economic consequences of war THE MOST DAMAGING FEATURE OF THIS WAR HAS BEEN THE GULF BETWEEN THE RHETORIC OF DECISIVE TRIUMPH AND THE REALITY OF AN UNRESOLVED CONFLICT. WHEN GOVERNMENTS REPEATEDLY PROMISE VICTORY BUT CANNOT EXPLAIN ITS DESTINATION, MILITARY POWER BEGINS TO LOOK LESS LIKE STRATEGIC STRENGTH AND MORE LIKE POLITICAL THEATRE.\n\nESuverh\n\nThe writer is a former Lieutenant Governor of the Andaman and Nicobar Islands and Puducherry and a military veteran as inconvenient afterthoughts. The irony is particularly  striking  because  Trump  had  campaigned on ending America's forever wars. The Iran  adventure  contradicted  that  promise. The electorate was telling him that national security cannot become a blank cheque for military adventurism.\n\nIn Israel, the political verdict has been more complicated  but  equally  instructive. Netanyahu's Likud emerged as the largest individual party in the October 27 election, with 27 seats. Yet his broader coalition secured only 53 seats in the 120-member Knesset, falling short of the 61 required for a majority. His opponents secured 48, while Arab-led parties made significant gains. Netanyahu has not been decisively removed from power. He retains a possible route to another government. But losing his parliamentary majority represents a substantial setback  for  a  prime  minister  who  made wartime  leadership,  military  confrontation and his relationship with Trump the centrepieces of his political pitch.\n\n[Article Parent Context]:\nHow Iran sank Netanyahu and Trump\n\nThe electoral setbacks suffered by Trump and Netanyahu expose the limits of muscular nationalism and manufactured enemies. When military bravado fails to deliver decisive victories and domestic concerns go unanswered, even the strongest leaders must reckon with the verdict of voters.\n\nBHOPINDER SINGH\n\nThe electoral setbacks suffered by Netanyahu and Trump expose the diminishing returns of muscular nationalism, manufactured enemies and perpetual war. There is a peculiar irony in the political fortunes of Benjamin Netanyahu and Donald Trump. Both built their political identities around muscular nationalism, uncompromising security postures and the promise that only their brand of  strongman  leadership  could  protect  their nations.  Both  presented  Iran  as  an  existential adversary, a convenient embodiment of everything their politics claimed to resist. Both have discovered that permanent confrontation carries an electoral price.\n\nThe war against Iran, launched jointly by the United States and Israel in February 2026, was supposed to demonstrate military superiority and decisive  leadership.  Instead,  it  increasingly resembled a conflict high on bluster, boast and testosterone, but low on credibility, rationality and winnability. Victory was repeatedly proclaimed, yet the conflict dragged on. Iran was supposedly being crushed, yet strategic closure remained elusive.\n\nVoters began asking an inconvenient question: What, precisely, has this war achieved, and at what cost? In America, the answer arrived with extraordinary electoral clarity. The Democrats' capture  of  both  chambers  of  Congress  in  the November 3 midterms represented a repudiation of Trump's presidency. Republican losses demonstrated that even Trump's formidable po",
+        "prominence_score": 0.6,
+        "source_tool": "hybrid_search",
+        "section": "Opinion & Editorial",
+        "word_count": 965,
+        "photos": [
+          {
+            "id": 254,
+            "caption": "How Iran sank Netanyahu and Trump",
+            "visual_type": "photo",
+            "vlm_description": "A headshot of Bhopinder Singh, a man with short dark hair and a serious expression, wearing a dark suit jacket over a light-colored collared shirt.",
+            "object_key": "photos/987202/photo_3.png",
+            "bbox": {
+              "bbox": [
+                613,
+                426,
+                845,
+                609
+              ]
+            }
+          },
+          {
+            "id": 255,
+            "caption": "",
+            "visual_type": "decorative",
+            "vlm_description": "A political cartoon depicting three figures. On the left, a man with a beard and turban (representing Iran) stands calmly. In the center and right, two figures (representing Netanyahu and Trump) are shown falling or tumbling backward, with a red line labeled 'Polls' indicating their decline. The cartoon illustrates their political setbacks.",
+            "object_key": "photos/987202/photo_4.png",
+            "bbox": {
+              "bbox": [
+                995,
+                445,
+                1952,
+                893
+              ]
+            }
+          }
+        ],
+        "has_visual_data": true,
+        "visual_type": "photo",
+        "parent_article_text": "How Iran sank Netanyahu and Trump\n\nThe electoral setbacks suffered by Trump and Netanyahu expose the limits of muscular nationalism and manufactured enemies. When military bravado fails to deliver decisive victories and domestic concerns go unanswered, even the strongest leaders must reckon with the verdict of voters.\n\nBHOPINDER SINGH\n\nThe electoral setbacks suffered by Netanyahu and Trump expose the diminishing returns of muscular nationalism, manufactured enemies and perpetual war. There is a peculiar irony in the political fortunes of Benjamin Netanyahu and Donald Trump. Both built their political identities around muscular nationalism, uncompromising security postures and the promise that only their brand of  strongman  leadership  could  protect  their nations.  Both  presented  Iran  as  an  existential adversary, a convenient embodiment of everything their politics claimed to resist. Both have discovered that permanent confrontation carries an electoral price.\n\nThe war against Iran, launched jointly by the United States and Israel in February 2026, was supposed to demonstrate military superiority and decisive  leadership.  Instead,  it  increasingly resembled a conflict high on bluster, boast and testosterone, but low on credibility, rationality and winnability. Victory was repeatedly proclaimed, yet the conflict dragged on. Iran was supposedly being crushed, yet strategic closure remained elusive.\n\nVoters began asking an inconvenient question: What, precisely, has this war achieved, and at what cost? In America, the answer arrived with extraordinary electoral clarity. The Democrats' capture  of  both  chambers  of  Congress  in  the November 3 midterms represented a repudiation of Trump's presidency. Republican losses demonstrated that even Trump's formidable political machinery could not insulate his party from public anger over an unpopular war and economic anxieties.\n\nPerhaps  the  most  devastating  indictment came from within Trump's own administration. Vice-President JD Vance declared: 'The reason we lost is the war. The president himself said so last night.' It was an extraordinary admission. The war that was supposed to demonstrate Republican strength  had  become  an  electoral  liability. Trump remained defiant, insisting that he had done the right thing and would do it again. His justification  rested  on  the  argument  that  Iran could not be allowed to acquire nuclear weapons. But the distinction between a legitimate security objective and an open-ended military adventure was precisely what American voters were beginning to scrutinise.\n\nDemocratic opposition leader Chuck Schumer was categorical, 'This war must end.' His argument was also about democratic accountability-  a  president  cannot  treat  Congress,  public opinion and the economic consequences of war THE MOST DAMAGING FEATURE OF THIS WAR HAS BEEN THE GULF BETWEEN THE RHETORIC OF DECISIVE TRIUMPH AND THE REALITY OF AN UNRESOLVED CONFLICT. WHEN GOVERNMENTS REPEATEDLY PROMISE VICTORY BUT CANNOT EXPLAIN ITS DESTINATION, MILITARY POWER BEGINS TO LOOK LESS LIKE STRATEGIC STRENGTH AND MORE LIKE POLITICAL THEATRE.\n\nESuverh\n\nThe writer is a former Lieutenant Governor of the Andaman and Nicobar Islands and Puducherry and a military veteran as inconvenient afterthoughts. The irony is particularly  striking  because  Trump  had  campaigned on ending America's forever wars. The Iran  adventure  contradicted  that  promise. The electorate was telling him that national security cannot become a blank cheque for military adventurism.\n\nIn Israel, the political verdict has been more complicated  but  equally  instructive. Netanyahu's Likud emerged as the largest individual party in the October 27 election, with 27 seats. Yet his broader coalition secured only 53 seats in the 120-member Knesset, falling short of the 61 required for a majority. His opponents secured 48, while Arab-led parties made significant gains. Netanyahu has not been decisively removed from power. He retains a possible route to another government. But losing his parliamentary majority represents a substantial setback  for  a  prime  minister  who  made wartime  leadership,  military  confrontation and his relationship with Trump the centrepieces of his political pitch.\n\nFormer  military  chief  Gadi  Eisenkot  has emerged  as  an  important  alternative.  His challenge is significant because his security credentials cannot easily be dismissed as weakness or appeasement. The opposition has highlighted the gulf between Netanyahu's promises of security and the costs of his leadership. The  election  has  exposed  the  limits  of Netanyahu's attempt to turn the Iranian threat into a permanent political instrument. Israelis understand  the  dangers  posed  by  Iran.  But understanding  a  threat  is  not  the  same  as endorsing an indefinite war. Military superiority does not automatically translate into strategic success.\n\nThe  parallel  between  Washington  and Jerusalem is striking. Netanyahu's political fortunes became increasingly intertwined with Trump's. Their partnership was presented as an alliance of two strong leaders confronting a common enemy. Yet Trump's electoral repudiation has become a liability for Netanyahu.\n\nThere is a larger lesson here about manufactured enemy-making. Nationalism can mobilise populations, fear can consolidate constituencies and military spectacle can temporarily overwhelm uncomfortable domestic questions. But none can substitute indefinitely for demonstrable results. The manufacture of an existential enemy may provide political oxygen; it cannot guarantee  political  survival.  Questioning  a war does not mean sympathising with its adversary. Americans and Israelis have legitimate security concerns about Iran. But a genuine threat does not automatically validate every military response, escalation or claim of imminent victory.\n\nThe most damaging feature of this war has been the gulf between the rhetoric of decisive triumph and the reality of an unresolved conflict. When governments repeatedly promise victory  but  cannot  explain  its  destination, military power begins to look less like strategic strength and more like political theatre. The politics of the permanent enemy has a shelf life. Eventually,  citizens  want  affordable  lives, accountable governments and security without perpetual mobilisation. They want leaders who can  distinguish  between  demonstrating strength and exercising judgement.\n\nThe Iran war was sold as a triumph of strongman leadership. Its emerging political legacy may instead be a cautionary tale about its limits. In democracies, the final word does not belong to the loudest general, the most bellicose prime minister  or  the  most  boastful  president.  It belongs, periodically and inconveniently, to the voter.\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 6]"
+      },
+      {
+        "article_id": 987999,
+        "issue_id": 987094,
+        "headline": "IAF scales new heights in Ladakh",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 6,
+        "pages": [
+          6
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                1072.9807360084478,
+                2540.1557983167563,
+                1386.5582984580778,
+                2562.3886862762524
+              ],
+              [
+                1072.9807360084478,
+                2792.3930716893137,
+                1498.239663528742,
+                3042.6124388562444
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: IAF scales new heights in Ladakh | Page(s): 6]\n\nIAF scales new heights in Ladakh\n\nThe ability to operate heavy military transport aircraft at such altitudes will considerably strengthen India's logistical preparedness along its sensitive northern borders. It will facilitate the rapid movement of troops, equipment and  essential  supplies  during  emergencies,  reducing dependence on difficult surface transportation routes. At a time when border preparedness remains a national security priority, strengthening high-altitude infrastructure is indispensable. The successful operation also reflects India's growing capabilities in military logistics and strategic infrastructure development. The IAF personnel and everyone involved in this challenging mission deserve the nation's appreciation. It is a proud moment for the country.",
+        "prominence_score": 0.45,
+        "source_tool": "hybrid_search",
+        "section": "Opinion & Editorial",
+        "word_count": 102,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "IAF scales new heights in Ladakh\n\nThe ability to operate heavy military transport aircraft at such altitudes will considerably strengthen India's logistical preparedness along its sensitive northern borders. It will facilitate the rapid movement of troops, equipment and  essential  supplies  during  emergencies,  reducing dependence on difficult surface transportation routes. At a time when border preparedness remains a national security priority, strengthening high-altitude infrastructure is indispensable. The successful operation also reflects India's growing capabilities in military logistics and strategic infrastructure development. The IAF personnel and everyone involved in this challenging mission deserve the nation's appreciation. It is a proud moment for the country."
+      },
+      {
+        "article_id": 987944,
+        "issue_id": 987092,
+        "headline": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                413.50832437613326,
+                1120.5435011121965,
+                537.1289212881782,
+                1234.7676595052085
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma | Page(s): 1]\n\nPe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "prominence_score": 0.75,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 28,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma"
+      },
+      {
+        "article_id": 987993,
+        "issue_id": 987094,
+        "headline": "Israel's future hangs on a bare 61-seat majority",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 6,
+        "pages": [
+          6
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                63.25350496304119,
+                307.57028835,
+                506.1107024791482,
+                396.4219505512537
+              ],
+              [
+                73.04896036002023,
+                408.8827904789187,
+                496.3880428954124,
+                485.2772635997793
+              ],
+              [
+                54.568554804646254,
+                513.8963045286488,
+                509.737638374557,
+                760.597775530703
+              ],
+              [
+                54.568554804646254,
+                765.9901422413543,
+                508.76432302934023,
+                989.7598213082554
+              ],
+              [
+                54.568554804646254,
+                995.1523155167182,
+                513.8804131756095,
+                1196.0082567135166
+              ],
+              [
+                54.568554804646254,
+                1201.4007509219794,
+                513.6618296422033,
+                1723.0828467195329
+              ],
+              [
+                12.500527983104542,
+                1764.9648648648647,
+                555.579021471313,
+                1904.578378378378
+              ],
+              [
+                68.75290390707498,
+                1924.0270270270269,
+                506.27138331573394,
+                1946.9486486486485
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: Israel's future hangs on a bare 61-seat majority | Page(s): 6]\n\nIsrael's future hangs on a bare 61-seat majority\n\nWith no clear parliamentary majority and deep divisions among potential allies, ending the Netanyahu era may prove easier said than done.\n\nEven after more than ten days after Israelis voted, the question who dominates the 26th Knesset is not clear. One thing for sure though, despite  Benjamin Netanyahu's theatrics, Israel voted for a change albeit not wholeheartedly. With every passing day the chances of Netanyahu becoming the prime minister are getting dimmer and dimmer. On Sunday evening in Jerusalem, President Isaac Herzog handed the mandate to form a government to Gadi Eisenkot, the former army chief whose Yashar party now leads the antiNetanyahu camp. It may prove the beginning of the end of Israel's longest-serving prime minister.\n\nThe numbers explain both the opportunity and the trap. Netanyahu's bloc won 53 seats, eight short of a majority. The Zionist opposition (Yashar, Naftali Bennett's B'Yachad, Avigdor Liberman's Yisrael Beytenu and Yair Golan's Democrats) won 48. Arab-led parties took a record 19, and both Ra'am and the Joint List recommended Eisenkot. That gave him 67 endorsements to Netanyahu's 46. Endorsements, however, are not a coalition. Eisenkot's partners campaigned against depending on Arab parties, and Liberman has ruled out even their outside support. That leaves two realistic routes.\n\nThe first runs through the Haredi parties. UTJ's seven seats, with Shas acquiescing, could lift the change bloc to a bare 61. That works only if the ultra-Orthodox accept Eisenkot's demand for universal military service, and if Liberman delivers the 'painful compromises' on conscription he now says he can stomach. The second is a minority government sustained by Ra'am, reprising the 2021 experiment that lasted barely a year. A third option, a Likud that sheds Netanyahu, would require a courage the party has never shown.\n\n[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: Israel's future hangs on a bare 61-seat majority | Page(s): 6]\n\nEisenkot has 28 days, extendable by 14, which puts the deadline between early and mid-December. If he fails, Herzog may turn to Netanyahu or another lawmaker. If that fails too, Israel heads back to the polls, probably in spring. Until a new government wins a confidence vote, Netanyahu remains prime minister. He is using the interval to brand any Arab-backed government a security threat, having first cast doubt on the count itself. Should Eisenkot succeed, the change would be real but bounded. Expect a state inquiry into October 7, a conscription law and an end to the assault on the judiciary. Washington and Gulf capitals would gain a more predictable partner, and normalisation with Saudi Arabia would become plausible again. On Hamas, Hezbollah and Iran, policy will shift in tone more than substance, and Palestinian statehood will stay off the table. For Netanyahu, ouster means losing the shield of office. His corruption trial grinds on, and his pardon request sits with a president who prefers a plea bargain. Many jurists argue any such deal should require his exit from public life. He could remain opposition leader, waiting for a fragile coalition to crack, as he did in 2022. History suggests it would be a folly to write him off. But at 77, facing a courtroom rather than a cabinet, he may discover that Israel has finally learned to govern without him.\n\n### DaivVani\n\nWISDOM FOR A MEANINGFUL LIFE",
+        "prominence_score": 0.55,
+        "source_tool": "hybrid_search",
+        "section": "Opinion & Editorial",
+        "word_count": 535,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "Israel's future hangs on a bare 61-seat majority\n\nWith no clear parliamentary majority and deep divisions among potential allies, ending the Netanyahu era may prove easier said than done.\n\nEven after more than ten days after Israelis voted, the question who dominates the 26th Knesset is not clear. One thing for sure though, despite  Benjamin Netanyahu's theatrics, Israel voted for a change albeit not wholeheartedly. With every passing day the chances of Netanyahu becoming the prime minister are getting dimmer and dimmer. On Sunday evening in Jerusalem, President Isaac Herzog handed the mandate to form a government to Gadi Eisenkot, the former army chief whose Yashar party now leads the antiNetanyahu camp. It may prove the beginning of the end of Israel's longest-serving prime minister.\n\nThe numbers explain both the opportunity and the trap. Netanyahu's bloc won 53 seats, eight short of a majority. The Zionist opposition (Yashar, Naftali Bennett's B'Yachad, Avigdor Liberman's Yisrael Beytenu and Yair Golan's Democrats) won 48. Arab-led parties took a record 19, and both Ra'am and the Joint List recommended Eisenkot. That gave him 67 endorsements to Netanyahu's 46. Endorsements, however, are not a coalition. Eisenkot's partners campaigned against depending on Arab parties, and Liberman has ruled out even their outside support. That leaves two realistic routes.\n\nThe first runs through the Haredi parties. UTJ's seven seats, with Shas acquiescing, could lift the change bloc to a bare 61. That works only if the ultra-Orthodox accept Eisenkot's demand for universal military service, and if Liberman delivers the 'painful compromises' on conscription he now says he can stomach. The second is a minority government sustained by Ra'am, reprising the 2021 experiment that lasted barely a year. A third option, a Likud that sheds Netanyahu, would require a courage the party has never shown.\n\nEisenkot has 28 days, extendable by 14, which puts the deadline between early and mid-December. If he fails, Herzog may turn to Netanyahu or another lawmaker. If that fails too, Israel heads back to the polls, probably in spring. Until a new government wins a confidence vote, Netanyahu remains prime minister. He is using the interval to brand any Arab-backed government a security threat, having first cast doubt on the count itself. Should Eisenkot succeed, the change would be real but bounded. Expect a state inquiry into October 7, a conscription law and an end to the assault on the judiciary. Washington and Gulf capitals would gain a more predictable partner, and normalisation with Saudi Arabia would become plausible again. On Hamas, Hezbollah and Iran, policy will shift in tone more than substance, and Palestinian statehood will stay off the table. For Netanyahu, ouster means losing the shield of office. His corruption trial grinds on, and his pardon request sits with a president who prefers a plea bargain. Many jurists argue any such deal should require his exit from public life. He could remain opposition leader, waiting for a fragile coalition to crack, as he did in 2022. History suggests it would be a folly to write him off. But at 77, facing a courtroom rather than a cabinet, he may discover that Israel has finally learned to govern without him.\n\n\n### DaivVani\n\n\nWISDOM FOR A MEANINGFUL LIFE"
+      },
+      {
+        "article_id": 987960,
+        "issue_id": 987092,
+        "headline": "ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 5,
+        "pages": [
+          5
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                281.7963426641061,
+                709.5030890570747,
+                407.4240799793509,
+                802.0496792263455
+              ],
+              [
+                281.7963426641061,
+                1565.767754448785,
+                473.5879850222917,
+                1609.956698947483
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly | Page(s): 5]\n\nofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly\n\no On Chhoti lBosall laat Samerday pighe, fieccstrol doese. Ser pheon benting imto sporlo right beside fhe mooqoe's",
+        "prominence_score": 0.4,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 37,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly\n\no On Chhoti lBosall laat Samerday pighe, fieccstrol doese. Ser pheon benting imto sporlo right beside fhe mooqoe's"
+      },
+      {
+        "article_id": 987982,
+        "issue_id": 987094,
+        "headline": "Atiqa Mir finishes sixth on FIA World C'ship debut",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                1614.762994192186,
+                412.3195375654054,
+                1702.2235627315204,
+                466.62172062324333
+              ],
+              [
+                1560.1921198751793,
+                471.8906316843241,
+                1756.7920415060746,
+                553.363365909786
+              ],
+              [
+                1591.1849149947202,
+                717.2144563321623,
+                1947.1370157119743,
+                869.4803873291722
+              ],
+              [
+                1592.858110665259,
+                872.2450156654056,
+                1769.6340386047286,
+                891.8999808088665
+              ],
+              [
+                1592.8579873544672,
+                912.41134256257,
+                1955.8066387924227,
+                1064.718194542815
+              ],
+              [
+                1592.8579873544672,
+                1069.0748971634214,
+                1955.803306068321,
+                1221.381875809214
+              ],
+              [
+                1592.8579873544672,
+                1460.7364628085527,
+                1955.796615624694,
+                1534.7107733284545
+              ],
+              [
+                1592.8579873544672,
+                1539.0674759490612,
+                1960.6374223712355,
+                1710.9576216263265
+              ],
+              [
+                1815.6927308342135,
+                1719.235391215135,
+                1954.0979416363257,
+                1731.6093870997188
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Sports | Headline: Atiqa Mir finishes sixth on FIA World C'ship debut | Page(s): 1]\n\nAtiqa Mir finishes sixth on FIA World C'ship debut\n\nSheikh Hasina seeks new passport to return from India\n\nASHOKE RAJ n New Delhi\n\nFormer  Bangladeshi  prime  minister  Sheikh Hasina has formally applied for a new passport and  national  identity  card  through  the Bangladesh High Commission in New Delhi, signalling her intention to return home from India in December. The move comes even as Dhaka continues to press for her extradition under the existing bilateral treaty.\n\nHasina, 79, has remained in India since her Government  was  toppled  in  a  student-led uprising  in  August  2024.  She  has  repeatedly stated that she plans to return to Bangladesh later this year, despite a death sentence handed down  by  the  country's  International  Crimes Tribunal for her alleged role in the violent suppression of the protests.\n\nThe United Nations has estimated that nearly 1,400 people were killed during the unrest; Hasina has denied any wrongdoing and questioned the legitimacy of the proceedings against her.\n\nOn Monday, her London-based legal team at Matrix Chambers emailed the acting high commissioner, Preeti Rahman, asking the mission to issue a new passport and National Identity Card. The  lawyers  cited  reports  that  the  interim Government had revoked her existing documents and  argued  that  the  request  is  based  on  her Bangladeshi  nationality  and  applicable domestic and international obligations.\n\nCONTINUED ON >> P4\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 1]",
+        "prominence_score": 0.85,
+        "source_tool": "hybrid_search",
+        "section": "Sports",
+        "word_count": 220,
+        "photos": [
+          {
+            "id": 265,
+            "caption": "Sheikh Hasina seeks new passport to return from India",
+            "visual_type": "photo",
+            "vlm_description": "A portrait of Atiqa Mir, a young woman wearing a white and red racing suit with sponsor logos and a matching helmet. She is looking forward with a determined expression, likely related to her FIA World C'ship debut.",
+            "object_key": "photos/987197/photo_8.png",
+            "bbox": {
+              "bbox": [
+                1717,
+                417,
+                1949,
+                697
+              ]
+            }
+          }
+        ],
+        "has_visual_data": true,
+        "visual_type": "photo",
+        "parent_article_text": "Atiqa Mir finishes sixth on FIA World C'ship debut\n\nSheikh Hasina seeks new passport to return from India\n\nASHOKE RAJ n New Delhi\n\nFormer  Bangladeshi  prime  minister  Sheikh Hasina has formally applied for a new passport and  national  identity  card  through  the Bangladesh High Commission in New Delhi, signalling her intention to return home from India in December. The move comes even as Dhaka continues to press for her extradition under the existing bilateral treaty.\n\nHasina, 79, has remained in India since her Government  was  toppled  in  a  student-led uprising  in  August  2024.  She  has  repeatedly stated that she plans to return to Bangladesh later this year, despite a death sentence handed down  by  the  country's  International  Crimes Tribunal for her alleged role in the violent suppression of the protests.\n\nThe United Nations has estimated that nearly 1,400 people were killed during the unrest; Hasina has denied any wrongdoing and questioned the legitimacy of the proceedings against her.\n\nOn Monday, her London-based legal team at Matrix Chambers emailed the acting high commissioner, Preeti Rahman, asking the mission to issue a new passport and National Identity Card. The  lawyers  cited  reports  that  the  interim Government had revoked her existing documents and  argued  that  the  request  is  based  on  her Bangladeshi  nationality  and  applicable domestic and international obligations.\n\nCONTINUED ON >> P4\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 1]"
+      },
+      {
+        "article_id": 987955,
+        "issue_id": 987092,
+        "headline": "Is this Delhi's greatest monument?",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 5,
+        "pages": [
+          5
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                31.37843278666783,
+                986.3092210557726,
+                210.60730353358505,
+                1128.0472649468315
+              ],
+              [
+                34.72850627646744,
+                1132.216050889757,
+                151.9810466156128,
+                1168.0674235026042
+              ],
+              [
+                46.453760840445995,
+                1171.4024013943144,
+                108.43009654885805,
+                1198.0825636121965
+              ],
+              [
+                38.07857711594696,
+                1190.5787150065105,
+                120.99286816012643,
+                1218.0926005045574
+              ],
+              [
+                120.15535641347674,
+                1171.4024013943144,
+                214.79489407067453,
+                1216.4250691731772
+              ],
+              [
+                87.49214916405083,
+                1218.9264085557727,
+                217.30746111446464,
+                1373.1707255045574
+              ],
+              [
+                87.49214916405083,
+                1389.0120612250437,
+                216.4699387665346,
+                1441.5384928385415
+              ],
+              [
+                88.3296662113407,
+                1487.3948838975696,
+                277.60875212701654,
+                1539.9214002821182
+              ],
+              [
+                86.65463211676098,
+                1436.5359836154514,
+                215.63241641860455,
+                1491.5637546115452
+              ],
+              [
+                87.49214916405083,
+                1544.9239095052085,
+                276.77125098164726,
+                1579.941643608941
+              ],
+              [
+                281.7963426641061,
+                1487.3948838975696,
+                472.7504838769223,
+                1569.9364556206597
+              ],
+              [
+                86.65463211676098,
+                1575.7727728949656,
+                278.4462744749466,
+                1668.3193630642363
+              ],
+              [
+                280.9588415187367,
+                1604.9541897243926,
+                473.5879850222917,
+                1659.148152669271
+              ],
+              [
+                455.16262058319506,
+                932.9489813910592,
+                523.8390714673653,
+                962.130313449436
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Is this Delhi's greatest monument? | Page(s): 5]\n\nj Ja Mo\u00dfd is \u00e9le ploer o pmper le ee of fr a oe t ta dal fr  al b ely RILAD: toties ly For are Austen Soof. san fhe (loode\n\nMayank Aurten Soofi TheCmorsl PolleerOostel Boord divsles rwonloring ste Bosinle lxrcolegotes-sme esonnd:5 and 40 d(A negocan5sa 45d(A rogetody. mmorcial mno, whre thodiy dA( rmpecdtdyend indoertal dents ofTB drimgthe dy im070 4/(4l mga dra Prsoot cmire For eplechal pecws wih Diwalieeland and tn The nirty hours of Sasnaber R wih Be mapority j   vo pr pato woe ch\u00e1dso and young adoha, the conte aaid NMI Hoopol morrtved 8 pebets with hrecseberre H put\u00e1sa wer dachaaged aher socising mndkcal cae.\n\n[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Is this Delhi's greatest monument? | Page(s): 5]\n\nIs this Delhi's greatest monument?\n\nA survey of the city's old monuments\n\nPUBLIC\n\nINTEREST\n\nWhahis Delhls goua ct mannt? Gran dour afone von't ds. Age sho mttrs.\n\ntroly ol\u00e9 rsonce, yeo're Ioking t ll fe cmoeicsit hs hos sprpod indo iis saomes. Te and neata mach af is argical sanatane. The handest test ia t the city soyday kk. Tag lapbod Fort and Pemma Qila can Rocl a werid sway from the strot. The tambe ie Lodhi Gar des oeme doer. Por thone whe walk in the pek every morwng\n\nB   M0A The   as fom the saodtops af Swuth shouns slyvard, and smns so h\u00e9ong endacly to itlf.\n\nfhecy reoles N Has Ks loosl villogson rr al a ces A y wo les besde te Bat ajat frea Fosoae Mah Taghdag's dh mach al te co plos savines ia lagra\n\nThe dume of Hamayun's Toeh ia n griad vie frws the roolope of Nisrmddin Enst. Bot houp a ticdet croee the gpir den  ce\n\nvwe dho Rritish danalitoms. Pe frons the atoet. yw moy  te nod r Ac to gtag. vislsona tale aces with the fort bchind them.\n\nOver the emmtries, Joma Maji. ooo, hos come dere inia Ee sirerts Ios as mmch poer emoe la Ol Dellrs golis as Ee grwoerins loe E m pm s  o 0 (0 3d a dome, fomn anathor the tap-af a mtanec. to again, franmod ly a kinchan windos, er mnmn pag tho clodosdrying on the sonf.\n\nAnd thes thore h Jama Maji. which Shah oll is hight. t b a log wey lw fhe moy towe Phn beth sopa hillck in h sewcpttl. Te of mowarsents All dap. cisem wol omniomal jL.\n\nj Ja Mo\u00dfd is \u00e9le ploer o pmper le ee of fr a oe t ta dal fr  al b ely RILAD: toties ly For are Austen Soof. san fhe (loode",
+        "prominence_score": 0.5,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 389,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "Is this Delhi's greatest monument?\n\nA survey of the city's old monuments\n\nPUBLIC\n\nINTEREST\n\nWhahis Delhls goua ct mannt? Gran dour afone von't ds. Age sho mttrs.\n\ntroly ol\u00e9 rsonce, yeo're Ioking t ll fe cmoeicsit hs hos sprpod indo iis saomes. Te and neata mach af is argical sanatane. The handest test ia t the city soyday kk. Tag lapbod Fort and Pemma Qila can Rocl a werid sway from the strot. The tambe ie Lodhi Gar des oeme doer. Por thone whe walk in the pek every morwng\n\nB   M0A The   as fom the saodtops af Swuth shouns slyvard, and smns so h\u00e9ong endacly to itlf.\n\nfhecy reoles N Has Ks loosl villogson rr al a ces A y wo les besde te Bat ajat frea Fosoae Mah Taghdag's dh mach al te co plos savines ia lagra\n\nThe dume of Hamayun's Toeh ia n griad vie frws the roolope of Nisrmddin Enst. Bot houp a ticdet croee the gpir den  ce\n\nvwe dho Rritish danalitoms. Pe frons the atoet. yw moy  te nod r Ac to gtag. vislsona tale aces with the fort bchind them.\n\nOver the emmtries, Joma Maji. ooo, hos come dere inia Ee sirerts Ios as mmch poer emoe la Ol Dellrs golis as Ee grwoerins loe E m pm s  o 0 (0 3d a dome, fomn anathor the tap-af a mtanec. to again, franmod ly a kinchan windos, er mnmn pag tho clodosdrying on the sonf.\n\nAnd thes thore h Jama Maji. which Shah oll is hight. t b a log wey lw fhe moy towe Phn beth sopa hillck in h sewcpttl. Te of mowarsents All dap. cisem wol omniomal jL.\n\nj Ja Mo\u00dfd is \u00e9le ploer o pmper le ee of fr a oe t ta dal fr  al b ely RILAD: toties ly For are Austen Soof. san fhe (loode\n\nMayank Aurten Soofi TheCmorsl PolleerOostel Boord divsles rwonloring ste Bosinle lxrcolegotes-sme esonnd:5 and 40 d(A negocan5sa 45d(A rogetody. mmorcial mno, whre thodiy dA( rmpecdtdyend indoertal dents ofTB drimgthe dy im070 4/(4l mga dra Prsoot cmire For eplechal pecws wih Diwalieeland and tn The nirty hours of Sasnaber R wih Be mapority j   vo pr pato woe ch\u00e1dso and young adoha, the conte aaid NMI Hoopol morrtved 8 pebets with hrecseberre H put\u00e1sa wer dachaaged aher socising mndkcal cae."
+      },
+      {
+        "article_id": 987992,
+        "issue_id": 987094,
+        "headline": "White House lockdown after crash; two arrested",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                1486.3344447729671,
+                2517.096045377027,
+                1941.864273153696,
+                2608.0227421024815
+              ],
+              [
+                1486.388613727561,
+                2615.1419851248647,
+                1710.6726552811622,
+                2634.796950268326
+              ],
+              [
+                1486.3886053957506,
+                2655.2966387918,
+                1711.067533129141,
+                2788.0304019848886
+              ],
+              [
+                1486.3886053957506,
+                2792.3920962280736,
+                1711.067533129141,
+                2944.692334933396
+              ],
+              [
+                1486.3886053957506,
+                2949.054029176581,
+                1711.0658667670923,
+                3062.1996237157073
+              ],
+              [
+                1731.7320555662711,
+                2870.726382673004,
+                1956.4059842135164,
+                2944.695654904073
+              ],
+              [
+                1731.7320555662711,
+                2949.057349147258,
+                1956.407650575564,
+                3063.2768362889083
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: White House lockdown after crash; two arrested | Page(s): 1]\n\nWhite House lockdown after crash; two arrested\n\nSAGAR KULKARNI n Washington\n\nThe White House was briefly placed  under  lockdown  on Monday morning after a car crashed into an informational sign on a nearby sidewalk, sending  security  agencies into a tizzy.\n\nThe  incident  took  place just  before  10:00  am  local time on the pavement near Lafayette  Park  north  of  the White House, and the driver of the passenger car argued with the Secret Service and the National Guard.\n\nThe Secret Service placed the White House under lockdown at 10:02 am and asked reporters  to  take  shelter  in the briefing room. Reporters were allowed to leave about\n\n20 minutes  later. US President Donald Trump was not in the Oval Office when the incident took place.\n\nAccording to social media posts, the person was heard shouting,  'Oh  my  God,'  as officers escorted them away from Lafayette Square. (PTI ) FULL REPORT ON >> P8\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 1]",
+        "prominence_score": 0.8,
+        "source_tool": "hybrid_search",
+        "section": "Crime & Law",
+        "word_count": 151,
+        "photos": [
+          {
+            "id": 271,
+            "caption": "White House lockdown after crash; two arrested",
+            "visual_type": "photo",
+            "vlm_description": "A news photograph shows a police officer in uniform standing next to a white sedan that has crashed into a security barrier or bollard, with debris scattered on the ground. Another police vehicle is visible in the background, indicating a security incident or accident scene.",
+            "object_key": "photos/987197/photo_14.png",
+            "bbox": {
+              "bbox": [
+                1730,
+                2615,
+                1955,
+                2852
+              ]
+            }
+          }
+        ],
+        "has_visual_data": true,
+        "visual_type": "photo",
+        "parent_article_text": "White House lockdown after crash; two arrested\n\nSAGAR KULKARNI n Washington\n\nThe White House was briefly placed  under  lockdown  on Monday morning after a car crashed into an informational sign on a nearby sidewalk, sending  security  agencies into a tizzy.\n\nThe  incident  took  place just  before  10:00  am  local time on the pavement near Lafayette  Park  north  of  the White House, and the driver of the passenger car argued with the Secret Service and the National Guard.\n\nThe Secret Service placed the White House under lockdown at 10:02 am and asked reporters  to  take  shelter  in the briefing room. Reporters were allowed to leave about\n\n20 minutes  later. US President Donald Trump was not in the Oval Office when the incident took place.\n\nAccording to social media posts, the person was heard shouting,  'Oh  my  God,'  as officers escorted them away from Lafayette Square. (PTI ) FULL REPORT ON >> P8\n\n[\ud83d\uddbc\ufe0f Attached Image/Photo: Visual coverage included on Page 1]"
+      },
+      {
+        "article_id": 987994,
+        "issue_id": 987094,
+        "headline": "What We Offer Returns as Protection!",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 6,
+        "pages": [
+          6
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                43.86601942977825,
+                1976.254735952432,
+                524.2335859677038,
+                2052.9502442581743
+              ],
+              [
+                47.62356551585897,
+                2067.813861157297,
+                539.5605783886169,
+                2102.6285158886008
+              ],
+              [
+                25.755671172122497,
+                2126.55593440054,
+                542.4295543151642,
+                2278.8780462460018
+              ],
+              [
+                25.755671172122497,
+                2283.239772155574,
+                542.4478842976979,
+                2494.2830853454107
+              ],
+              [
+                309.89704741288284,
+                2501.991593797298,
+                542.3851093962829,
+                2514.816515799596
+              ],
+              [
+                164.4904092257656,
+                2572.256697223209,
+                350.24381329950455,
+                2621.4161055648647
+              ],
+              [
+                37.81409714889123,
+                3002.8095203464864,
+                535.2668195337066,
+                3037.240822245762
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Opinion & Editorial | Headline: What We Offer Returns as Protection! | Page(s): 6]\n\nWhat We Offer Returns as Protection!\n\nBali Padyami honours a king who lost everything he had, and in losing it, found something that could not be taken away.\n\nMahabali was the grandson of Prahlada, a ruler so generous and so powerful that even the gods felt unsettled. When Vishnu came to him in the form of the dwarf Vamana, asking for three steps of land, his teacher Shukracharya warned him not to give. Bali replied that he could not break his word to someone who had come asking, even if it cost him his kingdom. Vamana grew to a cosmic size and covered the earth and the heavens in two steps. For the third, Bali offered his own head.\n\nThe story does not end with defeat. Tradition says that Vishnu, pleased with his surrender, granted Bali the kingdom of Sutala and promised to stand guard at his door. The one who lost his throne gained the Lord himself as his doorkeeper. Every year, on this day, Bali is believed to return to visit his people, and homes are lit to welcome him. We hold on to titles, possessions and pride as though they were our identity. Bali shows that what we offer to the Divine, freely and without bargaining, comes back to us as protection and peace. This Bali Padyami, offer something you are holding too tightly, a grudge, a possession or an ambition, to the Divine, and give something useful to someone who needs it.\n\n- DR MANASA NAGABHUSHANAM, DAIV\n\nPIC TALK\n\nAn artist paints Chhath Puja scenes on a wall in New Delhi on Monday ahead of the festival PHOTO: PANKAJ KUMAR",
+        "prominence_score": 0.5,
+        "source_tool": "hybrid_search",
+        "section": "Opinion & Editorial",
+        "word_count": 274,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "What We Offer Returns as Protection!\n\nBali Padyami honours a king who lost everything he had, and in losing it, found something that could not be taken away.\n\nMahabali was the grandson of Prahlada, a ruler so generous and so powerful that even the gods felt unsettled. When Vishnu came to him in the form of the dwarf Vamana, asking for three steps of land, his teacher Shukracharya warned him not to give. Bali replied that he could not break his word to someone who had come asking, even if it cost him his kingdom. Vamana grew to a cosmic size and covered the earth and the heavens in two steps. For the third, Bali offered his own head.\n\nThe story does not end with defeat. Tradition says that Vishnu, pleased with his surrender, granted Bali the kingdom of Sutala and promised to stand guard at his door. The one who lost his throne gained the Lord himself as his doorkeeper. Every year, on this day, Bali is believed to return to visit his people, and homes are lit to welcome him. We hold on to titles, possessions and pride as though they were our identity. Bali shows that what we offer to the Divine, freely and without bargaining, comes back to us as protection and peace. This Bali Padyami, offer something you are holding too tightly, a grudge, a possession or an ambition, to the Divine, and give something useful to someone who needs it.\n\n- DR MANASA NAGABHUSHANAM, DAIV\n\nPIC TALK\n\nAn artist paints Chhath Puja scenes on a wall in New Delhi on Monday ahead of the festival PHOTO: PANKAJ KUMAR"
+      },
+      {
+        "article_id": 987975,
+        "issue_id": 987094,
+        "headline": "Cotton, cables and code: Lessons for digital sovereignty",
+        "byline_author": null,
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                942.968786378036,
+                412.3195375654054,
+                1044.8007728585003,
+                466.62172062324333
+              ],
+              [
+                889.2635601220055,
+                471.8906316843241,
+                1102.8252439185571,
+                553.363365909786
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: Technology | Headline: Cotton, cables and code: Lessons for digital sovereignty | Page(s): 1]\n\nCotton, cables and code: Lessons for digital sovereignty",
+        "prominence_score": 0.75,
+        "source_tool": "hybrid_search",
+        "section": "Technology",
+        "word_count": 8,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "Cotton, cables and code: Lessons for digital sovereignty"
+      },
+      {
+        "article_id": 987927,
+        "issue_id": 987092,
+        "headline": "ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                156.4429770848525,
+                80.01932038201218,
+                421.69514190156633,
+                93.359375
+              ],
+              [
+                95.86069913738892,
+                145.88582780626095,
+                132.70127198903455,
+                171.7321819729276
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY | Page(s): 1]\n\nITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\n\nHT",
+        "prominence_score": 0.75,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 10,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\n\nHT"
+      },
+      {
+        "article_id": 987936,
+        "issue_id": 987092,
+        "headline": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 1,
+        "pages": [
+          1
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                933.36979546701,
+                528.5786098904081,
+                1056.171719107536,
+                553.5911983913846
+              ],
+              [
+                672.2110712168537,
+                580.2713182237412,
+                799.106361214975,
+                645.3040652804906
+              ],
+              [
+                673.848417759892,
+                483.5559421115451,
+                799.106361214975,
+                584.4401041666667
+              ],
+              [
+                803.1997275725703,
+                588.6088477240668,
+                928.457755837896,
+                643.6365763346355
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Corporate & Industry | Headline: NMDW SHAESRALLEN AS TECH STOCKS RALLY | Page(s): 1]\n\nNMDW SHAESRALLEN AS TECH STOCKS RALLY\n\nHoong, 6 mn\u00e1d in the mem. a M what dd E om dorp\u0142y soery chidr Thereoesrme koe Beiping dlmisel allopations\n\nHasng disclosed fhe rwmen te Sivida and won lmwhing an isvosga\u00f1on. Be had peevi Perpo sn as p sprepriaae abos hk ni somhip with the weaa, who workand fer a Sisgaporo-bosnd cananar.\n\nThe so-cilled Ohisese opy olcgtien  emtsetso\u0107. Guo fiaun sod ot a rrgolar Poerign Mhstvory spokesmon sas rei pimsarin",
+        "prominence_score": 0.75,
+        "source_tool": "hybrid_search",
+        "section": "Corporate & Industry",
+        "word_count": 76,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "NMDW SHAESRALLEN AS TECH STOCKS RALLY\n\nHoong, 6 mn\u00e1d in the mem. a M what dd E om dorp\u0142y soery chidr Thereoesrme koe Beiping dlmisel allopations\n\nHasng disclosed fhe rwmen te Sivida and won lmwhing an isvosga\u00f1on. Be had peevi Perpo sn as p sprepriaae abos hk ni somhip with the weaa, who workand fer a Sisgaporo-bosnd cananar.\n\nThe so-cilled Ohisese opy olcgtien  emtsetso\u0107. Guo fiaun sod ot a rrgolar Poerign Mhstvory spokesmon sas rei pimsarin"
+      },
+      {
+        "article_id": 987967,
+        "issue_id": 987092,
+        "headline": "EASY TO READ",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 19,
+        "pages": [
+          19
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                629.108240003648,
+                859.9172254932755,
+                702.4292959942642,
+                873.7579631781396
+              ],
+              [
+                854.7763942290584,
+                859.6696905428818,
+                948.1620872014888,
+                873.510428227746
+              ],
+              [
+                1091.219331334974,
+                859.970149632501,
+                1189.4245588237754,
+                873.8108873173651
+              ],
+              [
+                1318.840096240382,
+                858.9862607135124,
+                1396.2829944833743,
+                872.8269983983764
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: EASY TO READ | Page(s): 19]\n\nEASY TO READ\n\nDAILY EDITORIALS\n\nSECURE & AD-FREE\n\n24X7 SUPPORT",
+        "prominence_score": 0.3,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 10,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "EASY TO READ\n\nDAILY EDITORIALS\n\nSECURE & AD-FREE\n\n24X7 SUPPORT"
+      },
+      {
+        "article_id": 987958,
+        "issue_id": 987092,
+        "headline": "BRAND CHECK FEATURES CHECK SAFETY ???",
+        "byline_author": null,
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "page_number": 5,
+        "pages": [
+          5
+        ],
+        "bboxes": [
+          {
+            "bboxes": [
+              [
+                621.8286985162832,
+                1007.986789279514,
+                988.661663489418,
+                1145.5560472276477
+              ],
+              [
+                794.357411682321,
+                1325.6468031141494,
+                809.4327715399401,
+                1342.3218621148003
+              ],
+              [
+                1038.075248789122,
+                1383.1757439507378,
+                1051.47552154576,
+                1489.8961385091147
+              ]
+            ]
+          }
+        ],
+        "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: BRAND CHECK FEATURES CHECK SAFETY ??? | Page(s): 5]\n\nBRAND CHECK FEATURES CHECK SAFETY ???\n\n1\n\n229/00/EL/E0L90 285",
+        "prominence_score": 0.4,
+        "source_tool": "hybrid_search",
+        "section": "Local/Metro",
+        "word_count": 9,
+        "photos": [],
+        "has_visual_data": false,
+        "visual_type": null,
+        "parent_article_text": "BRAND CHECK FEATURES CHECK SAFETY ???\n\n1\n\n229/00/EL/E0L90 285"
+      },
+      {
+        "article_id": 0,
+        "headline": "Coverage Difference Error: Missing newspaper arguments",
+        "newspaper_name": "Archive",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "snippet": "\u26a0\ufe0f Coverage difference requires both source_newspaper and comparison_newspaper.",
+        "prominence_score": 1.0,
+        "source_tool": "sql_analytics"
+      },
+      {
+        "article_id": 0,
+        "headline": "Coverage Matrix: Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?",
+        "newspaper_name": "Multi-Newspaper Audit",
+        "issue_date": "Comparative Matrix",
+        "pages": [
+          1
+        ],
+        "snippet": "=== 3-TIER COVERAGE RECONCILIATION MATRIX: 'Which newspapers did NOT cover the Mars Rover landing on 2026-11-10?' ===\n\u2022 Total Publications Audited: 52\n\u2022 Confirmed Coverage: 0\n\u2022 Confirmed Omissions (Not Found): 3\n\u2022 Uncertain / Borderline: 0\n\u2022 Processing Errors / Incomplete: 0\n\u2022 Newspapers with no issue uploaded in this window: InvTest NP, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP2, InvTest NP2, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP2, InvTest NP, InvTest NP, InvTest NP2, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2, InvTest NP, InvTest NP2\n\n\u2022 InvTest NP: [NO_ISSUE] Confidence 0.0% - No newspaper issue uploaded in this date window.\n\u2022 InvTest NP2: [NO_ISSUE] Confidence 0.0% - No newspaper issue uploaded in this date window.\n\u2022 Hindustan Times: [NOT_FOUND] Confidence 95.0% - Issue fully ingested and indexed without processing errors; 0 relevant coverage found (confirmed omission).\n\u2022 The Pioneer: [NOT_FOUND] Confidence 95.0% - Issue fully ingested and indexed without processing errors; 0 relevant coverage found (confirmed omission).\n\u2022 The Smoke Herald: [NOT_FOUND] Confidence 95.0% - Issue fully ingested and indexed without processing errors; 0 relevant coverage found (confirmed omission).",
+        "prominence_score": 1.0,
+        "source_tool": "coverage_analysis"
+      }
+    ],
+    "cost_usd": 0.001158,
+    "latency_ms": 15483,
+    "user_id": null,
+    "model_override": null,
+    "enable_web_search": false,
+    "web_search_results": [],
+    "active_issue_id": null,
+    "active_newspaper_name": null,
+    "active_issue_date": null,
+    "attached_article_id": null,
+    "attached_photo_id": null,
+    "attached_asset": {
+      "photo_id": null,
+      "article_id": null,
+      "issue_date": null,
+      "newspaper_name": null,
+      "issue_id": null,
+      "headline": null,
+      "caption": null,
+      "visual_type": null,
+      "page_number": null
+    },
+    "error": null,
+    "evaluation_verdict": {
+      "is_sufficient": false,
+      "quality_score": 0.2,
+      "gap_reason": "The evidence indicates 'Confirmed Omissions (Not Found): 3' but does not list the names of these 3 newspapers. The user specifically asked 'Which newspapers did NOT cover...'.",
+      "detected_gaps": [
+        "llm_diagnosed_gap"
+      ],
+      "recommended_action": "replan_static_tools",
+      "corrective_hints": {
+        "suggested_tool": "sql_analytics",
+        "suggested_query": "List the names of newspapers that did not cover 'Mars Rover landing' on '2026-11-10'.",
+        "missing_newspaper": null
+      }
+    },
+    "recovery_attempts": 1,
+    "gap_diagnosis": "The evidence indicates 'Confirmed Omissions (Not Found): 3' but does not list the names of these 3 newspapers. The user specifically asked 'Which newspapers did NOT cover...'.",
+    "answer_blueprint": {
+      "user_intent": "cross_newspaper_tabular_comparison",
+      "overall_tone": "analytical_comparison",
+      "target_word_count": null,
+      "sections": [
+        {
+          "title": "### \u26a1 Executive Summary: Broadsheet Comparison",
+          "format_type": "narrative",
+          "content_focus": "Overarching synthesis of how the publications framed the issue, common threads, and key differences.",
+          "target_length": "2 to 3 crisp paragraphs"
+        },
+        {
+          "title": "### \ud83d\udcca Cross-Newspaper Comparison Matrix",
+          "format_type": "markdown_table",
+          "content_focus": "Structured comparative table across publications with verified headlines, findings, and angles.",
+          "target_length": "1 row per publication edition"
+        },
+        {
+          "title": "### \ud83d\udccc Key Verified Highlights & Policies",
+          "format_type": "bullet_list",
+          "content_focus": "Specific sector decisions, statistics, policy moves, or quotes with strict inline citations.",
+          "target_length": "3 to 5 bullet points"
+        },
+        {
+          "title": "### \ud83c\udfaf Editorial Framing & Divergence",
+          "format_type": "bullet_list",
+          "content_focus": "Comparative breakdown of editorial tone, prominence, and regional focus between papers.",
+          "target_length": "1 bullet point per publication"
+        },
+        {
+          "title": "### \ud83d\udd0d Explore Further",
+          "format_type": "bullet_list",
+          "content_focus": "Comparative follow-up angles or unresolved developments.",
+          "target_length": "2 to 3 concise prompts"
+        }
+      ],
+      "table_columns": [
+        "Publication",
+        "Issue Date",
+        "Top Headline & Page",
+        "Core Findings",
+        "Editorial Angle"
+      ],
+      "prohibited_elements": [
+        "substituting stories from unrelated sections",
+        "false equivalence across unrelated local articles",
+        "conversational filler"
+      ]
+    },
+    "answer_verification": {
+      "is_valid": true,
+      "has_hallucination": false,
+      "has_contradiction": false,
+      "evidence_gap_detected": false,
+      "quality_score": 0.9,
+      "factual_errors": [],
+      "critique": "Fast fallback verification accepted without LLM judge critique.",
+      "recommended_action": "accept",
+      "refined_answer": null,
+      "dynamic_tool_hint": null,
+      "latency_ms": 3173
+    },
+    "verification_attempts": 1,
+    "extracted_params": {
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10"
+    },
+    "is_condensed": true
+  }
+}

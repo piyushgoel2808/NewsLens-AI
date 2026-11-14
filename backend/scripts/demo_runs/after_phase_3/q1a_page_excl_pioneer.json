@@ -1,0 +1,52 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "id": "q1a_page_excl_pioneer",
+  "query": "Show articles on page 5 but not page 6 in The Pioneer",
+  "latency_ms": 16.19,
+  "extracted_parameters": {
+    "target_newspapers": [
+      "The Pioneer"
+    ],
+    "newspaper_name": "The Pioneer",
+    "target_pages": [
+      "5"
+    ],
+    "include_pages": [
+      5
+    ],
+    "page_filter": "5",
+    "page_number": 5,
+    "exclude_pages": [
+      6
+    ],
+    "exclude_page_filter": "6"
+  },
+  "enforced_tool_plan": [
+    {
+      "tool": "hybrid_search",
+      "arguments": {
+        "query": "Show page 5 but not page 6",
+        "target_newspapers": [
+          "The Pioneer"
+        ],
+        "newspaper_name": "The Pioneer",
+        "target_pages": [
+          "5"
+        ],
+        "include_pages": [
+          5
+        ],
+        "page_filter": "5",
+        "page_number": 5,
+        "exclude_pages": [
+          6
+        ],
+        "exclude_page_filter": "6"
+      },
+      "purpose": "Initial search"
+    }
+  ],
+  "matched_article_count": 0,
+  "matched_pages_distribution": {},
+  "sample_matched_headlines": []
+}

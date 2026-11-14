@@ -1,0 +1,4777 @@
+{
+  "before_dir": "scripts/demo_runs/after_phase_3",
+  "after_dir": "scripts/demo_runs/after_phase_4_live",
+  "before_mode": "sandbox_inprocess_pipeline",
+  "after_mode": "live_local_services",
+  "issues": {
+    "Hindustan Times_Delhi_20261110.pdf": {
+      "before": {
+        "file": "Hindustan Times_Delhi_20261110.pdf",
+        "mode": "sandbox_inprocess_pipeline",
+        "detected_newspaper": "Hindustan Times",
+        "detected_date": "2026-11-10",
+        "brand_votes": {
+          "Hindustan Times": 15
+        },
+        "document_brand_votes": {},
+        "date_votes": {
+          "2026-11-10": 10
+        },
+        "needs_review": false,
+        "pages_count": 19,
+        "articles_count": 15,
+        "ads_count": 0,
+        "photos_count": 1,
+        "orphan_photos_count": 1,
+        "tables_count": 0,
+        "chunks_count": 15,
+        "qdrant_points_count": 15,
+        "qdrant_point_count_source": "derived_from_chunk_count_sandbox"
+      },
+      "after": {
+        "file": "Hindustan Times_Delhi_20261110.pdf",
+        "mode": "live_local_services",
+        "detected_newspaper": "Hindustan Times",
+        "detected_date": "2026-11-10",
+        "brand_votes": {},
+        "document_brand_votes": {},
+        "date_votes": {},
+        "needs_review": true,
+        "pages_count": 19,
+        "articles_count": 275,
+        "ads_count": 6,
+        "photos_count": 59,
+        "orphan_photos_count": 40,
+        "tables_count": 7,
+        "chunks_count": 303,
+        "qdrant_points_count": 303,
+        "qdrant_point_count_source": "unknown"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "brand_votes": {
+          "before": {
+            "Hindustan Times": 15
+          },
+          "after": {}
+        },
+        "date_votes": {
+          "before": {
+            "2026-11-10": 10
+          },
+          "after": {}
+        },
+        "needs_review": {
+          "before": false,
+          "after": true
+        },
+        "articles_count": {
+          "before": 15,
+          "after": 275
+        },
+        "ads_count": {
+          "before": 0,
+          "after": 6
+        },
+        "photos_count": {
+          "before": 1,
+          "after": 59
+        },
+        "orphan_photos_count": {
+          "before": 1,
+          "after": 40
+        },
+        "tables_count": {
+          "before": 0,
+          "after": 7
+        },
+        "chunks_count": {
+          "before": 15,
+          "after": 303
+        },
+        "qdrant_points_count": {
+          "before": 15,
+          "after": 303
+        }
+      }
+    },
+    "Pioneer English Delhi 10-11.pdf": {
+      "before": {
+        "file": "Pioneer English Delhi 10-11.pdf",
+        "mode": "sandbox_inprocess_pipeline",
+        "detected_newspaper": "The Pioneer",
+        "detected_date": "2026-11-10",
+        "brand_votes": {
+          "The Pioneer": 39
+        },
+        "document_brand_votes": {
+          "The Pioneer": 24
+        },
+        "date_votes": {
+          "2026-11-10": 60,
+          "2027-01-01": 2,
+          "2025-04-03": 2,
+          "2025-11-10": 2,
+          "2026-01-28": 2
+        },
+        "needs_review": false,
+        "pages_count": 12,
+        "articles_count": 29,
+        "ads_count": 1,
+        "photos_count": 88,
+        "orphan_photos_count": 39,
+        "tables_count": 0,
+        "chunks_count": 129,
+        "qdrant_points_count": 129,
+        "qdrant_point_count_source": "derived_from_chunk_count_sandbox"
+      },
+      "after": {
+        "file": "Pioneer English Delhi 10-11.pdf",
+        "mode": "live_local_services",
+        "detected_newspaper": "The Pioneer",
+        "detected_date": "2026-11-10",
+        "brand_votes": {},
+        "document_brand_votes": {},
+        "date_votes": {},
+        "needs_review": false,
+        "pages_count": 12,
+        "articles_count": 167,
+        "ads_count": 4,
+        "photos_count": 91,
+        "orphan_photos_count": 20,
+        "tables_count": 0,
+        "chunks_count": 221,
+        "qdrant_points_count": 221,
+        "qdrant_point_count_source": "unknown"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "brand_votes": {
+          "before": {
+            "The Pioneer": 39
+          },
+          "after": {}
+        },
+        "document_brand_votes": {
+          "before": {
+            "The Pioneer": 24
+          },
+          "after": {}
+        },
+        "date_votes": {
+          "before": {
+            "2026-11-10": 60,
+            "2027-01-01": 2,
+            "2025-04-03": 2,
+            "2025-11-10": 2,
+            "2026-01-28": 2
+          },
+          "after": {}
+        },
+        "articles_count": {
+          "before": 29,
+          "after": 167
+        },
+        "ads_count": {
+          "before": 1,
+          "after": 4
+        },
+        "photos_count": {
+          "before": 88,
+          "after": 91
+        },
+        "orphan_photos_count": {
+          "before": 39,
+          "after": 20
+        },
+        "chunks_count": {
+          "before": 129,
+          "after": 221
+        },
+        "qdrant_points_count": {
+          "before": 129,
+          "after": 221
+        }
+      }
+    }
+  },
+  "queries": {
+    "q1a_page_excl_pioneer.json": {
+      "query": "Show articles on page 5 but not page 6 in The Pioneer",
+      "before": {
+        "query_id": "q1a_page_excl_pioneer",
+        "query": "Show articles on page 5 but not page 6 in The Pioneer",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Show page 5 but not page 6",
+              "target_newspapers": [
+                "The Pioneer"
+              ],
+              "newspaper_name": "The Pioneer",
+              "target_pages": [
+                "5"
+              ],
+              "include_pages": [
+                5
+              ],
+              "page_filter": "5",
+              "page_number": 5,
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6"
+            }
+          }
+        ],
+        "evidence_count": 0,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [
+          5
+        ],
+        "exclude_pages": [
+          6
+        ],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q1a_page_excl_pioneer",
+        "query": "Show articles on page 5 but not page 6 in The Pioneer",
+        "mode": "live_local_services",
+        "archetype": "article_catalog",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "The Pioneer",
+              "page_filter": "5",
+              "analysis_type": "issue_summary",
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6",
+              "query": "Show articles on page 5 but not page 6 in The Pioneer"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "page 5",
+              "newspaper_name": "The Pioneer",
+              "page_filter": "5",
+              "top_k": 10,
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "page 6",
+              "newspaper_name": "The Pioneer",
+              "page_filter": "5",
+              "top_k": 10,
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "page 5 but not page 6",
+              "newspaper_name": "The Pioneer",
+              "top_k": 10,
+              "page_filter": "5",
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 29,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [
+          5
+        ],
+        "evidence_article_ids": [
+          987713,
+          987816,
+          987807,
+          987809,
+          987817,
+          987808,
+          987810,
+          987811,
+          987812,
+          987815,
+          987813,
+          987814
+        ],
+        "cited_pages": [
+          5
+        ],
+        "cited_articles": [
+          987807,
+          987808,
+          987809,
+          987810,
+          987811,
+          987812,
+          987813,
+          987814,
+          987815,
+          987816,
+          987817
+        ],
+        "include_pages": [
+          5
+        ],
+        "exclude_pages": [
+          6
+        ],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3121,
+        "answer_length_words": 570,
+        "answer_preview": "### ⚡ Executive Summary: Page 5 Article Catalog  Showing articles from page 5 (excluding page 6) of The Pioneer on 2026-11-10.  ### 📋 Comprehensive Page 5 Articles Catalog  | # | Publication | Issue Date | Page | Section | Headline | Author"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "article_catalog"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Show page 5 but not page 6",
+                "target_newspapers": [
+                  "The Pioneer"
+                ],
+                "newspaper_name": "The Pioneer",
+                "target_pages": [
+                  "5"
+                ],
+                "include_pages": [
+                  5
+                ],
+                "page_filter": "5",
+                "page_number": 5,
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "The Pioneer",
+                "page_filter": "5",
+                "analysis_type": "issue_summary",
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6",
+                "query": "Show articles on page 5 but not page 6 in The Pioneer"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "page 5",
+                "newspaper_name": "The Pioneer",
+                "page_filter": "5",
+                "top_k": 10,
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "page 6",
+                "newspaper_name": "The Pioneer",
+                "page_filter": "5",
+                "top_k": 10,
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "page 5 but not page 6",
+                "newspaper_name": "The Pioneer",
+                "top_k": 10,
+                "page_filter": "5",
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 0,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 29,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [],
+          "after": [
+            5
+          ]
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            5
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 3121
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 570
+        }
+      }
+    },
+    "q1b_page_excl_ht.json": {
+      "query": "Show articles on page 5 but not page 6 in Hindustan Times",
+      "before": {},
+      "after": {
+        "query_id": "q1b_page_excl_ht",
+        "query": "Show articles on page 5 but not page 6 in Hindustan Times",
+        "mode": "live_local_services",
+        "archetype": "article_catalog",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "Hindustan Times",
+              "page_filter": "5",
+              "analysis_type": "issue_summary",
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6",
+              "query": "Show articles on page 5 but not page 6 in Hindustan Times"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "newspaper_name": "Hindustan Times",
+              "page_filter": "5",
+              "top_k": 10,
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6",
+              "query": "Show page 5 but not page 6"
+            }
+          }
+        ],
+        "evidence_count": 24,
+        "evidence_source_types": {
+          "manifest_stub": 23,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [
+          5
+        ],
+        "evidence_article_ids": [
+          987324,
+          987331,
+          987326,
+          987327,
+          987328,
+          987329,
+          987332,
+          987334,
+          987336,
+          987325,
+          987330,
+          987333,
+          987335
+        ],
+        "cited_pages": [
+          5
+        ],
+        "cited_articles": [
+          987324,
+          987325,
+          987326,
+          987327,
+          987328,
+          987329,
+          987330,
+          987331,
+          987332,
+          987333,
+          987334,
+          987335,
+          987336
+        ],
+        "include_pages": [
+          5
+        ],
+        "exclude_pages": [
+          6
+        ],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3273,
+        "answer_length_words": 599,
+        "answer_preview": "### ⚡ Executive Summary: Page 5 Article Catalog  Showing articles from page 5 (excluding page 6) of Hindustan Times on 2026-11-10.  ### 📋 Comprehensive Page 5 Articles Catalog  | # | Publication | Issue Date | Page | Section | Headline | Au"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": null,
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "article_catalog"
+        },
+        "planned_tools": {
+          "before": null,
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "Hindustan Times",
+                "page_filter": "5",
+                "analysis_type": "issue_summary",
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6",
+                "query": "Show articles on page 5 but not page 6 in Hindustan Times"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "newspaper_name": "Hindustan Times",
+                "page_filter": "5",
+                "top_k": 10,
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6",
+                "query": "Show page 5 but not page 6"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": null,
+          "after": 24
+        },
+        "evidence_source_types": {
+          "before": null,
+          "after": {
+            "manifest_stub": 23,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": null,
+          "after": [
+            5
+          ]
+        },
+        "cited_pages": {
+          "before": null,
+          "after": [
+            5
+          ]
+        },
+        "include_pages": {
+          "before": null,
+          "after": [
+            5
+          ]
+        },
+        "exclude_pages": {
+          "before": null,
+          "after": [
+            6
+          ]
+        },
+        "leaked_excluded_pages": {
+          "before": null,
+          "after": []
+        },
+        "has_excluded_page_leak": {
+          "before": null,
+          "after": false
+        },
+        "answer_length_chars": {
+          "before": null,
+          "after": 3273
+        },
+        "answer_length_words": {
+          "before": null,
+          "after": 599
+        }
+      }
+    },
+    "q1b_page_excl_raw.json": {
+      "query": "Show articles on page 5 but not page 6",
+      "before": {
+        "query_id": "q1b_page_excl_raw",
+        "query": "Show articles on page 5 but not page 6",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Show page 5 but not page 6",
+              "target_pages": [
+                "5"
+              ],
+              "include_pages": [
+                5
+              ],
+              "page_filter": "5",
+              "page_number": 5,
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6"
+            }
+          }
+        ],
+        "evidence_count": 0,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [
+          5
+        ],
+        "exclude_pages": [
+          6
+        ],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {},
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": null
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Show page 5 but not page 6",
+                "target_pages": [
+                  "5"
+                ],
+                "include_pages": [
+                  5
+                ],
+                "page_filter": "5",
+                "page_number": 5,
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6"
+              }
+            }
+          ],
+          "after": null
+        },
+        "evidence_count": {
+          "before": 0,
+          "after": null
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": null
+        },
+        "evidence_pages": {
+          "before": [],
+          "after": null
+        },
+        "cited_pages": {
+          "before": [],
+          "after": null
+        },
+        "include_pages": {
+          "before": [
+            5
+          ],
+          "after": null
+        },
+        "exclude_pages": {
+          "before": [
+            6
+          ],
+          "after": null
+        },
+        "leaked_excluded_pages": {
+          "before": [],
+          "after": null
+        },
+        "has_excluded_page_leak": {
+          "before": false,
+          "after": null
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": null
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": null
+        }
+      }
+    },
+    "q1c_page_excl_pioneer_stream.json": {
+      "query": "Show articles on page 5 but not page 6 in The Pioneer",
+      "before": {},
+      "after": {
+        "query_id": "q1c_page_excl_pioneer_stream",
+        "query": "Show articles on page 5 but not page 6 in The Pioneer",
+        "mode": "live_local_services",
+        "archetype": "page_exclusion",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "The Pioneer",
+              "page_filter": "5",
+              "analysis_type": "issue_summary",
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6",
+              "query": "Show articles on page 5 but not page 6 in The Pioneer"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "page 5",
+              "newspaper_name": "The Pioneer",
+              "page_filter": "5",
+              "top_k": 10,
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "page 6",
+              "newspaper_name": "The Pioneer",
+              "page_filter": "5",
+              "top_k": 10,
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "page 5 but not page 6",
+              "newspaper_name": "The Pioneer",
+              "top_k": 10,
+              "page_filter": "5",
+              "exclude_pages": [
+                6
+              ],
+              "exclude_page_filter": "6"
+            }
+          }
+        ],
+        "evidence_count": 0,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [],
+        "cited_pages": [
+          5
+        ],
+        "cited_articles": [
+          987807,
+          987808,
+          987809,
+          987810,
+          987811,
+          987812,
+          987813,
+          987814,
+          987815,
+          987816,
+          987817
+        ],
+        "include_pages": [
+          5
+        ],
+        "exclude_pages": [
+          6
+        ],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3092,
+        "answer_length_words": 570,
+        "answer_preview": "### ⚡ Executive Summary: Page 5 Article Catalog Showing articles from page 5 (excluding page 6) of The Pioneer on 2026-11-10. ### 📋 Comprehensive Page 5 Articles Catalog | # | Publication | Issue Date | Page | Section | Headline | Author / "
+      },
+      "changed_fields": {
+        "mode": {
+          "before": null,
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "page_exclusion"
+        },
+        "planned_tools": {
+          "before": null,
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "The Pioneer",
+                "page_filter": "5",
+                "analysis_type": "issue_summary",
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6",
+                "query": "Show articles on page 5 but not page 6 in The Pioneer"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "page 5",
+                "newspaper_name": "The Pioneer",
+                "page_filter": "5",
+                "top_k": 10,
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "page 6",
+                "newspaper_name": "The Pioneer",
+                "page_filter": "5",
+                "top_k": 10,
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "page 5 but not page 6",
+                "newspaper_name": "The Pioneer",
+                "top_k": 10,
+                "page_filter": "5",
+                "exclude_pages": [
+                  6
+                ],
+                "exclude_page_filter": "6"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": null,
+          "after": 0
+        },
+        "evidence_source_types": {
+          "before": null,
+          "after": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          }
+        },
+        "evidence_pages": {
+          "before": null,
+          "after": []
+        },
+        "cited_pages": {
+          "before": null,
+          "after": [
+            5
+          ]
+        },
+        "include_pages": {
+          "before": null,
+          "after": [
+            5
+          ]
+        },
+        "exclude_pages": {
+          "before": null,
+          "after": [
+            6
+          ]
+        },
+        "leaked_excluded_pages": {
+          "before": null,
+          "after": []
+        },
+        "has_excluded_page_leak": {
+          "before": null,
+          "after": false
+        },
+        "answer_length_chars": {
+          "before": null,
+          "after": 3092
+        },
+        "answer_length_words": {
+          "before": null,
+          "after": 570
+        }
+      }
+    },
+    "q2a_summarize_pioneer_true_name.json": {
+      "query": "Summarize the Pioneer edition of 2026-11-10",
+      "before": {
+        "query_id": "q2a_summarize_pioneer_true_name",
+        "query": "Summarize the Pioneer edition of 2026-11-10",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Summarize edition",
+              "target_newspapers": [
+                "The Pioneer"
+              ],
+              "newspaper_name": "The Pioneer",
+              "target_dates": [
+                "2026-11-10"
+              ],
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q2a_summarize_pioneer_true_name",
+        "query": "Summarize the Pioneer edition of 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "factual_lookup",
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "edition",
+              "newspaper_name": "The Pioneer",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "top_k": 10,
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 10,
+        "evidence_source_types": {
+          "manifest_stub": 10,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          5,
+          6,
+          9,
+          11,
+          12
+        ],
+        "evidence_article_ids": [
+          987846,
+          987712,
+          987714,
+          987873,
+          987820,
+          987865,
+          987864,
+          987878,
+          987824,
+          987817
+        ],
+        "cited_pages": [
+          1,
+          5,
+          11
+        ],
+        "cited_articles": [
+          987714,
+          987817,
+          987865
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3233,
+        "answer_length_words": 476,
+        "answer_preview": "### ⚡ Executive Summary  The Pioneer edition of 2026-11-10 reports on various national and international developments. The edition highlights the Indian Navy's preparations for the passing out parade of its largest-ever Agniveer batch on No"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "factual_lookup"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Summarize edition",
+                "target_newspapers": [
+                  "The Pioneer"
+                ],
+                "newspaper_name": "The Pioneer",
+                "target_dates": [
+                  "2026-11-10"
+                ],
+                "issue_date": "2026-11-10"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "edition",
+                "newspaper_name": "The Pioneer",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "top_k": 10,
+                "issue_date": "2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 10
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 10,
+            "body_chunk": 0,
+            "sql": 0
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": [
+            1,
+            5,
+            6,
+            9,
+            11,
+            12
+          ]
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            5,
+            11
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 3233
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 476
+        }
+      }
+    },
+    "q2b_summarize_pioneer_detected_name.json": {
+      "query": "Summarize the The Pioneer edition of 2026-11-10",
+      "before": {
+        "query_id": "q2b_summarize_pioneer_detected_name",
+        "query": "Summarize the The Pioneer edition of 2026-11-10",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Summarize the edition",
+              "target_newspapers": [
+                "The Pioneer"
+              ],
+              "newspaper_name": "The Pioneer",
+              "target_dates": [
+                "2026-11-10"
+              ],
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q2b_summarize_pioneer_detected_name",
+        "query": "Summarize the The Pioneer edition of 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "factual_lookup",
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "newspaper_name": "The Pioneer",
+              "issue_date": "2026-11-10",
+              "top_k": 10,
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Summarize the edition"
+            }
+          }
+        ],
+        "evidence_count": 10,
+        "evidence_source_types": {
+          "manifest_stub": 10,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          11,
+          12
+        ],
+        "evidence_article_ids": [
+          987724,
+          987729,
+          987725,
+          987730,
+          987865,
+          987800,
+          987878,
+          987788,
+          987787,
+          987802
+        ],
+        "cited_pages": [
+          4,
+          11
+        ],
+        "cited_articles": [
+          987802,
+          987865
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 2235,
+        "answer_length_words": 318,
+        "answer_preview": "### ⚡ Direct Finding & Factual Context  The Pioneer edition of 2026-11-10 reports on various national and international news stories. The most significant development is the Delhi High Court's decision to allow Rana Kapoor's book, while bar"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "factual_lookup"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Summarize the edition",
+                "target_newspapers": [
+                  "The Pioneer"
+                ],
+                "newspaper_name": "The Pioneer",
+                "target_dates": [
+                  "2026-11-10"
+                ],
+                "issue_date": "2026-11-10"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "top_k": 10,
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Summarize the edition"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 10
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 10,
+            "body_chunk": 0,
+            "sql": 0
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": [
+            1,
+            3,
+            4,
+            11,
+            12
+          ]
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            4,
+            11
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 2235
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 318
+        }
+      }
+    },
+    "q2c_summarize_ht.json": {
+      "query": "Summarize the Hindustan Times edition of 2026-11-10",
+      "before": {
+        "query_id": "q2c_summarize_ht",
+        "query": "Summarize the Hindustan Times edition of 2026-11-10",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Summarize the edition",
+              "target_newspapers": [
+                "Hindustan Times"
+              ],
+              "newspaper_name": "Hindustan Times",
+              "target_dates": [
+                "2026-11-10"
+              ],
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q2c_summarize_ht",
+        "query": "Summarize the Hindustan Times edition of 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "factual_lookup",
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "newspaper_name": "Hindustan Times",
+              "issue_date": "2026-11-10",
+              "top_k": 10,
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Summarize the edition"
+            }
+          }
+        ],
+        "evidence_count": 7,
+        "evidence_source_types": {
+          "manifest_stub": 7,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          11,
+          13
+        ],
+        "evidence_article_ids": [
+          987277,
+          987276,
+          987468,
+          987421,
+          987420,
+          987411,
+          987405
+        ],
+        "cited_pages": [
+          1,
+          11
+        ],
+        "cited_articles": [
+          987276,
+          987405,
+          987411
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 2330,
+        "answer_length_words": 387,
+        "answer_preview": "### ⚡ Direct Finding & Factual Context  The Hindustan Times edition of 2026-11-10 reports on various local and national news stories. The most prominent article on the front page is \"The pioneer: India's first The centurion: Sacrifices GM r"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "factual_lookup"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Summarize the edition",
+                "target_newspapers": [
+                  "Hindustan Times"
+                ],
+                "newspaper_name": "Hindustan Times",
+                "target_dates": [
+                  "2026-11-10"
+                ],
+                "issue_date": "2026-11-10"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "newspaper_name": "Hindustan Times",
+                "issue_date": "2026-11-10",
+                "top_k": 10,
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Summarize the edition"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 7
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 7,
+            "body_chunk": 0,
+            "sql": 0
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": [
+            1,
+            11,
+            13
+          ]
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            11
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 2330
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 387
+        }
+      }
+    },
+    "q3a_compare_true_names.json": {
+      "query": "Compare Hindustan Times and Pioneer on 2026-11-10",
+      "before": {
+        "query_id": "q3a_compare_true_names",
+        "query": "Compare Hindustan Times and Pioneer on 2026-11-10",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "top lead stories front page headlines news",
+              "target_newspapers": [
+                "Hindustan Times",
+                "The Pioneer"
+              ],
+              "newspaper_name": "Hindustan Times",
+              "comparison_newspaper": "The Pioneer",
+              "target_dates": [
+                "2026-11-10"
+              ],
+              "issue_date": "2026-11-10",
+              "order_by": "prominence_score",
+              "is_empty_topic": true
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "issue_summary",
+              "newspaper_name": "Hindustan Times",
+              "issue_date": "2026-11-10",
+              "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "issue_summary",
+              "newspaper_name": "The Pioneer",
+              "issue_date": "2026-11-10",
+              "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q3a_compare_true_names",
+        "query": "Compare Hindustan Times and Pioneer on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "cross_newspaper_comparison",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "Hindustan Times",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "The Pioneer",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "comparison",
+              "newspaper_name": "Hindustan Times",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "top_k": 10,
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 29,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987263,
+          987264,
+          987268,
+          987271,
+          987273,
+          987275,
+          987276,
+          987260,
+          987261,
+          987262,
+          987265,
+          987266,
+          987267,
+          987269,
+          987270,
+          987274,
+          987277,
+          987278,
+          987279,
+          987280
+        ],
+        "cited_pages": [
+          1
+        ],
+        "cited_articles": [
+          987260,
+          987261,
+          987262,
+          987263,
+          987264,
+          987265,
+          987266,
+          987267,
+          987268,
+          987269,
+          987270,
+          987271,
+          987273,
+          987275,
+          987276,
+          987716,
+          987718,
+          987721,
+          987722,
+          987732
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3997,
+        "answer_length_words": 643,
+        "answer_preview": "### ⚡ Executive Summary: Broadsheet Comparison  On November 10, 2026, Hindustan Times and The Pioneer published articles on various topics. Hindustan Times led with \"Delhi pollution monitors went dark as AQI surged on Diwali\" (Page 1, 169 w"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "cross_newspaper_comparison"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "top lead stories front page headlines news",
+                "target_newspapers": [
+                  "Hindustan Times",
+                  "The Pioneer"
+                ],
+                "newspaper_name": "Hindustan Times",
+                "comparison_newspaper": "The Pioneer",
+                "target_dates": [
+                  "2026-11-10"
+                ],
+                "issue_date": "2026-11-10",
+                "order_by": "prominence_score",
+                "is_empty_topic": true
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "issue_summary",
+                "newspaper_name": "Hindustan Times",
+                "issue_date": "2026-11-10",
+                "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "issue_summary",
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "Hindustan Times",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Compare Hindustan Times and Pioneer on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "comparison",
+                "newspaper_name": "Hindustan Times",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "top_k": 10,
+                "issue_date": "2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 29,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 3997
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 643
+        }
+      }
+    },
+    "q3b_compare_detected_names.json": {
+      "query": "Compare Hindustan Times and The Pioneer on 2026-11-10",
+      "before": {
+        "query_id": "q3b_compare_detected_names",
+        "query": "Compare Hindustan Times and The Pioneer on 2026-11-10",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "top lead stories front page headlines news",
+              "target_newspapers": [
+                "Hindustan Times",
+                "The Pioneer"
+              ],
+              "newspaper_name": "Hindustan Times",
+              "comparison_newspaper": "The Pioneer",
+              "target_dates": [
+                "2026-11-10"
+              ],
+              "issue_date": "2026-11-10",
+              "order_by": "prominence_score",
+              "is_empty_topic": true
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "issue_summary",
+              "newspaper_name": "Hindustan Times",
+              "issue_date": "2026-11-10",
+              "query": "Compare Hindustan Times and The Pioneer on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "issue_summary",
+              "newspaper_name": "The Pioneer",
+              "issue_date": "2026-11-10",
+              "query": "Compare Hindustan Times and The Pioneer on 2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q3b_compare_detected_names",
+        "query": "Compare Hindustan Times and The Pioneer on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "cross_newspaper_comparison",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "Hindustan Times",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Compare Hindustan Times and The Pioneer on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "The Pioneer",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Compare Hindustan Times and The Pioneer on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "comparison",
+              "newspaper_name": "Hindustan Times",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "top_k": 10,
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 29,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987263,
+          987264,
+          987268,
+          987271,
+          987273,
+          987275,
+          987276,
+          987260,
+          987261,
+          987262,
+          987265,
+          987266,
+          987267,
+          987269,
+          987270,
+          987274,
+          987277,
+          987278,
+          987279,
+          987280
+        ],
+        "cited_pages": [
+          1,
+          16
+        ],
+        "cited_articles": [
+          987260,
+          987261,
+          987262,
+          987263,
+          987264,
+          987265,
+          987266,
+          987267,
+          987268,
+          987269,
+          987270,
+          987271,
+          987273,
+          987275,
+          987276,
+          987509,
+          987716,
+          987718,
+          987721,
+          987722
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 2904,
+        "answer_length_words": 473,
+        "answer_preview": "### ⚡ Executive Summary: Broadsheet Comparison  On November 10, 2026, Hindustan Times and The Pioneer published articles on various topics. Hindustan Times led with \"Delhi pollution monitors went dark as AQI surged on Diwali\" (Page 1, 169 w"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "cross_newspaper_comparison"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "top lead stories front page headlines news",
+                "target_newspapers": [
+                  "Hindustan Times",
+                  "The Pioneer"
+                ],
+                "newspaper_name": "Hindustan Times",
+                "comparison_newspaper": "The Pioneer",
+                "target_dates": [
+                  "2026-11-10"
+                ],
+                "issue_date": "2026-11-10",
+                "order_by": "prominence_score",
+                "is_empty_topic": true
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "issue_summary",
+                "newspaper_name": "Hindustan Times",
+                "issue_date": "2026-11-10",
+                "query": "Compare Hindustan Times and The Pioneer on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "issue_summary",
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "query": "Compare Hindustan Times and The Pioneer on 2026-11-10"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "Hindustan Times",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Compare Hindustan Times and The Pioneer on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Compare Hindustan Times and The Pioneer on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "comparison",
+                "newspaper_name": "Hindustan Times",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "top_k": 10,
+                "issue_date": "2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 29,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            16
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 2904
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 473
+        }
+      }
+    },
+    "q3c_compare_front_pages.json": {
+      "query": "Compare the front pages of Hindustan Times and The Pioneer on 2026-11-10",
+      "before": {
+        "query_id": "q3c_compare_front_pages",
+        "query": "Compare their front pages on 2026-11-10",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "issue_summary",
+              "issue_date": "2026-11-10",
+              "query": "Compare their front pages on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "their",
+              "target_dates": [
+                "2026-11-10"
+              ],
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q3c_compare_front_pages",
+        "query": "Compare the front pages of Hindustan Times and The Pioneer on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "cross_newspaper_comparison",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "Hindustan Times",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Compare the front pages of Hindustan Times and The Pioneer on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "The Pioneer",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Compare the front pages of Hindustan Times and The Pioneer on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "top lead stories front page headlines news",
+              "newspaper_name": "Hindustan Times",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "top_k": 10,
+              "issue_date": "2026-11-10",
+              "order_by": "prominence_score",
+              "is_empty_topic": true
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 29,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987263,
+          987264,
+          987268,
+          987271,
+          987273,
+          987275,
+          987276,
+          987260,
+          987261,
+          987262,
+          987265,
+          987266,
+          987267,
+          987269,
+          987270,
+          987274,
+          987277,
+          987278,
+          987279,
+          987280
+        ],
+        "cited_pages": [
+          1
+        ],
+        "cited_articles": [
+          987260,
+          987261,
+          987262,
+          987263,
+          987264,
+          987265,
+          987266,
+          987267,
+          987268,
+          987269,
+          987270,
+          987271,
+          987273,
+          987275,
+          987276,
+          987718,
+          987721,
+          987722,
+          987723
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3139,
+        "answer_length_words": 544,
+        "answer_preview": "### ⚡ Executive Summary: Broadsheet Comparison  On November 10, 2026, the front pages of Hindustan Times and The Pioneer presented distinct narratives on various national and international issues. Hindustan Times focused on local and nation"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "cross_newspaper_comparison"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "issue_summary",
+                "issue_date": "2026-11-10",
+                "query": "Compare their front pages on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "their",
+                "target_dates": [
+                  "2026-11-10"
+                ],
+                "issue_date": "2026-11-10"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "Hindustan Times",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Compare the front pages of Hindustan Times and The Pioneer on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Compare the front pages of Hindustan Times and The Pioneer on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "top lead stories front page headlines news",
+                "newspaper_name": "Hindustan Times",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "top_k": 10,
+                "issue_date": "2026-11-10",
+                "order_by": "prominence_score",
+                "is_empty_topic": true
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 29,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 3139
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 544
+        }
+      }
+    },
+    "q4a_sports.json": {
+      "query": "Show all Sports articles on 2026-11-10",
+      "before": {
+        "query_id": "q4a_sports",
+        "query": "Show all Sports articles",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Show all Sports",
+              "category_filter": "Sports"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q4a_sports",
+        "query": "Show all Sports articles on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "article_catalog",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "issue_summary",
+              "issue_date": "2026-11-10",
+              "category_filter": "Sports",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Show all Sports articles on 2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 28,
+          "body_chunk": 0,
+          "sql": 2
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987275,
+          987270,
+          987274,
+          987504,
+          987483,
+          987299,
+          987356,
+          987509,
+          987514,
+          987518,
+          987362,
+          987361,
+          987421,
+          987515,
+          987455,
+          987513,
+          987516,
+          987517,
+          987723,
+          987722
+        ],
+        "cited_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          14,
+          16,
+          17
+        ],
+        "cited_articles": [
+          987270,
+          987274,
+          987275,
+          987299,
+          987356,
+          987361,
+          987362,
+          987421,
+          987455,
+          987483,
+          987504,
+          987509,
+          987513,
+          987514,
+          987515,
+          987516,
+          987517,
+          987518,
+          987722,
+          987723,
+          987744,
+          987789,
+          987790,
+          987799,
+          987803,
+          987809,
+          987817,
+          987823,
+          987824,
+          987831,
+          987851,
+          987868,
+          987869,
+          987870,
+          987872,
+          987873,
+          987874,
+          987876,
+          987878
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3855,
+        "answer_length_words": 744,
+        "answer_preview": "### ⚡ Executive Summary: Sports Article Catalog for 2026-11-10  On November 10, 2026, both Hindustan Times and The Pioneer published a total of 18 sports-related articles. The Hindustan Times featured 10 sports articles, while The Pioneer p"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "article_catalog"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Show all Sports",
+                "category_filter": "Sports"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "issue_summary",
+                "issue_date": "2026-11-10",
+                "category_filter": "Sports",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Show all Sports articles on 2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 28,
+            "body_chunk": 0,
+            "sql": 2
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            14,
+            16,
+            17
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 3855
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 744
+        }
+      }
+    },
+    "q4b_business.json": {
+      "query": "Show all Business articles on 2026-11-10",
+      "before": {
+        "query_id": "q4b_business",
+        "query": "Show all Business articles",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Show all Business",
+              "category_filter": "Business & Markets"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q4b_business",
+        "query": "Show all Business articles on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "article_catalog",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "issue_summary",
+              "issue_date": "2026-11-10",
+              "category_filter": "Business & Markets",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Show all Business articles on 2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 28,
+          "body_chunk": 0,
+          "sql": 2
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987271,
+          987269,
+          987504,
+          987507,
+          987321,
+          987346,
+          987506,
+          987509,
+          987338,
+          987503,
+          987535,
+          987402,
+          987413,
+          987458,
+          987505,
+          987508,
+          987538,
+          987439,
+          987455,
+          987502
+        ],
+        "cited_pages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          9,
+          11,
+          12,
+          16,
+          19
+        ],
+        "cited_articles": [
+          987269,
+          987271,
+          987321,
+          987338,
+          987346,
+          987402,
+          987413,
+          987439,
+          987455,
+          987458,
+          987502,
+          987503,
+          987504,
+          987505,
+          987506,
+          987507,
+          987508,
+          987509,
+          987510,
+          987511,
+          987535,
+          987538,
+          987718,
+          987735,
+          987742,
+          987743,
+          987744,
+          987746,
+          987757,
+          987759,
+          987760,
+          987771,
+          987781,
+          987828,
+          987844,
+          987845,
+          987846,
+          987847,
+          987849
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3128,
+        "answer_length_words": 568,
+        "answer_preview": "### ⚡ Executive Summary: Economics & Finance Article Catalog  On November 10, 2026, the Hindustan Times and The Pioneer published a total of 22 and 18 articles, respectively, under the category of Business & Markets. The Hindustan Times had"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "article_catalog"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Show all Business",
+                "category_filter": "Business & Markets"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "issue_summary",
+                "issue_date": "2026-11-10",
+                "category_filter": "Business & Markets",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Show all Business articles on 2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 28,
+            "body_chunk": 0,
+            "sql": 2
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            11,
+            12,
+            16,
+            19
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 3128
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 568
+        }
+      }
+    },
+    "q4c_politics.json": {
+      "query": "Show all Politics articles on 2026-11-10",
+      "before": {
+        "query_id": "q4c_politics",
+        "query": "Show all Politics articles",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Show all Politics",
+              "category_filter": "Politics"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q4c_politics",
+        "query": "Show all Politics articles on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "article_catalog",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "issue_date": "2026-11-10",
+              "category_filter": "Politics",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "Show all Politics articles on 2026-11-10"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Politics",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "category_filter": "Politics",
+              "top_k": 10,
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 29,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987266,
+          987269,
+          987520,
+          987324,
+          987341,
+          987351,
+          987354,
+          987379,
+          987494,
+          987495,
+          987496,
+          987500,
+          987501,
+          987343,
+          987443,
+          987456,
+          987474,
+          987492,
+          987493,
+          987340
+        ],
+        "cited_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          18,
+          19
+        ],
+        "cited_articles": [
+          987266,
+          987269,
+          987324,
+          987325,
+          987340,
+          987341,
+          987343,
+          987351,
+          987354,
+          987355,
+          987357,
+          987379,
+          987416,
+          987443,
+          987446,
+          987456,
+          987474,
+          987475,
+          987492,
+          987493,
+          987494,
+          987495,
+          987496,
+          987497,
+          987498,
+          987499,
+          987500,
+          987501,
+          987520,
+          987536,
+          987713,
+          987716,
+          987719,
+          987724,
+          987731,
+          987734,
+          987738,
+          987739,
+          987747,
+          987748,
+          987772,
+          987779,
+          987782,
+          987789,
+          987791,
+          987799,
+          987803,
+          987807,
+          987809,
+          987816,
+          987817,
+          987818,
+          987820,
+          987821,
+          987823,
+          987826,
+          987831,
+          987849,
+          987852,
+          987857
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 3037,
+        "answer_length_words": 552,
+        "answer_preview": "### ⚡ Executive Summary: Politics & Governance Article Catalog  On November 10, 2026, the Hindustan Times and The Pioneer published a range of articles on politics and governance. The Hindustan Times featured 9 articles in its Politics sect"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "article_catalog"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Show all Politics",
+                "category_filter": "Politics"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "issue_date": "2026-11-10",
+                "category_filter": "Politics",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "Show all Politics articles on 2026-11-10"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Politics",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "category_filter": "Politics",
+                "top_k": 10,
+                "issue_date": "2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 29,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            18,
+            19
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 3037
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 552
+        }
+      }
+    },
+    "q5a_titles_pioneer_true.json": {
+      "query": "List all article titles from Pioneer on 2026-11-10",
+      "before": {
+        "query_id": "q5a_titles_pioneer_true",
+        "query": "List all article titles from Pioneer",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "titles from",
+              "target_newspapers": [
+                "The Pioneer"
+              ],
+              "newspaper_name": "The Pioneer"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q5a_titles_pioneer_true",
+        "query": "List all article titles from Pioneer on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "article_catalog",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "The Pioneer",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "List all article titles from Pioneer on 2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 29,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987716,
+          987723,
+          987732,
+          987713,
+          987715,
+          987721,
+          987722,
+          987726,
+          987731,
+          987714,
+          987727,
+          987718,
+          987719,
+          987725,
+          987733,
+          987720,
+          987724,
+          987728,
+          987729,
+          987730
+        ],
+        "cited_pages": [
+          1,
+          2,
+          3
+        ],
+        "cited_articles": [
+          987712,
+          987713,
+          987714,
+          987715,
+          987716,
+          987717,
+          987718,
+          987719,
+          987720,
+          987721,
+          987722,
+          987723,
+          987724,
+          987725,
+          987726,
+          987727,
+          987728,
+          987729,
+          987730,
+          987731,
+          987732,
+          987733,
+          987734,
+          987744,
+          987745,
+          987746,
+          987761,
+          987762,
+          987772,
+          987790
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 2698,
+        "answer_length_words": 501,
+        "answer_preview": "### ⚡ Executive Summary: Archive Article Catalog  The Pioneer newspaper published on 2026-11-10 contains a total of 171 articles across various sections. The top sections with the most articles are News Briefs (64) and Technology (8). The a"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "article_catalog"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "titles from",
+                "target_newspapers": [
+                  "The Pioneer"
+                ],
+                "newspaper_name": "The Pioneer"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "List all article titles from Pioneer on 2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 29,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            2,
+            3
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 2698
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 501
+        }
+      }
+    },
+    "q5b_titles_pioneer_detected.json": {
+      "query": "List all article titles from The Pioneer on 2026-11-10",
+      "before": {
+        "query_id": "q5b_titles_pioneer_detected",
+        "query": "List all article titles from The Pioneer",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "titles from",
+              "target_newspapers": [
+                "The Pioneer"
+              ],
+              "newspaper_name": "The Pioneer"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q5b_titles_pioneer_detected",
+        "query": "List all article titles from The Pioneer on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "article_catalog",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "The Pioneer",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "List all article titles from The Pioneer on 2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 29,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987716,
+          987723,
+          987732,
+          987713,
+          987715,
+          987721,
+          987722,
+          987726,
+          987731,
+          987714,
+          987727,
+          987718,
+          987719,
+          987725,
+          987733,
+          987720,
+          987724,
+          987728,
+          987729,
+          987730
+        ],
+        "cited_pages": [
+          1,
+          2,
+          3
+        ],
+        "cited_articles": [
+          987712,
+          987713,
+          987714,
+          987715,
+          987716,
+          987717,
+          987718,
+          987719,
+          987720,
+          987721,
+          987722,
+          987723,
+          987724,
+          987725,
+          987726,
+          987727,
+          987728,
+          987729,
+          987730,
+          987731,
+          987732,
+          987733,
+          987734,
+          987744,
+          987745,
+          987746,
+          987761,
+          987762,
+          987772,
+          987790
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 5947,
+        "answer_length_words": 1063,
+        "answer_preview": "### ⚡ Executive Summary: Archive Article Catalog  The Pioneer's November 10, 2026, edition contains a diverse range of articles across various sections, including Technology, Sports, Politics, Crime & Law, National, and more. A total of 171"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "article_catalog"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "titles from",
+                "target_newspapers": [
+                  "The Pioneer"
+                ],
+                "newspaper_name": "The Pioneer"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "List all article titles from The Pioneer on 2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 29,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            2,
+            3
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 5947
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 1063
+        }
+      }
+    },
+    "q5c_titles_ht.json": {
+      "query": "List all article titles from Hindustan Times on 2026-11-10",
+      "before": {
+        "query_id": "q5c_titles_ht",
+        "query": "List all article titles from Hindustan Times",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "titles from",
+              "target_newspapers": [
+                "Hindustan Times"
+              ],
+              "newspaper_name": "Hindustan Times"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q5c_titles_ht",
+        "query": "List all article titles from Hindustan Times on 2026-11-10",
+        "mode": "live_local_services",
+        "archetype": "article_catalog",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "newspaper_name": "Hindustan Times",
+              "issue_date": "2026-11-10",
+              "analysis_type": "issue_summary",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "query": "List all article titles from Hindustan Times on 2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 30,
+        "evidence_source_types": {
+          "manifest_stub": 29,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [
+          987263,
+          987264,
+          987268,
+          987271,
+          987273,
+          987275,
+          987276,
+          987260,
+          987261,
+          987262,
+          987265,
+          987266,
+          987267,
+          987269,
+          987270,
+          987274,
+          987277,
+          987278,
+          987279,
+          987280
+        ],
+        "cited_pages": [
+          1,
+          2,
+          3
+        ],
+        "cited_articles": [
+          987260,
+          987261,
+          987262,
+          987263,
+          987264,
+          987265,
+          987266,
+          987267,
+          987268,
+          987269,
+          987270,
+          987271,
+          987272,
+          987273,
+          987274,
+          987275,
+          987276,
+          987277,
+          987278,
+          987279,
+          987280,
+          987283,
+          987287,
+          987289,
+          987291,
+          987294,
+          987296,
+          987303,
+          987306,
+          987309
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 4528,
+        "answer_length_words": 850,
+        "answer_preview": "### ⚡ Executive Summary: Archive Article Catalog  Hindustan Times published 281 articles on November 10, 2026, across various sections. The top 5 sections by article count are: Local/Metro (118), News Briefs (56), Corporate & Industry (8), "
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "article_catalog"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "titles from",
+                "target_newspapers": [
+                  "Hindustan Times"
+                ],
+                "newspaper_name": "Hindustan Times"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "newspaper_name": "Hindustan Times",
+                "issue_date": "2026-11-10",
+                "analysis_type": "issue_summary",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "query": "List all article titles from Hindustan Times on 2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 30
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 29,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1,
+            2,
+            3
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 4528
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 850
+        }
+      }
+    },
+    "q6a_non_coverage.json": {
+      "query": "Which newspapers did NOT cover Scan to?",
+      "before": {
+        "query_id": "q6a_non_coverage",
+        "query": "Which newspapers did NOT cover Scan to Subscribe?",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "coverage_analysis",
+            "arguments": {
+              "query": "Which newspapers Scan to Subscribe",
+              "newspaper_name": "Hindustan Times"
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "count_issues",
+              "query": "Which newspapers did NOT cover Scan to Subscribe?"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Which did NOT cover Scan to Subscribe?"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q6a_non_coverage",
+        "query": "Which newspapers did NOT cover Scan to?",
+        "mode": "live_local_services",
+        "archetype": "quantitative_trend",
+        "planned_tools": [
+          {
+            "tool_name": "coverage_analysis",
+            "arguments": {
+              "query": "Which newspapers Scan to"
+            }
+          },
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "count_issues",
+              "query": "Which newspapers did NOT cover Scan to?"
+            }
+          }
+        ],
+        "evidence_count": 2,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 2
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [],
+        "cited_pages": [
+          1
+        ],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 612,
+        "answer_length_words": 97,
+        "answer_preview": "### ⚡ Direct Finding  Based on the verified evidence, the following newspapers did NOT cover Scan to:  * Hindustan Times (with a confidence level of 95.0%): Issue fully ingested and indexed without processing errors; 0 relevant coverage fou"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "quantitative_trend"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "coverage_analysis",
+              "arguments": {
+                "query": "Which newspapers Scan to Subscribe",
+                "newspaper_name": "Hindustan Times"
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "count_issues",
+                "query": "Which newspapers did NOT cover Scan to Subscribe?"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Which did NOT cover Scan to Subscribe?"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "coverage_analysis",
+              "arguments": {
+                "query": "Which newspapers Scan to"
+              }
+            },
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "count_issues",
+                "query": "Which newspapers did NOT cover Scan to?"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 2
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 2
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 612
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 97
+        }
+      }
+    },
+    "q6b_coverage_pages.json": {
+      "query": "Which newspapers covered Scan to, with page numbers?",
+      "before": {
+        "query_id": "q6b_coverage_pages",
+        "query": "Which newspapers covered Scan to Subscribe, with page numbers?",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "count_issues",
+              "query": "Which newspapers covered Scan to Subscribe, with page numbers?"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Which covered Scan to Subscribe, page numbers?"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q6b_coverage_pages",
+        "query": "Which newspapers covered Scan to, with page numbers?",
+        "mode": "live_local_services",
+        "archetype": "quantitative_trend",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "count_issues",
+              "category_filter": "Scan to",
+              "query": "Which newspapers covered Scan to, with page numbers?"
+            }
+          }
+        ],
+        "evidence_count": 1,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [],
+        "cited_pages": [
+          1
+        ],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 428,
+        "answer_length_words": 67,
+        "answer_preview": "### ⚡ Direct Finding  According to the Archive Statistical Analytics, 2 newspapers (Hindustan Times and The Pioneer) covered the topic \"Scan to\" on November 10, 2026, with a total of 2 issues.  ### 📊 Key Computed Metrics  • **Total Matching"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "quantitative_trend"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "count_issues",
+                "query": "Which newspapers covered Scan to Subscribe, with page numbers?"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Which covered Scan to Subscribe, page numbers?"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "count_issues",
+                "category_filter": "Scan to",
+                "query": "Which newspapers covered Scan to, with page numbers?"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 1
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 428
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 67
+        }
+      }
+    },
+    "q7_prominence.json": {
+      "query": "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?",
+      "before": {
+        "query_id": "q7_prominence",
+        "query": "Which newspaper gave the most prominence to Delhi pollution or elections?",
+        "mode": "sandbox_inprocess_pipeline",
+        "archetype": null,
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "count_issues",
+              "query": "Which newspaper gave the most prominence to Delhi pollution or elections?"
+            }
+          },
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "Which gave the most prominence to Delhi pollution or elections?",
+              "category_filter": "Politics"
+            }
+          }
+        ],
+        "evidence_count": 44,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 0,
+        "answer_length_words": 0,
+        "answer_preview": ""
+      },
+      "after": {
+        "query_id": "q7_prominence",
+        "query": "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?",
+        "mode": "live_local_services",
+        "archetype": "quantitative_trend",
+        "planned_tools": [
+          {
+            "tool_name": "sql_analytics",
+            "arguments": {
+              "analysis_type": "count_issues",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "category_filter": "Delhi pollution or elections",
+              "issue_date": "2026-11-10",
+              "query": "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?"
+            }
+          }
+        ],
+        "evidence_count": 1,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 1
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [],
+        "cited_pages": [
+          1
+        ],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 382,
+        "answer_length_words": 57,
+        "answer_preview": "### ⚡ Executive Summary  On 2026-11-10, Hindustan Times gave the most prominence to Delhi pollution, while The Pioneer focused on the Delhi elections.  ### 📊 Key Computed Metrics  * **Newspaper(s)**: Hindustan Times, The Pioneer * **Total M"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": "sandbox_inprocess_pipeline",
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "quantitative_trend"
+        },
+        "planned_tools": {
+          "before": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "count_issues",
+                "query": "Which newspaper gave the most prominence to Delhi pollution or elections?"
+              }
+            },
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "Which gave the most prominence to Delhi pollution or elections?",
+                "category_filter": "Politics"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool_name": "sql_analytics",
+              "arguments": {
+                "analysis_type": "count_issues",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "category_filter": "Delhi pollution or elections",
+                "issue_date": "2026-11-10",
+                "query": "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": 44,
+          "after": 1
+        },
+        "evidence_source_types": {
+          "before": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          },
+          "after": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 1
+          }
+        },
+        "evidence_pages": {
+          "before": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "after": []
+        },
+        "cited_pages": {
+          "before": [],
+          "after": [
+            1
+          ]
+        },
+        "answer_length_chars": {
+          "before": 0,
+          "after": 382
+        },
+        "answer_length_words": {
+          "before": 0,
+          "after": 57
+        }
+      }
+    },
+    "q8_top_events.json": {
+      "query": "What were the top events of the day on 2026-11-10?",
+      "before": {},
+      "after": {
+        "query_id": "q8_top_events",
+        "query": "What were the top events of the day on 2026-11-10?",
+        "mode": "live_local_services",
+        "archetype": "factual_lookup",
+        "planned_tools": [
+          {
+            "tool_name": "hybrid_search",
+            "arguments": {
+              "query": "top events the day",
+              "date_from": "2026-11-10",
+              "date_to": "2026-11-10",
+              "top_k": 5,
+              "issue_date": "2026-11-10"
+            }
+          }
+        ],
+        "evidence_count": 5,
+        "evidence_source_types": {
+          "manifest_stub": 5,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [
+          2,
+          4,
+          12
+        ],
+        "evidence_article_ids": [
+          987319,
+          987284,
+          987882,
+          987873,
+          987870
+        ],
+        "cited_pages": [
+          12
+        ],
+        "cited_articles": [
+          987870,
+          987873,
+          987882
+        ],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 1880,
+        "answer_length_words": 285,
+        "answer_preview": "### ⚡ Direct Finding & Factual Context  On 2026-11-10, the top events of the day, as reported by Hindustan Times and The Pioneer, include:  * India's hockey teams winning gold at the Asian Games and securing direct qualification for the 202"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": null,
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "factual_lookup"
+        },
+        "planned_tools": {
+          "before": null,
+          "after": [
+            {
+              "tool_name": "hybrid_search",
+              "arguments": {
+                "query": "top events the day",
+                "date_from": "2026-11-10",
+                "date_to": "2026-11-10",
+                "top_k": 5,
+                "issue_date": "2026-11-10"
+              }
+            }
+          ]
+        },
+        "evidence_count": {
+          "before": null,
+          "after": 5
+        },
+        "evidence_source_types": {
+          "before": null,
+          "after": {
+            "manifest_stub": 5,
+            "body_chunk": 0,
+            "sql": 0
+          }
+        },
+        "evidence_pages": {
+          "before": null,
+          "after": [
+            2,
+            4,
+            12
+          ]
+        },
+        "cited_pages": {
+          "before": null,
+          "after": [
+            12
+          ]
+        },
+        "include_pages": {
+          "before": null,
+          "after": []
+        },
+        "exclude_pages": {
+          "before": null,
+          "after": []
+        },
+        "leaked_excluded_pages": {
+          "before": null,
+          "after": []
+        },
+        "has_excluded_page_leak": {
+          "before": null,
+          "after": false
+        },
+        "answer_length_chars": {
+          "before": null,
+          "after": 1880
+        },
+        "answer_length_words": {
+          "before": null,
+          "after": 285
+        }
+      }
+    },
+    "q9_follow_up.json": {
+      "query": "Which newspaper was this from?",
+      "before": {},
+      "after": {
+        "query_id": "q9_follow_up",
+        "query": "Which newspaper was this from?",
+        "mode": "live_local_services",
+        "archetype": "conversational_meta_query",
+        "planned_tools": [],
+        "evidence_count": 0,
+        "evidence_source_types": {
+          "manifest_stub": 0,
+          "body_chunk": 0,
+          "sql": 0
+        },
+        "evidence_pages": [],
+        "evidence_article_ids": [],
+        "cited_pages": [],
+        "cited_articles": [],
+        "include_pages": [],
+        "exclude_pages": [],
+        "leaked_excluded_pages": [],
+        "has_excluded_page_leak": false,
+        "answer_length_chars": 706,
+        "answer_length_words": 105,
+        "answer_preview": "### ⚡ Executive Summary  The newspaper in question is **The Pioneer**, as reported in the conversation history. The specific edition mentioned is from 2026-11-10.  ### 📰 Broadsheet Perspectives & Focus Areas  *   **The Pioneer** is a promin"
+      },
+      "changed_fields": {
+        "mode": {
+          "before": null,
+          "after": "live_local_services"
+        },
+        "archetype": {
+          "before": null,
+          "after": "conversational_meta_query"
+        },
+        "planned_tools": {
+          "before": null,
+          "after": []
+        },
+        "evidence_count": {
+          "before": null,
+          "after": 0
+        },
+        "evidence_source_types": {
+          "before": null,
+          "after": {
+            "manifest_stub": 0,
+            "body_chunk": 0,
+            "sql": 0
+          }
+        },
+        "evidence_pages": {
+          "before": null,
+          "after": []
+        },
+        "cited_pages": {
+          "before": null,
+          "after": []
+        },
+        "include_pages": {
+          "before": null,
+          "after": []
+        },
+        "exclude_pages": {
+          "before": null,
+          "after": []
+        },
+        "leaked_excluded_pages": {
+          "before": null,
+          "after": []
+        },
+        "has_excluded_page_leak": {
+          "before": null,
+          "after": false
+        },
+        "answer_length_chars": {
+          "before": null,
+          "after": 706
+        },
+        "answer_length_words": {
+          "before": null,
+          "after": 105
+        }
+      }
+    }
+  }
+}

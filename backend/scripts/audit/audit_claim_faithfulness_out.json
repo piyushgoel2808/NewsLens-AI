@@ -1,0 +1,1286 @@
+{
+  "total_queries": 20,
+  "total_claims": 142,
+  "total_supported": 126,
+  "total_unsupported": 16,
+  "total_cited": 142,
+  "total_uncited": 0,
+  "overall_supported_pct": 88.7,
+  "overall_cited_pct": 100.0,
+  "results": [
+    {
+      "id": "q1a_page_excl_pioneer",
+      "query": "Show articles on page 5 but not page 6 in The Pioneer",
+      "claims_count": 8,
+      "supported": 7,
+      "unsupported": 1,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 87.5,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "Showing articles from page 5 (excluding page 6) of The Pioneer on 2026-11-10",
+          "overlap_ratio": 0.6,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        },
+        {
+          "claim": "\ud83d\udccb Comprehensive Page 5 Articles Catalog",
+          "overlap_ratio": 0.0,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "1 | The Pioneer | 2026-11-10 | 5 | National | Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        },
+        {
+          "claim": "2 | The Pioneer | 2026-11-10 | 5 | Health | No rasogollas for bullets: Bengal CM against 4th death in 6 months | Saugat Sengupta",
+          "overlap_ratio": 0.86,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        },
+        {
+          "claim": "3 | The Pioneer | 2026-11-10 | 5 | News Briefs | [Shorts] 'The police have not been given their weapon to hide them in their pockets \u2026 they ",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        },
+        {
+          "claim": "4 | The Pioneer | 2026-11-10 | 5 | National | Navy to pass out largest-ever Agniveer batch on November 13",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        },
+        {
+          "claim": "5 | The Pioneer | 2026-11-10 | 5 | National | Delhi SIR: Three lakh applications filed after excluded from draft roll",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"J&K warehouse market fire exposes CM-LG coordination lapses\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word count"
+        },
+        {
+          "claim": "6 | The Pioneer | 2026-11-10 | 5 | News Briefs | [Shorts] The Monday's encounter was fourth in the past six months with the last two taking ",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        }
+      ]
+    },
+    {
+      "id": "q1b_page_excl_ht",
+      "query": "Show articles on page 5 but not page 6 in Hindustan Times",
+      "claims_count": 8,
+      "supported": 7,
+      "unsupported": 1,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 87.5,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "Showing articles from page 5 (excluding page 6) of Hindustan Times on 2026-11-10",
+          "overlap_ratio": 0.6,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 13 \u2022 Total Issue Pages: 19  Articl"
+        },
+        {
+          "claim": "\ud83d\udccb Comprehensive Page 5 Articles Catalog",
+          "overlap_ratio": 0.0,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "1 | Hindustan Times | 2026-11-10 | 5 | National | Spike in Punjab f\u00e4rm fires kicks off BJP-AAP row | Peras Singh andl Kasare Tr\u00e1lkash",
+          "overlap_ratio": 0.71,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 13 \u2022 Total Issue Pages: 19  Articl"
+        },
+        {
+          "claim": "2 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | Is this Delhi's greatest monument? | Mayank Aurten Soofi",
+          "overlap_ratio": 0.73,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 13 \u2022 Total Issue Pages: 19  Articl"
+        },
+        {
+          "claim": "3 | Hindustan Times | 2026-11-10 | 5 | Health | Bheraat socn the Dee | Delhiwale",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 13 \u2022 Total Issue Pages: 19  Articl"
+        },
+        {
+          "claim": "4 | Hindustan Times | 2026-11-10 | 5 | Local/Metro | ofy",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 13 \u2022 Total Issue Pages: 19  Articl"
+        },
+        {
+          "claim": "Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly\" published in Hindustan"
+        },
+        {
+          "claim": "Aanatoar and Baada negoctisaly",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"ofy. Tors Tems coedinsed os In thc csubtve diribe by Perenopwr 5) nd Sengre Wictors. Aanatoar and Baada negoctisaly\" published in Hindustan"
+        }
+      ]
+    },
+    {
+      "id": "q1c_page_excl_pioneer_stream",
+      "query": "Show articles on page 5 but not page 6 in The Pioneer",
+      "claims_count": 7,
+      "supported": 7,
+      "unsupported": 0,
+      "cited": 7,
+      "uncited": 0,
+      "support_pct": 100.0,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "\ud83d\udccb Comprehensive Page 5 Articles Catalog | # | Publication | Issue Date | Page | Section | Headline | Author / Byline | | --- | --- | --- | -",
+          "overlap_ratio": 0.88,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word cou"
+        },
+        {
+          "claim": "[The Pioneer, 2026-11-10, Page 5, Section: National] * No rasogollas for bullets: Bengal CM against 4th death in 6 months: The article repor",
+          "overlap_ratio": 0.77,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word cou"
+        },
+        {
+          "claim": "[The Pioneer, 2026-11-10, Page 5, Section: Health] * Navy to pass out largest-ever Agniveer batch on November 13: The article reports on the",
+          "overlap_ratio": 0.82,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        },
+        {
+          "claim": "[The Pioneer, 2026-11-10, Page 5, Section: National] * Delhi SIR: Three lakh applications filed after excluded from draft roll: The article ",
+          "overlap_ratio": 0.73,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Delhi SIR: Three lakh applications filed after excluded from draft roll\" published in The Pioneer on Page 5 (2026-11-10). Section: National"
+        },
+        {
+          "claim": "[The Pioneer, 2026-11-10, Page 5, Section: National] ### \ud83d\udd0d Explore Further * Investigate the recent surge in police encounter deaths in Beng",
+          "overlap_ratio": 0.57,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        },
+        {
+          "claim": "Analyze the implications of the Punjab Police's deportation of the key gang member on the state's law and order situation",
+          "overlap_ratio": 0.47,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Punjab Police deports key DoniBal-Prabh Dassuwal gang kingpin\" published in The Pioneer on Page 5 (2026-11-10). Section: National, Word cou"
+        },
+        {
+          "claim": "Examine the impact of the recent electoral roll exclusions in Delhi on the city's electoral landscape",
+          "overlap_ratio": 0.38,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) - PAGE 5 === \u2022 Total Articles on Page 5: 12 \u2022 Total Issue Pages: 12  Articles o"
+        }
+      ]
+    },
+    {
+      "id": "q2a_summarize_pioneer_true_name",
+      "query": "Summarize the Pioneer edition of 2026-11-10",
+      "claims_count": 8,
+      "supported": 7,
+      "unsupported": 1,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 87.5,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "The Pioneer edition of 2026-11-10 reports on various national and international developments",
+          "overlap_ratio": 0.6,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "Lucknow set to host AgroTech 2026 in December  PIONEER NEWS SERVICE n New Delhi  Lucknow  is  set  to  host  an unprecedented gathering of n"
+        },
+        {
+          "claim": "The edition highlights the Indian Navy's preparations for the passing out parade of its largest-ever Agniveer batch on November 13",
+          "overlap_ratio": 0.78,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "Navy to pass out largest-ever Agniveer batch on November 13  PIONEER NEWS SERVICE  n New Delhi  The Indian Navy will hold the passing  out  "
+        },
+        {
+          "claim": "Additionally, it covers the Union Minister for Minority Affairs, Kiren Rijiju, attending the sixth Hajj Conference and Exhibition in Saudi A",
+          "overlap_ratio": 0.53,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: World/International | Headline: Union Minister Rijiju attends Hajj Conference in Saudi"
+        },
+        {
+          "claim": "The edition also reports on the Delhi High Court allowing Rana Kapoor's book, while barring derogatory parts",
+          "overlap_ratio": 0.69,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Exact Chunk Match]: [Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: Delhi High court allows Rana Kapoor book,"
+        },
+        {
+          "claim": "Furthermore, it covers the Enforcement Directorate attaching assets worth over \u20b910 crore in Jammu and Kashmir in a money laundering case lin",
+          "overlap_ratio": 0.19,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "The Indian Navy will hold the passing out parade of its largest-ever Agniveer batch on November 13, with Navy Chief Admiral Krishna Swaminat",
+          "overlap_ratio": 0.69,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "Navy to pass out largest-ever Agniveer batch on November 13  PIONEER NEWS SERVICE  n New Delhi  The Indian Navy will hold the passing  out  "
+        },
+        {
+          "claim": "[The Pioneer, 2026-11-10, Page 5, Section: National]",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "Lucknow set to host AgroTech 2026 in December  PIONEER NEWS SERVICE n New Delhi  Lucknow  is  set  to  host  an unprecedented gathering of n"
+        },
+        {
+          "claim": "Union Minister for Minority Affairs Kiren Rijiju attended the sixth Hajj Conference and Exhibition in Saudi Arabia, reaffirming India's comm",
+          "overlap_ratio": 0.48,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: World/International | Headline: Union Minister Rijiju attends Hajj Conference in Saudi"
+        }
+      ]
+    },
+    {
+      "id": "q2b_summarize_pioneer_detected_name",
+      "query": "Summarize the The Pioneer edition of 2026-11-10",
+      "claims_count": 8,
+      "supported": 7,
+      "unsupported": 1,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 87.5,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "The Pioneer edition of 2026-11-10 reports on various national and international news stories",
+          "overlap_ratio": 0.45,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] According to the police, Bhadauria took out a meat cl"
+        },
+        {
+          "claim": "The most significant development is the Delhi High Court's decision to allow Rana Kapoor's book, while barring derogatory parts",
+          "overlap_ratio": 0.71,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Exact Chunk Match]: [Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: Delhi High court allows Rana Kapoor book,"
+        },
+        {
+          "claim": "The court's restraint is confined to specific imputations found to be prima facie sustained, protecting Rana Kapoor's reputation against fur",
+          "overlap_ratio": 0.35,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "The Delhi High Court allows Rana Kapoor's book, but bars derogatory parts",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Exact Chunk Match]: [Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: Delhi High court allows Rana Kapoor book,"
+        },
+        {
+          "claim": "[{The Pioneer}, 2026-11-10, Page 11, Section: Crime & Law, Word Count: 735 words, Headline: \"Delhi High court allows Rana Kapoor book, bars ",
+          "overlap_ratio": 0.81,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Exact Chunk Match]: [Newspaper: The Pioneer | Date: 2026-11-10 | Section: Crime & Law | Headline: Delhi High court allows Rana Kapoor book,"
+        },
+        {
+          "claim": "The Enforcement Directorate (ED) attaches assets worth over \u20b910 crore in Jammu and Kashmir in a money laundering case linked to alleged irre",
+          "overlap_ratio": 0.21,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "[{The Pioneer}, 2026-11-10, Page 11, Section: Crime & Law, Word Count: 735 words, Headline: \"PMEGP: ED attaches assets worth over ` 10 crore",
+          "overlap_ratio": 0.47,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] According to the police, Bhadauria took out a meat cl"
+        },
+        {
+          "claim": "A telephone conversation between Prime Minister Modi and Ukrainian President Zelensky follows previous contacts between the two leaders",
+          "overlap_ratio": 0.65,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: The Pioneer | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] The  telephone  conversation follows  previous  conta"
+        }
+      ]
+    },
+    {
+      "id": "q2c_summarize_ht",
+      "query": "Summarize the Hindustan Times edition of 2026-11-10",
+      "claims_count": 8,
+      "supported": 5,
+      "unsupported": 3,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 62.5,
+      "cited_pct": 100.0,
+      "specificity": 4,
+      "claims_detail": [
+        {
+          "claim": "The Hindustan Times edition of 2026-11-10 reports on various local and national news stories",
+          "overlap_ratio": 0.5,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] t, thecuikngeolsnoving the raleofine ntnunioneolj"
+        },
+        {
+          "claim": "The most prominent article on the front page is \"The pioneer: India's first The centurion: Sacrifices GM recalls his challenges paid off, sa",
+          "overlap_ratio": 0.68,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri  Viremansthen Anand Sasan Niman  W yhan I"
+        },
+        {
+          "claim": "The article \"The pioneer: India's first The centurion: Sacrifices GM recalls his challenges paid off, says Shrivatri\" profiles Viremansthen ",
+          "overlap_ratio": 0.88,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri  Viremansthen Anand Sasan Niman  W yhan I"
+        },
+        {
+          "claim": "Niman recalls his challenges and successes in becoming a renowned expert, stating, \"W yhan I was grwring up",
+          "overlap_ratio": 0.62,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri  Viremansthen Anand Sasan Niman  W yhan I"
+        },
+        {
+          "claim": "beceiting \u00e0 G a For Endiams, We were all comvery real challmge peting to bocwme the first Gram\u00e9manter and I spent twe yors chelng fhot tle I",
+          "overlap_ratio": 0.23,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "The article also mentions that Niman's father, a railway employee, was instrumental in his early education, stating, \"His fither, a railwa\u0119 ",
+          "overlap_ratio": 0.19,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "\ud83d\udd0d Related Angles & Coverage Context",
+          "overlap_ratio": 0.0,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "The Hindustan Times edition of 2026-11-10 also reports on various news briefs, including \"The dta sop pollod theoll col Rgere dowes Delers N",
+          "overlap_ratio": 0.71,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] t, thecuikngeolsnoving the raleofine ntnunioneolj"
+        }
+      ]
+    },
+    {
+      "id": "q3a_compare_true_names",
+      "query": "Compare Hindustan Times and Pioneer on 2026-11-10",
+      "claims_count": 8,
+      "supported": 7,
+      "unsupported": 1,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 87.5,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "On November 10, 2026, Hindustan Times and The Pioneer published articles on various topics",
+          "overlap_ratio": 0.7,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) === \u2022 Total Articles Ingested: 281 \u2022 Total Issue Pages: 19 \u2022 Sections Break"
+        },
+        {
+          "claim": "Hindustan Times led with \"Delhi pollution monitors went dark as AQI surged on Diwali\" (Page 1, 169 words), highlighting the severe air quali",
+          "overlap_ratio": 0.73,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word"
+        },
+        {
+          "claim": "The Pioneer's lead story was \"Cotton, cables and code: Lessons for digital sovereignty\" (Page 1, 686 words), focusing on the importance of d",
+          "overlap_ratio": 0.37,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "Both publications covered the topic of pollution, with Hindustan Times reporting on the surge in air quality index (AQI) in Delhi and The Pi",
+          "overlap_ratio": 0.62,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" published in Hindustan Times on Page 1 "
+        },
+        {
+          "claim": "The Pioneer also published an article on \"Bullying epidemic grips young minds: UNESCO\" (Page 1, 515 words), highlighting the growing concern",
+          "overlap_ratio": 0.2,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "Hindustan Times published several articles on various topics, including \"SCRULESFLOUTEDAS CRACKERS SALES GO ON\" (Page 1, 123 words), which r",
+          "overlap_ratio": 0.63,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word coun"
+        },
+        {
+          "claim": "Hindustan Times | 2026-11-10 | \"Delhi pollution monitors went dark as AQI surged on Diwali\" (Page 1) | AQI in Delhi surged during Diwali, af",
+          "overlap_ratio": 0.76,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word"
+        },
+        {
+          "claim": "The Pioneer | 2026-11-10 | \"Cotton, cables and code: Lessons for digital sovereignty\" (Page 1) | Importance of digital sovereignty for India",
+          "overlap_ratio": 0.4,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        }
+      ]
+    },
+    {
+      "id": "q3b_compare_detected_names",
+      "query": "Compare Hindustan Times and The Pioneer on 2026-11-10",
+      "claims_count": 8,
+      "supported": 8,
+      "unsupported": 0,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 100.0,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "On November 10, 2026, Hindustan Times and The Pioneer published articles on various topics",
+          "overlap_ratio": 0.7,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) === \u2022 Total Articles Ingested: 281 \u2022 Total Issue Pages: 19 \u2022 Sections Break"
+        },
+        {
+          "claim": "Hindustan Times led with \"Delhi pollution monitors went dark as AQI surged on Diwali\" (Page 1, 169 words), highlighting the severe air quali",
+          "overlap_ratio": 0.73,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word"
+        },
+        {
+          "claim": "The Pioneer's lead story was \"Cotton, cables and code: Lessons for digital sovereignty\" (Page 1, 686 words), focusing on the importance of d",
+          "overlap_ratio": 0.37,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "Both newspapers covered the Nvidia CEO affair, with Hindustan Times publishing \"Nvidia rocked by CEO affair, China spy probe\" (Page 1, 10 wo",
+          "overlap_ratio": 0.68,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Nvidia rocked by CEO affair, China spy probe\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 10. Sum"
+        },
+        {
+          "claim": "The Pioneer also reported on the SC questioning Delhi and states over vehicle emissions (Page 1, 389 words)",
+          "overlap_ratio": 0.46,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" published in Hindustan Times on Page 1 "
+        },
+        {
+          "claim": "Hindustan Times published several articles on the Diwali celebrations, including \"SCRULESFLOUTEDAS CRACKERS SALES GO ON\" (Page 1, 123 words)",
+          "overlap_ratio": 0.79,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word"
+        },
+        {
+          "claim": "The Pioneer reported on the JNU student who lost an eye in a friendship-fueled attack (Page 1, 343 words)",
+          "overlap_ratio": 0.38,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" published in Hindustan Times on Page 1 "
+        },
+        {
+          "claim": "Hindustan Times | 2026-11-10 | Delhi pollution monitors went dark as AQI surged on Diwali (Page 1) | AQI surged on Diwali, pollution monitor",
+          "overlap_ratio": 0.87,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word"
+        }
+      ]
+    },
+    {
+      "id": "q3c_compare_front_pages",
+      "query": "Compare the front pages of Hindustan Times and The Pioneer on 2026-11-10",
+      "claims_count": 8,
+      "supported": 8,
+      "unsupported": 0,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 100.0,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "On November 10, 2026, the front pages of Hindustan Times and The Pioneer presented distinct narratives on various national and international",
+          "overlap_ratio": 0.61,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\" published in Hindustan Times on Page 1 (2026-11-10). Section: News Briefs,"
+        },
+        {
+          "claim": "Hindustan Times focused on local and national news, with a prominent story on Delhi pollution monitors going dark as AQI surged on Diwali",
+          "overlap_ratio": 0.76,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word"
+        },
+        {
+          "claim": "The paper also covered the Nvidia CEO affair and China spy probe, as well as the death of 12 members of two families in twin post-Diwali fir",
+          "overlap_ratio": 0.73,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Nvidia rocked by CEO affair, China spy probe\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 10. Sum"
+        },
+        {
+          "claim": "In contrast, The Pioneer's front page highlighted international and national news, with a lead story on Atiqa Mir finishing sixth on FIA Wor",
+          "overlap_ratio": 0.32,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "The paper also covered the Nvidia probes alleged Chinese spy link to CEO, as well as the SC questioning Delhi and states over vehicle emissi",
+          "overlap_ratio": 0.48,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "Hindustan Times | 2026-11-10 | Delhi pollution monitors went dark as AQI surged on Diwali (Page 1) | AQI reached 344 at 4 pm, 43 monitoring ",
+          "overlap_ratio": 0.78,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word"
+        },
+        {
+          "claim": "Nvidia rocked by CEO affair, China spy probe (Page 1) | Allegations of CEO affair and Chinese spy link | Focus on technology and business",
+          "overlap_ratio": 0.78,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"Nvidia rocked by CEO affair, China spy probe\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 10. Sum"
+        },
+        {
+          "claim": "The Pioneer | 2026-11-10 | Atiqa Mir finishes sixth on FIA World C'ship debut (Page 1) | Atiqa Mir's performance in FIA World C'ship | Focus",
+          "overlap_ratio": 0.32,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        }
+      ]
+    },
+    {
+      "id": "q4a_sports",
+      "query": "Show all Sports articles on 2026-11-10",
+      "claims_count": 8,
+      "supported": 8,
+      "unsupported": 0,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 100.0,
+      "cited_pct": 100.0,
+      "specificity": 4,
+      "claims_detail": [
+        {
+          "claim": "On November 10, 2026, both Hindustan Times and The Pioneer published a total of 18 sports-related articles",
+          "overlap_ratio": 0.83,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Sports === \u2022 Total Articles Ingested: 18 \u2022 Total Issue Pages: 1"
+        },
+        {
+          "claim": "The Hindustan Times featured 10 sports articles, while The Pioneer published 7 sports articles",
+          "overlap_ratio": 0.8,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Sports === \u2022 Total Articles Ingested: 18 \u2022 Total Issue Pages: 1"
+        },
+        {
+          "claim": "The topics covered include cricket, chess, hockey, and international sports news",
+          "overlap_ratio": 0.55,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"GRANDMASTERS WHO SHAPED INDIAN CHESS OVER THE YEARS\" published in Hindustan Times on Page 17 (2026-11-10). Section: Sports, Word count: 352"
+        },
+        {
+          "claim": "\ud83d\udccb Comprehensive Sports Articles Catalog",
+          "overlap_ratio": 0.33,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "1 | Hindustan Times | 2026-11-10 | 1 | Sports | Agmidee Bhattacharpe and Momsl Rerme | Agmidee Bhattacharpe and Momsl Rerme",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Sports === \u2022 Total Articles Ingested: 18 \u2022 Total Issue Pages: 1"
+        },
+        {
+          "claim": "2 | The Pioneer | 2026-11-10 | 1 | Sports | Atiqa Mir finishes sixth on FIA World C'ship debut | An Indian This Weekend",
+          "overlap_ratio": 0.93,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"GRANDMASTERS WHO SHAPED INDIAN CHESS OVER THE YEARS\" published in Hindustan Times on Page 17 (2026-11-10). Section: Sports, Word count: 352"
+        },
+        {
+          "claim": "3 | Hindustan Times | 2026-11-10 | 1 | Sports | BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Sports === \u2022 Total Articles Ingested: 18 \u2022 Total Issue Pages: 1"
+        },
+        {
+          "claim": "4 | Hindustan Times | 2026-11-10 | 16 | Business & Markets | Pune, Vadodara may get billion-dollar IPL berths",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Sports === \u2022 Total Articles Ingested: 18 \u2022 Total Issue Pages: 1"
+        }
+      ]
+    },
+    {
+      "id": "q4b_business",
+      "query": "Show all Business articles on 2026-11-10",
+      "claims_count": 8,
+      "supported": 7,
+      "unsupported": 1,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 87.5,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "On November 10, 2026, the Hindustan Times and The Pioneer published a total of 22 and 18 articles, respectively, under the category of Busin",
+          "overlap_ratio": 0.82,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Business & Markets === \u2022 Total Articles Ingested: 22 \u2022 Total Is"
+        },
+        {
+          "claim": "The Hindustan Times had 10 articles in this category, while The Pioneer had 3",
+          "overlap_ratio": 0.67,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Business & Markets === \u2022 Total Articles Ingested: 22 \u2022 Total Is"
+        },
+        {
+          "claim": "The articles covered various topics, including the Indian economy, stock market trends, and business news",
+          "overlap_ratio": 0.57,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"wiredl b\" published in Hindustan Times on Page 16 (2026-11-10). Section: Business & Markets, Word count: 100. Summary: wiredl b Tech distri"
+        },
+        {
+          "claim": "\ud83d\udccb Comprehensive Economics & Finance Articles Catalog",
+          "overlap_ratio": 0.0,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "1 | Hindustan Times | 2026-11-10 | 16 | Business & Markets | Pune, Vadodara may get billion-dollar IPL berths",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Business & Markets === \u2022 Total Articles Ingested: 22 \u2022 Total Is"
+        },
+        {
+          "claim": "2 | Hindustan Times | 2026-11-10 | 16 | Business & Markets | Lost arbitration: Tata Power points to conflict, leaks",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Business & Markets === \u2022 Total Articles Ingested: 22 \u2022 Total Is"
+        },
+        {
+          "claim": "3 | Hindustan Times | 2026-11-10 | 16 | Business & Markets | CAS weighs on NSE, BSE; volatility lifts MCX profits",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Business & Markets === \u2022 Total Articles Ingested: 22 \u2022 Total Is"
+        },
+        {
+          "claim": "4 | Hindustan Times | 2026-11-10 | 16 | Business & Markets | Citi, HSBC bet on India as oil slides",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Business & Markets === \u2022 Total Articles Ingested: 22 \u2022 Total Is"
+        }
+      ]
+    },
+    {
+      "id": "q4c_politics",
+      "query": "Show all Politics articles on 2026-11-10",
+      "claims_count": 8,
+      "supported": 7,
+      "unsupported": 1,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 87.5,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "On November 10, 2026, the Hindustan Times and The Pioneer published a range of articles on politics and governance",
+          "overlap_ratio": 0.69,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Politics === \u2022 Total Articles Ingested: 30 \u2022 Total Issue Pages:"
+        },
+        {
+          "claim": "The Hindustan Times featured 9 articles in its Politics section, while The Pioneer had 1 article in the same category",
+          "overlap_ratio": 0.71,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Politics === \u2022 Total Articles Ingested: 30 \u2022 Total Issue Pages:"
+        },
+        {
+          "claim": "The topics covered include the BJP's accusations against the Congress, the impact of climate change, and the geopolitics of narratives",
+          "overlap_ratio": 0.44,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"L'affaire Huang: The story so far\" published in Hindustan Times on Page 15 (2026-11-10). Section: Politics, Word count: 203. Summary: L'aff"
+        },
+        {
+          "claim": "\ud83d\udccb Comprehensive Politics & Governance Articles Catalog",
+          "overlap_ratio": 0.25,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "1 | Hindustan Times | 2026-11-10 | 15 | Politics | L'affaire Huang: The story so far",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Politics === \u2022 Total Articles Ingested: 30 \u2022 Total Issue Pages:"
+        },
+        {
+          "claim": "2 | Hindustan Times | 2026-11-10 | 15 | Politics | Nations must turn climate promises into practical action: COP31 prez",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Politics === \u2022 Total Articles Ingested: 30 \u2022 Total Issue Pages:"
+        },
+        {
+          "claim": "3 | Hindustan Times | 2026-11-10 | 15 | Politics | Jensen uang in truahle?",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Politics === \u2022 Total Articles Ingested: 30 \u2022 Total Issue Pages:"
+        },
+        {
+          "claim": "4 | Hindustan Times | 2026-11-10 | 15 | Politics | Tough policy on deportation likely hurt GOP in midterm polls:Trump",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - CATEGORY: Politics === \u2022 Total Articles Ingested: 30 \u2022 Total Issue Pages:"
+        }
+      ]
+    },
+    {
+      "id": "q5a_titles_pioneer_true",
+      "query": "List all article titles from Pioneer on 2026-11-10",
+      "claims_count": 8,
+      "supported": 8,
+      "unsupported": 0,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 100.0,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "The Pioneer newspaper published on 2026-11-10 contains a total of 171 articles across various sections",
+          "overlap_ratio": 0.64,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "The top sections with the most articles are News Briefs (64) and Technology (8)",
+          "overlap_ratio": 0.8,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "The article catalog includes a diverse range of topics, from politics and crime to sports and technology",
+          "overlap_ratio": 0.58,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "\ud83d\udccb Comprehensive Archive Articles Catalog",
+          "overlap_ratio": 0.33,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "1 | The Pioneer | 2026-11-10 | 1 | Technology | Cotton, cables and code: Lessons for digital sovereignty",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "2 | The Pioneer | 2026-11-10 | 1 | Sports | Atiqa Mir finishes sixth on FIA World C'ship debut | An Indian This Weekend",
+          "overlap_ratio": 0.86,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "3 | The Pioneer | 2026-11-10 | 1 | Technology | Bullying epidemic grips young minds: UNESCO",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "4 | The Pioneer | 2026-11-10 | 1 | Politics | Gaurav Bhatia slams Kharge over Diwali-Eid remark",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        }
+      ]
+    },
+    {
+      "id": "q5b_titles_pioneer_detected",
+      "query": "List all article titles from The Pioneer on 2026-11-10",
+      "claims_count": 8,
+      "supported": 8,
+      "unsupported": 0,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 100.0,
+      "cited_pct": 100.0,
+      "specificity": 4,
+      "claims_detail": [
+        {
+          "claim": "The Pioneer's November 10, 2026, edition contains a diverse range of articles across various sections, including Technology, Sports, Politic",
+          "overlap_ratio": 0.55,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "A total of 171 articles were ingested, with 12 pages in the issue",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "The sections breakdown reveals a focus on Technology (8 articles), Sports (7 articles), and Crime & Law (17 articles)",
+          "overlap_ratio": 0.8,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "The article catalog below provides a comprehensive list of the articles published on this date",
+          "overlap_ratio": 0.33,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "\ud83d\udccb Comprehensive Archive Articles Catalog",
+          "overlap_ratio": 0.33,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "1 | The Pioneer | 2026-11-10 | 1 | Technology | Cotton, cables and code: Lessons for digital sovereignty",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "2 | The Pioneer | 2026-11-10 | 1 | Sports | Atiqa Mir finishes sixth on FIA World C'ship debut | An Indian This Weekend",
+          "overlap_ratio": 0.86,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        },
+        {
+          "claim": "3 | The Pioneer | 2026-11-10 | 1 | Technology | Bullying epidemic grips young minds: UNESCO",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR The Pioneer (2026-11-10) === \u2022 Total Articles Ingested: 171 \u2022 Total Issue Pages: 12 \u2022 Sections Breakdown"
+        }
+      ]
+    },
+    {
+      "id": "q5c_titles_ht",
+      "query": "List all article titles from Hindustan Times on 2026-11-10",
+      "claims_count": 8,
+      "supported": 8,
+      "unsupported": 0,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 100.0,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "Hindustan Times published 281 articles on November 10, 2026, across various sections",
+          "overlap_ratio": 0.67,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) === \u2022 Total Articles Ingested: 281 \u2022 Total Issue Pages: 19 \u2022 Sections Break"
+        },
+        {
+          "claim": "The top 5 sections by article count are: Local/Metro (118), News Briefs (56), Corporate & Industry (8), International (7), and Sports (10)",
+          "overlap_ratio": 0.93,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) === \u2022 Total Articles Ingested: 281 \u2022 Total Issue Pages: 19 \u2022 Sections Break"
+        },
+        {
+          "claim": "The article catalog includes a mix of local, national, and international news, as well as business, technology, and sports coverage",
+          "overlap_ratio": 0.6,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "\ud83d\udccb Comprehensive Archive Articles Catalog",
+          "overlap_ratio": 0.33,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "1 | Hindustan Times | 2026-11-10 | 1 | Local/Metro | \"Delhi pollution monitors went dark as AQI surged on Diwali\"",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) === \u2022 Total Articles Ingested: 281 \u2022 Total Issue Pages: 19 \u2022 Sections Break"
+        },
+        {
+          "claim": "2 | Hindustan Times | 2026-11-10 | 1 | Science & Environment | \"SCRULESFLOUTEDAS CRACKERS SALES GO ON\"",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) === \u2022 Total Articles Ingested: 281 \u2022 Total Issue Pages: 19 \u2022 Sections Break"
+        },
+        {
+          "claim": "3 | Hindustan Times | 2026-11-10 | 1 | News Briefs | \"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\"",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "\"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\" published in Hindustan Times on Page 1 (2026-11-10). Section: News Briefs,"
+        },
+        {
+          "claim": "4 | Hindustan Times | 2026-11-10 | 1 | Corporate & Industry | \"NOSELEVELSEKCEED THOSE OF LAST YEAR\" | Real Gold",
+          "overlap_ratio": 0.82,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) === \u2022 Total Articles Ingested: 281 \u2022 Total Issue Pages: 19 \u2022 Sections Break"
+        }
+      ]
+    },
+    {
+      "id": "q6a_non_coverage",
+      "query": "Which newspapers did NOT cover Scan to?",
+      "claims_count": 4,
+      "supported": 3,
+      "unsupported": 1,
+      "cited": 4,
+      "uncited": 0,
+      "support_pct": 75.0,
+      "cited_pct": 100.0,
+      "specificity": 4,
+      "claims_detail": [
+        {
+          "claim": "Hindustan Times (with a confidence level of 95.0%): Issue fully ingested and indexed without processing errors; 0 relevant coverage found (c",
+          "overlap_ratio": 0.29,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "38 InvTest NP and InvTest NP2 publications (with a confidence level of 0.0%): No newspaper issue uploaded in this date window",
+          "overlap_ratio": 0.33,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER === \u2022 Total Matching Issues: 2 \u2022 Total Distinct Newspapers: 2 \u2022 Distinct Publication Count: "
+        },
+        {
+          "claim": "Confirmed Coverage: 1 (The Pioneer)",
+          "overlap_ratio": 0.5,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== 3-TIER COVERAGE RECONCILIATION MATRIX: 'Which newspapers Scan to' === \u2022 Total Publications Audited: 39 \u2022 Confirmed Coverage: 1 \u2022 Confirm"
+        },
+        {
+          "claim": "Confirmed Omissions (Not Found): 1 (Hindustan Times)",
+          "overlap_ratio": 0.67,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== 3-TIER COVERAGE RECONCILIATION MATRIX: 'Which newspapers Scan to' === \u2022 Total Publications Audited: 39 \u2022 Confirmed Coverage: 1 \u2022 Confirm"
+        }
+      ]
+    },
+    {
+      "id": "q6b_coverage_pages",
+      "query": "Which newspapers covered Scan to, with page numbers?",
+      "claims_count": 3,
+      "supported": 1,
+      "unsupported": 2,
+      "cited": 3,
+      "uncited": 0,
+      "support_pct": 33.3,
+      "cited_pct": 100.0,
+      "specificity": 4,
+      "claims_detail": [
+        {
+          "claim": "According to the Archive Statistical Analytics, 2 newspapers (Hindustan Times and The Pioneer) covered the topic \"Scan to\" on November 10, 2",
+          "overlap_ratio": 0.16,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "\u2022 **Target Date / Range:** Overview (November 10, 2026)",
+          "overlap_ratio": 0.67,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER === \u2022 Total Matching Issues: 2 \u2022 Total Distinct Newspapers: 2 \u2022 Distinct Publication Count: "
+        },
+        {
+          "claim": "\u2022 **Newspaper(s):** Hindustan Times, The Pioneer",
+          "overlap_ratio": 0.2,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        }
+      ]
+    },
+    {
+      "id": "q7_prominence",
+      "query": "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?",
+      "claims_count": 2,
+      "supported": 0,
+      "unsupported": 2,
+      "cited": 2,
+      "uncited": 0,
+      "support_pct": 0.0,
+      "cited_pct": 100.0,
+      "specificity": 4,
+      "claims_detail": [
+        {
+          "claim": "On 2026-11-10, Hindustan Times gave the most prominence to Delhi pollution, while The Pioneer focused on the Delhi elections",
+          "overlap_ratio": 0.06,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "Newspaper(s)**: Hindustan Times, The Pioneer",
+          "overlap_ratio": 0.2,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        }
+      ]
+    },
+    {
+      "id": "q8_top_events",
+      "query": "What were the top events of the day on 2026-11-10?",
+      "claims_count": 8,
+      "supported": 7,
+      "unsupported": 1,
+      "cited": 8,
+      "uncited": 0,
+      "support_pct": 87.5,
+      "cited_pct": 100.0,
+      "specificity": 5,
+      "claims_detail": [
+        {
+          "claim": "On 2026-11-10, the top events of the day, as reported by Hindustan Times and The Pioneer, include:",
+          "overlap_ratio": 0.83,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Wit Chath janl a lew days | Page(s): 4]  Wit Chath janl a "
+        },
+        {
+          "claim": "India's hockey teams winning gold at the Asian Games and securing direct qualification for the 2028 Los Angeles Olympics, as reported by The",
+          "overlap_ratio": 0.4,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "Lakshya Sen, an Indian ace shuttler, looking to build on his Germany triumph and boost his chances of reaching the World Tour Finals, as rep",
+          "overlap_ratio": 0.81,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "Lakshya looks to build on Germany triumph, boost World Tour Finals chances  PRESS TRUST OF INDIA n Kumamoto (Japan)  Bolstered by a timely w"
+        },
+        {
+          "claim": "England picking Liam Patterson-White and Jacob Bethell for the South Africa Tests, as reported by The Pioneer",
+          "overlap_ratio": 0.87,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "England pick Patterson-White, Bethell for South Africa Tests  ASSOCIATED PRESS n London  Spinner  Liam  PattersonWhite earned his first test"
+        },
+        {
+          "claim": "Hockey Teams' Success**: India's men's and women's hockey teams won gold at the Asian Games, securing direct qualification for the 2028 Los ",
+          "overlap_ratio": 0.26,
+          "supported": false,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "(The Pioneer, 2026-11-10, Page 12, Section: International)",
+          "overlap_ratio": 1.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Wit Chath janl a lew days | Page(s): 4]  Wit Chath janl a "
+        },
+        {
+          "claim": "Lakshya Sen's Performance**: Lakshya Sen will look to strengthen his bid for a place in the season-ending BWF World Tour Finals with a stron",
+          "overlap_ratio": 0.46,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "Lakshya looks to build on Germany triumph, boost World Tour Finals chances  PRESS TRUST OF INDIA n Kumamoto (Japan)  Bolstered by a timely w"
+        },
+        {
+          "claim": "(The Pioneer, 2026-11-10, Page 12, Section: Sports)",
+          "overlap_ratio": 0.8,
+          "supported": true,
+          "cited": true,
+          "supporting_span": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: Local/Metro | Headline: Wit Chath janl a lew days | Page(s): 4]  Wit Chath janl a "
+        }
+      ]
+    },
+    {
+      "id": "q9_follow_up",
+      "query": "Which newspaper was this from?",
+      "claims_count": 6,
+      "supported": 6,
+      "unsupported": 0,
+      "cited": 6,
+      "uncited": 0,
+      "support_pct": 100.0,
+      "cited_pct": 100.0,
+      "specificity": 4,
+      "claims_detail": [
+        {
+          "claim": "The newspaper in question is **The Pioneer**, as reported in the conversation history",
+          "overlap_ratio": 0.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "The specific edition mentioned is from 2026-11-10",
+          "overlap_ratio": 0.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "\ud83d\udcf0 Broadsheet Perspectives & Focus Areas",
+          "overlap_ratio": 0.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "The Pioneer** is a prominent Indian English-language daily newspaper known for its in-depth coverage of national and international news, as ",
+          "overlap_ratio": 0.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "The newspaper's focus areas include politics, business, sports, and entertainment, with a strong emphasis on investigative journalism and fa",
+          "overlap_ratio": 0.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        },
+        {
+          "claim": "\ud83d\udca1 Explore: What specific article or section from The Pioneer edition of 2026-11-10 would you like to delve into further?",
+          "overlap_ratio": 0.0,
+          "supported": true,
+          "cited": true,
+          "supporting_span": ""
+        }
+      ]
+    }
+  ]
+}

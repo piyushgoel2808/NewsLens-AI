@@ -1,0 +1,26 @@
+[
+  {
+    "brand": "Hindustan Times",
+    "issue_id": 987092,
+    "filename": "Hindustan Times Sample 2026-11-10.pdf",
+    "articles": 44,
+    "chunks": 47,
+    "elapsed_seconds": 45.99,
+    "paid_calls_delta": {
+      "gemini": 3,
+      "gemini_embedding": 1
+    }
+  },
+  {
+    "brand": "The Pioneer",
+    "issue_id": 987094,
+    "filename": "Pioneer English Sample 10-11.pdf",
+    "articles": 29,
+    "chunks": 36,
+    "elapsed_seconds": 44.42,
+    "paid_calls_delta": {
+      "gemini": 4,
+      "gemini_embedding": 1
+    }
+  }
+]

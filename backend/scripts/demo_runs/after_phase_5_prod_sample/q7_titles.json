@@ -1,0 +1,699 @@
+{
+  "query_slug": "q7_titles",
+  "query_text": "List all article titles from the front page of Hindustan Times on 2026-11-10",
+  "description": "Title extraction: verify article headline manifest retrieval on page 1",
+  "elapsed_ms": 4403.35,
+  "paid_calls_delta": {
+    "gemini": 2,
+    "gemini_embedding": 0
+  },
+  "plan": [
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "newspaper_name": "Hindustan Times",
+        "analysis_type": "issue_summary",
+        "issue_date": "2026-11-10",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "page_filter": "1",
+        "query": "List all article titles from the front page of Hindustan Times on 2026-11-10"
+      },
+      "purpose": "Retrieve complete article manifest for page 1 of Hindustan Times on 2026-11-10"
+    }
+  ],
+  "evidence_count": 22,
+  "citations_count": 15,
+  "citations": [
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Delhi pollution monitors went dark as AQI surged on Diwali",
+      "article_id": 987930,
+      "snippet": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 169. Summary: Delhi pollution monitors went dark as AQI surged on Diwali",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+      "article_id": 987931,
+      "snippet": "\"SCRULESFLOUTEDAS CRACKERS SALES GO ON\" published in Hindustan Times on Page 1 (2026-11-10). Section: Science & Environment, Word count: 123. Summary: SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "NOSELEVELSEKCEED THOSE OF LAST YEAR",
+      "article_id": 987938,
+      "snippet": "\"NOSELEVELSEKCEED THOSE OF LAST YEAR\" published in Hindustan Times on Page 1 (2026-11-10). Section: Corporate & Industry, Word count: 169. Summary: NOSELEVELSEKCEED THOSE OF LAST YEAR",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+      "article_id": 987940,
+      "snippet": "\"EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word count: 97. Summary: EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Nvidia rocked by CEO affair, China spy probe",
+      "article_id": 987929,
+      "snippet": "\"Nvidia rocked by CEO affair, China spy probe\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 10. Summary: Nvidia rocked by CEO affair, China spy probe",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "FARMFIRE COUNT SURGESIN PUNN AI",
+      "article_id": 987932,
+      "snippet": "\"FARMFIRE COUNT SURGESIN PUNN AI\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 5. Summary: FARMFIRE COUNT SURGESIN PUNN AI",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+      "article_id": 987935,
+      "snippet": "\"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\" published in Hindustan Times on Page 1 (2026-11-10). Section: News Briefs, Word count: 91. Summary: [Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Agmidee Bhattacharpe and Momsl Rerme",
+      "article_id": 987942,
+      "snippet": "\"Agmidee Bhattacharpe and Momsl Rerme\" published in Hindustan Times on Page 1 (2026-11-10). Section: Sports, Word count: 88. Summary: Agmidee Bhattacharpe and Momsl Rerme",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+      "article_id": 987943,
+      "snippet": "\"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 140. Summary: The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+      "article_id": 987927,
+      "snippet": "\"ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 10. Summary: ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Hindustan Times FIRST VOICE.LAST WORD",
+      "article_id": 987928,
+      "snippet": "\"Hindustan Times FIRST VOICE.LAST WORD\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 5. Summary: Hindustan Times FIRST VOICE.LAST WORD",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "12 members of 2 families killed in twin post-Diwali fires in MP",
+      "article_id": 987933,
+      "snippet": "\"12 members of 2 families killed in twin post-Diwali fires in MP\" published in Hindustan Times on Page 1 (2026-11-10). Section: National, Word count: 12. Summary: 12 members of 2 families killed in twin post-Diwali fires in MP",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+      "article_id": 987934,
+      "snippet": "\"2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 9. Summary: 2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+      "article_id": 987936,
+      "snippet": "\"NMDW SHAESRALLEN AS TECH STOCKS RALLY\" published in Hindustan Times on Page 1 (2026-11-10). Section: Corporate & Industry, Word count: 76. Summary: NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "routes: Modi to Zelensky Ready to help set up food",
+      "article_id": 987937,
+      "snippet": "\"routes: Modi to Zelensky Ready to help set up food\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word count: 57. Summary: routes: Modi to Zelensky Ready to help set up food",
+      "issue_id": 987092,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    }
+  ],
+  "synthesized_answer": "### \u26a1 Direct Finding & Factual Context\nOn November 10, 2026, the front page of the Hindustan Times featured 21 articles covering a range of topics from local pollution issues in Delhi to international political developments and corporate news. Key stories included reports on Delhi's air quality during Diwali, the flouting of cracker sales rules, and an international piece on Eisenkot's efforts to form the Israeli government. The front page also touched upon technology news, sports, and various local incidents.\n\n### \ud83d\udccc Key Verified Details & Quotes\n*   Delhi's pollution monitors reportedly went dark as the Air Quality Index (AQI) surged during the Diwali festival. [Hindustan Times, 2026-11-10, Page 1, \"Delhi pollution monitors went dark as AQI surged on Diwali\"]\n*   Rules regarding cracker sales were flouted, as indicated by a report on the front page. [Hindustan Times, 2026-11-10, Page 1, \"SCRULESFLOUTEDAS CRACKERS SALES GO ON\"]\n*   Noise levels were reported to have exceeded those of the previous year, suggesting a worsening situation. [Hindustan Times, 2026-11-10, Page 1, \"NOSELEVELSEKCEED THOSE OF LAST YEAR\"]\n*   An international story highlighted the challenging prospects for Eisenkot's bid to form the Israeli government. [Hindustan Times, 2026-11-10, Page 1, \"EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\"]\n*   Nvidia was reportedly affected by its CEO's affair and a China spy probe, as noted in a technology brief. [Hindustan Times, 2026-11-10, Page 1, \"Nvidia rocked by CEO affair, China spy probe\"]\n\n### \ud83d\udd0d Related Angles & Coverage Context\n*   Further investigation into the specific regulations that were flouted regarding cracker sales could provide deeper insight into enforcement challenges. [Hindustan Times, 2026-11-10, Page 1, \"SCRULESFLOUTEDAS CRACKERS SALES GO ON\"]\n*   An analysis of the impact of the reported surge in farm fires in Punjab on regional air quality would offer a broader environmental perspective. [Hindustan Times, 2026-11-10, Page 1, \"FARMFIRE COUNT SURGESIN PUNN AI\"]",
+  "raw_result": {
+    "query": "List all article titles from the front page of Hindustan Times on 2026-11-10",
+    "original_query": "List all article titles from the front page of Hindustan Times on 2026-11-10",
+    "chat_history": [],
+    "archetype": "factual_lookup",
+    "tool_executions": [
+      {
+        "tool_name": "sql_analytics",
+        "tool_input": {
+          "newspaper_name": "Hindustan Times",
+          "analysis_type": "issue_summary",
+          "issue_date": "2026-11-10",
+          "date_from": "2026-11-10",
+          "date_to": "2026-11-10",
+          "page_filter": "1",
+          "query": "List all article titles from the front page of Hindustan Times on 2026-11-10"
+        },
+        "results_count": 21,
+        "execution_time_ms": 26
+      }
+    ],
+    "evidence_items": [
+      {
+        "article_id": 0,
+        "headline": "Issue Manifest: Hindustan Times (2026-11-10)",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "snippet": "=== RELATIONAL ARCHIVE MANIFEST FOR Hindustan Times (2026-11-10) - PAGE 1 ===\n\u2022 Total Articles on Page 1: 21\n\u2022 Total Issue Pages: 19\n\nArticles on Page 1:\n1. [Local/Metro] \"Delhi pollution monitors went dark as AQI surged on Diwali\" (Page 1, 169 words) \u2014 Delhi pollution monitors went dark as AQI surged on Diwali\n2. [Science & Environment] \"SCRULESFLOUTEDAS CRACKERS SALES GO ON\" (Page 1, 123 words) \u2014 SCRULESFLOUTEDAS CRACKERS SALES GO ON\n3. [News Briefs] \"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\" (Page 1, 91 words) \u2014 [Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\n4. [Corporate & Industry] \"NOSELEVELSEKCEED THOSE OF LAST YEAR\" (Page 1 by Real Gold, 169 words) \u2014 NOSELEVELSEKCEED THOSE OF LAST YEAR\n5. [International] \"EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\" (Page 1, 97 words) \u2014 EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\n6. [Sports] \"Agmidee Bhattacharpe and Momsl Rerme\" (Page 1, 88 words) \u2014 Agmidee Bhattacharpe and Momsl Rerme\n7. [Local/Metro] \"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" (Page 1, 140 words) \u2014 The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\n8. [Local/Metro] \"ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\" (Page 1, 10 words) \u2014 ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\n9. [Local/Metro] \"Hindustan Times FIRST VOICE.LAST WORD\" (Page 1, 5 words) \u2014 Hindustan Times FIRST VOICE.LAST WORD\n10. [Technology] \"Nvidia rocked by CEO affair, China spy probe\" (Page 1, 10 words) \u2014 Nvidia rocked by CEO affair, China spy probe\n11. [Technology] \"FARMFIRE COUNT SURGESIN PUNN AI\" (Page 1, 5 words) \u2014 FARMFIRE COUNT SURGESIN PUNN AI\n12. [National] \"12 members of 2 families killed in twin post-Diwali fires in MP\" (Page 1, 12 words) \u2014 12 members of 2 families killed in twin post-Diwali fires in MP\n13. [Local/Metro] \"2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.\" (Page 1, 9 words) \u2014 2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.\n14. [Corporate & Industry] \"NMDW SHAESRALLEN AS TECH STOCKS RALLY\" (Page 1, 76 words) \u2014 NMDW SHAESRALLEN AS TECH STOCKS RALLY\n15. [International] \"routes: Modi to Zelensky Ready to help set up food\" (Page 1, 57 words) \u2014 routes: Modi to Zelensky Ready to help set up food\n16. [Sports] \"BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray\" (Page 1, 39 words) \u2014 BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray\n17. [Local/Metro] \"Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma\" (Page 1, 28 words) \u2014 Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma\n18. [Local/Metro] \"CONTEMPORARY ARTIST ARPITA SINGH DIES AT89\" (Page 1, 6 words) \u2014 CONTEMPORARY ARTIST ARPITA SINGH DIES AT89\n19. [Local/Metro] \"OF MAHA KIN KILLED BLAJEENGLEFSHOUSE\" (Page 1, 5 words) \u2014 OF MAHA KIN KILLED BLAJEENGLEFSHOUSE\n20. [Local/Metro] \"EXPLOOES IN HIS HAND BOY DIESASCRACKER\" (Page 1, 6 words) \u2014 EXPLOOES IN HIS HAND BOY DIESASCRACKER\n21. [Local/Metro] \"Shreti Tamar and Monika Pandey\" (Page 1, 73 words) \u2014 Shreti Tamar and Monika Pandey",
+        "prominence_score": 1.0,
+        "source_tool": "sql_analytics"
+      },
+      {
+        "article_id": 987930,
+        "headline": "Delhi pollution monitors went dark as AQI surged on Diwali",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Delhi pollution monitors went dark as AQI surged on Diwali",
+        "snippet": "\"Delhi pollution monitors went dark as AQI surged on Diwali\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 169. Summary: Delhi pollution monitors went dark as AQI surged on Diwali",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987931,
+        "headline": "SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+        "snippet": "\"SCRULESFLOUTEDAS CRACKERS SALES GO ON\" published in Hindustan Times on Page 1 (2026-11-10). Section: Science & Environment, Word count: 123. Summary: SCRULESFLOUTEDAS CRACKERS SALES GO ON",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987935,
+        "headline": "[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+        "snippet": "\"[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\" published in Hindustan Times on Page 1 (2026-11-10). Section: News Briefs, Word count: 91. Summary: [Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987938,
+        "headline": "NOSELEVELSEKCEED THOSE OF LAST YEAR",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "NOSELEVELSEKCEED THOSE OF LAST YEAR",
+        "snippet": "\"NOSELEVELSEKCEED THOSE OF LAST YEAR\" published in Hindustan Times on Page 1 (2026-11-10). Section: Corporate & Industry, Word count: 169. Summary: NOSELEVELSEKCEED THOSE OF LAST YEAR",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987940,
+        "headline": "EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+        "snippet": "\"EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word count: 97. Summary: EISENKOT'S BID TO FORM ISRAEL GOVT FACES TOUGH ODDS",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987942,
+        "headline": "Agmidee Bhattacharpe and Momsl Rerme",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Agmidee Bhattacharpe and Momsl Rerme",
+        "snippet": "\"Agmidee Bhattacharpe and Momsl Rerme\" published in Hindustan Times on Page 1 (2026-11-10). Section: Sports, Word count: 88. Summary: Agmidee Bhattacharpe and Momsl Rerme",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987943,
+        "headline": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+        "snippet": "\"The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 140. Summary: The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987927,
+        "headline": "ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+        "snippet": "\"ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 10. Summary: ITM FNIB RIN FMIMMI/WS MNTF2RBHA PHMI + EMO IFHTOTY",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987928,
+        "headline": "Hindustan Times FIRST VOICE.LAST WORD",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Hindustan Times FIRST VOICE.LAST WORD",
+        "snippet": "\"Hindustan Times FIRST VOICE.LAST WORD\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 5. Summary: Hindustan Times FIRST VOICE.LAST WORD",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987929,
+        "headline": "Nvidia rocked by CEO affair, China spy probe",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Nvidia rocked by CEO affair, China spy probe",
+        "snippet": "\"Nvidia rocked by CEO affair, China spy probe\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 10. Summary: Nvidia rocked by CEO affair, China spy probe",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987932,
+        "headline": "FARMFIRE COUNT SURGESIN PUNN AI",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "FARMFIRE COUNT SURGESIN PUNN AI",
+        "snippet": "\"FARMFIRE COUNT SURGESIN PUNN AI\" published in Hindustan Times on Page 1 (2026-11-10). Section: Technology, Word count: 5. Summary: FARMFIRE COUNT SURGESIN PUNN AI",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987933,
+        "headline": "12 members of 2 families killed in twin post-Diwali fires in MP",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "12 members of 2 families killed in twin post-Diwali fires in MP",
+        "snippet": "\"12 members of 2 families killed in twin post-Diwali fires in MP\" published in Hindustan Times on Page 1 (2026-11-10). Section: National, Word count: 12. Summary: 12 members of 2 families killed in twin post-Diwali fires in MP",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987934,
+        "headline": "2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+        "snippet": "\"2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 9. Summary: 2 MINORS' BODIES FOUND HANGING FROM TREE IN U.P.",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987936,
+        "headline": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+        "snippet": "\"NMDW SHAESRALLEN AS TECH STOCKS RALLY\" published in Hindustan Times on Page 1 (2026-11-10). Section: Corporate & Industry, Word count: 76. Summary: NMDW SHAESRALLEN AS TECH STOCKS RALLY",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987937,
+        "headline": "routes: Modi to Zelensky Ready to help set up food",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "routes: Modi to Zelensky Ready to help set up food",
+        "snippet": "\"routes: Modi to Zelensky Ready to help set up food\" published in Hindustan Times on Page 1 (2026-11-10). Section: International, Word count: 57. Summary: routes: Modi to Zelensky Ready to help set up food",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987941,
+        "headline": "BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+        "snippet": "\"BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray\" published in Hindustan Times on Page 1 (2026-11-10). Section: Sports, Word count: 39. Summary: BCCI looking to add 2 more IPL teams by '28; Pune, Vadodara in fray",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987944,
+        "headline": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "snippet": "\"Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 28. Summary: Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987945,
+        "headline": "CONTEMPORARY ARTIST ARPITA SINGH DIES AT89",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "CONTEMPORARY ARTIST ARPITA SINGH DIES AT89",
+        "snippet": "\"CONTEMPORARY ARTIST ARPITA SINGH DIES AT89\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 6. Summary: CONTEMPORARY ARTIST ARPITA SINGH DIES AT89",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987946,
+        "headline": "OF MAHA KIN KILLED BLAJEENGLEFSHOUSE",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "OF MAHA KIN KILLED BLAJEENGLEFSHOUSE",
+        "snippet": "\"OF MAHA KIN KILLED BLAJEENGLEFSHOUSE\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 5. Summary: OF MAHA KIN KILLED BLAJEENGLEFSHOUSE",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987947,
+        "headline": "EXPLOOES IN HIS HAND BOY DIESASCRACKER",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "EXPLOOES IN HIS HAND BOY DIESASCRACKER",
+        "snippet": "\"EXPLOOES IN HIS HAND BOY DIESASCRACKER\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 6. Summary: EXPLOOES IN HIS HAND BOY DIESASCRACKER",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      },
+      {
+        "article_id": 987939,
+        "headline": "Shreti Tamar and Monika Pandey",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "pages": [
+          1
+        ],
+        "summary": "Shreti Tamar and Monika Pandey",
+        "snippet": "\"Shreti Tamar and Monika Pandey\" published in Hindustan Times on Page 1 (2026-11-10). Section: Local/Metro, Word count: 73. Summary: Shreti Tamar and Monika Pandey",
+        "prominence_score": 0.85,
+        "source_tool": "sql_analytics_manifest"
+      }
+    ],
+    "cost_usd": 0.000575,
+    "latency_ms": 4402,
+    "user_id": null,
+    "model_override": null,
+    "enable_web_search": false,
+    "web_search_results": [],
+    "active_issue_id": 987092,
+    "active_newspaper_name": "Hindustan Times",
+    "active_issue_date": "2026-11-10",
+    "attached_article_id": null,
+    "attached_photo_id": null,
+    "attached_asset": {
+      "photo_id": null,
+      "article_id": null,
+      "issue_date": null,
+      "newspaper_name": null,
+      "issue_id": null,
+      "headline": null,
+      "caption": null,
+      "visual_type": null,
+      "page_number": null
+    },
+    "error": null,
+    "evaluation_verdict": {
+      "is_sufficient": true,
+      "quality_score": 1.0,
+      "gap_reason": null,
+      "detected_gaps": [],
+      "recommended_action": "proceed_to_synthesis",
+      "corrective_hints": {}
+    },
+    "recovery_attempts": 0,
+    "gap_diagnosis": null,
+    "answer_blueprint": {
+      "user_intent": "targeted_factual_lookup",
+      "overall_tone": "authoritative_journalistic",
+      "target_word_count": null,
+      "sections": [
+        {
+          "title": "### \u26a1 Direct Finding & Factual Context",
+          "format_type": "narrative",
+          "content_focus": "Direct answer to the user's specific question, citing authoritative reporting.",
+          "target_length": "1 to 2 concise paragraphs"
+        },
+        {
+          "title": "### \ud83d\udccc Key Verified Details & Quotes",
+          "format_type": "bullet_list",
+          "content_focus": "Specific facts, statistics, direct quotes, and operational specifics.",
+          "target_length": "3 to 4 bullets"
+        },
+        {
+          "title": "### \ud83d\udd0d Related Angles & Coverage Context",
+          "format_type": "bullet_list",
+          "content_focus": "Wider reporting context, related angles, and follow-up paths.",
+          "target_length": "2 concise prompts"
+        }
+      ],
+      "table_columns": null,
+      "prohibited_elements": [
+        "speculative ungrounded claims",
+        "conversational filler"
+      ]
+    },
+    "answer_verification": {
+      "is_valid": true,
+      "quality_score": 1.0,
+      "recommended_action": "accept",
+      "factual_errors": [],
+      "critique": "Fast-floor deterministic check passed with high-confidence evidence."
+    },
+    "verification_attempts": 1,
+    "extracted_params": {
+      "target_newspapers": [
+        "Hindustan Times"
+      ],
+      "newspaper_name": "Hindustan Times",
+      "target_dates": [
+        "2026-11-10"
+      ],
+      "issue_date": "2026-11-10",
+      "target_pages": [
+        "1"
+      ],
+      "include_pages": [
+        1
+      ],
+      "page_filter": "1",
+      "page_number": 1
+    },
+    "is_condensed": true
+  }
+}

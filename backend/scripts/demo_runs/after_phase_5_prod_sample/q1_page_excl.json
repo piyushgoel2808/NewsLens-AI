@@ -1,0 +1,171 @@
+{
+  "query_slug": "q1_page_excl",
+  "query_text": "Show articles on page 1 but not page 5 in Hindustan Times",
+  "description": "Page exclusion: verify page 1 stories retrieved with zero page 5/19 leakage",
+  "elapsed_ms": 11851.78,
+  "paid_calls_delta": {
+    "gemini": 3,
+    "gemini_embedding": 0
+  },
+  "plan": [
+    {
+      "tool_name": "dynamic_analysis",
+      "arguments": {
+        "query": "Show articles on page 1 but not page 5 in Hindustan Times"
+      },
+      "purpose": "Identify articles present on page 1 but not on page 5 of Hindustan Times across all available issues."
+    }
+  ],
+  "evidence_count": 1,
+  "citations_count": 1,
+  "citations": [
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "",
+      "page_number": 0,
+      "headline": "Analytical Computation: Show articles on page 1 but not page 5 in Hindustan Times",
+      "article_id": 0,
+      "snippet": "Found 21 articles in 'Hindustan Times' on 2026-11-10 that appeared on Page 1 but not on Page 5.\n\n### Top 5 Articles:\n- **Headline**: Delhi pollution monitors went dark as AQI surged on Diwali\n  - **Newspaper**: Hindustan Times\n  - **Date**: 2026-11-10\n  - **Category**: Local/Metro\n  - **Word Count**",
+      "issue_id": 0,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": null,
+      "dual_citation": null
+    }
+  ],
+  "synthesized_answer": "### \u26a1 Direct Finding\nOn November 10, 2026, the Hindustan Times published 21 articles that appeared on Page 1 but not on Page 5. These articles covered a range of topics including local news, environmental concerns, technology, and sports.\n\n### \ud83d\udcca Key Computed Metrics\n*   **Newspaper:** Hindustan Times\n*   **Date:** 2026-11-10\n*   **Total Articles on Page 1 (excluding Page 5):** 21\n\n### \ud83d\udcf0 Top Articles on Page 1 (excluding Page 5)\nShowing articles from page 1 (excluding page 5).\n\n*   **Delhi pollution monitors went dark as AQI surged on Diwali**\n    *   **Category:** Local/Metro\n    *   **Word Count:** 169\n    *   **Summary:** This article reports on the failure of Delhi's pollution monitoring systems during Diwali, coinciding with a surge in the Air Quality Index (AQI).\n*   **SCRULESFLOUTEDAS CRACKERS SALES GO ON**\n    *   **Category:** Science & Environment\n    *   **Word Count:** 123\n    *   **Summary:** The report highlights the continued sale of firecrackers despite regulations, indicating a flouting of rules.\n*   **The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri**\n    *   **Word Count:** 140\n    *   **Summary:** This piece features Shrivatri, India's first GM, reflecting on the challenges and sacrifices that led to his success.\n*   **[Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand**\n    *   **Category:** Technology\n    *   **Word Count:** 91\n    *   **Summary:** A short report from \"BIN FRANCICO\" (likely San Francisco) mentioning Nvidia's Chief and a woman.\n*   **Agmidee Bhattacharpe and Momsl Rerme**\n    *   **Category:** Sports\n    *   **Word Count:** 88\n    *   **Summary:** This article mentions Agmidee Bhattacharpe and Momsl Rerme in a sports context.",
+  "raw_result": {
+    "query": "Show articles on page 1 but not page 5 in Hindustan Times",
+    "original_query": "Show articles on page 1 but not page 5 in Hindustan Times",
+    "chat_history": [],
+    "archetype": "factual_lookup",
+    "tool_executions": [
+      {
+        "tool_name": "dynamic_analysis",
+        "tool_input": {
+          "query": "Show articles on page 1 but not page 5 in Hindustan Times"
+        },
+        "results_count": 6,
+        "execution_time_ms": 7389
+      }
+    ],
+    "evidence_items": [
+      {
+        "article_id": 0,
+        "issue_id": 0,
+        "headline": "Analytical Computation: Show articles on page 1 but not page 5 in Hindustan Times",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "",
+        "page_number": 0,
+        "pages": [],
+        "snippet": "Found 21 articles in 'Hindustan Times' on 2026-11-10 that appeared on Page 1 but not on Page 5.\n\n### Top 5 Articles:\n- **Headline**: Delhi pollution monitors went dark as AQI surged on Diwali\n  - **Newspaper**: Hindustan Times\n  - **Date**: 2026-11-10\n  - **Category**: Local/Metro\n  - **Word Count**: 169\n- **Headline**: SCRULESFLOUTEDAS CRACKERS SALES GO ON\n  - **Newspaper**: Hindustan Times\n  - **Date**: 2026-11-10\n  - **Category**: Science & Environment\n  - **Word Count**: 123\n- **Headline**: The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\n  - **Newspaper**: Hindustan Times\n  - **Date**: 2026-11-10\n  - **Category**: Local/Metro\n  - **Word Count**: 140\n- **Headline**: [Shorts] BIN FRANCICO: Nvidia Chiel adfar wit a wonan idosriand\n  - **Newspaper**: Hindustan Times\n  - **Date**: 2026-11-10\n  - **Category**: Technology\n  - **Word Count**: 91\n- **Headline**: Agmidee Bhattacharpe and Momsl Rerme\n  - **Newspaper**: Hindustan Times\n  - **Date**: 2026-11-10\n  - **Category**: Sports\n  - **Word Count**: 88",
+        "prominence_score": 0.95,
+        "source_tool": "dynamic_analysis",
+        "is_statistical_metric": true,
+        "is_article": false,
+        "metadata": {
+          "newspaper_name": "Hindustan Times",
+          "issue_dates": [
+            "2026-11-10"
+          ],
+          "articles_on_page_1_not_5_count": 21
+        }
+      }
+    ],
+    "cost_usd": 0.000384,
+    "latency_ms": 11851,
+    "user_id": null,
+    "model_override": null,
+    "enable_web_search": false,
+    "web_search_results": [],
+    "active_issue_id": null,
+    "active_newspaper_name": null,
+    "active_issue_date": null,
+    "attached_article_id": null,
+    "attached_photo_id": null,
+    "attached_asset": {
+      "photo_id": null,
+      "article_id": null,
+      "issue_date": null,
+      "newspaper_name": null,
+      "issue_id": null,
+      "headline": null,
+      "caption": null,
+      "visual_type": null,
+      "page_number": null
+    },
+    "error": null,
+    "evaluation_verdict": {
+      "is_sufficient": true,
+      "quality_score": 1.0,
+      "gap_reason": null,
+      "detected_gaps": [],
+      "recommended_action": "proceed_to_synthesis",
+      "corrective_hints": {}
+    },
+    "recovery_attempts": 0,
+    "gap_diagnosis": null,
+    "answer_blueprint": {
+      "user_intent": "targeted_factual_lookup",
+      "overall_tone": "authoritative_journalistic",
+      "target_word_count": null,
+      "sections": [
+        {
+          "title": "### \u26a1 Direct Finding & Factual Context",
+          "format_type": "narrative",
+          "content_focus": "Direct answer to the user's specific question, citing authoritative reporting.",
+          "target_length": "1 to 2 concise paragraphs"
+        },
+        {
+          "title": "### \ud83d\udccc Key Verified Details & Quotes",
+          "format_type": "bullet_list",
+          "content_focus": "Specific facts, statistics, direct quotes, and operational specifics.",
+          "target_length": "3 to 4 bullets"
+        },
+        {
+          "title": "### \ud83d\udd0d Related Angles & Coverage Context",
+          "format_type": "bullet_list",
+          "content_focus": "Wider reporting context, related angles, and follow-up paths.",
+          "target_length": "2 concise prompts"
+        }
+      ],
+      "table_columns": null,
+      "prohibited_elements": [
+        "speculative ungrounded claims",
+        "conversational filler"
+      ]
+    },
+    "answer_verification": {
+      "is_valid": true,
+      "quality_score": 1.0,
+      "recommended_action": "accept",
+      "factual_errors": [],
+      "critique": "Fast-floor deterministic check passed with high-confidence evidence."
+    },
+    "verification_attempts": 1,
+    "extracted_params": {
+      "target_newspapers": [
+        "Hindustan Times"
+      ],
+      "newspaper_name": "Hindustan Times",
+      "target_pages": [
+        "1"
+      ],
+      "include_pages": [
+        1
+      ],
+      "page_filter": "1",
+      "page_number": 1,
+      "exclude_pages": [
+        5
+      ],
+      "exclude_page_filter": "5"
+    },
+    "is_condensed": true
+  }
+}

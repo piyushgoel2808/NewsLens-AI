@@ -1,0 +1,491 @@
+{
+  "mode": "sandbox_inprocess_pipeline",
+  "issue_id": 2,
+  "source_file": "Pioneer English Delhi 10-11.pdf",
+  "page_number": 3,
+  "width_px": 1973,
+  "height_px": 3084,
+  "articles": [
+    {
+      "article_id": 26,
+      "headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "article_type": "news",
+      "section": "Entertainment",
+      "category": "Entertainment",
+      "bboxes": [
+        [
+          19.1,
+          2369.3,
+          463.5,
+          2469.2
+        ],
+        [
+          19.1,
+          2650.5,
+          233.5,
+          3061.8
+        ],
+        [
+          254.2,
+          2653.6,
+          468.6,
+          3061.8
+        ],
+        [
+          19.1,
+          611.2,
+          1932.5,
+          672.5
+        ],
+        [
+          19.1,
+          692.6,
+          194.5,
+          736.7
+        ],
+        [
+          19.1,
+          754.4,
+          243.1,
+          1064.8
+        ],
+        [
+          19.1,
+          1067.7,
+          243.1,
+          1182.3
+        ],
+        [
+          19.1,
+          1217.4,
+          721.2,
+          1309.1
+        ],
+        [
+          19.1,
+          1319.1,
+          243.1,
+          1554.3
+        ],
+        [
+          19.1,
+          1557.2,
+          243.1,
+          1691.3
+        ],
+        [
+          19.1,
+          1694.2,
+          243.2,
+          1887.1
+        ],
+        [
+          19.1,
+          1890.0,
+          243.1,
+          2200.4
+        ],
+        [
+          19.1,
+          2203.3,
+          243.1,
+          2259.1
+        ],
+        [
+          19.1,
+          2262.0,
+          243.1,
+          2337.4
+        ],
+        [
+          263.8,
+          695.7,
+          487.8,
+          869.0
+        ],
+        [
+          263.8,
+          871.9,
+          493.2,
+          1123.5
+        ],
+        [
+          263.8,
+          1126.4,
+          487.8,
+          1182.3
+        ],
+        [
+          263.8,
+          1550.6,
+          735.3,
+          1789.2
+        ],
+        [
+          263.8,
+          1596.3,
+          487.8,
+          1847.9
+        ],
+        [
+          263.8,
+          1850.9,
+          487.8,
+          2063.3
+        ],
+        [
+          263.8,
+          2066.2,
+          487.8,
+          2200.4
+        ],
+        [
+          263.8,
+          2203.3,
+          487.8,
+          2337.4
+        ],
+        [
+          508.5,
+          969.8,
+          732.5,
+          1064.8
+        ],
+        [
+          508.5,
+          1067.7,
+          732.4,
+          1182.3
+        ],
+        [
+          508.5,
+          1792.1,
+          732.5,
+          2200.4
+        ],
+        [
+          508.5,
+          2203.3,
+          732.5,
+          2337.4
+        ],
+        [
+          508.4,
+          2363.6,
+          1940.2,
+          2416.6
+        ],
+        [
+          508.4,
+          2435.1,
+          732.5,
+          3061.8
+        ],
+        [
+          753.1,
+          969.8,
+          977.1,
+          1162.7
+        ],
+        [
+          770.8,
+          1165.6,
+          1196.4,
+          1847.9
+        ],
+        [
+          772.3,
+          1850.9,
+          976.2,
+          2220.0
+        ],
+        [
+          772.3,
+          2222.9,
+          976.2,
+          2337.4
+        ],
+        [
+          753.1,
+          2751.5,
+          977.1,
+          3061.9
+        ],
+        [
+          997.8,
+          695.7,
+          1221.8,
+          829.8
+        ],
+        [
+          997.8,
+          832.7,
+          1221.8,
+          1025.6
+        ],
+        [
+          997.8,
+          1028.5,
+          1221.8,
+          1143.1
+        ],
+        [
+          997.8,
+          1146.0,
+          1221.8,
+          1182.2
+        ],
+        [
+          996.8,
+          1302.7,
+          1200.7,
+          1573.8
+        ],
+        [
+          996.8,
+          1576.8,
+          1200.7,
+          1887.1
+        ],
+        [
+          996.8,
+          1890.0,
+          1200.7,
+          2337.4
+        ],
+        [
+          997.8,
+          2751.5,
+          1221.8,
+          3061.9
+        ],
+        [
+          1242.4,
+          695.7,
+          1466.4,
+          751.5
+        ],
+        [
+          1242.4,
+          754.4,
+          1466.4,
+          927.7
+        ],
+        [
+          1242.4,
+          930.6,
+          1466.4,
+          1182.2
+        ],
+        [
+          1242.4,
+          1206.8,
+          1949.5,
+          1329.4
+        ],
+        [
+          1242.4,
+          1338.7,
+          1417.8,
+          1382.8
+        ],
+        [
+          1242.4,
+          1400.6,
+          1470.4,
+          1789.2
+        ],
+        [
+          1242.4,
+          1792.1,
+          1466.4,
+          2337.4
+        ],
+        [
+          1242.4,
+          2751.5,
+          1466.4,
+          3061.9
+        ],
+        [
+          1487.1,
+          695.7,
+          1711.1,
+          810.2
+        ],
+        [
+          1487.1,
+          813.2,
+          1711.1,
+          1182.2
+        ],
+        [
+          1487.1,
+          1581.3,
+          1945.7,
+          1847.9
+        ],
+        [
+          1487.1,
+          1850.9,
+          1711.1,
+          2200.4
+        ],
+        [
+          1487.1,
+          2203.3,
+          1711.1,
+          2337.4
+        ],
+        [
+          1487.1,
+          2438.3,
+          1711.1,
+          3061.9
+        ],
+        [
+          1731.7,
+          695.7,
+          1955.7,
+          966.9
+        ],
+        [
+          1731.7,
+          969.8,
+          1955.7,
+          1182.2
+        ],
+        [
+          1731.7,
+          1635.5,
+          1955.7,
+          2043.7
+        ],
+        [
+          1731.7,
+          2046.6,
+          1955.7,
+          2337.4
+        ],
+        [
+          1731.7,
+          2438.3,
+          1955.7,
+          3061.9
+        ],
+        [
+          1876.8,
+          1599.1,
+          1955.7,
+          1611.6
+        ]
+      ]
+    }
+  ],
+  "photo_bindings": [
+    {
+      "photo_id": 20,
+      "page_number": 3,
+      "photo_bbox": [
+        508.4,
+        698.3,
+        978.9,
+        963.5
+      ],
+      "bound_article_id": 26,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 21,
+      "page_number": 3,
+      "photo_bbox": [
+        262.7,
+        1326.4,
+        730.8,
+        1541.6
+      ],
+      "bound_article_id": 26,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 22,
+      "page_number": 3,
+      "photo_bbox": [
+        19.1,
+        2470.8,
+        469.6,
+        2641.7
+      ],
+      "bound_article_id": 26,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 23,
+      "page_number": 3,
+      "photo_bbox": [
+        1486.9,
+        1335.3,
+        1956.1,
+        1571.2
+      ],
+      "bound_article_id": 26,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 24,
+      "page_number": 3,
+      "photo_bbox": [
+        753.0,
+        2429.8,
+        1466.4,
+        2746.6
+      ],
+      "bound_article_id": 26,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 25,
+      "page_number": 3,
+      "photo_bbox": [
+        -78.6,
+        200.9,
+        1961.4,
+        577.7
+      ],
+      "bound_article_id": 26,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 26,
+      "page_number": 3,
+      "photo_bbox": [
+        17.3,
+        159.7,
+        408.4,
+        545.1
+      ],
+      "bound_article_id": 26,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news"
+    },
+    {
+      "photo_id": 27,
+      "page_number": 3,
+      "photo_bbox": [
+        88.6,
+        291.7,
+        360.5,
+        430.0
+      ],
+      "bound_article_id": 26,
+      "bound_article_headline": "Acharya Prashant celebrates Deepotsav with followers",
+      "bound_article_type": "news"
+    }
+  ]
+}

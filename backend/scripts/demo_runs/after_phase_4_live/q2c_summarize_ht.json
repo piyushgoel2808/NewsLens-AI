@@ -1,0 +1,254 @@
+{
+  "mode": "live_local_services",
+  "id": "q2c_summarize_ht",
+  "query": "Summarize the Hindustan Times edition of 2026-11-10",
+  "archetype": "factual_lookup",
+  "latency_ms": 62863.25,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "hybrid_search",
+      "arguments": {
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "top_k": 10,
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "query": "Summarize the edition"
+      },
+      "purpose": "Retrieve the Hindustan Times edition of 2026-11-10 manifest and article text"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "hybrid_search",
+      "tool_input": {
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+        "top_k": 10,
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "query": "Summarize the edition"
+      },
+      "results_count": 10,
+      "execution_time_ms": 538
+    }
+  ],
+  "evidence_count": 7,
+  "evidence_source_breakdown": {
+    "manifest_stub": 1,
+    "body_chunk": 6
+  },
+  "evidence_items": [
+    {
+      "article_id": 987277,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma",
+      "source_tool": "",
+      "source_type": "manifest_stub",
+      "snippet_length": 148,
+      "snippet_preview": "Pe lo e enl Gal Bsekal lors a d agtera raiog soltie fo a dy kutag o lhan lepans Bog takdlinktihbms ing the net goverrenton Su monoof7 Rset.membe.+ma"
+    },
+    {
+      "article_id": 987276,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 841,
+      "snippet_preview": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\n\nViremansthen Anand Sasan Niman\n\nW yhan I was grwring up. beceiting \u00e0 G a For End"
+    },
+    {
+      "article_id": 987468,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 13,
+      "headline": "[Shorts] t, thecuikngeolsnoving the raleofine ntnunioneoljatio",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 873,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] t, thecuikngeolsnoving the raleofine ntnunioneoljatio | Page(s): 13]\n\n[Shorts] t, thecuik"
+    },
+    {
+      "article_id": 987421,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "[Shorts] greeth phase right rem beane ocalogy is on or side",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 397,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] greeth phase right rem beane ocalogy is on or side | Page(s): 11]\n\n[Shorts] greeth phase "
+    },
+    {
+      "article_id": 987420,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "[Shorts] Pemdy 1 dink dhee's boen a Ferther swing, which detes buch rmaghy te the pomdemie 1 t",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 471,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] Pemdy 1 dink dhee's boen a Ferther swing, which detes buch rmaghy te the pomdemie 1 t | P"
+    },
+    {
+      "article_id": 987411,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "[Shorts] We got a kind ef griden go enanion anound that peise",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 338,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] We got a kind ef griden go enanion anound that peise | Page(s): 11]\n\n[Shorts] We got a ki"
+    },
+    {
+      "article_id": 987405,
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "[Shorts] The dta sop pollod theoll col Rgere dowes Delers Ngt sm    ap Tumo 1e  mg 3 s4500 m w",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 592,
+      "snippet_preview": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] The dta sop pollod theoll col Rgere dowes Delers Ngt sm    ap Tumo 1e  mg 3 s4500 m w | P"
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 1,
+      "headline": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri",
+      "article_id": 987276,
+      "snippet": "The pioneer: India'sfirstThe centurion:Sacrifices GMrecalls his challengespaid off, says Shrivatri\n\nViremansthen Anand Sasan Niman\n\nW yhan I was grwring up. beceiting \u00e0 G a For Endiams, We were all comvery real challmge peting to bocwme the first Gram\u00e9manter and I spent twe yors chelng fhot tle I su",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              21.36086161033801,
+              1441.5384928385415,
+              534.672901473621,
+              1507.4050903320312
+            ],
+            [
+              23.816899977135723,
+              1509.0725368923613,
+              111.41560791033442,
+              1522.4126180013022
+            ],
+            [
+              19.72350314085955,
+              1532.417636447483,
+              147.43750749046103,
+              1657.480706108941
+            ],
+            [
+              282.5196256152956,
+              1534.918891059028,
+              407.77756907037866,
+              1678.3243815104167
+            ],
+            [
+              29.547657933210445,
+              1652.4780273437502,
+              148.25618076198006,
+              1669.1531711154514
+            ],
+            [
+              153.98693606773472,
+              1604.9541897243926,
+              236.6735619666978,
+              1619.127909342448
+            ],
+            [
+              153.98693606773472,
+              1604.9541897243926,
+              236.6735619666978,
+              1619.127909342448
+            ],
+            [
+              414.3269976476524,
+              1604.9541897243926,
+              474.90928619639624,
+              1619.127909342448
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.1)",
+      "dual_citation": "Page 1 (Printed: Unnumbered (PDF p.1))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "[Shorts] We got a kind ef griden go enanion anound that peise",
+      "article_id": 987411,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] We got a kind ef griden go enanion anound that peise | Page(s): 11]\n\n[Shorts] We got a kind ef griden go enanion anound that peise\n\nWe got a kind ef griden go enanion anound that peise. This ind 3006, is doing",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              20.960525461571127,
+              757.3,
+              538.9961459936999,
+              782.34
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.11)",
+      "dual_citation": "Page 11 (Printed: Unnumbered (PDF p.11))"
+    },
+    {
+      "newspaper_name": "Hindustan Times",
+      "issue_date": "2026-11-10",
+      "page_number": 11,
+      "headline": "[Shorts] The dta sop pollod theoll col Rgere dowes Delers Ngt sm    ap Tumo 1e  mg 3 s4500 m w",
+      "article_id": 987405,
+      "snippet": "[Newspaper: Hindustan Times | Date: 2026-11-10 | Section: News Briefs | Headline: [Shorts] The dta sop pollod theoll col Rgere dowes Delers Ngt sm    ap Tumo 1e  mg 3 s4500 m w | Page(s): 11]\n\n[Shorts] The dta sop pollod theoll col Rgere dowes Delers Ngt sm    ap Tumo 1e  mg 3 s4500 m w\n\nThe dta sop",
+      "issue_id": 987092,
+      "bboxes": [
+        {
+          "bboxes": [
+            [
+              20.960525461571127,
+              516.91,
+              538.9961459936999,
+              582.89
+            ]
+          ]
+        }
+      ],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": "Unnumbered (PDF p.11)",
+      "dual_citation": "Page 11 (Printed: Unnumbered (PDF p.11))"
+    }
+  ],
+  "answer": "### \u26a1 Direct Finding & Factual Context\n\nThe Hindustan Times edition of 2026-11-10 reports on various local and national news stories. The most prominent article on the front page is \"The pioneer: India's first The centurion: Sacrifices GM recalls his challenges paid off, says Shrivatri.\" This article profiles Viremansthen Anand Sasan Niman, a pioneer in the field of grammar, who recounts his challenges and successes in becoming a renowned expert.\n\n### \ud83d\udccc Key Verified Details & Quotes\n\n*   The article \"The pioneer: India's first The centurion: Sacrifices GM recalls his challenges paid off, says Shrivatri\" profiles Viremansthen Anand Sasan Niman, a pioneer in the field of grammar.\n*   Niman recalls his challenges and successes in becoming a renowned expert, stating, \"W yhan I was grwring up. beceiting \u00e0 G a For Endiams, We were all comvery real challmge peting to bocwme the first Gram\u00e9manter and I spent twe yors chelng fhot tle I sup hwo yrors Seoomse I bevame an and  louk an thas abvious cest0p.\"\n*   The article also mentions that Niman's father, a railway employee, was instrumental in his early education, stating, \"His fither, a railwa\u0119 pooeg ne sooogrr enough so feltil the momme pgem g son m p mtimmlen +i school losches amsys sead ses 7w'000\"\n\n### \ud83d\udd0d Related Angles & Coverage Context\n\n*   The Hindustan Times edition of 2026-11-10 also reports on various news briefs, including \"The dta sop pollod theoll col Rgere dowes Delers Ngt sm    ap Tumo 1e  mg 3 s4500 m w,\" which discusses the results of a poll on the performance of the government.\n*   Another news brief, \"We got a kind ef griden go enanion anound that peise,\" reports on the progress of a project aimed at improving the grid system in the country.\n*   The edition also includes news briefs on various other topics, including sports and politics.\n\n### Additional Context\n\n*   The Hindustan Times edition of 2026-11-10 provides a comprehensive overview of the news and events of the day, with a focus on local and national issues.\n*   The edition includes a range of articles and news briefs that provide insight into the challenges and successes of various individuals and organizations in the country.\n*   The edition also includes a photo caption of Viremansthen Anand Sasan Niman, which provides a visual representation of the article's subject."
+}

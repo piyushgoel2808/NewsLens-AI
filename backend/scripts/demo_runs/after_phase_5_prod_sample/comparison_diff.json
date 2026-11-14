@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-11-14T09:32:05Z",
+  "production_config": {
+    "llm": "Gemini 2.5 Flash",
+    "embedding": "Gemini Embedding (768-dim)",
+    "ocr": "Docling RapidOCR"
+  },
+  "local_config": {
+    "llm": "Ollama Llama 3.1 8B",
+    "embedding": "Ollama EmbeddingGemma-2 (768-dim)",
+    "ocr": "Docling RapidOCR"
+  },
+  "queries_comparison": [
+    {
+      "query_slug": "q1_page_excl",
+      "prod_latency_ms": 11851.78,
+      "local_p4_latency_ms": 95853.87,
+      "latency_speedup": 8.09,
+      "prod_citations": 1,
+      "local_p4_citations": 13,
+      "prod_answer_length": 1753,
+      "local_p4_answer_length": 0
+    },
+    {
+      "query_slug": "q2_summary",
+      "prod_latency_ms": 13899.17,
+      "local_p4_latency_ms": 62863.25,
+      "latency_speedup": 4.52,
+      "prod_citations": 19,
+      "local_p4_citations": 3,
+      "prod_answer_length": 2017,
+      "local_p4_answer_length": 0
+    },
+    {
+      "query_slug": "q3_comparison",
+      "prod_latency_ms": 8131.98,
+      "local_p4_latency_ms": 115096.52,
+      "latency_speedup": 14.15,
+      "prod_citations": 16,
+      "local_p4_citations": 20,
+      "prod_answer_length": 5044,
+      "local_p4_answer_length": 0
+    },
+    {
+      "query_slug": "q4_category",
+      "prod_latency_ms": 7318.21,
+      "local_p4_latency_ms": 86932.5,
+      "latency_speedup": 11.88,
+      "prod_citations": 5,
+      "local_p4_citations": 39,
+      "prod_answer_length": 2465,
+      "local_p4_answer_length": 0
+    },
+    {
+      "query_slug": "q5_non_coverage",
+      "prod_latency_ms": 15493.58,
+      "local_p4_latency_ms": 38359.13,
+      "latency_speedup": 2.48,
+      "prod_citations": 8,
+      "local_p4_citations": 2,
+      "prod_answer_length": 5132,
+      "local_p4_answer_length": 0
+    },
+    {
+      "query_slug": "q6_prominence",
+      "prod_latency_ms": 6092.21,
+      "local_p4_latency_ms": 25081.73,
+      "latency_speedup": 4.12,
+      "prod_citations": 20,
+      "local_p4_citations": 1,
+      "prod_answer_length": 3200,
+      "local_p4_answer_length": 0
+    },
+    {
+      "query_slug": "q7_titles",
+      "prod_latency_ms": 4403.35,
+      "local_p4_latency_ms": 93590.05,
+      "latency_speedup": 21.25,
+      "prod_citations": 15,
+      "local_p4_citations": 30,
+      "prod_answer_length": 2031,
+      "local_p4_answer_length": 0
+    },
+    {
+      "query_slug": "q8_events",
+      "prod_latency_ms": 37.93,
+      "local_p4_latency_ms": 49977.75,
+      "latency_speedup": 1317.63,
+      "prod_citations": 0,
+      "local_p4_citations": 3,
+      "prod_answer_length": 118,
+      "local_p4_answer_length": 0
+    }
+  ],
+  "total_paid_calls_used": 46,
+  "paid_calls_by_provider": {
+    "gemini": 30,
+    "gemini_embedding": 16
+  }
+}

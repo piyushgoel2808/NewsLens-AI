@@ -1,0 +1,78 @@
+{
+  "mode": "live_local_services",
+  "id": "q7_prominence",
+  "query": "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?",
+  "archetype": "quantitative_trend",
+  "latency_ms": 25081.73,
+  "cost_usd": 0.0,
+  "paid_calls_delta": {},
+  "plan": [
+    {
+      "tool_name": "sql_analytics",
+      "arguments": {
+        "analysis_type": "count_issues",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "category_filter": "Delhi pollution or elections",
+        "issue_date": "2026-11-10",
+        "query": "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?"
+      },
+      "purpose": "Count issues related to Delhi pollution or elections on 2026-11-10"
+    }
+  ],
+  "tool_executions": [
+    {
+      "tool_name": "sql_analytics",
+      "tool_input": {
+        "analysis_type": "count_issues",
+        "date_from": "2026-11-10",
+        "date_to": "2026-11-10",
+        "category_filter": "Delhi pollution or elections",
+        "issue_date": "2026-11-10",
+        "query": "Which newspaper gave the most prominence to Delhi pollution or elections on 2026-11-10?"
+      },
+      "results_count": 2,
+      "execution_time_ms": 10
+    }
+  ],
+  "evidence_count": 1,
+  "evidence_source_breakdown": {
+    "body_chunk": 1
+  },
+  "evidence_items": [
+    {
+      "article_id": 0,
+      "newspaper_name": "Archive",
+      "issue_date": "2026-11-10 to 2026-11-10",
+      "page_number": [
+        1
+      ],
+      "headline": "Issue & Newspaper Count Analysis: 2 newspapers (2 issues) found for 2026-11-10 to 2026-11-10",
+      "source_tool": "",
+      "source_type": "body_chunk",
+      "snippet_length": 455,
+      "snippet_preview": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER ===\n\u2022 Total Matching Issues: 2\n\u2022 Total Distinct Newspapers: 2\n\u2022 Distinct Publication Count: 2\n\u2022 Target Date / Range: 2026-11-10 to 2"
+    }
+  ],
+  "citations": [
+    {
+      "newspaper_name": "Archive",
+      "issue_date": "2026-11-10 to 2026-11-10",
+      "page_number": 1,
+      "headline": "Issue & Newspaper Count Analysis: 2 newspapers (2 issues) found for 2026-11-10 to 2026-11-10",
+      "article_id": 0,
+      "snippet": "=== RELATIONAL ISSUE COUNT & PUBLICATION ROSTER ===\n\u2022 Total Matching Issues: 2\n\u2022 Total Distinct Newspapers: 2\n\u2022 Distinct Publication Count: 2\n\u2022 Target Date / Range: 2026-11-10 to 2026-11-10\n\u2022 Newspaper(s): Hindustan Times, The Pioneer\n\u2022 Active Filters: issue_date: 2026-11-10, date_from: 2026-11-10, ",
+      "issue_id": 0,
+      "bboxes": [],
+      "url": null,
+      "source_type": "newspaper",
+      "is_web": false,
+      "photo_id": null,
+      "image_url": null,
+      "visual_type": null,
+      "printed_page_number": null,
+      "dual_citation": null
+    }
+  ],
+  "answer": "### \u26a1 Executive Summary\n\nOn 2026-11-10, Hindustan Times gave the most prominence to Delhi pollution, while The Pioneer focused on the Delhi elections.\n\n### \ud83d\udcca Key Computed Metrics\n\n* **Newspaper(s)**: Hindustan Times, The Pioneer\n* **Total Matching Issues**: 2\n* **Total Distinct Newspapers**: 2\n* **Distinct Publication Count**: 2\n* **Target Date / Range**: 2026-11-10 to 2026-11-10"
+}
