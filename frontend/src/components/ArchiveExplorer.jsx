@@ -357,9 +357,11 @@ export default function ArchiveExplorer() {
       const st = (iss.ingestion_status || '').toLowerCase();
       let matchStatus = selectedStatus === 'ALL';
       if (selectedStatus === 'COMPLETED') {
-        matchStatus = st === 'completed' || st === 'indexed' || st === 'parsed';
+        matchStatus = st === 'completed' || st === 'indexed' || st === 'parsed' || st === 'needs_review';
+      } else if (selectedStatus === 'NEEDS_REVIEW') {
+        matchStatus = Boolean(iss.needs_review) || st === 'needs_review';
       } else if (selectedStatus === 'PROCESSING') {
-        matchStatus = st !== 'completed' && st !== 'indexed' && st !== 'parsed' && st !== 'failed';
+        matchStatus = st !== 'completed' && st !== 'indexed' && st !== 'parsed' && st !== 'needs_review' && st !== 'failed';
       } else if (selectedStatus === 'FAILED') {
         matchStatus = st === 'failed';
       }
@@ -590,6 +592,7 @@ export default function ArchiveExplorer() {
           >
             <option value="ALL">All Statuses</option>
             <option value="COMPLETED">Completed / Indexed</option>
+            <option value="NEEDS_REVIEW">Needs Review</option>
             <option value="PROCESSING">Processing</option>
             <option value="FAILED">Failed</option>
           </select>
@@ -661,23 +664,34 @@ export default function ArchiveExplorer() {
                       </span>
                     </div>
 
-                    {/* Status Badge */}
-                    <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded-full flex items-center gap-1 border font-semibold ${
-                        isDone
-                          ? 'bg-accent-primary/10 text-accent-primary border-accent-primary/30'
-                          : isProc
-                          ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
-                          : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
-                      }`}
-                    >
+                    {/* Status / Review Badges */}
+                    <div className="flex items-center gap-1.5">
+                      {(Boolean(iss.needs_review) || st === 'needs_review') && (
+                        <span
+                          className="text-[10px] font-mono px-2 py-0.5 rounded-full flex items-center gap-1 border font-semibold bg-amber-500/10 text-amber-400 border-amber-500/30"
+                          title="Flagged for metadata review (brand or date ambiguity)"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                          Needs Review
+                        </span>
+                      )}
                       <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          isDone ? 'bg-accent-primary' : isProc ? 'bg-amber-400 animate-pulse' : 'bg-rose-400'
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded-full flex items-center gap-1 border font-semibold ${
+                          isDone
+                            ? 'bg-accent-primary/10 text-accent-primary border-accent-primary/30'
+                            : isProc
+                            ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                            : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
                         }`}
-                      />
-                      {isDone ? 'Indexed' : isProc ? 'Processing' : 'Failed'}
-                    </span>
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            isDone ? 'bg-accent-primary' : isProc ? 'bg-amber-400 animate-pulse' : 'bg-rose-400'
+                          }`}
+                        />
+                        {isDone ? 'Indexed' : isProc ? 'Processing' : 'Failed'}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Front-Page Broadsheet Wireframe Teaser */}

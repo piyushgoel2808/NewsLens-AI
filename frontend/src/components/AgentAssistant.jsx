@@ -31,7 +31,7 @@ import {
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useActiveHighlight } from '../context/ActiveHighlightContext';
-import { deduplicatedFetch } from '../utils/apiDeduplicator';
+import { deduplicatedFetch, getAuthHeaders } from '../utils/apiDeduplicator';
 import ModelPickerPopover from './ModelPickerPopover';
 
 // ---------------------------------------------------------------------------
@@ -342,7 +342,7 @@ export default function AgentAssistant() {
 
       const response = await fetch('/api/query/stream', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           query: queryText,
           chat_history: historyPayload,

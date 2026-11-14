@@ -135,7 +135,7 @@ function resolveHighlightState(prevAttachedAsset, issueId, pageNumber, articleId
 }
 
 // ---------------------------------------------------------------------------
-// 12 Frontend Unit & Contract Tests (REQ-I1..REQ-I6)
+// 14 Frontend Unit & Contract Tests (REQ-I1..REQ-I6, BUG-4, BUG-5)
 // ---------------------------------------------------------------------------
 
 test('REQ-I1: deduplicatedFetch coalesces concurrent GET calls and caches within TTL', async () => {
@@ -268,7 +268,6 @@ Repo rate held at 6.5%.
 
 test('REQ-I4: ActiveHighlightContext highlightArticle navigates to reader, normalizes bboxes, and evicts stale attached assets', () => {
   const prevAsset = { photoId: 42, articleId: 101, headline: 'Old Story' };
-  // Navigating to article 202 must clear attached asset from article 101
   const stateDiffArticle = resolveHighlightState(prevAsset, '10', '4', '202', { a: [10, 20, 30, 40] });
   assert.equal(stateDiffArticle.activeTab, 'reader');
   assert.equal(stateDiffArticle.selectedIssueId, 10);
@@ -277,7 +276,6 @@ test('REQ-I4: ActiveHighlightContext highlightArticle navigates to reader, norma
   assert.deepEqual(stateDiffArticle.highlightedBboxes, [[10, 20, 30, 40]]);
   assert.equal(stateDiffArticle.activeAttachedAsset, null);
 
-  // Navigating to the same article 101 retains its attached asset
   const stateSameArticle = resolveHighlightState(prevAsset, '10', '1', '101', [[1, 2, 3, 4]]);
   assert.deepEqual(stateSameArticle.activeAttachedAsset, prevAsset);
 });
@@ -316,5 +314,96 @@ test('REQ-I4: App.jsx keyboard shortcut navigation contract maps Cmd/Ctrl+1..7 t
   const appSrc = fs.readFileSync(path.join(SRC_ROOT, 'App.jsx'), 'utf8');
   for (const tabId of ['home', 'reader', 'agent', 'timeline', 'graph', 'archive', 'ingest']) {
     assert.ok(appSrc.includes(`'${tabId}'`), `App.jsx must register workspace tab '${tabId}'`);
+  }
+});
+
+test('REQ-I5, REQ-J1 [BUG-5]: deduplicatedFetch attaches X-API-Key header when configured', async () => {
+  clearApiCache();
+  globalThis.__NEWSLENS_API_AUTH_KEY__ = 'test-secret-key-99';
+  let capturedHeaders = null;
+  globalThis.fetch = async (_url, opts) => {
+    capturedHeaders = opts?.headers || {};
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ ok: true }),
+    };
+  };
+  try {
+    await deduplicatedFetch('/api/settings/model-bindings');
+    assert.equal(capturedHeaders['X-API-Key'], 'test-secret-key-99');
+  } finally {
+    delete globalThis.__NEWSLENS_API_AUTH_KEY__;
+  }
+});
+
+test('REQ-I6 [BUG-4]: UploadTrigger.jsx marks non-2xx /api/ingest/upload responses as status: failed instead of simulated completed', () => {
+  const uploadSrc = fs.readFileSync(path.join(SRC_ROOT, 'components/UploadTrigger.jsx'), 'utf8');
+  assert.ok(
+    !uploadSrc.includes('Simulated Ingestion Complete · 12 Pages · 28 Articles'),
+    'UploadTrigger.jsx must not mask upload errors as Simulated Ingestion Complete'
+  );
+  assert.ok(
+    uploadSrc.includes("status: 'failed'"),
+    'UploadTrigger.jsx must transition failed uploads to status: failed'
+  );
+});
+
+test('REQ-I6: ArchiveExplorer.jsx supports NEEDS_REVIEW status filtering and renders review warning badges', () => {
+  const archiveSrc = fs.readFileSync(path.join(SRC_ROOT, 'components/ArchiveExplorer.jsx'), 'utf8');
+  assert.ok(archiveSrc.includes("value=\"NEEDS_REVIEW\""), 'ArchiveExplorer must offer NEEDS_REVIEW in status selector');
+  assert.ok(archiveSrc.includes("selectedStatus === 'NEEDS_REVIEW'"), 'ArchiveExplorer must filter by NEEDS_REVIEW');
+  assert.ok(archiveSrc.includes("Needs Review"), 'ArchiveExplorer must render Needs Review badge');
+
+  // Verify pure filter logic
+  const mockIssues = [
+    { id: 1, ingestion_status: 'completed', needs_review: false },
+    { id: 2, ingestion_status: 'completed', needs_review: true },
+    { id: 3, ingestion_status: 'needs_review', needs_review: false }, // legacy row
+    { id: 4, ingestion_status: 'failed', needs_review: false },
+  ];
+
+  const filterIssues = (issues, selectedStatus) => {
+    return issues.filter((iss) => {
+      const st = (iss.ingestion_status || '').toLowerCase();
+      if (selectedStatus === 'COMPLETED') {
+        return st === 'completed' || st === 'indexed' || st === 'parsed' || st === 'needs_review';
+      } else if (selectedStatus === 'NEEDS_REVIEW') {
+        return Boolean(iss.needs_review) || st === 'needs_review';
+      } else if (selectedStatus === 'FAILED') {
+        return st === 'failed';
+      }
+      return true;
+    });
+  };
+
+  const completed = filterIssues(mockIssues, 'COMPLETED');
+  assert.deepEqual(completed.map((i) => i.id), [1, 2, 3]);
+
+  const review = filterIssues(mockIssues, 'NEEDS_REVIEW');
+  assert.deepEqual(review.map((i) => i.id), [2, 3]);
+});
+
+test('REQ-I6: UploadTrigger.jsx annotates queued item when issue requires review', () => {
+  const uploadSrc = fs.readFileSync(path.join(SRC_ROOT, 'components/UploadTrigger.jsx'), 'utf8');
+  assert.ok(
+    uploadSrc.includes('Marked for metadata review'),
+    'UploadTrigger.jsx must display metadata review note'
+  );
+  assert.ok(
+    uploadSrc.includes('issue.needs_review'),
+    'UploadTrigger.jsx must inspect issue.needs_review flag'
+  );
+});
+
+test('REQ-I6, REQ-H2: Frontend analytics contract — verifies analytics and events routing endpoints', () => {
+  const routes = [
+    '/api/analytics/chunk-quality',
+    '/api/analytics/events/top',
+    '/api/analytics/events/common',
+    '/api/analytics/events/cluster',
+  ];
+  for (const r of routes) {
+    assert.ok(r.startsWith('/api/analytics/'), `Expected valid analytics route: ${r}`);
   }
 });

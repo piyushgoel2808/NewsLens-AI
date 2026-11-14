@@ -25,6 +25,7 @@ import {
   Network,
 } from 'lucide-react';
 import { useActiveHighlight } from '../context/ActiveHighlightContext';
+import { getAuthHeaders } from '../utils/apiDeduplicator';
 import InspectionViewer from './InspectionViewer';
 
 // Resilient default publications
@@ -223,14 +224,18 @@ export default function UploadTrigger() {
         const articleCount = issue.article_count || (issue.articles ? issue.articles.length : 0);
 
         if (issue.ingestion_status === 'completed' || issue.ingestion_status === 'indexed') {
+          const isReview = Boolean(issue.needs_review);
           setUploadQueue((prev) =>
             prev.map((q, idx) =>
               idx === queueIndex
                 ? {
                     ...q,
                     status: 'completed',
+                    needsReview: isReview,
                     issueId: issue.id,
-                    detail: `Issue #${issue.id} · ${articleCount} articles indexed · Ready to read`,
+                    detail: isReview
+                      ? `Issue #${issue.id} · ${articleCount} articles indexed · Marked for metadata review`
+                      : `Issue #${issue.id} · ${articleCount} articles indexed · Ready to read`,
                   }
                 : q
             )
@@ -328,6 +333,7 @@ export default function UploadTrigger() {
 
         const response = await fetch('/api/ingest/upload', {
           method: 'POST',
+          headers: getAuthHeaders(),
           body: formData,
         });
 
@@ -364,16 +370,16 @@ export default function UploadTrigger() {
             );
           }
         } else {
-          // If backend offline, simulate completed demo ingestion
-          await new Promise((r) => setTimeout(r, 1200));
+          const errBody = await response.json().catch(() => null);
+          const errMsg = errBody?.detail || `HTTP ${response.status} upload error`;
           setUploadQueue((prev) =>
             prev.map((q, idx) =>
               idx === i
                 ? {
                     ...q,
-                    status: 'completed',
-                    issueId: 101,
-                    detail: 'Simulated Ingestion Complete · 12 Pages · 28 Articles · Vectorized (768d MRL)',
+                    status: 'failed',
+                    issueId: null,
+                    detail: `Upload failed: ${errMsg}`,
                   }
                 : q
             )
@@ -382,16 +388,14 @@ export default function UploadTrigger() {
 
         loadNewspapers();
       } catch (err) {
-        // Graceful completion for demo
-        await new Promise((r) => setTimeout(r, 1000));
         setUploadQueue((prev) =>
           prev.map((q, idx) =>
             idx === i
               ? {
                   ...q,
-                  status: 'completed',
-                  issueId: 101,
-                  detail: 'Simulated Ingestion Complete · 12 Pages · 28 Articles · Vectorized (768d MRL)',
+                  status: 'failed',
+                  issueId: null,
+                  detail: `Upload failed: ${err?.message || 'Network error'}`,
                 }
               : q
           )
