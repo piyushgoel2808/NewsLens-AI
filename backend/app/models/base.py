@@ -34,13 +34,25 @@ _async_session_factory: async_sessionmaker[AsyncSession] | None = None
 def init_db(database_url: str) -> None:
     """Initialize the async engine and session factory. Call once at startup."""
     global _engine, _async_session_factory
-    _engine = create_async_engine(
-        database_url,
-        echo=False,
-        pool_size=10,
-        max_overflow=20,
-        pool_pre_ping=True,
-    )
+    from app.core.config import get_settings
+
+    settings = get_settings()
+    if getattr(settings, "testing", False):
+        from sqlalchemy.pool import NullPool
+
+        _engine = create_async_engine(
+            database_url,
+            echo=False,
+            poolclass=NullPool,
+        )
+    else:
+        _engine = create_async_engine(
+            database_url,
+            echo=False,
+            pool_size=10,
+            max_overflow=20,
+            pool_pre_ping=True,
+        )
     _async_session_factory = async_sessionmaker(
         _engine,
         expire_on_commit=False,

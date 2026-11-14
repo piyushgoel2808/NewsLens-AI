@@ -5,7 +5,8 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import DateTime, Enum, Float, ForeignKey, Integer, String, Text, func
+from sqlalchemy import DateTime, Enum, Float, ForeignKey, Index, Integer, String, Text, func
+from sqlalchemy import inspect as sa_inspect
 from sqlalchemy.dialects.mysql import JSON, LONGTEXT
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -48,6 +49,10 @@ class ArticleCategory(Base):
 class Article(Base):
     __tablename__ = "articles"
     __mapper_args__ = {"confirm_deleted_rows": False}
+    __table_args__ = (
+        Index("ix_articles_prominence", "prominence_score"),
+        Index("ft_articles_headline_text", "headline", "full_text", mysql_prefix="FULLTEXT"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     issue_id: Mapped[int] = mapped_column(
@@ -72,7 +77,7 @@ class Article(Base):
     )
     language: Mapped[str | None] = mapped_column(String(10), index=True)
     # Computed from: page number, headline font size, column span, word count, presence of photo
-    prominence_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False, index=True)
+    prominence_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     word_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     summary: Mapped[str | None] = mapped_column(Text)
     full_text: Mapped[str | None] = mapped_column(LONGTEXT)
@@ -104,12 +109,26 @@ class Article(Base):
         "ArticleEvent", back_populates="article", cascade="all, delete-orphan"
     )
 
+    @property
+    def is_front_page(self) -> bool:
+        """Derive front-page status from page mappings (never from Article.section)."""
+        try:
+            insp = sa_inspect(self)
+            if "article_pages" in insp.unloaded:
+                return False
+        except Exception:
+            pass
+        return any(ap.page_number == 1 for ap in (self.article_pages or []))
+
 
 class ArticlePage(Base):
     """Junction: one article can span multiple pages."""
 
     __tablename__ = "article_pages"
     __mapper_args__ = {"confirm_deleted_rows": False}
+    __table_args__ = (
+        Index("ix_article_pages_article_page", "article_id", "page_number"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     article_id: Mapped[int] = mapped_column(
@@ -122,6 +141,7 @@ class ArticlePage(Base):
     # bboxes on this page for this article
     bbox_json: Mapped[dict[str, Any] | None] = mapped_column(JSON)
     block_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    printed_page_number: Mapped[str | None] = mapped_column(String(50), nullable=True)
 
     article: Mapped[Article] = relationship("Article", back_populates="article_pages")
 

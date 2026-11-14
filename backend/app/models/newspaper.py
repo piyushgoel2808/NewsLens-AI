@@ -11,10 +11,12 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -45,6 +47,7 @@ class Issue(Base):
         UniqueConstraint(
             "newspaper_id", "issue_date", "edition", name="uq_issue_newspaper_date_edition"
         ),
+        Index("ix_issues_newspaper_date", "newspaper_id", "issue_date"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -59,6 +62,9 @@ class Issue(Base):
         Integer, ForeignKey("ingestion_jobs.id", ondelete="SET NULL")
     )
     ingestion_status: Mapped[str] = mapped_column(String(50), default="pending", nullable=False)
+    needs_review: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("0"), nullable=False
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
     )
@@ -86,6 +92,7 @@ class Page(Base):
     width_px: Mapped[int | None] = mapped_column(Integer)
     height_px: Mapped[int | None] = mapped_column(Integer)
     ocr_confidence: Mapped[float | None] = mapped_column(Float)
+    printed_page_number: Mapped[str | None] = mapped_column(String(50), nullable=True)
     is_advertisement_page: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     # Status state machine:
     # pending → rasterized → layout_done → ocr_done → segmented →
