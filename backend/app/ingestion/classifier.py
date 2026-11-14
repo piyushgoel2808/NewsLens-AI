@@ -33,10 +33,25 @@ from pathlib import Path
 import yaml
 
 from app.core.logging import get_logger
+from app.core.metrics import (
+    CATEGORY_CLASSIFICATION_DISAGREEMENTS_TOTAL,
+    CATEGORY_CLASSIFICATION_LOW_CONFIDENCE_TOTAL,
+    CATEGORY_CLASSIFICATIONS_TOTAL,
+)
 from app.ingestion.layout import AssembledArticle
 from app.models.article import _ARTICLE_TYPES
 
 logger = get_logger(__name__)
+
+_NON_TOPICAL_SECTION_LABELS: frozenset[str] = frozenset({
+    "front page",
+    "frontpage",
+    "front-page",
+    "cover",
+    "cover page",
+    "page 1",
+    "general",
+})
 
 _VALID_TYPES = set(_ARTICLE_TYPES)
 
@@ -87,7 +102,14 @@ def _load_taxonomy_config() -> None:
 _load_taxonomy_config()
 
 EDITORIAL_KEYWORDS = re.compile(
-    r"\b(?:editorial|opinion|commentary|op-ed|column|columnist|letters\s+to\s+the\s+editor|perspective|viewpoint|our\s+view|my\s+view|their\s+view|quick\s+edit)\b",
+    r"\b(?:editorial|opinion|commentary|op-ed|column|columnist|"
+    r"l\s*etters\s+to\s+the\s+e\s*ditor|e\s*ditor['’]s\s+take|2\s*nd\s+opinion|"
+    r"perspective|viewpoint|our\s+view|my\s+view|their\s+view|quick\s+edit)\b",
+    re.IGNORECASE,
+)
+
+HEADLINE_SECTION_KICKER_RE = re.compile(
+    r"^(?:\[?(?:page|pg\.?)\s*\d+\]?\s+)?(sports?|global|world|international|nation|national|politics|business|economy|opinion|editorial|analysis|city|metro|tech|technology|techaide|law\s*(?:&|and)?\s*justice|crime|health|science)\b",
     re.IGNORECASE,
 )
 
@@ -130,26 +152,167 @@ class ClassificationResult:
     category_confidence: float = 0.85
     printed_section: str | None = None
     secondary_categories: list[tuple[str, float]] = field(default_factory=list)
+    is_front_page: bool = False
+    section_category_disagreement: bool = False
+    is_low_confidence: bool = False
 
 
 class ArticleClassifier:
     """Classifies article types, computes multi-signal taxonomy categories and prominence."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        low_confidence_threshold: float = 0.70,
+        disagreement_min_score: float = 3.0,
+    ) -> None:
         _load_taxonomy_config()
+        self._low_confidence_threshold = low_confidence_threshold
+        self._disagreement_min_score = disagreement_min_score
+        self.stats: dict[str, int] = {
+            "classified": 0,
+            "disagreements": 0,
+            "low_confidence": 0,
+        }
+
+    def get_classification_stats(self) -> dict[str, int]:
+        """Return classification disagreement and low-confidence counters."""
+        return dict(self.stats)
+
+    def reset_classification_stats(self) -> None:
+        """Reset cumulative classification counters on this instance."""
+        self.stats = {"classified": 0, "disagreements": 0, "low_confidence": 0}
+
+    @staticmethod
+    def _canonical_to_section_label(canonical_category: str | None) -> str:
+        """Convert a canonical category into a clean display section without using 'Front Page'."""
+        if canonical_category in (
+            "Sports",
+            "Technology",
+            "Entertainment",
+            "Science & Environment",
+            "Health",
+            "Crime & Law",
+            "Lifestyle",
+            "Economy & Policy",
+            "Local/Metro",
+        ):
+            return str(canonical_category)
+        if canonical_category == "Business & Markets":
+            return "Corporate & Industry"
+        if canonical_category == "Opinion/Editorial":
+            return "Opinion & Editorial"
+        if canonical_category == "World/International":
+            return "International"
+        return "National"
 
     def map_section_to_category(self, section_text: str | None) -> tuple[str | None, float]:
         """Map printed section text to canonical category using alias table."""
         if not section_text or not section_text.strip():
             return None, 0.0
-        sec_clean = section_text.strip().lower()
+        from app.ingestion.layout.slugs import normalize_kerned_text
+
+        norm_sec = normalize_kerned_text(section_text).replace("’", "'")
+        sec_clean = re.sub(r"\s+", " ", norm_sec.strip().lower())
+        sec_clean = re.sub(r"^\[?(?:page|pg\.?)\s*\d+\]?\s+", "", sec_clean).strip()
+        if not sec_clean:
+            return None, 0.0
         if sec_clean in _CATEGORY_ALIASES:
             return _CATEGORY_ALIASES[sec_clean], 0.95
+        if sec_clean in ("2nd opinion", "second opinion", "letters to the editor", "letter to the editor", "editor's take", "editors take"):
+            return "Opinion/Editorial", 0.95
+        if sec_clean in ("nation", "national", "india"):
+            return "Politics", 0.90
+        if sec_clean in ("techaide", "tech aide"):
+            return "Technology", 0.95
+        if "law" in sec_clean and "justice" in sec_clean:
+            return "Crime & Law", 0.95
+        if sec_clean == "analysis":
+            return "Opinion/Editorial", 0.90
         # Substring search in alias keys
         for alias_key, canon in _CATEGORY_ALIASES.items():
-            if alias_key in sec_clean or sec_clean in alias_key:
+            if len(alias_key) >= 4 and (alias_key in sec_clean or sec_clean in alias_key):
                 return canon, 0.90
         return None, 0.0
+
+    def _score_content_categories(
+        self,
+        headline: str,
+        subheadline: str | None = None,
+        body: str = "",
+    ) -> dict[str, float]:
+        """Compute raw domain scores from headline, subheadline, and body signals (excluding printed section boost)."""
+        hl = (headline or "").lower()
+        sub = (subheadline or "").lower()
+        b_sample = (body or "")[:1500].lower()
+
+        # Token bags with weights: Headline 3.0x, Subheadline 2.0x, Body 1.0x
+        category_scores: dict[str, float] = {cat: 0.0 for cat in _CANONICAL_CATEGORIES}
+
+        # 0. Explicit Headline Section Kicker (e.g., "SPORTS Atiqa Mir...", "PAGE 8 GLOBAL ...", "PAGE 5 NATION ...")
+        kicker_match = HEADLINE_SECTION_KICKER_RE.match((headline or "").strip())
+        if kicker_match:
+            kicker_cat, _ = self.map_section_to_category(kicker_match.group(1))
+            if kicker_cat and kicker_cat in category_scores:
+                category_scores[kicker_cat] += 8.0
+
+        # 1. Match Keywords per category
+        for cat, kw_list in _CATEGORY_KEYWORDS.items():
+            cat_score = 0.0
+            for kw in kw_list:
+                kw_lower = kw.lower()
+                pattern = r"\b" + re.escape(kw_lower) + r"\b"
+                if re.search(pattern, hl):
+                    cat_score += 3.0
+                if sub and re.search(pattern, sub):
+                    cat_score += 2.0
+                if b_sample and re.search(pattern, b_sample):
+                    cat_score += 1.0
+
+            category_scores[cat] = category_scores.get(cat, 0.0) + cat_score
+
+        # Supplemental high-signal domain terms (motorsport/karting & international geopolitics)
+        if re.search(r"\b(?:fia|karting|motorsport|c['’]ship|test\s+squad|south\s+africa\s+tests)\b", f"{hl}\n{sub}\n{b_sample}"):
+            category_scores["Sports"] = category_scores.get("Sports", 0.0) + 4.5
+        has_world_anchors = bool(
+            re.search(
+                r"\b(?:gaza|israel|netanyahu|iran|amsterdam|dutch|saudi|hajj|ukraine|russia|un\s+summit|ceasefire|migrant|turkiye|crete|athens|krakow|poland|bangladesh)\b",
+                f"{hl}\n{sub}",
+            )
+        )
+        if has_world_anchors:
+            category_scores["World/International"] = category_scores.get("World/International", 0.0) + 5.0
+
+        # 2. Metaphorical Keyword Collision Disambiguation & Anchor Dampening
+        biz_anchors = _DOMAIN_ANCHORS.get("business_anchors", [])
+        pol_anchors = _DOMAIN_ANCHORS.get("politics_anchors", [])
+        sports_anchors = _DOMAIN_ANCHORS.get("sports_anchors", [])
+
+        hl_sub = f"{hl}\n{sub}"
+        biz_hl = any(re.search(r"\b" + re.escape(a) + r"\b", hl_sub) for a in biz_anchors)
+        biz_body_hits = sum(1 for a in biz_anchors if re.search(r"\b" + re.escape(a) + r"\b", b_sample))
+        has_biz_anchors = biz_hl or biz_body_hits >= 2
+
+        pol_hl = any(re.search(r"\b" + re.escape(a) + r"\b", hl_sub) for a in pol_anchors)
+        pol_body_hits = sum(1 for a in pol_anchors if re.search(r"\b" + re.escape(a) + r"\b", b_sample))
+        has_pol_anchors = (pol_hl or pol_body_hits >= 2) and not has_world_anchors
+
+        has_sports_anchors = (
+            any(re.search(r"\b" + re.escape(a) + r"\b", f"{hl}\n{sub}\n{b_sample}") for a in sports_anchors)
+            or category_scores.get("Sports", 0.0) >= 4.0
+        )
+
+        if (has_biz_anchors or has_pol_anchors) and not has_sports_anchors:
+            category_scores["Sports"] = category_scores.get("Sports", 0.0) * 0.15
+            if not has_world_anchors:
+                category_scores["World/International"] = category_scores.get("World/International", 0.0) * 0.25
+
+        if has_biz_anchors:
+            category_scores["Business & Markets"] = category_scores.get("Business & Markets", 0.0) + (4.0 if biz_hl else 2.0)
+
+        if has_pol_anchors:
+            category_scores["Politics"] = category_scores.get("Politics", 0.0) + (4.0 if pol_hl else 2.0)
+
+        return category_scores
 
     def infer_category_from_content(
         self,
@@ -167,60 +330,15 @@ class ArticleClassifier:
         sub = (subheadline or "").lower()
         b_sample = (body or "")[:1500].lower()
 
-        # Token bags with weights: Headline 3.0x, Subheadline 2.0x, Body 1.0x
-        category_scores: dict[str, float] = {cat: 0.0 for cat in _CANONICAL_CATEGORIES}
-
-        # 1. Match Keywords per category
-        for cat, kw_list in _CATEGORY_KEYWORDS.items():
-            cat_score = 0.0
-            for kw in kw_list:
-                kw_lower = kw.lower()
-                pattern = r"\b" + re.escape(kw_lower) + r"\b"
-                # Headline matches (3x)
-                if re.search(pattern, hl):
-                    cat_score += 3.0
-                # Subheadline matches (2x)
-                if sub and re.search(pattern, sub):
-                    cat_score += 2.0
-                # Body matches (1x)
-                if b_sample and re.search(pattern, b_sample):
-                    cat_score += 1.0
-
-            category_scores[cat] = cat_score
-
-        # 2. Metaphorical Keyword Collision Disambiguation & Anchor Dampening
-        # Financial Press Metaphors: "Bulls hit market for a six", "Rally hits boundary"
-        biz_anchors = _DOMAIN_ANCHORS.get("business_anchors", [])
-        pol_anchors = _DOMAIN_ANCHORS.get("politics_anchors", [])
-        sports_anchors = _DOMAIN_ANCHORS.get("sports_anchors", [])
-
-        has_biz_anchors = any(
-            re.search(r"\b" + re.escape(a) + r"\b", f"{hl}\n{sub}\n{b_sample}")
-            for a in biz_anchors
+        category_scores = self._score_content_categories(
+            headline=headline,
+            subheadline=subheadline,
+            body=body,
         )
-        has_pol_anchors = any(
-            re.search(r"\b" + re.escape(a) + r"\b", f"{hl}\n{sub}\n{b_sample}")
-            for a in pol_anchors
-        )
-        has_sports_anchors = any(
-            re.search(r"\b" + re.escape(a) + r"\b", f"{hl}\n{sub}\n{b_sample}")
-            for a in sports_anchors
-        )
-
-        # Disambiguate: If business or political anchors are dominant and no genuine sports anchors exist:
-        if (has_biz_anchors or has_pol_anchors) and not has_sports_anchors:
-            category_scores["Sports"] *= 0.15
-            category_scores["World/International"] *= 0.25  # Dampens "war" in "drug war" / "price war"
-
-        if has_biz_anchors:
-            category_scores["Business & Markets"] += 4.0
-
-        if has_pol_anchors:
-            category_scores["Politics"] += 4.0
 
         # 3. Printed Section Boost
         if printed_section:
-            mapped_cat, mapped_conf = self.map_section_to_category(printed_section)
+            mapped_cat, _mapped_conf = self.map_section_to_category(printed_section)
             if mapped_cat and mapped_cat in category_scores:
                 category_scores[mapped_cat] += 6.0
 
@@ -288,14 +406,24 @@ class ArticleClassifier:
         )
 
         # 1. Determine Article Type
+        is_front_page = (article.primary_page_number == 1) or any(
+            getattr(m, "page_number", None) == 1 for m in getattr(article, "pages_mapping", [])
+        )
+        clean_vlm_sec = (
+            vlm_section.strip()
+            if vlm_section and vlm_section.strip().lower() not in _NON_TOPICAL_SECTION_LABELS
+            else None
+        )
+        printed_sec_cat, _ = self.map_section_to_category(active_printed_sec or clean_vlm_sec)
+        section: str | None = None
         if is_explicit_ad:
             article_type = "advertisement"
             section = "Advertisements & Notices"
         elif vlm_article_type and vlm_article_type in _VALID_TYPES:
             article_type = vlm_article_type
-            section = vlm_section or ("Opinion & Editorial" if article_type in ("editorial", "opinion") else "National")
+            section = clean_vlm_sec or ("Opinion & Editorial" if article_type in ("editorial", "opinion") else None)
         elif EDITORIAL_KEYWORDS.search(headline) or (
-            article.primary_page_number in (2, 4)
+            article.primary_page_number in (2, 4, 6)
             and EDITORIAL_KEYWORDS.search(combined_text[:300])
         ):
             article_type = "editorial"
@@ -312,7 +440,10 @@ class ArticleClassifier:
             or SIDEBAR_KEYWORDS.search(headline)
         ):
             article_type = "sidebar"
-            section = vlm_section or ("Front Page" if article.primary_page_number == 1 else "National")
+            section = clean_vlm_sec
+        elif printed_sec_cat == "Opinion/Editorial":
+            article_type = "editorial"
+            section = "Opinion & Editorial"
         elif headline.upper().startswith("[SHORTS]"):
             article_type = "news"
             section = "News Briefs"
@@ -345,38 +476,78 @@ class ArticleClassifier:
                 body=body,
                 printed_section=active_printed_sec,
             )
-            canonical_category = top_cat
-            category_conf = conf
-            secondary_cats = secondary
-
-        # 3. Harmonize Physical Section with Semantic Category and Page Position
-        if not section:
-            if article.primary_page_number == 1:
-                section = "Front Page"
-            elif active_printed_sec:
-                section = active_printed_sec
-            elif vlm_section:
-                section = vlm_section
-            elif canonical_category in (
-                "Sports",
-                "Technology",
-                "Entertainment",
-                "Science & Environment",
-                "Health",
-                "Crime & Law",
-                "Lifestyle",
-            ):
-                section = canonical_category
-            elif canonical_category == "Business & Markets":
-                section = "Corporate & Industry"
-            elif canonical_category == "Economy & Policy":
-                section = "Economy & Policy"
-            elif canonical_category == "Opinion/Editorial":
-                section = "Opinion & Editorial"
-            elif canonical_category == "World/International":
-                section = "International"
+            if article_type == "editorial":
+                if top_cat != "Opinion/Editorial":
+                    secondary = [(top_cat, conf)] + [s for s in secondary if s[0] != "Opinion/Editorial"]
+                canonical_category = "Opinion/Editorial"
+                category_conf = max(conf, 0.90)
+                secondary_cats = secondary
             else:
-                section = "National"
+                canonical_category = top_cat
+                category_conf = conf
+                secondary_cats = secondary
+
+        # 3. Harmonize Physical Section with Semantic Category (never overwrite with "Front Page")
+        if not section or section.strip().lower() in _NON_TOPICAL_SECTION_LABELS:
+            resolved_psec: str | None = None
+            if active_printed_sec and active_printed_sec.strip().lower() not in _NON_TOPICAL_SECTION_LABELS:
+                psec_canon, _ = self.map_section_to_category(active_printed_sec)
+                resolved_psec = psec_canon or active_printed_sec.strip()
+            section = resolved_psec or clean_vlm_sec or self._canonical_to_section_label(canonical_category)
+
+        # 3b. Detect Section/Category Disagreements and Low-Confidence Classifications
+        section_category_disagreement = False
+        if canonical_category is not None and active_printed_sec and article_type != "advertisement":
+            psec_cat, _ = self.map_section_to_category(active_printed_sec)
+            if psec_cat and psec_cat != "Other":
+                content_scores = self._score_content_categories(
+                    headline=headline,
+                    subheadline=subheadline,
+                    body=body,
+                )
+                content_top_cat, content_top_score = max(content_scores.items(), key=lambda x: x[1])
+                disagree_from_content = (
+                    content_top_score >= self._disagreement_min_score
+                    and content_top_cat != psec_cat
+                    and not (article_type == "editorial" and content_top_cat == canonical_category)
+                )
+                disagree_from_final = (
+                    canonical_category != psec_cat
+                    and not (article_type == "editorial" and canonical_category == "Opinion/Editorial")
+                )
+                if disagree_from_content or disagree_from_final:
+                    section_category_disagreement = True
+                    self.stats["disagreements"] += 1
+                    CATEGORY_CLASSIFICATION_DISAGREEMENTS_TOTAL.inc()
+                    logger.warning(
+                        "Section/category disagreement detected during classification",
+                        extra={
+                            "headline": headline[:120],
+                            "printed_section": active_printed_sec,
+                            "printed_category": psec_cat,
+                            "content_top_category": content_top_cat,
+                            "content_top_score": content_top_score,
+                            "canonical_category": canonical_category,
+                        },
+                    )
+
+        is_low_confidence = False
+        if canonical_category is not None and category_conf < self._low_confidence_threshold:
+            is_low_confidence = True
+            self.stats["low_confidence"] += 1
+            CATEGORY_CLASSIFICATION_LOW_CONFIDENCE_TOTAL.inc()
+            logger.warning(
+                "Low-confidence category classification detected",
+                extra={
+                    "headline": headline[:120],
+                    "category": canonical_category,
+                    "confidence": category_conf,
+                    "threshold": self._low_confidence_threshold,
+                },
+            )
+
+        self.stats["classified"] += 1
+        CATEGORY_CLASSIFICATIONS_TOTAL.inc()
 
         # 4. Compute Prominence Score (0.05 to 1.0)
         tier_map = {"lead": 0.90, "major": 0.70, "standard": 0.50, "minor": 0.30, "filler": 0.15}
@@ -422,4 +593,7 @@ class ArticleClassifier:
             category_confidence=category_conf,
             printed_section=active_printed_sec,
             secondary_categories=secondary_cats,
+            is_front_page=is_front_page,
+            section_category_disagreement=section_category_disagreement,
+            is_low_confidence=is_low_confidence,
         )

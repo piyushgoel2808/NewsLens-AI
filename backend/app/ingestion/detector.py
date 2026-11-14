@@ -543,6 +543,8 @@ def is_page_advertisement(
 
     # 1. Immediate match on explicit ad header in top masthead area
     if has_explicit_header:
+        if editorial_hits >= 1:
+            return ad_score >= 5.0
         return True
 
     # 2. The T&C Trapdoor Rule: >= 3 distinct legal/commercial phrases triggers True
@@ -639,6 +641,12 @@ class PDFPageDetector:
 
         # Harvest exact image bounding boxes (photos, figures, infographics)
         # Scaled to raster pixel coordinates (dpi) to match rendered page images
+        from app.core.config import get_settings
+
+        settings = get_settings()
+        top_y0_frac = float(settings.photo_masthead_top_y0_frac)
+        top_y1_frac = float(settings.photo_masthead_top_y1_frac)
+
         image_boxes: list[tuple[float, float, float, float]] = []
         scale = float(dpi) / 72.0
         page_w_scaled = float(page_width) * scale
@@ -649,8 +657,27 @@ class PDFPageDetector:
             min_dim = 20.0 if dpi <= 150 else 40.0
             if w < min_dim or h < min_dim:
                 return False
+            # Filter out top masthead / running-folio logo banners in the top header zone
+            if y0 <= page_h_scaled * top_y0_frac and y1 <= page_h_scaled * top_y1_frac:
+                return False
             # Filter out full-page background/scanned canvas rasters
             return not (w >= page_w_scaled * 0.90 and h >= page_h_scaled * 0.90)
+
+        def _add_unique_photo_box(rx0: float, ry0: float, rx1: float, ry1: float) -> None:
+            if not _is_valid_photo_box(rx0, ry0, rx1, ry1):
+                return
+            b_area = max((rx1 - rx0) * (ry1 - ry0), 1.0)
+            for ex0, ey0, ex1, ey1 in image_boxes:
+                if abs(rx0 - ex0) < 15.0 and abs(ry0 - ey0) < 15.0:
+                    return
+                ix0, iy0 = max(rx0, ex0), max(ry0, ey0)
+                ix1, iy1 = min(rx1, ex1), min(ry1, ey1)
+                if ix1 > ix0 and iy1 > iy0:
+                    inter = (ix1 - ix0) * (iy1 - iy0)
+                    ex_area = max((ex1 - ex0) * (ey1 - ey0), 1.0)
+                    if (inter / max(b_area + ex_area - inter, 1.0)) > 0.50:
+                        return
+            image_boxes.append((rx0, ry0, rx1, ry1))
 
         # 1. Harvest from get_image_info (fastest & most accurate in PyMuPDF)
         try:
@@ -658,12 +685,12 @@ class PDFPageDetector:
             for info in img_infos:
                 bbox = info.get("bbox")
                 if bbox and len(bbox) == 4:
-                    rx0 = float(bbox[0]) * scale
-                    ry0 = float(bbox[1]) * scale
-                    rx1 = float(bbox[2]) * scale
-                    ry1 = float(bbox[3]) * scale
-                    if _is_valid_photo_box(rx0, ry0, rx1, ry1):
-                        image_boxes.append((rx0, ry0, rx1, ry1))
+                    _add_unique_photo_box(
+                        float(bbox[0]) * scale,
+                        float(bbox[1]) * scale,
+                        float(bbox[2]) * scale,
+                        float(bbox[3]) * scale,
+                    )
         except Exception:
             pass
 
@@ -674,15 +701,12 @@ class PDFPageDetector:
                 try:
                     rects = page.get_image_rects(xref)
                     for r in rects:
-                        rx0 = float(r.x0) * scale
-                        ry0 = float(r.y0) * scale
-                        rx1 = float(r.x1) * scale
-                        ry1 = float(r.y1) * scale
-                        if _is_valid_photo_box(rx0, ry0, rx1, ry1) and not any(
-                            abs(rx0 - ex[0]) < 10 and abs(ry0 - ex[1]) < 10
-                            for ex in image_boxes
-                        ):
-                            image_boxes.append((rx0, ry0, rx1, ry1))
+                        _add_unique_photo_box(
+                            float(r.x0) * scale,
+                            float(r.y0) * scale,
+                            float(r.x1) * scale,
+                            float(r.y1) * scale,
+                        )
                 except Exception:
                     pass
 
@@ -691,15 +715,12 @@ class PDFPageDetector:
             if b.get("type") == 1:  # Image block in PyMuPDF
                 bbox = b.get("bbox")
                 if bbox and len(bbox) == 4:
-                    bx0 = float(bbox[0]) * scale
-                    by0 = float(bbox[1]) * scale
-                    bx1 = float(bbox[2]) * scale
-                    by1 = float(bbox[3]) * scale
-                    if _is_valid_photo_box(bx0, by0, bx1, by1) and not any(
-                        abs(bx0 - ex[0]) < 10 and abs(by0 - ex[1]) < 10
-                        for ex in image_boxes
-                    ):
-                        image_boxes.append((bx0, by0, bx1, by1))
+                    _add_unique_photo_box(
+                        float(bbox[0]) * scale,
+                        float(bbox[1]) * scale,
+                        float(bbox[2]) * scale,
+                        float(bbox[3]) * scale,
+                    )
 
         char_count = len(raw_text.replace(" ", "").replace("\n", ""))
         words = raw_text.split()
@@ -784,8 +805,17 @@ class PDFPageDetector:
                     )
                     block_counter += 1
 
-        # Reattach single-letter uppercase drop caps to subsequent body paragraphs
+        # Reattach single-letter uppercase drop caps to subsequent body paragraphs (before scaling point tolerances)
         blocks = reattach_drop_caps(blocks)
+
+        # Align text blocks & spans to DPI raster pixel space (matching image_boxes and rendered page dimensions)
+        if scale != 1.0:
+            for blk in blocks:
+                bx0, by0, bx1, by1 = blk.bbox
+                blk.bbox = (bx0 * scale, by0 * scale, bx1 * scale, by1 * scale)
+                for sp in blk.spans:
+                    sx0, sy0, sx1, sy1 = sp.bbox
+                    sp.bbox = (sx0 * scale, sy0 * scale, sx1 * scale, sy1 * scale)
 
         # Calculate dominant font size (body text font size)
         dominant_font_size = 10.0

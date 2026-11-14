@@ -100,6 +100,21 @@ INGESTION_STAGE_DURATION_SECONDS = Histogram(
     buckets=(0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 30.0, 60.0),
 )
 
+CATEGORY_CLASSIFICATIONS_TOTAL = Counter(
+    "newslens_category_classifications_total",
+    "Total number of articles classified into canonical categories.",
+)
+
+CATEGORY_CLASSIFICATION_DISAGREEMENTS_TOTAL = Counter(
+    "newslens_category_classification_disagreements_total",
+    "Total articles whose printed section disagreed with content-based category signals.",
+)
+
+CATEGORY_CLASSIFICATION_LOW_CONFIDENCE_TOTAL = Counter(
+    "newslens_category_classification_low_confidence_total",
+    "Total articles classified with confidence below the threshold.",
+)
+
 CELERY_ACTIVE_TASKS = Gauge(
     "newslens_celery_active_tasks",
     "Number of active ingestion tasks in Celery queue.",

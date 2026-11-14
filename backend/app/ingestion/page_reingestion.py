@@ -17,6 +17,7 @@ import asyncio
 import contextlib
 import io
 import re
+from types import SimpleNamespace
 from typing import Any
 
 import pymupdf
@@ -27,6 +28,10 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
+from app.ingestion.single_page_pipeline import (
+    build_page_chunks_and_visuals,
+    verify_page_storage_invariants,
+)
 from app.ingestion.chunker import NewspaperChunker
 from app.ingestion.classifier import ArticleClassifier
 from app.ingestion.detector import PDFPageDetector, check_is_advertisement_text
@@ -36,9 +41,11 @@ from app.ingestion.layout import (
     CrossPageAssembler,
     LayoutAnalyzer,
     SegmentedArticle,
+    extract_kicker_and_clean_headline,
+    extract_section_from_kicker,
 )
 from app.ingestion.media_extractor import MediaExtractor
-from app.ingestion.metadata_extractor import MetadataExtractor
+from app.ingestion.metadata_extractor import MetadataExtractor, extract_primary_location
 from app.ingestion.parsers import (
     CorruptedPdfTextLayerError,
     DoclingLayoutParser,
@@ -319,7 +326,10 @@ class PageReingestionService:
             )
 
             page_segmented_articles = list(docling_articles)
-            page_media_items = docling_parser.extract_page_media_items(parsed_doc_items)
+            page_media_items = docling_parser.extract_page_media_items(
+                parsed_doc_items,
+                page_height_px=float(height_px),
+            )
         except CorruptedPdfTextLayerError as font_err:
             logger.warning(
                 "Docling failed due to corrupted PDF font layer, escalating to image OCR fallback",
@@ -385,17 +395,27 @@ class PageReingestionService:
                     if is_ad_page
                     else f"Page {page_number} Feature"
                 )
+                fallback_sub = None
+                fallback_sec = None
                 lines = [line_str.strip() for line_str in full_page_txt.split("\n") if line_str.strip()]
                 if lines and 3 <= len(lines[0].split()) <= 12:
-                    fallback_hl = f"[Advertisement] {lines[0]}" if is_ad_page else lines[0]
+                    if is_ad_page:
+                        fallback_hl = f"[Advertisement] {lines[0]}"
+                    else:
+                        fallback_hl, fb_kicker = extract_kicker_and_clean_headline(lines[0])
+                        fallback_sub = fb_kicker
+                        fallback_sec = extract_section_from_kicker(fb_kicker)
 
                 page_segmented_articles.append(
                     SegmentedArticle(
                         article_temp_id=f"page_{page_number}_art_fallback",
                         headline=fallback_hl,
+                        subheadline=fallback_sub,
                         body_text=full_page_txt,
                         word_count=len(full_page_txt.split()),
                         bbox_list=[(0.0, 0.0, float(width_px), float(height_px))],
+                        section=fallback_sec,
+                        printed_section=fallback_sec,
                     )
                 )
 
@@ -407,7 +427,7 @@ class PageReingestionService:
         chunker = NewspaperChunker()
         embedder = ArticleEmbedder(db=self._db, qdrant=self._qdrant)
 
-        persisted_articles: list[tuple[Article, Any]] = []
+        persisted_articles: list[tuple[Article, Any, Any]] = []
         article_envelopes: list[Any] = []
 
         for assembled in assembled_articles:
@@ -457,7 +477,7 @@ class PageReingestionService:
                 headline=clean_hl,
                 subheadline=assembled.subheadline[:1024] if assembled.subheadline else None,
                 byline_author=assembled.byline_author[:512] if assembled.byline_author else None,
-                section=class_res.section[:255] if class_res.section else "National",
+                section=class_res.section[:255] if class_res.section else "General",
                 printed_section=class_res.printed_section[:128] if class_res.printed_section else None,
                 article_type="advertisement" if is_ad else class_res.article_type,
                 language=issue_lang,
@@ -473,6 +493,7 @@ class PageReingestionService:
                 article_id=article_record.id,
                 page_id=page.id,
                 page_number=page_number,
+                printed_page_number=page.printed_page_number,
                 bbox_json={"bboxes": [list(b) for b in assembled.pages_mapping[0].bbox_list]},
                 block_order=1,
             )
@@ -496,8 +517,9 @@ class PageReingestionService:
             else:
                 env = (0.0, 0.0, float(width_px), float(height_px))
 
-            article_envelopes.append((article_record.id, env, article_record.headline or "", art_bboxes))
-            persisted_articles.append((article_record, assembled))
+            if not is_ad and article_record.article_type != "advertisement":
+                article_envelopes.append((article_record.id, env, article_record.headline or "", art_bboxes))
+            persisted_articles.append((article_record, assembled, class_res))
 
         await self._db.flush()
 
@@ -563,60 +585,49 @@ class PageReingestionService:
         total_chunks_created = 0
         total_vectors_created = 0
 
-        for article_rec, assembled_art in persisted_articles:
+        for article_rec, assembled_art, class_res in persisted_articles:
             art_photos = article_photos_map.get(article_rec.id, [])
+            is_ad = article_rec.article_type == "advertisement"
             has_photo = bool(art_photos)
-            has_table = (
+            has_table = bool(
                 "table" in (article_rec.article_type or "")
                 or "table" in (article_rec.headline or "").lower()
                 or bool(re.search(r"\|\s*[-:]+\s*\|", assembled_art.full_text))
             )
 
-            # Annotate full text with visual tags and persist to article record
-            annotated_text = assembled_art.full_text
-            if has_photo:
-                annotated_text = f"[VISUAL: PHOTO INCLUDED]\n{annotated_text}"
-            if has_table:
-                annotated_text = f"[VISUAL: DATA TABLE INCLUDED]\n{annotated_text}"
-            article_rec.full_text = annotated_text
-
-            if article_rec.article_type == "advertisement":
-                continue
-
-            # 1. Generate text chunks
-            chunks = chunker.chunk_article(
-                full_text=annotated_text,
+            annotated_text, chunks, visual_chunks_tuples = build_page_chunks_and_visuals(
+                full_text=assembled_art.full_text,
+                headline=article_rec.headline or "",
+                section=article_rec.section or "General",
                 newspaper_name=newspaper_name,
                 issue_date=issue_date_str,
-                headline=article_rec.headline or "",
-                section=article_rec.section or "National",
                 pages=[page_number],
+                art_photos=art_photos,
+                is_advertisement=is_ad,
+                chunker=chunker,
             )
+            article_rec.full_text = annotated_text
 
-            # 2. Dedicated visual chunks for charts and infographics
-            visual_chunks = []
-            for p_num_idx, photo in enumerate(art_photos, start=len(chunks)):
-                if photo.vlm_description and photo.visual_type in {"data_chart", "table", "infographic"}:
-                    v_chunk = chunker.create_visual_chunk(
-                        visual_markdown=photo.vlm_description,
-                        visual_type=photo.visual_type,
-                        summary=photo.caption or "",
-                        newspaper_name=newspaper_name,
-                        issue_date=issue_date_str,
-                        headline=article_rec.headline or "",
-                        section=article_rec.section or "National",
-                        pages=[page_number],
-                        chunk_index=p_num_idx,
-                    )
-                    visual_chunks.append(v_chunk)
+            if is_ad:
+                continue
+
+            visual_chunks = [t[0] for t in visual_chunks_tuples]
 
             # Fetch entity and topic names for payload filtering
             ent_res = await self._db.execute(
-                select(Entity.name)
+                select(Entity.name, Entity.type, ArticleEntity.salience_score)
                 .join(ArticleEntity, ArticleEntity.entity_id == Entity.id)
                 .where(ArticleEntity.article_id == article_rec.id)
             )
-            entity_names = [name for (name,) in ent_res.all()]
+            ent_rows = ent_res.all()
+            entity_names = [name for (name, _, _) in ent_rows]
+            art_location = extract_primary_location(
+                entities=[
+                    SimpleNamespace(name=e_name, type=e_type, salience_score=sal)
+                    for e_name, e_type, sal in ent_rows
+                ],
+                full_text=assembled_art.full_text,
+            )
 
             top_res = await self._db.execute(
                 select(Topic.name)
@@ -630,10 +641,15 @@ class PageReingestionService:
                 vec_ids = await embedder.embed_and_index_chunks(
                     article_id=article_rec.id,
                     issue_id=issue_id,
+                    newspaper_id=issue.newspaper_id,
                     newspaper_name=newspaper_name,
                     issue_date=issue_date_str,
                     headline=article_rec.headline or "",
                     section=article_rec.section,
+                    category=class_res.category,
+                    author=article_rec.byline_author,
+                    location=art_location,
+                    is_front_page=bool(class_res.is_front_page),
                     article_type=article_rec.article_type or "news",
                     prominence_score=article_rec.prominence_score,
                     page_numbers=[page_number],
@@ -653,10 +669,15 @@ class PageReingestionService:
                 v_vec_ids = await embedder.embed_and_index_chunks(
                     article_id=article_rec.id,
                     issue_id=issue_id,
+                    newspaper_id=issue.newspaper_id,
                     newspaper_name=newspaper_name,
                     issue_date=issue_date_str,
                     headline=article_rec.headline or "",
                     section=article_rec.section,
+                    category=class_res.category,
+                    author=article_rec.byline_author,
+                    location=art_location,
+                    is_front_page=bool(class_res.is_front_page),
                     article_type=article_rec.article_type or "news",
                     prominence_score=article_rec.prominence_score,
                     page_numbers=[page_number],
@@ -672,6 +693,11 @@ class PageReingestionService:
                 total_chunks_created += 1
                 total_vectors_created += len(v_vec_ids)
 
+        logger.info(
+            "Page re-ingestion classification stats",
+            extra={"issue_id": issue_id, "page_number": page_number, **classifier.get_classification_stats()},
+        )
+
         # 9. Finalize page status, commit transaction, and evict stale query cache
         page.ingestion_status = "indexed"
         await self._db.commit()
@@ -683,6 +709,46 @@ class PageReingestionService:
             await cache.clear_all()
             await cache.close()
 
+        # 9. Verify page and issue storage invariants
+        invariants = await verify_page_storage_invariants(self._db, issue_id=issue_id, page_id=page.id)
+        if not invariants.get("valid", True):
+            logger.warning(
+                "Page storage invariants violations detected",
+                extra={"issue_id": issue_id, "page_id": page.id, "violations": invariants.get("violations", [])},
+            )
+        with contextlib.suppress(Exception):
+            from app.storage.invariants import verify_storage_invariants
+
+            inv_report = await verify_storage_invariants(
+                self._db, qdrant=self._qdrant, minio=self._minio, issue_id=issue_id
+            )
+            if not inv_report.is_valid:
+                logger.warning(
+                    "Issue storage invariants violations detected during page reingestion",
+                    extra={"issue_id": issue_id, "violations": inv_report.violations},
+                )
+
+        # 10. Chunk-quality gate evaluation
+        from app.evaluation.chunk_quality import ChunkQualityGate
+        quality_gate = ChunkQualityGate(self._settings)
+        all_reingested_chunks = [
+            {"id": a_rec.id, "text": a_rec.full_text or ""}
+            for a_rec, _, _ in persisted_articles
+            if a_rec.article_type != "advertisement" and a_rec.full_text
+        ]
+        quality_rep = quality_gate.evaluate_collection(all_reingested_chunks, issue_id=issue_id)
+        if quality_rep.needs_review and issue:
+            issue.needs_review = True
+            logger.warning(
+                "Chunk quality gate triggered needs_review during page reingestion",
+                extra={
+                    "issue_id": issue_id,
+                    "page_number": page_number,
+                    "overall_quality_score": quality_rep.overall_quality_score,
+                },
+            )
+            await self._db.commit()
+
         logger.info(
             "Page re-ingestion successfully completed",
             extra={
@@ -691,6 +757,7 @@ class PageReingestionService:
                 "articles_count": len(persisted_articles),
                 "chunks_count": total_chunks_created,
                 "vectors_count": total_vectors_created,
+                "invariants_valid": invariants.get("valid", True),
             },
         )
 
@@ -709,10 +776,12 @@ class PageReingestionService:
                     "headline": art.headline,
                     "article_type": art.article_type,
                     "section": art.section,
+                    "category": art.category.name if getattr(art, "category", None) else cls_r.category,
+                    "is_front_page": cls_r.is_front_page,
                     "word_count": art.word_count,
                     "prominence_score": art.prominence_score,
                 }
-                for art, _ in persisted_articles
+                for art, _, cls_r in persisted_articles
             ],
         }
 

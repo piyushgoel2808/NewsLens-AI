@@ -206,7 +206,8 @@ task_bindings:
   metadata_extraction: ollama_llama3
   classification: ollama_llama3
   article_segmentation: ollama_deepseek
-  query_condenser: gemini_flash
+  query_condenser: ollama_llama3
   document_parser: docling_parser
   ocr: docling_parser
   embedding: embedding_gemma2
+  synthesizer: ollama_llama3

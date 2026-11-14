@@ -71,12 +71,31 @@ SECTION_HEADER_BLACKLIST: frozenset[str] = frozenset(
         "deals tech startups",
         "mark to market",
         "news wrap",
+        "shorts",
+        "brief",
+        "briefs",
         "in brief",
         "news in brief",
+        "news briefs",
         "brief update",
         "brief updates",
         "quick update",
         "quick updates",
+        "quick read",
+        "quick reads",
+        "digest",
+        "news digest",
+        "daily digest",
+        "snippets",
+        "news snippets",
+        "roundup",
+        "news roundup",
+        "city briefs",
+        "market briefs",
+        "world briefs",
+        "business briefs",
+        "sports briefs",
+        "tech briefs",
         "corporate",
         "global",
         "views",
@@ -99,8 +118,245 @@ SECTION_HEADER_BLACKLIST: frozenset[str] = frozenset(
         "myths and mantras",
         "mint curator",
         "ask mint",
+        "2nd opinion",
+        "second opinion",
+        "letters to the editor",
+        "letter to the editor",
+        "letters",
+        "editor's take",
+        "editor’s take",
+        "editors take",
+        "opinion",
+        "opinion & editorial",
+        "editorial",
+        "comment & analysis",
+        "the edit",
     }
 )
+
+_BANNER_SECTION_MAP: dict[str, str] = {
+    "2nd opinion": "Opinion & Editorial",
+    "second opinion": "Opinion & Editorial",
+    "letters to the editor": "Opinion & Editorial",
+    "letter to the editor": "Opinion & Editorial",
+    "letters": "Opinion & Editorial",
+    "editor's take": "Opinion & Editorial",
+    "editor’s take": "Opinion & Editorial",
+    "editors take": "Opinion & Editorial",
+    "opinion": "Opinion & Editorial",
+    "opinion & editorial": "Opinion & Editorial",
+    "editorial": "Opinion & Editorial",
+    "views": "Opinion & Editorial",
+    "views & opinions": "Opinion & Editorial",
+    "views and opinions": "Opinion & Editorial",
+    "comment & analysis": "Opinion & Editorial",
+    "the edit": "Opinion & Editorial",
+    "our view": "Opinion & Editorial",
+    "my view": "Opinion & Editorial",
+    "their view": "Opinion & Editorial",
+    "quick edit": "Opinion & Editorial",
+    "news wrap": "News Briefs",
+    "shorts": "News Briefs",
+    "brief": "News Briefs",
+    "briefs": "News Briefs",
+    "in brief": "News Briefs",
+    "news in brief": "News Briefs",
+    "news briefs": "News Briefs",
+    "brief update": "News Briefs",
+    "brief updates": "News Briefs",
+    "quick update": "News Briefs",
+    "quick updates": "News Briefs",
+    "quick read": "News Briefs",
+    "quick reads": "News Briefs",
+    "digest": "News Briefs",
+    "news digest": "News Briefs",
+    "daily digest": "News Briefs",
+    "snippets": "News Briefs",
+    "news snippets": "News Briefs",
+    "roundup": "News Briefs",
+    "news roundup": "News Briefs",
+    "city briefs": "Local/Metro",
+    "market briefs": "Business & Markets",
+    "business briefs": "Business & Markets",
+    "world briefs": "World/International",
+    "sports briefs": "Sports",
+    "tech briefs": "Technology",
+    "global": "World/International",
+    "markets": "Business & Markets",
+    "mark to market": "Business & Markets",
+    "plain facts": "Business & Markets",
+    "corporate": "Business & Markets",
+    "companies": "Business & Markets",
+    "economy & policy": "Economy & Policy",
+    "economy and policy": "Economy & Policy",
+    "deals, tech & startups": "Technology",
+    "tech & startups": "Technology",
+    "tech and startups": "Technology",
+    "nation": "Nation",
+    "national": "Nation",
+    "national news": "Nation",
+    "sports": "Sports",
+    "sport": "Sports",
+    "world": "World/International",
+    "international": "World/International",
+    "business": "Business & Markets",
+    "city": "Local/Metro",
+    "metro": "Local/Metro",
+    "state": "Nation",
+    "states": "Nation",
+    "india": "Nation",
+}
+
+
+def normalize_kerned_text(text: str) -> str:
+    """Collapse single-letter print/OCR kerning gaps without altering normal prose."""
+    s = re.sub(r"\s+", " ", (text or "").strip())
+    if not s:
+        return ""
+    s = re.sub(r"\b(\d+)\s+(ST|ND|RD|TH)\b", r"\1\2", s)
+    s = re.sub(
+        r"(?<![A-Za-z])(?:[A-Z]\s+){2,}[A-Z](?![A-Za-z])",
+        lambda m: m.group(0).replace(" ", ""),
+        s,
+    )
+    s = re.sub(r"\b([B-HJ-Z])\s+([A-Z]{2,})\b", r"\1\2", s)
+    return s
+
+
+BRIEF_SECTION_HEADERS: frozenset[str] = frozenset(
+    {
+        "shorts",
+        "brief",
+        "briefs",
+        "in brief",
+        "news in brief",
+        "news briefs",
+        "brief update",
+        "brief updates",
+        "quick update",
+        "quick updates",
+        "quick read",
+        "quick reads",
+        "digest",
+        "news digest",
+        "daily digest",
+        "snippets",
+        "news snippets",
+        "roundup",
+        "news roundup",
+        "news wrap",
+        "city briefs",
+        "market briefs",
+        "world briefs",
+        "business briefs",
+        "sports briefs",
+        "tech briefs",
+    }
+)
+
+_BRIEF_BANNER_QUALIFIER_RE = re.compile(
+    r"^(?:world|national|local|city|state|metro|business|market|markets|sports|tech|economy|india|global|daily|morning|evening|weekend|news)\s+"
+    r"(?:shorts|in\s+brief|briefs|digest|snippets|quick\s+reads?|roundup)$"
+)
+
+_GENERIC_INTERNAL_SUBHEADS: frozenset[str] = frozenset(
+    {
+        "background",
+        "conclusion",
+        "context",
+        "details",
+        "highlights",
+        "impact",
+        "introduction",
+        "overview",
+        "summary",
+        "key highlights",
+        "key takeaways",
+        "at a glance",
+        "way forward",
+        "the way ahead",
+        "looking ahead",
+        "strong foundation",
+        "why it matters",
+    }
+)
+
+
+def is_brief_section_header(text: str) -> bool:
+    """Return True when text is a dedicated briefs/digest section header."""
+    if not text or not text.strip():
+        return False
+    norm = normalize_kerned_text(text).lower().strip(" .:;,/–—-|")
+    if norm in BRIEF_SECTION_HEADERS:
+        return True
+    return len(norm.split()) <= 4 and bool(_BRIEF_BANNER_QUALIFIER_RE.match(norm))
+
+
+def starts_with_dateline(text: str) -> tuple[bool, str | None]:
+    """Detect whether text begins with a known dateline city or wire agency stamp."""
+    stripped = (text or "").strip()
+    if not stripped:
+        return False, None
+    clean_upper = re.sub(r"[^\w\s]", "", stripped).strip().upper()
+    if clean_upper in DATELINE_CITIES or clean_upper in WIRE_AGENCIES:
+        return True, clean_upper
+    agency_m = _DATELINE_WITH_AGENCY_RE.match(stripped)
+    if agency_m:
+        prefix = re.sub(r"\s*\(.*$", "", stripped[: agency_m.end()]).strip(" :-–—").upper()
+        if prefix in DATELINE_CITIES or prefix in WIRE_AGENCIES or prefix.isupper():
+            return True, prefix
+    d_m = _DATELINE_PREFIX_RE.match(stripped)
+    if d_m:
+        prefix_raw = d_m.group(1).strip()
+        prefix_clean = re.sub(r"[^\w\s]", "", prefix_raw).strip().upper()
+        if prefix_clean in DATELINE_CITIES or prefix_clean in WIRE_AGENCIES:
+            return True, prefix_clean
+        after = stripped[d_m.end():].strip()
+        if prefix_raw.isupper() and 3 <= len(prefix_raw) <= 22 and len(after.split()) >= 5:
+            return True, prefix_clean
+    return False, None
+
+
+def is_valid_brief_headline_candidate(text: str) -> bool:
+    """Allow concise 1-to-4 word topical heads inside brief/digest columns while rejecting boilerplate."""
+    if is_valid_headline_candidate(text):
+        return True
+    stripped = (text or "").strip()
+    norm = normalize_kerned_text(stripped)
+    if not norm or len(norm.split()) > 4:
+        return False
+    key = norm.lower().strip(" .:;,/–—-|")
+    if key in _GENERIC_INTERNAL_SUBHEADS or key in SECTION_HEADER_BLACKLIST:
+        return False
+    if (
+        STANDALONE_PAGE_BADGE_RE.match(norm)
+        or STANDALONE_SECTION_LABEL_RE.match(norm)
+        or extract_section_banner(norm) is not None
+        or is_brief_section_header(norm)
+    ):
+        return False
+    cleaned = re.sub(r"[^\w\s]", "", norm).strip()
+    cleaned_upper = cleaned.upper()
+    if cleaned_upper in DATELINE_CITIES or cleaned_upper in WIRE_AGENCIES:
+        return False
+    if is_syndication_or_agency_slug(norm) or is_toc_index_block(norm) or is_garbled_ocr_noise(norm) or is_noise_or_promo_text(norm):
+        return False
+    if norm.rstrip().endswith((".", ";", "!")) and len(norm.split()) >= 4:
+        return False
+    return sum(1 for c in cleaned if c.isalpha()) >= 4
+
+
+def extract_section_banner(text: str) -> str | None:
+    """Return canonical printed section name if text is a (possibly kerned) section banner."""
+    if not text or not text.strip():
+        return None
+    norm = normalize_kerned_text(text)
+    key = norm.lower().strip(" .:;,/–—-|")
+    if key in _BANNER_SECTION_MAP:
+        return _BANNER_SECTION_MAP[key]
+    if key in SECTION_HEADER_BLACKLIST:
+        return norm.title()
+    return None
 
 SYNDICATION_SLUGS: frozenset[str] = frozenset(
     {
@@ -163,13 +419,46 @@ TOC_PAGE_POINTER_REGEX = re.compile(
     r"(?i)(?:>\s*P\s*\d+|>\s*Page\s*\d+|->\s*P\s*\d+|\bP\d{1,2}\b)"
 )
 
+# Column-series kickers that reliably identify recurring editorial/feature columns
 KICKER_REGEX = re.compile(
     r"(?i)^(?:OUR\s+VIEW|MY\s+VIEW|THEIR\s+VIEW|QUICK\s+EDIT|PLAIN\s+FACTS|MINT\s+PRIMER|"
     r"MARK\s+TO\s+MARKET|MINT\s+CURATOR|COLUMN|ASK\s+MINT|POWER\s+POINT|"
     r"ECONOMY\s+&\s+POLICY|DEALS,\s+TECH\s+&\s+STARTUPS|MYTHS\s+AND\s+MANTRAS|"
     r"IN\s+BRIEF|ROUNDUP|NEWS\s+IN\s+BRIEF|LONG\s+STORY|MINT\s+MONEY|"
-    r"VIEWS\s+&\s+OPINIONS|BUSINESS\s+OF\s+LIFE|CORPORATE|GLOBAL|COMPANIES)"
-    r"[:\s\|\-]+(.*)$"
+    r"VIEWS\s+&\s+OPINIONS|BUSINESS\s+OF\s+LIFE)"
+    r"(?:\s*[:\|\/–—\-]\s*|\s+)(.+)$"
+)
+
+# Newspaper section labels allowed in kickers and PAGE N teasers
+_KICKER_SECTION_LABELS_PAT = (
+    r"SPORTS?|GLOBAL|WORLD|INTERNATIONAL|NATION|NATIONAL|INDIA|POLITICS|"
+    r"BUSINESS|ECONOMY|MARKETS?|OPINION|EDITORIAL|ANALYSIS|VIEWS|TECH|TECHNOLOGY|"
+    r"TECHAIDE|LAW\s*(?:&|AND)\s*JUSTICE|CRIME|HEALTH|SCIENCE|ENVIRONMENT|"
+    r"ENTERTAINMENT|LIFESTYLE|LIFE|METRO|CITY|STATES?|CAPITAL|CORPORATE|COMPANIES|FOCUS"
+)
+
+_PAGE_KICKER_PREFIX_RE = re.compile(
+    rf"^(\[?(?:PAGE|PG\.?)\s*\d+\]?(?:\s+(?:{_KICKER_SECTION_LABELS_PAT}))?)\s*(?:[:\|\/–—]\s*|\s+-\s+|\s+)(.+)$",
+    re.IGNORECASE,
+)
+
+_SECTION_KICKER_DELIM_RE = re.compile(
+    rf"^({_KICKER_SECTION_LABELS_PAT})\s*(?:[:\|\/–—]\s*|\s+-\s+)(.+)$",
+    re.IGNORECASE,
+)
+
+_SECTION_KICKER_UPPER_RE = re.compile(
+    rf"^({_KICKER_SECTION_LABELS_PAT})\s+(.+)$",
+)
+
+STANDALONE_PAGE_BADGE_RE = re.compile(
+    rf"^(?:\[?(?:PAGE|PG\.?)\s*\d+\]?(?:\s+(?:{_KICKER_SECTION_LABELS_PAT}))?)$",
+    re.IGNORECASE,
+)
+
+STANDALONE_SECTION_LABEL_RE = re.compile(
+    rf"^(?:{_KICKER_SECTION_LABELS_PAT})$",
+    re.IGNORECASE,
 )
 
 MARKETING_SLOGAN_REGEX = re.compile(
@@ -206,7 +495,9 @@ HEADLINE_ACTION_VERBS: frozenset[str] = frozenset(
         "holds", "cuts", "hikes", "raises", "drops", "rises", "falls", "soars",
         "plans", "buys", "sells", "warns", "sees", "eyes", "urges", "tells",
         "signs", "clears", "approves", "rejects", "posts", "hits", "leads",
-        "mops", "caps", "curbs", "eases", "nods",
+        "mops", "caps", "curbs", "eases", "nods", "inaugurates", "launches",
+        "unveils", "announces", "flags", "meets", "calls", "orders", "vows",
+        "opens", "visits", "backs", "seeks", "aims", "upholds", "dismisses",
     }
 )
 
@@ -276,7 +567,7 @@ def is_syndication_or_agency_slug(text: str) -> bool:
     t = text.strip()
     if not t:
         return False
-    t_clean = t.lower().strip(" .:;,/–—-")
+    t_clean = normalize_kerned_text(t).lower().strip(" .:;,/–—-")
     if t_clean in SYNDICATION_SLUGS or t_clean in SECTION_HEADER_BLACKLIST:
         return True
     if SYNDICATION_REGEX.match(t):
@@ -336,7 +627,8 @@ def is_garbled_ocr_noise(text: str) -> bool:
     symbol_count = sum(1 for c in clean if not (c.isalnum() or c in ".,!?'\"-–—$₹%()"))
     if symbol_count / len(clean) > 0.28:
         return True
-    return bool(re.search(r"[bcdfghjklmnpqrstvwxyz]{6,}", clean.lower()))
+    alpha_tokens = re.findall(r"[a-zA-Z]+", text)
+    return any(re.search(r"[bcdfghjklmnpqrstvwxyz]{7,}", tok.lower()) for tok in alpha_tokens)
 
 
 def is_pullquote_author_block(text: str, surrounding_text: str = "") -> bool:
@@ -354,7 +646,9 @@ def is_pullquote_author_block(text: str, surrounding_text: str = "") -> bool:
 
     # 1. Matches specific author/minister/diplomat attribution names or titles
     if PULLQUOTE_TITLE_REGEX.search(t):
-        return True
+        if t.startswith(("-", "—", "–", "By ", "by ")) or len(words) <= 4:
+            return True
+        return False
 
     # 2. Text is <= 6 words and surrounding/preceding block contains quotation marks
     has_quotes = bool(
@@ -390,26 +684,82 @@ def is_numeric_stat_box(text: str) -> bool:
     return bool(len(tokens) > 0 and (numeric_tokens / len(tokens)) >= 0.40)
 
 
+def extract_section_from_kicker(kicker: str | None) -> str | None:
+    """Extract normalized printed section label from a kicker (stripping PAGE/PG numbers)."""
+    if not kicker or not kicker.strip():
+        return None
+    sec = re.sub(r"^\[?(?:PAGE|PG\.?)\s*\d+\]?\s*", "", kicker.strip(), flags=re.IGNORECASE)
+    sec = sec.strip(" :|-–—/")
+    if not sec:
+        return None
+    sec = re.sub(r"\bLAW\s*(?:&|AND)\s*JUSTICE\b", "LAW & JUSTICE", sec, flags=re.IGNORECASE)
+    return sec
+
+
+def _split_kicker_prefix(raw_text: str) -> tuple[str | None, str]:
+    """Split a raw headline string into (kicker_prefix_or_None, remainder)."""
+    lines = [line.strip() for line in raw_text.split("\n") if line.strip()]
+    clean_lines = " ".join(lines).strip()
+    if not clean_lines:
+        return None, ""
+
+    # 1. Linebreak after section label on first line (e.g. "SPORTS\nAtiqa Mir...")
+    if len(lines) >= 2 and STANDALONE_SECTION_LABEL_RE.match(lines[0]):
+        return lines[0].strip(" :|-–—/"), " ".join(lines[1:]).strip()
+
+    # 2. PAGE N / PG. N (+ optional section) prefix
+    page_m = _PAGE_KICKER_PREFIX_RE.match(clean_lines)
+    if page_m:
+        return page_m.group(1).strip(" :|-–—/"), page_m.group(2).strip()
+
+    # 3. Recurring Mint/editorial column kickers
+    col_m = KICKER_REGEX.match(clean_lines)
+    if col_m:
+        kicker_part = clean_lines[: col_m.start(1)].strip(" :|-–—/")
+        return kicker_part, col_m.group(1).strip()
+
+    # 4. Section kicker with explicit punctuation delimiter (Sports: ..., SPORTS | ..., Business - ...)
+    delim_m = _SECTION_KICKER_DELIM_RE.match(clean_lines)
+    if delim_m:
+        return delim_m.group(1).strip(" :|-–—/"), delim_m.group(2).strip()
+
+    # 5. Bare ALL-CAPS section label when remainder is mixed-case (has lowercase chars)
+    upper_m = _SECTION_KICKER_UPPER_RE.match(clean_lines)
+    if upper_m:
+        cand_kicker = upper_m.group(1).strip()
+        cand_rem = upper_m.group(2).strip()
+        if cand_kicker.isupper() and any(c.islower() for c in cand_rem):
+            return cand_kicker, cand_rem
+
+    return None, clean_lines
+
+
 def extract_kicker_and_clean_headline(raw_text: str) -> tuple[str, str | None]:
     """Extract kicker/category prefix and return (clean_headline, kicker_text)."""
-    clean_lines = " ".join(line.strip() for line in raw_text.split("\n") if line.strip())
-    match = KICKER_REGEX.match(clean_lines.strip())
-    if match:
-        kicker_part = clean_lines[:match.start(1)].strip(" :|-")
-        clean_hl = match.group(1).strip()
-        if is_valid_headline_candidate(clean_hl):
-            return clean_hl, kicker_part
-    return clean_lines.strip(), None
+    clean_lines = " ".join(line.strip() for line in raw_text.split("\n") if line.strip()).strip()
+    kicker_part, clean_hl = _split_kicker_prefix(raw_text)
+    if kicker_part and clean_hl and is_valid_headline_candidate(clean_hl):
+        return clean_hl, kicker_part
+    return clean_lines, None
 
 
 def is_valid_headline_candidate(text: str) -> bool:
     """Ensure a block text is substantial enough to define an article headline."""
-    cleaned = re.sub(r"[^\w\s]", "", text).strip()
+    stripped = text.strip()
+    norm_stripped = normalize_kerned_text(stripped)
+    if (
+        STANDALONE_PAGE_BADGE_RE.match(stripped)
+        or STANDALONE_SECTION_LABEL_RE.match(stripped)
+        or STANDALONE_SECTION_LABEL_RE.match(norm_stripped)
+        or extract_section_banner(norm_stripped) is not None
+    ):
+        return False
+    cleaned = re.sub(r"[^\w\s]", "", norm_stripped).strip()
     words = cleaned.split()
     if not words or len(words) < 2:
         return False
     # Use original text length as fallback when punctuation was stripped
-    if len(cleaned) < 6 and len(text.strip()) < 8:
+    if len(cleaned) < 6 and len(stripped) < 8:
         return False
     # Single words are never valid article headlines
     if len(words) == 1:
@@ -429,9 +779,8 @@ def is_valid_headline_candidate(text: str) -> bool:
     if is_pullquote_author_block(text):
         return False
     # If text starts with a kicker, the remaining headline must have substantive words
-    kicker_match = KICKER_REGEX.match(text.strip())
-    if kicker_match:
-        rem = kicker_match.group(1).strip()
+    kicker_part, rem = _split_kicker_prefix(stripped)
+    if kicker_part:
         rem_cleaned = re.sub(r"[^\w\s]", "", rem).strip()
         if len(rem_cleaned.split()) < 2:
             return False
@@ -482,6 +831,7 @@ def is_valid_headline_candidate(text: str) -> bool:
 
 __all__ = [
     "BOILERPLATE_TOKENS",
+    "BRIEF_SECTION_HEADERS",
     "CONTINUATION_END_TOKENS",
     "DATELINE_CITIES",
     "HEADLINE_ACTION_VERBS",
@@ -493,6 +843,8 @@ __all__ = [
     "PULLQUOTE_TITLE_REGEX",
     "SECTION_HEADER_BLACKLIST",
     "STANDALONE_FEATURE_KICKER_REGEX",
+    "STANDALONE_PAGE_BADGE_RE",
+    "STANDALONE_SECTION_LABEL_RE",
     "SYNDICATION_REGEX",
     "SYNDICATION_SLUGS",
     "TOC_PAGE_POINTER_REGEX",
@@ -500,11 +852,17 @@ __all__ = [
     "WIRE_AGENCIES",
     "clean_ocr_text_artifacts",
     "extract_kicker_and_clean_headline",
+    "extract_section_banner",
+    "extract_section_from_kicker",
+    "is_brief_section_header",
     "is_garbled_ocr_noise",
     "is_numbered_feature_subhead",
     "is_numeric_stat_box",
     "is_pullquote_author_block",
     "is_syndication_or_agency_slug",
     "is_toc_index_block",
+    "is_valid_brief_headline_candidate",
     "is_valid_headline_candidate",
+    "normalize_kerned_text",
+    "starts_with_dateline",
 ]

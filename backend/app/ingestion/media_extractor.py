@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import io
 import re
 from dataclasses import dataclass
@@ -37,6 +38,30 @@ _BINDING_STOPWORDS = {
     "also", "only", "other", "many", "much", "even", "help", "push", "page",
     "editorial", "photo", "photograph", "image", "showing", "shows", "seen"
 }
+
+_AD_PHOTO_EXPLICIT_RE = re.compile(
+    r"(?i)\b(?:advertisement|advertorial|commercial\s+feature|promotional\s+feature|"
+    r"sponsored\s+feature|sponsored\s+content|brand\s+connect|consumer\s+connect|"
+    r"public\s+notice|statutory\s+notice|tender\s+notice|"
+    r"images\s+are\s+for\s+illustrative\s+purposes\s+only)\b"
+)
+_AD_PHOTO_CTA_RE = re.compile(
+    r"(?i)\b(?:book\s+now|order\s+now|buy\s+now|call\s+toll\s+free|toll\s+free|"
+    r"apply\s+now|register\s+now|visit\s+us\s+at)\b"
+)
+_AD_PHOTO_PROMO_RE = re.compile(
+    r"(?i)(?:flat\s+\d+%\s*off|limited\s+period\s+offer|t&c\s*apply|"
+    r"\b(?:1800|1860)[-\s]?\d{3}[-\s]?\d{3,4}\b|https?://|www\.)"
+)
+
+
+def _is_ad_photo_caption(caption: str) -> bool:
+    """Return True if a photo's caption/label identifies it as commercial advertising."""
+    if not caption or not caption.strip():
+        return False
+    if _AD_PHOTO_EXPLICIT_RE.search(caption):
+        return True
+    return bool(_AD_PHOTO_CTA_RE.search(caption) and _AD_PHOTO_PROMO_RE.search(caption))
 
 
 def extract_grounded_boxes_from_thinking(
@@ -235,136 +260,152 @@ class MediaExtractor:
         page_width_px: float = 0.0,
         page_height_px: float = 0.0,
     ) -> int | None:
-        """Resolve which article owns a photo using constituent bbox proximity, envelope analysis, and caption matching.
+        """Resolve which article owns a photo using calibrated spatial geometry, containment, and caption disambiguation.
 
         article_envelopes: list of (article_id, (ax0, ay0, ax1, ay1), headline[, bboxes])
         """
         if not article_envelopes:
             return None
 
-        # Layout category heuristic: Advertisement binding
-        if caption:
-            cap_lower = caption.lower()
-            if any(k in cap_lower for k in ["advertisement", "commercial feature", "promotional feature"]):
-                for item in article_envelopes:
-                    aid, ahl = item[0], item[2]
-                    if ahl.lower().startswith("[advertisement]") or "advertisement" in ahl.lower():
-                        return aid
+        # Ad photos must never bind to news articles (nor to advertisement containers)
+        if _is_ad_photo_caption(caption):
+            return None
 
-            # Generic significant token matching (>=4 chars, non-stopwords)
-            cap_sig = {
-                w for w in re.findall(r"\w+", cap_lower)
-                if len(w) >= 4 and w not in _BINDING_STOPWORDS
-            }
-            if cap_sig:
-                best_sig_aid = None
-                best_sig_count = 0
-                for item in article_envelopes:
-                    aid, ahl = item[0], item[2]
-                    hl_sig = {
-                        w for w in re.findall(r"\w+", ahl.lower())
-                        if len(w) >= 4 and w not in _BINDING_STOPWORDS
-                    }
-                    shared = len(cap_sig & hl_sig)
-                    if shared > best_sig_count:
-                        best_sig_count = shared
-                        best_sig_aid = aid
-                if best_sig_count >= 2:
-                    return best_sig_aid
+        settings = self._settings
+        overlap_weight = float(settings.photo_bind_overlap_weight)
+        distance_weight = float(settings.photo_bind_distance_weight)
+        containment_weight = float(settings.photo_bind_containment_bonus)
+        base_dist = float(settings.photo_bind_distance_max_px)
+        dist_scale = (
+            max(base_dist, float(page_width_px) * float(settings.photo_bind_distance_width_frac))
+            if page_width_px > 0
+            else base_dist
+        )
+        giant_area_frac = float(settings.photo_bind_giant_envelope_area_frac)
+        score_threshold = float(settings.photo_bind_score_threshold)
+        ambiguity_margin = float(settings.photo_bind_ambiguity_margin)
+        caption_tok_bonus = float(settings.photo_bind_caption_token_bonus)
+        caption_max_bonus = float(settings.photo_bind_caption_max_bonus)
 
         px0, py0, px1, py1 = photo_bbox
         pw = max(px1 - px0, 1.0)
+        ph = max(py1 - py0, 1.0)
         px_center = (px0 + px1) / 2.0
         py_center = (py0 + py1) / 2.0
 
-        caption_words = set(re.findall(r"\w+", caption.lower())) - _BINDING_STOPWORDS if caption else set()
+        caption_words = (
+            {w for w in re.findall(r"\w+", caption.lower()) if len(w) >= 4} - _BINDING_STOPWORDS
+            if caption
+            else set()
+        )
+
+        def _block_dist(b: tuple[float, float, float, float]) -> float:
+            dx = max(0.0, max(b[0] - px1, px0 - b[2]))
+            dy = max(0.0, max(b[1] - py1, py0 - b[3]))
+            return (dx * dx + dy * dy) ** 0.5
 
         candidate_scores: list[tuple[int, float, str]] = []
 
         for item in article_envelopes:
             art_id = item[0]
             ax0, ay0, ax1, ay1 = item[1]
-            headline = item[2]
+            headline = item[2] or ""
             bboxes: list[tuple[float, float, float, float]] = (
                 item[3] if len(item) > 3 and item[3] else [item[1]]
             )
 
+            # Never bind photos to advertisement or public notice containers
+            hl_lower = headline.lower()
+            if hl_lower.startswith(("[advertisement", "[public notice")):
+                continue
+
             env_w = max(0.0, ax1 - ax0)
             env_h = max(0.0, ay1 - ay0)
-            # Flag giant envelopes (e.g. advertisements or multi-column wraps covering > 40% of page)
-            is_giant = False
+            # Flag giant envelopes (e.g. multi-column spreads covering > giant_area_frac of page)
             if page_width_px > 0 and page_height_px > 0:
-                is_giant = ((env_w * env_h) / (page_width_px * page_height_px)) > 0.40
+                is_giant = ((env_w * env_h) / (page_width_px * page_height_px)) > giant_area_frac
             else:
-                is_giant = (env_w > 900 and env_h > 900)
+                is_giant = env_w > 900 and env_h > 900
 
-            # Check containment against specific constituent blocks
             in_specific_block = any(
                 bx0 <= px_center <= bx1 and by0 <= py_center <= by1
                 for bx0, by0, bx1, by1 in bboxes
             )
-            in_envelope = (ax0 <= px_center <= ax1 and ay0 <= py_center <= ay1)
+            in_envelope = ax0 <= px_center <= ax1 and ay0 <= py_center <= ay1
 
-            # Containment bonus: giant envelopes ONLY get bonus if photo is inside an actual text/column block
             if is_giant:
-                containment_bonus = 0.5 if in_specific_block else 0.0
+                containment_bonus = containment_weight if in_specific_block else 0.0
             else:
-                containment_bonus = 0.5 if (in_specific_block or in_envelope) else 0.0
+                containment_bonus = containment_weight if (in_specific_block or in_envelope) else 0.0
 
-            # 1. Check Horizontal Column Overlap against constituent blocks
-            best_h_overlap = max(
-                (max(0.0, min(px1, b[2]) - max(px0, b[0])) / pw)
-                for b in bboxes
+            # Symmetric axis overlap (horizontal or vertical) gated by constituent-block proximity
+            best_overlap = 0.0
+            min_dist = float("inf")
+            for b in bboxes:
+                d = _block_dist(b)
+                if d < min_dist:
+                    min_dist = d
+                prox = max(0.0, 1.0 - (d / dist_scale))
+                h_ov = max(0.0, min(px1, b[2]) - max(px0, b[0])) / pw
+                v_ov = max(0.0, min(py1, b[3]) - max(py0, b[1])) / ph
+                best_overlap = max(best_overlap, max(h_ov, v_ov) * prox)
+
+            norm_dist_score = max(0.0, 1.0 - (min_dist / dist_scale))
+            spatial_score = (
+                (best_overlap * overlap_weight)
+                + (norm_dist_score * distance_weight)
+                + containment_bonus
             )
 
-            # 2. Check Distance to Closest Constituent Block
-            def _block_dist(b: tuple[float, float, float, float]) -> float:
-                dx = max(0.0, max(b[0] - px1, px0 - b[2]))
-                dy = max(0.0, max(b[1] - py1, py0 - b[3]))
-                return (dx**2 + dy**2) ** 0.5
-
-            min_dist = min(_block_dist(b) for b in bboxes)
-            norm_dist_score = max(0.0, 1.0 - (min_dist / 600.0))
-
-            score = (best_h_overlap * 0.4) + (norm_dist_score * 0.4) + containment_bonus
-
-            # 3. Caption & Headline Semantic Keyword Match
-            if caption_words and headline:
-                hl_words = set(re.findall(r"\w+", headline.lower())) - _BINDING_STOPWORDS
-                overlap = [w for w in hl_words if len(w) >= 4 and w in caption_words]
-                if overlap:
-                    score += min(0.6, len(overlap) * 0.25)
-
-            candidate_scores.append((art_id, score, headline))
+            if spatial_score > 0.0:
+                candidate_scores.append((art_id, spatial_score, headline, min_dist))
 
         if not candidate_scores:
-            def _center_dist(env: tuple[float, float, float, float]) -> float:
-                cx, cy = (px0 + px1) / 2.0, (py0 + py1) / 2.0
-                ecx, ecy = (env[0] + env[2]) / 2.0, (env[1] + env[3]) / 2.0
-                return ((cx - ecx) ** 2 + (cy - ecy) ** 2) ** 0.5
-
-            closest_art = min(article_envelopes, key=lambda it: _center_dist(it[1]))
-            return closest_art[0]
+            return None
 
         candidate_scores.sort(key=lambda item: item[1], reverse=True)
-        top_art_id, top_score, top_hl = candidate_scores[0]
+        top_art_id, top_score, top_hl, top_dist = candidate_scores[0]
 
-        if top_score < 0.20:
+        if top_score < score_threshold:
+            return None
+
+        # Check if multiple distinct candidates are within ambiguity margin
+        # OR both physically adjacent (min_dist <= 100px) and meeting score threshold
+        close_margin = max(ambiguity_margin, 0.20)
+        close_candidates = [
+            c for c in candidate_scores
+            if (
+                ((top_score - c[1]) / max(top_score, 0.01) <= close_margin)
+                or (c[3] <= 100.0 and c[1] >= score_threshold * 0.85)
+            )
+        ]
+
+        # If only one candidate is in close spatial proximity, spatial proximity is decisive.
+        # Distant candidates across the page must never steal the binding via lexical overlap.
+        if len(close_candidates) == 1:
             return top_art_id
 
-        # Check Ambiguity: if second best is within 10% score margin
-        if len(candidate_scores) > 1:
-            second_art_id, second_score, second_hl = candidate_scores[1]
-            if (top_score - second_score) / max(top_score, 0.01) < 0.10 and caption:
-                cap_lower = caption.lower()
-                top_match = any(w.lower() in cap_lower for w in top_hl.split() if len(w) > 4)
-                sec_match = any(w.lower() in cap_lower for w in second_hl.split() if len(w) > 4)
-                if top_match and not sec_match:
-                    return top_art_id
-                elif sec_match and not top_match:
-                    return second_art_id
+        # Ambiguity gate: multiple candidates are in close spatial proximity.
+        # Use caption lexical overlap strictly as a tie-breaker among these close candidates.
+        if caption_words:
+            scored_close: list[tuple[int, int]] = []
+            for c_id, _, c_hl, _ in close_candidates:
+                c_words = (
+                    {w for w in re.findall(r"\w+", c_hl.lower()) if len(w) >= 4}
+                    - _BINDING_STOPWORDS
+                )
+                hits = len(caption_words & c_words)
+                scored_close.append((c_id, hits))
 
-        return top_art_id
+            scored_close.sort(key=lambda item: item[1], reverse=True)
+            best_c_id, best_hits = scored_close[0]
+            second_hits = scored_close[1][1] if len(scored_close) > 1 else 0
+
+            if best_hits > 0 and best_hits > second_hits:
+                return best_c_id
+
+        # If caption cannot disambiguate between close candidates, orphan safely
+        return None
 
     async def extract_and_store_photo(
         self,
@@ -481,15 +522,24 @@ class MediaExtractor:
         table_index: int = 1,
     ) -> ArticleTable:
         """Persist structured table metadata to MySQL."""
+        table_key = f"tables/{page_id}/table_{table_index}.json"
         table_record = ArticleTable(
             article_id=article_id,
             page_id=page_id,
             bbox_json={"bbox": list(bbox)},
             extracted_json=table_data or {},
-            object_key=f"tables/{page_id}/table_{table_index}.json",
+            object_key=table_key,
         )
         self._db.add(table_record)
         await self._db.flush()
+        if self._minio and table_data:
+            with contextlib.suppress(Exception):
+                await self._minio.put(
+                    bucket=self._settings.minio.bucket_pages,
+                    key=table_key,
+                    data=json.dumps(table_data).encode("utf-8"),
+                    content_type="application/json",
+                )
         return table_record
 
     async def extract_and_store_all_photos_single_pass(
@@ -577,15 +627,21 @@ class MediaExtractor:
             if res.visual_type in {"decorative", "logo"} and not res.description.strip():
                 continue
 
-            # Resolve article binding
-            binding_caption = res.description or reg.caption_hint
-            bound_art_id = self.resolve_photo_article_binding(
-                photo_bbox=reg.bbox,
-                article_envelopes=article_envelopes,
-                caption=binding_caption,
-                page_width_px=float(width),
-                page_height_px=float(height),
-            )
+            # Resolve article binding using printed caption hint first (not verbose VLM description)
+            binding_caption = reg.caption_hint or (m_item.caption or "")
+            if not binding_caption and res.description and not _is_ad_photo_caption(res.description):
+                binding_caption = res.description
+
+            if _is_ad_photo_caption(binding_caption) or (res.description and _is_ad_photo_caption(res.description)):
+                bound_art_id = None
+            else:
+                bound_art_id = self.resolve_photo_article_binding(
+                    photo_bbox=reg.bbox,
+                    article_envelopes=article_envelopes,
+                    caption=binding_caption,
+                    page_width_px=float(width),
+                    page_height_px=float(height),
+                )
 
             # Crop sub-image
             x0 = max(0, min(int(reg.bbox[0]), width - 1))

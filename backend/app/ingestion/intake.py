@@ -65,8 +65,16 @@ def compute_sha256(data: bytes) -> str:
 
 
 def is_valid_pdf(data: bytes) -> bool:
-    """Verify that the byte stream starts with the %PDF magic header."""
-    return data.startswith(b"%PDF-")
+    """Verify that the byte stream starts with the %PDF magic header and is a readable PDF document."""
+    if not data or not data.startswith(b"%PDF-"):
+        return False
+    try:
+        import pymupdf
+
+        with pymupdf.open(stream=data, filetype="pdf") as doc:
+            return len(doc) >= 1
+    except Exception:
+        return False
 
 
 class IntakeService:
@@ -446,7 +454,7 @@ class IntakeService:
                 issue = existing_issue
                 issue.source_zip_id = job.id
                 issue.ingestion_status = "pending"
-                issue.needs_review = item_needs_review  # type: ignore[attr-defined]
+                issue.needs_review = item_needs_review
             else:
                 issue = Issue(
                     newspaper_id=newspaper.id,
@@ -456,7 +464,7 @@ class IntakeService:
                     source_zip_id=job.id,
                     ingestion_status="pending",
                 )
-                issue.needs_review = item_needs_review  # type: ignore[attr-defined]
+                issue.needs_review = item_needs_review
                 self._db.add(issue)
                 await self._db.flush()
                 if issue.id is None:

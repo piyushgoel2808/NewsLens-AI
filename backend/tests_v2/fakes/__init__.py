@@ -299,8 +299,17 @@ class StatefulFakeSession:
     async def commit(self) -> None:
         pass
 
+    async def refresh(self, obj: Any) -> None:
+        pass
+
     async def rollback(self) -> None:
         pass
+
+    import contextlib
+
+    @contextlib.asynccontextmanager
+    async def begin_nested(self) -> AsyncIterator[None]:
+        yield
 
     async def get(self, entity: Any, ident: Any) -> Any:
         if entity is Issue and self.issue and self.issue.id == ident:

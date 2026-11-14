@@ -42,6 +42,11 @@ class ChunkIndexingItem:
     visual_type: str | None = None
     bbox: list[float] | None = None
     photo_description: str | None = None
+    newspaper_id: int | None = None
+    category: str | None = None
+    author: str | None = None
+    location: str | None = None
+    is_front_page: bool = False
 
 
 class ArticleEmbedder:
@@ -89,6 +94,11 @@ class ArticleEmbedder:
         visual_type: str | None = None,
         bbox: list[float] | None = None,
         photo_description: str | None = None,
+        newspaper_id: int | None = None,
+        category: str | None = None,
+        author: str | None = None,
+        location: str | None = None,
+        is_front_page: bool | None = None,
     ) -> list[str]:
         """Embed a batch of document chunks, upsert to Qdrant, and persist ArticleChunk records."""
         if not chunks:
@@ -127,11 +137,16 @@ class ArticleEmbedder:
             payload = {
                 "article_id": article_id,
                 "issue_id": issue_id,
+                "newspaper_id": newspaper_id,
                 "newspaper_name": newspaper_name,
                 "issue_date": issue_date,
                 "issue_date_int": issue_date_int,
                 "headline": headline,
-                "section": section or "General",
+                "section": section or "National",
+                "category": category or section or "Other",
+                "author": author or "",
+                "location": location or "",
+                "is_front_page": bool(is_front_page) if is_front_page is not None else (1 in page_numbers),
                 "article_type": article_type,
                 "prominence_score": prominence_score,
                 "has_photo": has_photo,
@@ -223,11 +238,16 @@ class ArticleEmbedder:
             payload = {
                 "article_id": item.article_id,
                 "issue_id": item.issue_id,
+                "newspaper_id": item.newspaper_id,
                 "newspaper_name": item.newspaper_name,
                 "issue_date": item.issue_date,
                 "issue_date_int": issue_date_int,
                 "headline": item.headline,
-                "section": item.section or "General",
+                "section": item.section or "National",
+                "category": item.category or item.section or "Other",
+                "author": item.author or "",
+                "location": item.location or "",
+                "is_front_page": bool(item.is_front_page or (1 in item.page_numbers)),
                 "article_type": item.article_type,
                 "prominence_score": item.prominence_score,
                 "has_photo": item.has_photo,

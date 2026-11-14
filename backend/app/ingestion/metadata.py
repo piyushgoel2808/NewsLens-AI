@@ -145,28 +145,10 @@ def strip_dates_and_metadata(text: str) -> str:
 
 
 # =============================================================================
-# Sequential Page Number Normalizer
+# Sequential Page Number Normalizer & Printed Folio Extractor
 # =============================================================================
 
-
-class FolioDetector:
-    """Standardizes strictly on sequential integer page numbers."""
-
-    def extract_folio(
-        self,
-        *args: Any,
-        page_number: int = 1,
-        **kwargs: Any,
-    ) -> str:
-        return str(page_number)
-
-    def extract_printed_page_number(
-        self,
-        page_number: int = 1,
-        *args: Any,
-        **kwargs: Any,
-    ) -> str:
-        return str(page_number)
+from app.ingestion.folio_detector import FolioDetector
 
 
 # =============================================================================

@@ -51,6 +51,28 @@ class ModelConfig(BaseModel):
     providers: dict[str, ProviderConfig] = {}
     task_bindings: dict[str, str] = {}
 
+    def get_binding_for_task(self, task: str) -> str | None:
+        """Resolve a task name to its provider ID string, handling aliases and fallbacks."""
+        binding = self.task_bindings.get(task)
+        if binding:
+            return binding
+
+        # Alias answerer <-> synthesizer
+        if task == "synthesizer":
+            return self.task_bindings.get("answerer")
+        if task == "answerer":
+            return self.task_bindings.get("synthesizer")
+
+        # Fallback for query_condenser
+        if task == "query_condenser":
+            return (
+                self.task_bindings.get("query_condenser")
+                or self.task_bindings.get("query_planner")
+                or self.task_bindings.get("synthesizer")
+                or self.task_bindings.get("answerer")
+            )
+        return None
+
     def get_provider_for_task(self, task: str) -> ProviderConfig:
         """Resolve a task name to its ProviderConfig.
 
@@ -58,7 +80,7 @@ class ModelConfig(BaseModel):
             ValueError: If task has no binding or the binding points to an
                         undefined provider.
         """
-        binding = self.task_bindings.get(task)
+        binding = self.get_binding_for_task(task)
         if not binding:
             raise ValueError(f"No task binding found for task: {task!r}")
         provider = self.providers.get(binding)
@@ -327,6 +349,8 @@ DEFAULT_TASK_BINDINGS = {
     "embedding": "embedding_gemma2",
     "query_planner": "ollama_llama3",
     "answerer": "ollama_llama3",
+    "synthesizer": "ollama_llama3",
+    "query_condenser": "ollama_llama3",
     "metadata_extraction": "ollama_llama3",
     "classification": "ollama_llama3",
     "article_segmentation": "ollama_deepseek",
@@ -389,6 +413,59 @@ class Settings(BaseSettings):
     )
     manifest_snippet_max_chars: int = Field(
         default=350, validation_alias="MANIFEST_SNIPPET_MAX_CHARS"
+    )
+    # --- Media & Photo Binding Calibration ---
+    photo_bind_overlap_weight: float = Field(
+        default=0.40, validation_alias="PHOTO_BIND_OVERLAP_WEIGHT"
+    )
+    photo_bind_distance_weight: float = Field(
+        default=0.40, validation_alias="PHOTO_BIND_DISTANCE_WEIGHT"
+    )
+    photo_bind_containment_bonus: float = Field(
+        default=0.50, validation_alias="PHOTO_BIND_CONTAINMENT_BONUS"
+    )
+    photo_bind_distance_max_px: float = Field(
+        default=600.0, validation_alias="PHOTO_BIND_DISTANCE_MAX_PX"
+    )
+    photo_bind_distance_width_frac: float = Field(
+        default=0.30, validation_alias="PHOTO_BIND_DISTANCE_WIDTH_FRAC"
+    )
+    photo_bind_score_threshold: float = Field(
+        default=0.40, validation_alias="PHOTO_BIND_SCORE_THRESHOLD"
+    )
+    photo_bind_ambiguity_margin: float = Field(
+        default=0.10, validation_alias="PHOTO_BIND_AMBIGUITY_MARGIN"
+    )
+    photo_bind_caption_token_bonus: float = Field(
+        default=0.25, validation_alias="PHOTO_BIND_CAPTION_TOKEN_BONUS"
+    )
+    photo_bind_caption_max_bonus: float = Field(
+        default=0.60, validation_alias="PHOTO_BIND_CAPTION_MAX_BONUS"
+    )
+    photo_bind_giant_envelope_area_frac: float = Field(
+        default=0.40, validation_alias="PHOTO_BIND_GIANT_ENVELOPE_AREA_FRAC"
+    )
+    photo_masthead_top_y0_frac: float = Field(
+        default=0.05, validation_alias="PHOTO_MASTHEAD_TOP_Y0_FRAC"
+    )
+    photo_masthead_top_y1_frac: float = Field(
+        default=0.14, validation_alias="PHOTO_MASTHEAD_TOP_Y1_FRAC"
+    )
+    # --- Chunk Quality Gate Calibration ---
+    chunk_quality_min_words: int = Field(
+        default=20, validation_alias="CHUNK_QUALITY_MIN_WORDS"
+    )
+    chunk_quality_max_words: int = Field(
+        default=800, validation_alias="CHUNK_QUALITY_MAX_WORDS"
+    )
+    chunk_quality_jaccard_threshold: float = Field(
+        default=0.85, validation_alias="CHUNK_QUALITY_JACCARD_THRESHOLD"
+    )
+    chunk_quality_ocr_noise_threshold: float = Field(
+        default=0.25, validation_alias="CHUNK_QUALITY_OCR_NOISE_THRESHOLD"
+    )
+    chunk_quality_review_threshold: float = Field(
+        default=0.60, validation_alias="CHUNK_QUALITY_REVIEW_THRESHOLD"
     )
     testing: bool = False
     cors_allowed_origins: str = (
@@ -729,14 +806,17 @@ class Settings(BaseSettings):
             candidate_paths.extend(
                 [
                     root / "model_config.prod.yaml",
+                    root / "backend" / "model_config.prod.yaml",
                     Path("/app/model_config.prod.yaml"),
                     Path.cwd() / "model_config.prod.yaml",
+                    Path.cwd() / "backend" / "model_config.prod.yaml",
                 ]
             )
 
         candidate_paths.extend(
             [
                 root / "model_config.yaml",
+                root / "backend" / "model_config.yaml",
                 Path.cwd() / "model_config.yaml",
                 Path.cwd() / "../model_config.yaml",
                 Path("/app/model_config.yaml"),
@@ -765,6 +845,19 @@ class Settings(BaseSettings):
         else:
             providers = dict(DEFAULT_PROVIDERS)
             task_bindings = dict(DEFAULT_TASK_BINDINGS)
+
+        # Unify aliases so both answerer and synthesizer are always accessible
+        if "answerer" in task_bindings and "synthesizer" not in task_bindings:
+            task_bindings["synthesizer"] = task_bindings["answerer"]
+        elif "synthesizer" in task_bindings and "answerer" not in task_bindings:
+            task_bindings["answerer"] = task_bindings["synthesizer"]
+        if "query_condenser" not in task_bindings:
+            task_bindings["query_condenser"] = (
+                task_bindings.get("query_planner")
+                or task_bindings.get("synthesizer")
+                or task_bindings.get("answerer")
+                or "ollama_llama3"
+            )
 
         config = ModelConfig(
             providers=providers,

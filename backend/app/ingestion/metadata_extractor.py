@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from typing import Any
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
@@ -278,11 +280,26 @@ class MetadataExtractor:
                 res = await self._db.execute(stmt)
                 db_entity_id = res.scalar_one_or_none()
                 if not db_entity_id:
-                    db_entity = Entity(name=ent.name, type=ent.type)
-                    self._db.add(db_entity)
-                    await self._db.flush()
-                    db_entity_id = db_entity.id
-                self._entity_cache[ent_key] = db_entity_id
+                    if hasattr(self._db, "begin_nested"):
+                        try:
+                            async with self._db.begin_nested():
+                                db_entity = Entity(name=ent.name, type=ent.type)
+                                self._db.add(db_entity)
+                                await self._db.flush()
+                                db_entity_id = db_entity.id
+                        except IntegrityError:
+                            res = await self._db.execute(stmt)
+                            db_entity_id = res.scalar_one_or_none()
+                    else:
+                        db_entity = Entity(name=ent.name, type=ent.type)
+                        self._db.add(db_entity)
+                        await self._db.flush()
+                        db_entity_id = db_entity.id
+                if db_entity_id:
+                    self._entity_cache[ent_key] = db_entity_id
+
+            if not db_entity_id:
+                continue
 
             # Link article entity (with deduplication / conflict protection)
             existing_ent = await self._db.get(ArticleEntity, (article_id, db_entity_id))
@@ -306,11 +323,26 @@ class MetadataExtractor:
                 top_res = await self._db.execute(top_stmt)
                 topic_id = top_res.scalar_one_or_none()
                 if not topic_id:
-                    topic_record = Topic(name=top.name, taxonomy_path=top.taxonomy_path)
-                    self._db.add(topic_record)
-                    await self._db.flush()
-                    topic_id = topic_record.id
-                self._topic_cache[top.name] = topic_id
+                    if hasattr(self._db, "begin_nested"):
+                        try:
+                            async with self._db.begin_nested():
+                                topic_record = Topic(name=top.name, taxonomy_path=top.taxonomy_path)
+                                self._db.add(topic_record)
+                                await self._db.flush()
+                                topic_id = topic_record.id
+                        except IntegrityError:
+                            top_res = await self._db.execute(top_stmt)
+                            topic_id = top_res.scalar_one_or_none()
+                    else:
+                        topic_record = Topic(name=top.name, taxonomy_path=top.taxonomy_path)
+                        self._db.add(topic_record)
+                        await self._db.flush()
+                        topic_id = topic_record.id
+                if topic_id:
+                    self._topic_cache[top.name] = topic_id
+
+            if not topic_id:
+                continue
 
             existing_top = await self._db.get(ArticleTopic, (article_id, topic_id))
             if existing_top:
@@ -453,3 +485,62 @@ class MetadataExtractor:
 
         await self._db.flush()
         return results
+
+
+_WIRE_AGENCY_PREFIXES: frozenset[str] = frozenset({
+    "PTI",
+    "ANI",
+    "AP",
+    "REUTERS",
+    "AFP",
+    "UNI",
+    "IANS",
+    "PNS",
+    "SNS",
+    "SPECIAL CORRESPONDENT",
+    "STAFF REPORTER",
+    "EXPRESS NEWS SERVICE",
+    "HT CORRESPONDENT",
+    "TOI",
+})
+
+_DATELINE_LOC_RE = re.compile(
+    r"^\s*(?:[A-Z][A-Z\s/.-]{1,30}\|\s*)?([A-Z][A-Za-z\s.-]{2,28})\s*:\s+"
+)
+
+
+def extract_primary_location(
+    entities: list[Any] | None = None,
+    full_text: str | None = None,
+) -> str:
+    """Resolve primary location string from NER location entities or leading journalistic dateline."""
+    if entities:
+        best_loc: str | None = None
+        best_salience = -1.0
+        for ent in entities:
+            etype = str(
+                getattr(ent, "type", None) or getattr(ent, "entity_type", "") or ""
+            ).lower()
+            if etype in ("location", "loc", "gpe"):
+                ename = str(getattr(ent, "name", "") or "").strip()
+                sal = float(getattr(ent, "salience_score", 0.5) or 0.5)
+                if ename and sal > best_salience:
+                    best_salience = sal
+                    best_loc = ename
+        if best_loc:
+            return best_loc
+
+    if full_text:
+        head_sample = re.sub(r"^\[[^\]]+\]\s*", "", full_text.strip())[:200]
+        m = _DATELINE_LOC_RE.match(head_sample)
+        if m:
+            cand = re.sub(r"\s+", " ", m.group(1)).strip(" .-/|")
+            upper_cand = cand.upper()
+            if (
+                2 <= len(cand) <= 30
+                and upper_cand not in _WIRE_AGENCY_PREFIXES
+                and not upper_cand.startswith(("HTTP", "PAGE", "SECTION"))
+            ):
+                return cand.title() if cand.isupper() else cand
+
+    return ""

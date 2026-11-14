@@ -15,14 +15,21 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from typing import Any
 
 from app.core.logging import get_logger
 from app.ingestion.detector import is_noise_or_promo_text
 from app.ingestion.layout.analyzer import BlockType, OrderedReadingBlock
 from app.ingestion.layout.slugs import (
+    DATELINE_CITIES,
     MARKETING_SLOGAN_REGEX,
     STANDALONE_FEATURE_KICKER_REGEX,
+    STANDALONE_PAGE_BADGE_RE,
+    WIRE_AGENCIES,
     extract_kicker_and_clean_headline,
+    extract_section_banner,
+    extract_section_from_kicker,
+    is_brief_section_header,
     is_numbered_feature_subhead,
     is_pullquote_author_block,
     is_syndication_or_agency_slug,
@@ -34,12 +41,12 @@ logger = get_logger(__name__)
 
 # Regular expressions to detect jump lines / continuation markers
 JUMP_OUT_REGEX = re.compile(
-    r"(?:continued\s+on\s+page\s+(\d+)|see\s+page\s+(\d+)|cont['’]d\s+p\.?\s*(\d+)|turn\s+to\s+page\s+(\d+)|details\s+on\s+page\s+(\d+)|report\s+on\s+page\s+(\d+))",
+    r"(?:continued\s+on\s+page\s+(\d+)|cont['’]?d?\s+on\s+p(?:age|\.)?\s*(\d+)|see\s+page\s*(\d+)|turn\s+to\s+page\s*(\d+)|details\s+on\s+page\s*(\d+)|report\s+on\s+page\s*(\d+))",
     re.IGNORECASE,
 )
 
 JUMP_IN_REGEX = re.compile(
-    r"(?:continued\s+from\s+page\s+(\d+)|from\s+page\s+(\d+)|cont['’]d\s+from\s+p\.?\s*(\d+))",
+    r"(?:continued\s+from\s+page\s+(\d+)|from\s+page\s+(\d+)|cont['’]?d?\s+from\s+p(?:age|\.)?\s*(\d+))",
     re.IGNORECASE,
 )
 
@@ -71,10 +78,218 @@ class SegmentedArticle:
     jump_to_page: int | None = None
     jump_from_page: int | None = None
     is_teaser: bool = False
-    raw_blocks: list[OrderedReadingBlock] = field(default_factory=list)
+    raw_blocks: list[Any] = field(default_factory=list)
     section: str | None = None
     printed_section: str | None = None
 
+
+_BRIEF_HEADLINE_RE = re.compile(
+    r"(?i)\b(?:SHORTS|IN\s+BRIEF|BRIEFS|ROUNDUP|NEWS\s+IN\s+BRIEF|NEWS\s+BRIEFS|"
+    r"PLAIN\s+FACTS|MARKET\s+BRIEFS|QUICK\s+READS?|DIGEST|SNIPPETS|"
+    r"CHART\s+OF\s+THE\s+DAY|IN\s+FOCUS|CITY\s+BRIEFS)\b"
+)
+_DATELINE_CITY_PAT = "|".join(
+    sorted((re.escape(c) for c in DATELINE_CITIES | WIRE_AGENCIES), key=len, reverse=True)
+)
+_BRIEF_MARKER_RE = re.compile(
+    rf"(?:^|\n\s*)(?:[•▪►■\*]|\d+\.|(?:{_DATELINE_CITY_PAT})(?:\s*\([A-Za-z\.\s\/]+\))?\s*[:–—\-]\s*|[A-Z][A-Z\s]{{2,22}}\s*[:–—\-]\s*)\s*",
+    re.IGNORECASE,
+)
+
+
+def _format_brief_slug_headline(clean_chunk: str, fallback_idx: int) -> tuple[str, str]:
+    """Build a concise '[Shorts] ...' or extracted subhead title for a debundled brief."""
+    if clean_chunk.startswith("### "):
+        lines = [ln.strip() for ln in clean_chunk.split("\n", 1)]
+        sub_hl = lines[0].lstrip("#").strip()
+        sub_body = lines[1].strip() if len(lines) > 1 and lines[1].strip() else clean_chunk
+        if sub_hl and len(sub_hl.split()) <= 8:
+            return sub_hl, sub_body
+
+    colon_match = re.match(
+        r"^([A-Za-z][A-Za-z\s]{1,30})(?:\s*\([^)]+\))?\s*[:–—\-]\s*(.+)$",
+        clean_chunk,
+        re.DOTALL,
+    )
+    if colon_match:
+        city_or_slug = colon_match.group(1).strip()
+        rest = colon_match.group(2).strip()
+        lead_words = " ".join(rest.split(".")[0].split()[:7]).strip(",;:")
+        slug_hl = (
+            f"[Shorts] {city_or_slug.upper()}: {lead_words}"
+            if lead_words
+            else f"[Shorts] {city_or_slug.upper()}"
+        )
+        return slug_hl[:95], clean_chunk
+
+    first_sent = clean_chunk.split(".")[0][:85].strip()
+    slug_hl = f"[Shorts] {first_sent}" if first_sent else f"[Shorts] News Brief {fallback_idx}"
+    return slug_hl, clean_chunk
+
+
+def debundle_shorts_article(
+    art: SegmentedArticle,
+    page_number: int,
+    start_idx: int = 1,
+) -> list[SegmentedArticle]:
+    """Debundle a 'Shorts', datelined capsule, or 'News in Brief' cluster into child SegmentedArticles."""
+    raw_hl = (art.headline or "").strip()
+    body_only = (art.body_text or "").strip()
+    is_brief_banner_hl = bool(
+        is_brief_section_header(raw_hl)
+        or re.match(r"^\[.*Brief\]$", raw_hl, re.IGNORECASE)
+    )
+    is_shorts_hl = bool(
+        _BRIEF_HEADLINE_RE.search(raw_hl)
+        or art.section == "News Briefs"
+        or art.printed_section == "News Briefs"
+    )
+    if raw_hl.upper().startswith("[SHORTS]"):
+        body_markers = _BRIEF_MARKER_RE.findall(body_only)
+        body_subheads = re.findall(r"(?:^|\n)\s*###\s+", body_only)
+        if len(body_markers) < 2 and len(body_subheads) < 2:
+            return [art]
+    if is_brief_banner_hl or raw_hl.upper().startswith("[SHORTS]"):
+        full_text = body_only
+    else:
+        full_text = (
+            f"{raw_hl}\n\n{body_only}".strip()
+            if raw_hl != body_only
+            else body_only
+        ).strip()
+    if not full_text:
+        return [art]
+
+    is_feature_explainer = bool(
+        re.search(
+            r"(?i)\b(?:MINT\s+PRIMER|PLAIN\s+FACTS|LONG\s+STORY|EXPLAINER|PRIMER|Q&A)\b",
+            art.headline,
+        )
+        or (
+            art.subheadline
+            and re.search(
+                r"(?i)\b(?:MINT\s+PRIMER|PLAIN\s+FACTS|EXPLAINER|PRIMER)\b",
+                art.subheadline,
+            )
+        )
+    )
+    # Do NOT debundle unified feature explainers, bylined reports, or long non-brief single stories
+    if is_feature_explainer or (art.byline_author and not is_brief_banner_hl):
+        return [art]
+    if not is_brief_banner_hl and not is_shorts_hl and is_valid_headline_candidate(raw_hl):
+        return [art]
+    if not is_brief_banner_hl and art.word_count > 220:
+        return [art]
+
+    scan_target = full_text if is_brief_banner_hl else body_only
+    matches = list(_BRIEF_MARKER_RE.finditer(full_text))
+    subhead_matches = (
+        list(re.finditer(r"(?:^|\n)\s*###\s+", scan_target))
+        if (is_shorts_hl and not is_feature_explainer)
+        else []
+    )
+    # Single article with only ONE internal subhead (not 2+) inside body is one coherent article
+    if len(subhead_matches) == 1 and len(matches) < 2:
+        return [art]
+    if not is_brief_banner_hl and len(matches) < 2 and len(subhead_matches) < 2:
+        return [art]
+
+    paras = [p.strip() for p in scan_target.split("\n\n") if p.strip()]
+    spans: list[tuple[int, int]] = []
+    span_source = full_text
+    if len(subhead_matches) >= 2:
+        span_source = scan_target
+        for i in range(len(subhead_matches)):
+            start = subhead_matches[i].start()
+            end = subhead_matches[i + 1].start() if i + 1 < len(subhead_matches) else len(span_source)
+            spans.append((start, end))
+    elif len(matches) >= 2:
+        for i in range(len(matches)):
+            start = matches[i].start()
+            end = matches[i + 1].start() if i + 1 < len(matches) else len(full_text)
+            spans.append((start, end))
+    elif is_brief_banner_hl and len(paras) >= 2:
+        span_source = scan_target
+        cur_pos = 0
+        for p in paras:
+            pos = span_source.find(p, cur_pos)
+            if pos >= 0:
+                spans.append((pos, pos + len(p)))
+                cur_pos = pos + len(p)
+
+    if len(spans) < 2:
+        return [art]
+
+    total_len = max(len(span_source), 1)
+    if len(art.bbox_list) > 1:
+        body_boxes = art.bbox_list[1:]
+        base_bbox = (
+            min(b[0] for b in body_boxes),
+            min(b[1] for b in body_boxes),
+            max(b[2] for b in body_boxes),
+            max(b[3] for b in body_boxes),
+        )
+    elif art.bbox_list:
+        base_bbox = art.bbox_list[0]
+    else:
+        base_bbox = (0.0, 0.0, 100.0, 100.0)
+
+    x0, y0, x1, y1 = base_bbox
+    h_span = max(y1 - y0, 1.0)
+
+    debundled: list[SegmentedArticle] = []
+    counter = 0
+    for start, end in spans:
+        chunk_raw = span_source[start:end].strip()
+        if chunk_raw.lstrip().startswith("### "):
+            clean_chunk = chunk_raw.lstrip()
+        else:
+            clean_chunk = re.sub(r"^[•▪►■\*\–\d\.\:\s]+", "", chunk_raw).strip()
+        if not clean_chunk:
+            continue
+
+        words = clean_chunk.split()
+        if len(words) < 8:
+            if debundled:
+                debundled[-1].body_text += f"\n\n{clean_chunk}"
+                debundled[-1].word_count = len(debundled[-1].body_text.split())
+                slice_y1 = y0 + (end / total_len) * h_span
+                prev_b = debundled[-1].bbox_list[0]
+                debundled[-1].bbox_list = [
+                    (prev_b[0], prev_b[1], prev_b[2], max(prev_b[3], slice_y1))
+                ]
+            continue
+
+        if not is_shorts_hl and len(words) > 110:
+            return [art]
+
+        slug_hl, brief_body = _format_brief_slug_headline(clean_chunk, counter + 1)
+        slice_y0 = y0 + (start / total_len) * h_span
+        slice_y1 = y0 + (end / total_len) * h_span
+        sliced_bbox = (x0, round(slice_y0, 2), x1, round(slice_y1, 2))
+
+        debundled.append(
+            SegmentedArticle(
+                article_temp_id=f"p{page_number}_short_{start_idx + counter}",
+                headline=slug_hl,
+                body_text=brief_body,
+                word_count=len(brief_body.split()),
+                bbox_list=[sliced_bbox],
+                raw_blocks=list(art.raw_blocks),
+                section=art.section,
+                printed_section=art.printed_section,
+            )
+        )
+        counter += 1
+
+    if len(debundled) >= 2:
+        logger.info(
+            "Debundled shorts cluster into distinct articles",
+            extra={"page_number": page_number, "briefs_count": len(debundled)},
+        )
+        return debundled
+
+    return [art]
 
 
 class ArticleSegmenter:
@@ -98,6 +313,7 @@ class ArticleSegmenter:
         if (
             page_number in (1, 2)
             and art.word_count < 45
+            and art.jump_from_page is None
             and (art.jump_to_page is not None or TEASER_REGEX.search(full_content))
         ):
             art.is_teaser = True
@@ -194,6 +410,7 @@ class ArticleSegmenter:
         article_counter = 1
         pending_byline: str | None = None
         pending_kicker: str | None = None
+        active_page_section: str | None = None
         in_multi_part_feature = False
 
         for idx, block in enumerate(ordered_blocks):
@@ -260,12 +477,32 @@ class ArticleSegmenter:
                     pending_kicker = text
                     continue
 
+            # 1b. Kerned or plain section banner (e.g. "2 ND  OPINION", "L ETTERS TO THE  E DITOR")
+            banner_sec = extract_section_banner(text)
+            if banner_sec and not STANDALONE_FEATURE_KICKER_REGEX.match(text):
+                if current_article and current_article.body_text:
+                    self._finalize_article(current_article, articles, page_number)
+                    current_article = None
+                elif current_article and not current_article.body_text:
+                    current_article.section = banner_sec
+                    current_article.printed_section = banner_sec
+                active_page_section = banner_sec
+                continue
+
             # 2. Syndication slug / agency stamp check (Task A)
             if is_syndication_or_agency_slug(text):
                 if current_article and not current_article.byline_author:
                     current_article.byline_author = text
                 else:
                     pending_byline = text
+                continue
+
+            # 2b. Standalone PAGE N teaser badge before a teaser headline/body block
+            if STANDALONE_PAGE_BADGE_RE.match(text):
+                if current_article and (current_article.body_text or current_article.headline):
+                    self._finalize_article(current_article, articles, page_number)
+                    current_article = None
+                pending_kicker = f"{pending_kicker} {text}".strip() if pending_kicker else text
                 continue
 
             # 3. Numbered feature subhead / question check (Task C)
@@ -332,7 +569,13 @@ class ArticleSegmenter:
                 if current_article and (current_article.body_text or current_article.headline):
                     self._finalize_article(current_article, articles, page_number)
 
-                clean_hl, kicker = extract_kicker_and_clean_headline(text)
+                raw_for_kicker = f"{pending_kicker} {text}".strip() if (pending_kicker and STANDALONE_PAGE_BADGE_RE.match(pending_kicker.split()[0])) else text
+                clean_hl, kicker = extract_kicker_and_clean_headline(raw_for_kicker)
+                if not kicker and raw_for_kicker != text:
+                    clean_hl, kicker = extract_kicker_and_clean_headline(text)
+                effective_kicker = kicker or pending_kicker
+                kicker_sec = extract_section_from_kicker(effective_kicker)
+                resolved_sec = kicker_sec or active_page_section
                 jump_from = None
                 jump_in_match = JUMP_IN_REGEX.search(text)
                 if jump_in_match:
@@ -348,13 +591,15 @@ class ArticleSegmenter:
                 current_article = SegmentedArticle(
                     article_temp_id=f"p{page_number}_art_{article_counter}",
                     headline=clean_hl,
-                    subheadline=kicker or pending_kicker,
+                    subheadline=effective_kicker,
                     body_text="",
                     bbox_list=[block.bbox],
                     jump_from_page=jump_from,
                     is_teaser=is_teaser_candidate,
                     raw_blocks=[block],
                     byline_author=pending_byline,
+                    section=resolved_sec,
+                    printed_section=resolved_sec,
                 )
                 pending_byline = None
                 pending_kicker = None
@@ -363,6 +608,27 @@ class ArticleSegmenter:
 
             # 5. Non-headline block when current_article is None (initial blocks on page) (Task B)
             if current_article is None:
+                # If pending_kicker was a PAGE N teaser badge, try combining with this text block first
+                if pending_kicker and STANDALONE_PAGE_BADGE_RE.match(pending_kicker):
+                    c_hl, c_kicker = extract_kicker_and_clean_headline(f"{pending_kicker} {text}")
+                    if c_kicker and is_valid_headline_candidate(c_hl):
+                        c_sec = extract_section_from_kicker(c_kicker)
+                        current_article = SegmentedArticle(
+                            article_temp_id=f"p{page_number}_art_{article_counter}",
+                            headline=c_hl,
+                            subheadline=c_kicker,
+                            body_text="",
+                            bbox_list=[block.bbox],
+                            is_teaser=True,
+                            raw_blocks=[block],
+                            byline_author=pending_byline,
+                            section=c_sec,
+                            printed_section=c_sec,
+                        )
+                        pending_byline = None
+                        pending_kicker = None
+                        article_counter += 1
+                        continue
                 # Scan ahead for the nearest headline on the page
                 nearest_hl = None
                 for future_blk in ordered_blocks[idx:]:
@@ -376,14 +642,18 @@ class ArticleSegmenter:
 
                 if nearest_hl:
                     clean_hl, kicker = extract_kicker_and_clean_headline(nearest_hl)
+                    effective_kicker = kicker or pending_kicker
+                    kicker_sec = extract_section_from_kicker(effective_kicker)
                     current_article = SegmentedArticle(
                         article_temp_id=f"p{page_number}_art_{article_counter}",
                         headline=clean_hl,
-                        subheadline=kicker or pending_kicker,
+                        subheadline=effective_kicker,
                         body_text=text,
                         bbox_list=[block.bbox],
                         raw_blocks=[block],
                         byline_author=pending_byline,
+                        section=kicker_sec,
+                        printed_section=kicker_sec,
                     )
                     pending_byline = None
                     pending_kicker = None
@@ -391,15 +661,19 @@ class ArticleSegmenter:
                 else:
                     first_line = text.split("\n")[0][:120].strip()
                     clean_hl, kicker = extract_kicker_and_clean_headline(first_line)
+                    effective_kicker = kicker or pending_kicker
+                    kicker_sec = extract_section_from_kicker(effective_kicker)
                     fallback_hl = clean_hl if clean_hl else f"Page {page_number} News"
                     current_article = SegmentedArticle(
                         article_temp_id=f"p{page_number}_art_{article_counter}",
                         headline=fallback_hl,
-                        subheadline=kicker or pending_kicker,
+                        subheadline=effective_kicker,
                         body_text=text,
                         bbox_list=[block.bbox],
                         raw_blocks=[block],
                         byline_author=pending_byline,
+                        section=kicker_sec,
+                        printed_section=kicker_sec,
                     )
                     pending_byline = None
                     pending_kicker = None
@@ -467,6 +741,7 @@ class ArticleSegmenter:
                     word_count=len(combined_text.split()),
                     bbox_list=[b.bbox for b in text_blocks],
                     raw_blocks=text_blocks,
+                    printed_section=extract_section_from_kicker(kicker),
                 )
                 articles.append(fallback_art)
 
@@ -614,134 +889,7 @@ class ArticleSegmenter:
         start_idx: int,
     ) -> list[SegmentedArticle]:
         """Debundle a 'Shorts', datelined capsules, or 'News in Brief' column cluster into distinct child articles."""
-        full_text = (
-            f"{art.headline}\n\n{art.body_text}".strip()
-            if art.headline != art.body_text
-            else art.body_text
-        ).strip()
-        if not full_text:
-            return [art]
-
-        is_shorts_hl = bool(
-            re.search(
-                r"(?i)\b(?:SHORTS|IN BRIEF|BRIEFS|ROUNDUP|NEWS IN BRIEF|"
-                r"PLAIN FACTS|MARKET BRIEFS|QUICK READS|CHART OF THE DAY|IN FOCUS|CITY BRIEFS)\b",
-                art.headline,
-            )
-        )
-
-        # Look for bullet/slug split markers or Datelines: NEW DELHI:, MUMBAI —, PTI, etc.
-        marker_pattern = re.compile(
-            r"(?:^|\n\s*)(?:[•▪►■\*\–—]|\d+\.|\b(?:NEW\s+DELHI|MUMBAI|BENGALURU|CHENNAI|KOLKATA|HYDERABAD|WASHINGTON|LONDON|BEIJING|[A-Z\s]{3,25})\s*[:–—\-]\s*|\b[A-Z][A-Z\s]{2,20}\s*[-–—]\s*)\s*"
-        )
-        matches = list(marker_pattern.finditer(full_text))
-
-        is_feature_explainer = bool(
-            re.search(
-                r"(?i)\b(?:MINT\s+PRIMER|PLAIN\s+FACTS|LONG\s+STORY|EXPLAINER|PRIMER|Q&A)\b",
-                art.headline,
-            )
-            or (art.subheadline and re.search(r"(?i)\b(?:MINT\s+PRIMER|PLAIN\s+FACTS|EXPLAINER|PRIMER)\b", art.subheadline))
-        )
-
-        # Do NOT debundle unified feature explainers or regular articles with bylines
-        if is_feature_explainer or (art.byline_author and not is_shorts_hl):
-            return [art]
-
-        if not is_shorts_hl and len(matches) < 2:
-            return [art]
-
-        # Extract split chunks
-        paras = [p.strip() for p in full_text.split("\n\n") if p.strip()]
-        spans: list[tuple[int, int]] = []
-        if matches and len(matches) >= 2:
-            for i in range(len(matches)):
-                start = matches[i].start()
-                end = matches[i + 1].start() if i + 1 < len(matches) else len(full_text)
-                spans.append((start, end))
-        elif is_shorts_hl and len(paras) >= 2:
-            cur_pos = 0
-            for p in paras:
-                pos = full_text.find(p, cur_pos)
-                if pos >= 0:
-                    spans.append((pos, pos + len(p)))
-                    cur_pos = pos + len(p)
-
-        if len(spans) < 2:
-            return [art]
-
-        total_len = max(len(full_text), 1)
-        if len(art.bbox_list) > 1:
-            body_boxes = art.bbox_list[1:]
-            bx0 = min(b[0] for b in body_boxes)
-            by0 = min(b[1] for b in body_boxes)
-            bx1 = max(b[2] for b in body_boxes)
-            by1 = max(b[3] for b in body_boxes)
-            base_bbox = (bx0, by0, bx1, by1)
-        elif art.bbox_list:
-            base_bbox = art.bbox_list[0]
-        else:
-            base_bbox = (0.0, 0.0, 100.0, 100.0)
-
-        x0, y0, x1, y1 = base_bbox
-        h_span = max(y1 - y0, 1.0)
-
-        debundled: list[SegmentedArticle] = []
-        counter = 0
-
-        for start, end in spans:
-            chunk_raw = full_text[start:end].strip()
-            clean_chunk = re.sub(r"^[•▪►■\*\–\d\.\:\s]+", "", chunk_raw).strip()
-            if not clean_chunk:
-                continue
-
-            words = clean_chunk.split()
-            if len(words) < 8:
-                if debundled:
-                    debundled[-1].body_text += f"\n\n{clean_chunk}"
-                    debundled[-1].word_count = len(debundled[-1].body_text.split())
-                    slice_y1 = y0 + (end / total_len) * h_span
-                    prev_b = debundled[-1].bbox_list[0]
-                    debundled[-1].bbox_list = [
-                        (prev_b[0], prev_b[1], prev_b[2], max(prev_b[3], slice_y1))
-                    ]
-                continue
-
-            colon_match = re.search(r"^([A-Z\s]{3,35})\s*[:–-]\s*(.*)", clean_chunk)
-            if colon_match:
-                slug_hl = f"[Shorts] {colon_match.group(1).strip()}"
-                brief_body = clean_chunk
-            else:
-                first_sent = clean_chunk.split(".")[0][:90].strip()
-                slug_hl = (
-                    f"[Shorts] {first_sent}"
-                    if first_sent
-                    else f"[Shorts] News Brief {counter + 1}"
-                )
-                brief_body = clean_chunk
-
-            slice_y0 = y0 + (start / total_len) * h_span
-            slice_y1 = y0 + (end / total_len) * h_span
-            sliced_bbox = (x0, round(slice_y0, 2), x1, round(slice_y1, 2))
-
-            short_art = SegmentedArticle(
-                article_temp_id=f"p{page_number}_short_{start_idx + counter}",
-                headline=slug_hl,
-                body_text=brief_body,
-                word_count=len(words),
-                bbox_list=[sliced_bbox],
-            )
-            debundled.append(short_art)
-            counter += 1
-
-        if len(debundled) >= 2:
-            logger.info(
-                "Debundled shorts cluster into distinct articles",
-                extra={"page_number": page_number, "briefs_count": len(debundled)},
-            )
-            return debundled
-
-        return [art]
+        return debundle_shorts_article(art, page_number=page_number, start_idx=start_idx)
 
 
 # =============================================================================
@@ -882,7 +1030,19 @@ class CrossPageAssembler:
                     candidate_articles = pages_articles.get(next_page, [])
                     matched_continuation: SegmentedArticle | None = None
 
-                    for cand in candidate_articles:
+                    def _cand_rank(c: SegmentedArticle) -> tuple[int, float]:
+                        is_exp = 1 if c.jump_from_page == current_source_page else 0
+                        has_marker = 1 if _has_continuation_marker(c) else 0
+                        _, cont, _, _ = _headline_overlap_metrics(current.headline, c.headline)
+                        return (is_exp * 2 + has_marker, cont)
+
+                    ranked_candidates = sorted(
+                        candidate_articles,
+                        key=_cand_rank,
+                        reverse=True,
+                    )
+
+                    for cand in ranked_candidates:
                         if cand.article_temp_id in absorbed_ids:
                             continue
 
@@ -936,6 +1096,10 @@ class CrossPageAssembler:
                             current.byline_author = matched_continuation.byline_author
                         if matched_continuation.subheadline and not current.subheadline:
                             current.subheadline = matched_continuation.subheadline
+                        if matched_continuation.printed_section and not current.printed_section:
+                            current.printed_section = matched_continuation.printed_section
+                        if matched_continuation.section and not current.section:
+                            current.section = matched_continuation.section
 
                         current.full_text += "\n\n" + matched_continuation.body_text
                         current.pages_mapping.append(
