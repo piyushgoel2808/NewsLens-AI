@@ -135,11 +135,14 @@ def test_contextvar_scoped_task_bindings_isolation() -> None:
 @pytest.mark.asyncio
 async def test_rate_limit_middleware_blocks_excess_requests() -> None:
     """Verify RateLimitMiddleware enforces RATE_LIMIT_RPM per client IP."""
+    import uuid
+
     app = create_app()
     settings = get_settings()
     transport = ASGITransport(app=app)
+    unique_ip = f"198.51.{uuid.uuid4().int % 200}.{uuid.uuid4().int % 200}"
 
-    with patch.object(settings, "rate_limit_rpm", 3):
+    with patch("app.core.security.get_client_ip", return_value=unique_ip), patch.object(settings, "rate_limit_rpm", 3):
         async with AsyncClient(transport=transport, base_url="http://test") as client:
             for _ in range(3):
                 r = await client.get("/api/models")

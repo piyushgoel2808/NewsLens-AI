@@ -213,6 +213,9 @@ class TestPhase1UploadAndZipLimits:
         zip_bytes = buf.getvalue()
 
         mock_db = AsyncMock(spec=AsyncSession)
+        mock_all_news = MagicMock()
+        mock_all_news.scalars.return_value.all.return_value = []
+        mock_db.execute.return_value = mock_all_news
         mock_minio = AsyncMock()
         mock_qdrant = MagicMock()
         service = IntakeService(db=mock_db, minio=mock_minio, qdrant=mock_qdrant)
@@ -241,6 +244,9 @@ class TestPhase1UploadAndZipLimits:
         assert len(zip_bytes) < 50 * 1024  # under 50 KB compressed
 
         mock_db = AsyncMock(spec=AsyncSession)
+        mock_all_news = MagicMock()
+        mock_all_news.scalars.return_value.all.return_value = []
+        mock_db.execute.return_value = mock_all_news
         mock_minio = AsyncMock()
         mock_qdrant = MagicMock()
         settings = get_settings()

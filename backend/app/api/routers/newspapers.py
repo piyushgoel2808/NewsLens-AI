@@ -6,7 +6,7 @@ from typing import Any
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import desc, distinct, func, select
+from sqlalchemy import desc, distinct, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -43,6 +43,7 @@ class UpdateIssueRequest(BaseModel):
     edition: str | None = None
     language: str | None = None
     newspaper_id: int | None = None
+    needs_review: bool | None = None
 
 
 @router.get("/api/newspapers", summary="List all newspapers with aggregated metrics")
@@ -123,7 +124,12 @@ async def list_issues(
     if date_to:
         stmt = stmt.where(Issue.issue_date <= date_to)
     if status:
-        stmt = stmt.where(Issue.ingestion_status == status)
+        if status.lower() == "needs_review":
+            stmt = stmt.where(or_(Issue.needs_review.is_(True), Issue.ingestion_status == "needs_review"))
+        elif status.lower() == "completed":
+            stmt = stmt.where(Issue.ingestion_status.in_(("completed", "indexed", "ready", "needs_review")))
+        else:
+            stmt = stmt.where(Issue.ingestion_status == status)
 
     stmt = stmt.limit(limit)
     res = await db.execute(stmt)
@@ -141,6 +147,7 @@ async def list_issues(
             "article_count": art_cnt,
             "chunk_count": chk_cnt,
             "ingestion_status": iss.ingestion_status,
+            "needs_review": bool(getattr(iss, "needs_review", False) or iss.ingestion_status == "needs_review"),
             "created_at": iss.created_at.isoformat() if iss.created_at else None,
         }
         for iss, art_cnt, chk_cnt in rows
@@ -206,6 +213,7 @@ async def get_issue_details(
         "total_pages": len(pages_data),
         "article_count": len(articles_data),
         "ingestion_status": issue.ingestion_status,
+        "needs_review": bool(getattr(issue, "needs_review", False) or issue.ingestion_status == "needs_review"),
         "pages": pages_data,
         "articles": articles_data,
     }
@@ -396,6 +404,7 @@ async def inspect_issue_ingestion(
             "article_count": len(articles_data),
             "total_chunks": total_chunks,
             "ingestion_status": issue.ingestion_status,
+            "needs_review": bool(getattr(issue, "needs_review", False) or issue.ingestion_status == "needs_review"),
         },
         "pages": pages_data,
         "articles": articles_data,
@@ -571,7 +580,9 @@ async def patch_issue(
     if not issue:
         raise HTTPException(status_code=404, detail=f"Issue {issue_id} not found")
 
+    metadata_changed = False
     date_changed = False
+    newspaper_id_changed = False
     new_date_obj: date | None = None
     if request.issue_date:
         try:
@@ -581,41 +592,66 @@ async def patch_issue(
                 if issue.issue_date != new_date_obj:
                     issue.issue_date = new_date_obj
                     date_changed = True
+                    metadata_changed = True
         except Exception as e:
             raise HTTPException(
                 status_code=400, detail=f"Invalid issue_date format: {e}"
             ) from e
 
-    if request.edition is not None:
+    if request.edition is not None and issue.edition != request.edition:
         issue.edition = request.edition
-    if request.language is not None:
+        metadata_changed = True
+    if request.language is not None and issue.language != request.language:
         issue.language = request.language
-    if request.newspaper_id is not None:
+        metadata_changed = True
+    if request.newspaper_id is not None and issue.newspaper_id != request.newspaper_id:
         issue.newspaper_id = request.newspaper_id
+        newspaper_id_changed = True
+        metadata_changed = True
+    if request.needs_review is not None and getattr(issue, "needs_review", False) != request.needs_review:
+        issue.needs_review = request.needs_review
+        metadata_changed = True
 
     await db.commit()
     await db.refresh(issue)
 
     # Cascade to Qdrant vector store payloads
+    qdrant_payload: dict[str, Any] = {}
     if date_changed and new_date_obj:
+        iso_str = str(new_date_obj)
+        date_int = int(iso_str.replace("-", "")) if len(iso_str) == 10 else 0
+        qdrant_payload["issue_date"] = iso_str
+        qdrant_payload["issue_date_int"] = date_int
+
+    if newspaper_id_changed and issue.newspaper_id:
+        qdrant_payload["newspaper_id"] = issue.newspaper_id
+
+    if qdrant_payload:
         try:
             settings = get_settings()
             qdrant = QdrantStore(settings.qdrant)
-            iso_str = str(new_date_obj)
-            date_int = int(iso_str.replace("-", "")) if len(iso_str) == 10 else 0
             await qdrant.set_payload_by_filter(
-                payload={"issue_date": iso_str, "issue_date_int": date_int},
+                payload=qdrant_payload,
                 filters={"issue_id": issue_id},
             )
-            # Invalidate Redis query & timeline cache
+        except Exception as q_err:
+            logger.warning(
+                "Failed to update Qdrant payload after issue patch",
+                extra={"issue_id": issue_id, "error": str(q_err)},
+            )
+
+    # Invalidate Redis query & timeline cache on any metadata edit
+    if metadata_changed:
+        try:
             from app.storage.cache_store import CacheStore
 
+            settings = get_settings()
             cache = CacheStore(settings.redis.url)
             await cache.clear_all()
             await cache.close()
         except Exception as cache_err:
             logger.warning(
-                "Failed to invalidate query cache or Qdrant payload after issue patch",
+                "Failed to invalidate query cache after issue patch",
                 extra={"issue_id": issue_id, "error": str(cache_err)},
             )
 
@@ -626,6 +662,7 @@ async def patch_issue(
         "issue_date": str(issue.issue_date),
         "edition": issue.edition,
         "language": issue.language,
+        "needs_review": bool(issue.needs_review),
         "status": "updated",
     }
 

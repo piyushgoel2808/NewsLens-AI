@@ -30,6 +30,7 @@ async def get_article_details(
         select(Article)
         .where(Article.id == article_id)
         .options(
+            selectinload(Article.category),
             selectinload(Article.article_pages),
             selectinload(Article.photos),
             selectinload(Article.tables),
@@ -67,6 +68,8 @@ async def get_article_details(
         "subheadline": article.subheadline,
         "byline_author": article.byline_author,
         "section": article.section,
+        "category": article.category.name if article.category else article.section,
+        "is_front_page": article.is_front_page,
         "article_type": article.article_type,
         "language": article.language,
         "prominence_score": article.prominence_score,
@@ -239,7 +242,7 @@ async def list_issue_articles(
         select(Article)
         .where(Article.issue_id == issue_id)
         .order_by(desc(Article.prominence_score))
-        .options(selectinload(Article.article_pages))
+        .options(selectinload(Article.category), selectinload(Article.article_pages))
     )
     res = await db.execute(stmt)
     articles = res.scalars().all()
@@ -251,6 +254,8 @@ async def list_issue_articles(
             "subheadline": a.subheadline,
             "byline_author": a.byline_author,
             "section": a.section,
+            "category": a.category.name if a.category else a.section,
+            "is_front_page": a.is_front_page,
             "article_type": a.article_type,
             "prominence_score": a.prominence_score,
             "word_count": a.word_count,

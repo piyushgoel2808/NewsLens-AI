@@ -18,9 +18,12 @@ from tests_v2.security._sec_hardening import (
     test_api_auth_enforced_when_configured as _check_api_auth,
     test_laptop_node_pin_brute_force_lockout as _check_pin_lockout,
     test_phase1_endpoint_auth_and_debug_artifacts_path_redaction as _check_debug_redaction,
+    test_rate_limit_middleware_blocks_excess_requests as _check_rate_limit,
 )
 from tests_v2.security._sec_laptop import (
+    test_laptop_node_status_validates_tunnel_url_before_sending_secret as _check_status_ssrf,
     test_laptop_node_toggle_rejects_local_and_private_targets_unless_allowed as _check_ssrf_guard,
+    test_production_env_rejects_default_or_empty_pin_and_missing_api_auth_key as _check_prod_pin_auth,
 )
 from tests_v2.security._sec_sandbox import (
     test_ast_scanner_allows_safe_code as _check_ast_safe,
@@ -30,6 +33,7 @@ from tests_v2.security._sec_sandbox import (
     test_readonly_session_proxy_blocks_mutations_and_destructive_sql as _check_ro_proxy,
     test_sandbox_allows_fstrings_while_blocking_str_format as _check_sandbox_fstrings,
     test_sandbox_handles_timeout as _check_sandbox_timeout,
+    test_sandbox_subprocess_scrubs_secret_env_vars as _check_sandbox_env_scrub,
 )
 
 pytestmark = pytest.mark.security
@@ -50,8 +54,14 @@ async def test_sec_admin_pin_brute_force_lockout() -> None:
 
 @pytest.mark.asyncio
 async def test_sec_laptop_node_tunnel_target_validation() -> None:
-    """Protects REQ-J3: Laptop node tunnel configuration rejects local/private targets unless explicitly permitted."""
+    """Protects REQ-J3: Laptop node tunnel configuration and status checks reject local/private targets unless explicitly permitted."""
     await _check_ssrf_guard()
+    await _check_status_ssrf()
+
+
+def test_sec_production_config_rejects_default_pin_and_missing_auth_key() -> None:
+    """Protects REQ-J1, REQ-J2: APP_ENV=production fails startup validation when LAPTOP_ADMIN_PIN is default/empty or API_AUTH_KEY is missing."""
+    _check_prod_pin_auth()
 
 
 @pytest.mark.asyncio
@@ -69,10 +79,11 @@ def test_sec_ast_safety_scanner_rules() -> None:
 
 
 @pytest.mark.asyncio
-async def test_sec_sandbox_execution_and_timeout_bounds() -> None:
-    """Protects REQ-J5: SandboxedExecutor permits f-strings and terminates runaway coroutines on timeout."""
+async def test_sec_sandbox_execution_and_timeout_bounds(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    """Protects REQ-J5, REQ-J6: SandboxedExecutor permits f-strings, scrubs secret env vars in child processes, and terminates runaway coroutines on timeout."""
     await _check_sandbox_fstrings()
     await _check_sandbox_timeout()
+    await _check_sandbox_env_scrub(monkeypatch, tmp_path)
 
 
 @pytest.mark.asyncio
@@ -84,3 +95,40 @@ async def test_sec_zip_member_validation_and_upload_size_limits() -> None:
     await checker.test_zip_with_path_traversal_entry_is_rejected()
     await checker.test_zip_exceeding_uncompressed_size_or_file_count_limit_is_rejected()
     await checker.test_upload_rejects_oversized_payload_with_413_and_allows_35mb_demo_ht_pdf()
+
+
+@pytest.mark.asyncio
+async def test_sec_rate_limiting_and_forwarded_ip() -> None:
+    """Protects REQ-J1, REQ-J2: RateLimitMiddleware enforces rate_limit_rpm, permits exempt paths, and respects trust_forwarded_for."""
+    from unittest.mock import patch
+    from httpx import ASGITransport, AsyncClient
+    from starlette.requests import Request
+    from app.api.main import create_app
+    from app.core.config import get_settings
+    from app.core.security import get_client_ip
+
+    await _check_rate_limit()
+
+    # Test get_client_ip with trust_forwarded_for
+    settings = get_settings()
+    scope = {
+        "type": "http",
+        "client": ("127.0.0.1", 12345),
+        "headers": [(b"x-forwarded-for", b"203.0.113.195, 70.41.3.18")],
+    }
+    req = Request(scope)
+    with patch.object(settings, "trust_forwarded_for", False):
+        assert get_client_ip(req) == "127.0.0.1"
+
+    with patch.object(settings, "trust_forwarded_for", True):
+        assert get_client_ip(req) == "203.0.113.195"
+
+    # Test exempt paths bypass rate limiter
+    app = create_app()
+    transport = ASGITransport(app=app)
+    with patch.object(settings, "rate_limit_rpm", 1):
+        async with AsyncClient(transport=transport, base_url="http://test") as client:
+            # Hit /health multiple times; should never return 429
+            for _ in range(5):
+                resp = await client.get("/health")
+                assert resp.status_code == 200
