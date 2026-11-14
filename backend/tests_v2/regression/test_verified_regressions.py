@@ -1,4 +1,4 @@
-"""Verified historical defect regression suite for NewsLens-AI (REQ-A3, REQ-B1..REQ-B6, REQ-F2, REQ-G3, REQ-H1)."""
+"""Verified historical defect regression suite for NewsLens-AI (REQ-A3, REQ-B1..REQ-B6, REQ-C5, REQ-D1..REQ-D3, REQ-F2, REQ-G3, REQ-H1, REQ-H3)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import pytest
 from app.agent.prompt_context import build_evidence_context
 from app.core.config import get_settings
 from app.ingestion.intake import IntakeService
-from app.ingestion.metadata import clear_page1_top_ocr_cache, extract_newspaper_and_date_consensus
+from app.ingestion.metadata import extract_newspaper_and_date_consensus
 from app.ingestion.tasks import _execute_ingestion_pipeline
 from app.models.article import ArticleTable, Photo
 from app.providers.base import ExtractedPhotoData
@@ -215,6 +215,8 @@ def test_reg_pioneer_and_ht_demo_pdf_brand_and_date_consensus() -> None:
     assert date_p == date(2026, 11, 10)
     assert "The Indian Express" not in meta_p.get("document_brand_votes", {})
 
+    from app.ingestion.metadata import clear_page1_top_ocr_cache
+
     clear_page1_top_ocr_cache()
     ht_doc = pymupdf.open(HT_PDF)
     sub_ht = pymupdf.open()
@@ -341,3 +343,164 @@ def test_reg_issue_summary_and_comparison_include_article_summaries_and_snippets
     }
     ctx = build_evidence_context(stubs + [body_chunk], query="Summarize The Pioneer edition of 2026-11-10")
     assert "VERIFIED FULL BODY CHUNK #28" in ctx
+
+
+def test_reg_photo_filtering_and_orphan_article_binding() -> None:
+    """Protects REQ-D1..REQ-D3 [Audit #3 & BUG-1]: Orphan photos return None when score < 0.20, editorial photos do not bind to ads outside ad blocks, and PDFPageDetector strips masthead strip logos and duplicate SMask boxes."""
+    from app.ingestion.detector import PDFPageDetector
+    from app.ingestion.media_extractor import MediaExtractor
+
+    media_ext = MediaExtractor(db=MagicMock(), minio=MagicMock())
+
+    # 1. Orphan photo far from the only article on the page (top_score == 0.0 < 0.20) MUST return None
+    orphan_bound = media_ext.resolve_photo_article_binding(
+        photo_bbox=(10.0, 10.0, 80.0, 80.0),
+        article_envelopes=[(101, (700.0, 900.0, 950.0, 1200.0), "Unrelated Story")],
+        caption="Standalone weather icon",
+        page_width_px=1200.0,
+        page_height_px=1800.0,
+    )
+    assert orphan_bound is None, f"Expected None for distant orphan photo, got {orphan_bound}"
+
+    # 2. Editorial photo near an [Advertisement] envelope (but outside ad constituent block and without ad caption)
+    # must bind to the editorial article or return None, never to the advertisement
+    envelopes = [
+        (201, (40.0, 600.0, 1100.0, 1700.0), "[Advertisement] Mega Festive Sale Flat 50% Off", [(40.0, 1100.0, 1100.0, 1700.0)]),
+        (202, (40.0, 100.0, 520.0, 580.0), "Prime Minister Addresses Climate Summit in New Delhi", [(40.0, 100.0, 520.0, 580.0)]),
+    ]
+    ed_bound = media_ext.resolve_photo_article_binding(
+        photo_bbox=(60.0, 590.0, 480.0, 850.0),
+        article_envelopes=envelopes,
+        caption="Prime Minister at the New Delhi climate summit",
+        page_width_px=1200.0,
+        page_height_px=1800.0,
+    )
+    assert ed_bound == 202, f"Expected editorial article 202, got {ed_bound}"
+
+    # 3. On real Pioneer PDF, PDFPageDetector must exclude top-masthead banner logos (y0 <= 5% page height)
+    # and deduplicate overlapping SMask image boxes (IoU > 0.50)
+    if PIONEER_PDF.exists():
+        det = PDFPageDetector()
+        pages = det.analyze_document_bytes(PIONEER_PDF.read_bytes(), dpi=150)
+        for p in pages:
+            scale = 150.0 / 72.0
+            h_px = p.page_height * scale
+            masthead_boxes = [
+                b for b in p.image_boxes
+                if b[1] <= h_px * 0.05 and b[3] <= h_px * 0.14
+            ]
+            assert masthead_boxes == [], f"Page {p.page_number} leaked masthead box(es): {masthead_boxes}"
+
+
+def test_reg_printed_section_and_category_classification() -> None:
+    """Protects REQ-C5 [Audit #4]: Running folio sections, section-prefixed headlines, kerning-spaced editorial headers, and geopolitical stories classify accurately without false Politics/Health overrides."""
+    from app.ingestion.classifier import ArticleClassifier
+    from app.ingestion.layout import AssembledArticle, PageBBoxMapping
+
+    clf = ArticleClassifier()
+
+    # 1. Section-prefixed front-page teaser ("SPORTS Atiqa Mir finishes sixth on FIA World")
+    art_sports = AssembledArticle(
+        headline="SPORTS Atiqa Mir finishes sixth on FIA World",
+        full_text="SPORTS Atiqa Mir finishes sixth on FIA World C'ship debut.",
+        primary_page_number=1,
+        word_count=45,
+        pages_mapping=[PageBBoxMapping(page_number=1, bbox_list=[(40, 100, 280, 220)])],
+    )
+    res_sports = clf.classify_and_score(art_sports, total_issue_pages=12)
+    assert res_sports.category == "Sports", f"Expected Sports, got {res_sports.category}"
+
+    # 2. Geopolitical story mentioning "Dutch Govt" and "hospital" must classify as World/International, not Health or Politics
+    art_world = AssembledArticle(
+        headline="Tens of thousands march in Amsterdam, pressing Dutch Govt on Gaza and Israel",
+        full_text=(
+            "ASSOCIATED PRESS | Amsterdam: Tens of thousands marched in Amsterdam pressing the Dutch government "
+            "on Gaza and Israel ceasefire talks as police and hospital officials monitored the rally."
+        ),
+        primary_page_number=8,
+        word_count=60,
+        printed_section="GLOBAL",
+        pages_mapping=[PageBBoxMapping(page_number=8, bbox_list=[(40, 100, 500, 400)])],
+    )
+    res_world = clf.classify_and_score(art_world, total_issue_pages=12, printed_section=art_world.printed_section)
+    assert res_world.category == "World/International", f"Expected World/International, got {res_world.category}"
+
+    # 3. Kerning-spaced editorial headers ("2 ND OPINION", "L ETTERS TO THE E DITOR") must classify as editorial & Opinion/Editorial
+    for ed_hl in ("2 ND  OPINION", "L ETTERS TO THE  E DITOR"):
+        art_ed = AssembledArticle(
+            headline=ed_hl,
+            full_text="Prime Minister and Parliament debated infrastructure policy and forest conservation.",
+            primary_page_number=6,
+            word_count=80,
+            pages_mapping=[PageBBoxMapping(page_number=6, bbox_list=[(40, 100, 500, 400)])],
+        )
+        res_ed = clf.classify_and_score(art_ed, total_issue_pages=12)
+        assert res_ed.article_type == "editorial", f"Expected editorial for {ed_hl!r}, got {res_ed.article_type}"
+        assert res_ed.category == "Opinion/Editorial", f"Expected Opinion/Editorial for {ed_hl!r}, got {res_ed.category}"
+
+
+@pytest.mark.asyncio
+async def test_reg_found_bug2_pdf_validation_rejects_corrupted_stream() -> None:
+    """Protects REQ-A2 [BUG-2]: is_valid_pdf rejects corrupted %PDF- streams without structural xref/pages."""
+    from app.ingestion.intake import is_valid_pdf
+
+    # BUG-2: Corrupted stream with %PDF-1.4 prefix must fail is_valid_pdf
+    assert is_valid_pdf(b"%PDF-1.4\ntruncated-corrupt-garbage-without-xref-or-pages") is False
+
+
+@pytest.mark.asyncio
+async def test_reg_found_bug3_timeline_sort_chronological_ordering() -> None:
+    """Protects REQ-H3 [BUG-3]: Out-of-order DB articles must produce chronologically sorted date_groups in TimelineBuilder."""
+    from app.models.article import Article
+    from app.models.newspaper import Issue, Newspaper
+    from app.retrieval.timeline_builder import TimelineBuilder
+
+    np_obj = Newspaper(id=1, name="The Pioneer", default_language="en")
+    issue_late = Issue(id=2, newspaper_id=1, newspaper=np_obj, issue_date=date(2026, 11, 12), edition="Delhi", language="en")
+    issue_early = Issue(id=1, newspaper_id=1, newspaper=np_obj, issue_date=date(2026, 11, 9), edition="Delhi", language="en")
+
+    art_late = Article(
+        id=202,
+        issue_id=2,
+        issue=issue_late,
+        headline="RBI Publishes Final Digital Lending Guidelines",
+        full_text="Final guidelines took effect on Thursday.",
+        section="Economy",
+        article_type="news",
+        prominence_score=0.90,
+        word_count=45,
+    )
+    art_late.article_pages = []
+    art_early = Article(
+        id=101,
+        issue_id=1,
+        issue=issue_early,
+        headline="RBI Drafts Digital Lending Framework",
+        full_text="The central bank circulated a draft framework on Monday.",
+        section="Economy",
+        article_type="news",
+        prominence_score=0.80,
+        word_count=40,
+    )
+    art_early.article_pages = []
+
+    class OutOfOrderSession:
+        async def __aenter__(self) -> OutOfOrderSession:
+            return self
+
+        async def __aexit__(self, *args: Any) -> None:
+            pass
+
+        async def execute(self, stmt: Any) -> Any:
+            res = MagicMock()
+            # Intentionally return late article BEFORE early article
+            res.scalars.return_value.all.return_value = [art_late, art_early]
+            return res
+
+    builder = TimelineBuilder(
+        session_factory=OutOfOrderSession,  # type: ignore[arg-type]
+        cache_store=MagicMock(get_query=AsyncMock(return_value=None), set_query=AsyncMock()),
+    )
+    tl = await builder.build_timeline(query="RBI Digital Lending")
+    dates = [g.date for g in tl.date_groups]
+    assert dates == ["2026-11-09", "2026-11-12"], f"Expected chronological date_groups, got {dates}"

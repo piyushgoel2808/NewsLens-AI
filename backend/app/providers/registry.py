@@ -47,9 +47,9 @@ class ModelRegistry:
     Providers are instantiated lazily and cached.
     """
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, model_config: ModelConfig | None = None) -> None:
         self._settings = settings
-        self._model_config = settings.load_model_config()
+        self._model_config = model_config or settings.load_model_config()
         self._instances: dict[str, AnyProvider] = {}
         self._lock = asyncio.Lock()
 
@@ -239,12 +239,23 @@ class ModelRegistry:
             ProviderError: If no binding exists or provider cannot be created.
         """
         scoped = _scoped_task_bindings.get()
-        if scoped and task in scoped and scoped[task] in self._model_config.providers:
-            provider_id = scoped[task]
+        binding_id = None
+        if scoped:
+            if task in scoped and scoped[task] in self._model_config.providers:
+                binding_id = scoped[task]
+            elif task == "synthesizer" and "answerer" in scoped and scoped["answerer"] in self._model_config.providers:
+                binding_id = scoped["answerer"]
+            elif task == "answerer" and "synthesizer" in scoped and scoped["synthesizer"] in self._model_config.providers:
+                binding_id = scoped["synthesizer"]
+            elif task == "query_condenser" and "query_condenser" in scoped and scoped["query_condenser"] in self._model_config.providers:
+                binding_id = scoped["query_condenser"]
+
+        if binding_id:
+            provider_id = binding_id
             provider_config = self._model_config.providers[provider_id]
         else:
             provider_config = self._model_config.get_provider_for_task(task)
-            provider_id = self._model_config.task_bindings[task]
+            provider_id = self._model_config.get_binding_for_task(task) or self._model_config.task_bindings.get(task, "")
 
         if provider_id in self._instances:
             return self._instances[provider_id]
@@ -274,10 +285,13 @@ class ModelRegistry:
     def get_chat_provider(self, model_name_or_id: str | None = None) -> ChatModelProvider:
         """Return a ChatModelProvider instance by name, ID, alias, or bound default."""
         if not model_name_or_id:
-            provider = self.get_provider("answerer")
+            try:
+                provider = self.get_provider("answerer")
+            except Exception:
+                provider = self.get_provider("synthesizer")
             if isinstance(provider, ChatModelProvider):
                 return provider
-            raise ProviderError("Bound 'answerer' provider does not implement ChatModelProvider")
+            raise ProviderError("Bound 'answerer'/'synthesizer' provider does not implement ChatModelProvider")
 
         target_id = model_name_or_id.strip()
 

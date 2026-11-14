@@ -221,3 +221,86 @@ async def test_live_minio_object_lifecycle_and_prefix_purge() -> None:
     assert await minio.get(m_settings.bucket_pages, key) == b"png-bytes"
     await minio.delete_prefix(m_settings.bucket_pages, "photos/99999/")
     assert await minio.list_objects(m_settings.bucket_pages, prefix="photos/99999/") == []
+
+
+@pytest.mark.asyncio
+async def test_live_redis_cache_invalidation_on_delete_and_reingest(
+    in_memory_qdrant: QdrantStore,
+) -> None:
+    """Protects REQ-E4: DeletionService.delete_issue and PageReingestionService.reingest_page evict live Redis query cache entries."""
+    if not _is_port_open("localhost", 6379):
+        pytest.skip("Local Redis :6379 not reachable from current sandbox")
+
+    import io
+    from PIL import Image
+    from app.ingestion.page_reingestion import PageReingestionService
+    from app.ingestion.parsers.docling import DoclingLayoutParser, DoclingParsedItem
+    from app.ingestion.storage import DeletionService
+    from app.models.newspaper import Page
+    from app.providers.registry import get_registry, reset_registry
+    from app.storage.cache_store import CacheStore, compute_query_cache_key
+    from tests_v2.factories import make_synthetic_broadsheet_pdf
+    from tests_v2.fakes import InMemoryObjectStore
+
+    class _MinDocling(DoclingLayoutParser):
+        def __init__(self) -> None:
+            self._do_ocr = False
+            self._do_table_structure = False
+            self._options = None
+            self._converter = object()
+            self._client = None
+            self._service_url = ""
+            self._api_key = None
+            self._is_cloud = False
+
+        def parse_docling_document(self, pdf_bytes: bytes, page_number: int = 1, width_px: int = 0, height_px: int = 0):
+            return [
+                DoclingParsedItem(label="title", text="Repo Rate Kept Unchanged", bbox=(40.0, 80.0, 400.0, 120.0), page_number=1),
+                DoclingParsedItem(label="text", text="New Delhi: Policy rates remained steady at 6.5 percent on Tuesday.", bbox=(40.0, 130.0, 400.0, 260.0), page_number=1),
+            ]
+
+    settings = get_settings()
+    cache = CacheStore(settings.redis.url)
+    fake_db = StatefulFakeSession()
+    fake_db.issue.total_pages = 1
+    fake_db.add(Page(id=11, issue_id=1, page_number=1, width_px=600, height_px=900, raster_object_key="pages/1/p1.png"))
+    fake_minio = InMemoryObjectStore()
+    buf = io.BytesIO()
+    Image.new("RGB", (600, 900), color="white").save(buf, format="PNG")
+    await fake_minio.put(
+        settings.minio.bucket_originals,
+        "originals/1/orig.pdf",
+        make_synthetic_broadsheet_pdf(pages_spec=[{"include_photo": False}]),
+        "application/pdf",
+    )
+    await fake_minio.put(settings.minio.bucket_pages, "pages/1/p1.png", buf.getvalue(), "image/png")
+
+    reset_registry()
+    reg = get_registry()
+    reg._instances[reg._model_config.task_bindings["document_parser"]] = _MinDocling()
+    reg._instances[reg._model_config.task_bindings["embedding"]] = FakeEmbeddingProvider(dim=768)
+    try:
+        k1 = compute_query_cache_key("redis invalidation reingest probe")
+        assert await cache.set_query(k1, {"answer": "stale-reingest"}) is True
+        await PageReingestionService(db=fake_db, minio=fake_minio, qdrant=in_memory_qdrant).reingest_page(1, 1, parser_engine="auto")  # type: ignore[arg-type]
+        assert await cache.get_query(k1) is None
+
+        k2 = compute_query_cache_key("redis invalidation patch probe")
+        assert await cache.set_query(k2, {"answer": "stale-patch"}) is True
+        from app.api.routers.newspapers import UpdateIssueRequest, patch_issue
+
+        await patch_issue(
+            issue_id=1,
+            request=UpdateIssueRequest(edition="Late City Final"),
+            db=fake_db,  # type: ignore[arg-type]
+            _auth="test-auth",
+        )
+        assert await cache.get_query(k2) is None
+
+        k3 = compute_query_cache_key("redis invalidation delete probe")
+        assert await cache.set_query(k3, {"answer": "stale-delete"}) is True
+        await DeletionService(db=fake_db, minio=fake_minio, qdrant=in_memory_qdrant).delete_issue(1)  # type: ignore[arg-type]
+        assert await cache.get_query(k3) is None
+    finally:
+        reset_registry()
+        await cache.close()

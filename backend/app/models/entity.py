@@ -33,7 +33,6 @@ class Entity(Base):
 class ArticleEntity(Base):
     __tablename__ = "article_entities"
     __mapper_args__ = {"confirm_deleted_rows": False}
-    __table_args__ = (UniqueConstraint("article_id", "entity_id", name="uq_article_entity"),)
 
     article_id: Mapped[int] = mapped_column(
         Integer,

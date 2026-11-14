@@ -310,7 +310,8 @@ async def test_timeline_builder_orders_milestones_chronologically() -> None:
             # Verify SQL query requests ascending chronological order on Issue.issue_date
             assert "ORDER BY issues.issue_date ASC" in str(stmt)
             res = MagicMock()
-            res.scalars.return_value.all.return_value = [art_early, art_late]
+            # Intentionally return out-of-order articles to verify Python-side chronological date_groups sort (BUG-3)
+            res.scalars.return_value.all.return_value = [art_late, art_early]
             return res
 
     builder = TimelineBuilder(session_factory=FakeSession)  # type: ignore[arg-type]
