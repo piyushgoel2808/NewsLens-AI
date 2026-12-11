@@ -641,19 +641,23 @@ class Settings(BaseSettings):
 
     @property
     def mysql_readonly_url(self) -> str:
-        """Async connection string for read-only dynamic tool execution."""
-        if self.database_url:
-            return self.database.async_url
-        user = self.mysql_readonly_user or self.mysql_user
-        pwd = self.mysql_readonly_password or self.mysql_password
+        """Async connection string for read-only dynamic tool execution.
+
+        Never falls back to read-write database credentials when dedicated
+        read-only credentials are unset or match the read-write user.
+        """
+        ro_user = (self.mysql_readonly_user or "").strip()
+        if not ro_user or ro_user == (self.mysql_user or "").strip():
+            return ""
+        ro_pwd = self.mysql_readonly_password or ""
         if self.mysql_socket_path:
             return (
-                f"mysql+aiomysql://{user}:{pwd}"
+                f"mysql+aiomysql://{ro_user}:{ro_pwd}"
                 f"@/{self.mysql_db}?unix_socket={self.mysql_socket_path}&charset=utf8mb4"
             )
         ssl_param = "&ssl=true" if self.mysql_ssl else ""
         return (
-            f"mysql+aiomysql://{user}:{pwd}"
+            f"mysql+aiomysql://{ro_user}:{ro_pwd}"
             f"@{self.mysql_host}:{self.mysql_port}/{self.mysql_db}?charset=utf8mb4{ssl_param}"
         )
 

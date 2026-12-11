@@ -284,26 +284,42 @@ async def main() -> None:
         print(json.dumps({"success": False, "error": "Entrypoint function 'async def analyze(db, query, context)' was not found."}))
         return
 
-    # 4. Manage database session
+    # 4. Manage database session (fail closed if DB URL is provided but unusable)
     engine = None
     session_maker = None
 
     if db_url:
         try:
             from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
             engine = create_async_engine(db_url, echo=False, pool_pre_ping=True)
             session_maker = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
-        except Exception:
-            # If DB engine fails to initialize, notify
-            pass
+        except Exception as db_err:
+            print(
+                json.dumps(
+                    {
+                        "success": False,
+                        "error": f"Read-only sandbox database initialization failed: {type(db_err).__name__}: {db_err}",
+                    }
+                )
+            )
+            return
 
     # 5. Execute analyze function
     try:
         if session_maker:
             async with session_maker() as session:
-                if text is not None:
-                    with contextlib.suppress(Exception):
+                if "sqlite" not in db_url.lower():
+                    if text is None:
+                        raise PermissionError(
+                            "Failed to enforce read-only transaction mode: sqlalchemy text() unavailable."
+                        )
+                    try:
                         await session.execute(text("SET SESSION TRANSACTION READ ONLY"))
+                    except Exception as ro_err:
+                        raise PermissionError(
+                            f"Failed to enforce read-only transaction mode: {type(ro_err).__name__}: {ro_err}"
+                        ) from ro_err
                 ro_session = _ReadOnlySessionProxy(session)
                 if asyncio.iscoroutinefunction(analyze_fn):
                     result = await analyze_fn(ro_session, query, context)
