@@ -14,6 +14,8 @@ from typing import Any
 
 import yaml
 
+from app.retrieval.sanitizer import normalize_date_to_iso
+
 # ---------------------------------------------------------------------------
 # Deterministic Brand & Section Patterns
 # ---------------------------------------------------------------------------
@@ -294,16 +296,14 @@ def extract_parameters_from_query(query: str) -> dict[str, Any]:
     found_dates: list[str] = []
     # YYYY-MM-DD
     for iso_m in re.finditer(r"\b(\d{4})[/-](\d{1,2})[/-](\d{1,2})\b", query):
-        year_val, month_val, day_val = int(iso_m.group(1)), int(iso_m.group(2)), int(iso_m.group(3))
-        iso_str = f"{year_val:04d}-{month_val:02d}-{day_val:02d}"
-        if iso_str not in found_dates:
+        iso_str = normalize_date_to_iso(iso_m.group(0))
+        if iso_str and iso_str not in found_dates:
             found_dates.append(iso_str)
 
-    # DD/MM/YYYY or DD-MM-YYYY
+    # DD/MM/YYYY or DD-MM-YYYY (with MM/DD swap if month > 12 via shared normalizer)
     for dmy_m in re.finditer(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{4})\b", query):
-        day_val, month_val, year_val = int(dmy_m.group(1)), int(dmy_m.group(2)), int(dmy_m.group(3))
-        iso_str = f"{year_val:04d}-{month_val:02d}-{day_val:02d}"
-        if iso_str not in found_dates:
+        iso_str = normalize_date_to_iso(dmy_m.group(0))
+        if iso_str and iso_str not in found_dates:
             found_dates.append(iso_str)
 
     # Named months (e.g. 1st August 2026 or August 1, 2026)

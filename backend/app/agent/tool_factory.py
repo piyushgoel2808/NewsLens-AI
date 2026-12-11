@@ -213,10 +213,8 @@ def reconcile_and_sanitize_arguments(
         sanitized.pop("date_to", None)
     elif extracted.get("issue_date"):
         sanitized["issue_date"] = extracted["issue_date"]
-        if not sanitized.get("date_from"):
-            sanitized["date_from"] = extracted["issue_date"]
-        if not sanitized.get("date_to"):
-            sanitized["date_to"] = extracted["issue_date"]
+        sanitized["date_from"] = extracted["issue_date"]
+        sanitized["date_to"] = extracted["issue_date"]
     elif sanitized.get("issue_date"):
         if not sanitized.get("date_from"):
             sanitized["date_from"] = sanitized["issue_date"]
@@ -244,8 +242,10 @@ def reconcile_and_sanitize_arguments(
             sanitized["analysis_type"] = "count_issues"
 
     if tool_name == "coverage_analysis":
-        if not sanitized.get("target_date") and (extracted.get("issue_date") or extracted.get("date_from") or active_issue_date):
-            sanitized["target_date"] = extracted.get("issue_date") or extracted.get("date_from") or active_issue_date
+        if extracted.get("issue_date"):
+            sanitized["target_date"] = extracted["issue_date"]
+        elif not sanitized.get("target_date") and (extracted.get("date_from") or active_issue_date):
+            sanitized["target_date"] = extracted.get("date_from") or active_issue_date
         if not sanitized.get("newspaper_name") and extracted.get("newspaper_name"):
             sanitized["newspaper_name"] = extracted.get("newspaper_name")
 

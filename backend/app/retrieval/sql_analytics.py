@@ -16,7 +16,7 @@ from app.core.logging import get_logger
 from app.models.article import Article, ArticleCategory, ArticlePage, Photo
 from app.models.entity import ArticleEntity, ArticleTopic, Entity
 from app.models.newspaper import Issue, Newspaper
-from app.retrieval.sanitizer import truncate_at_boundary
+from app.retrieval.sanitizer import normalize_date_to_iso, truncate_at_boundary
 
 logger = get_logger(__name__)
 
@@ -1216,15 +1216,46 @@ class SQLAnalyticsEngine:
                         score = min(0.92, max(min_overlap, body_jaccard + 0.25))
                         mtype = "summary_numerical_anchor"
 
-                # Tier 2: Entity & Named-Entity Intersection (for rewritten wires)
-                if score < 0.50 and sentities and centities:
-                    common_ents = sentities & centities
-                    if len(common_ents) >= 2 and (bool(common_toks) or bool(common_body_toks) or bool(common_nums)):
-                        ent_score = min(0.90, 0.55 + len(common_ents) * 0.10)
-                        if ent_score > score:
-                            score = ent_score
-                            mtype = f"entity_intersection ({len(common_ents)} entities)"
-                            topic_hint = ", ".join(sorted(common_ents | common_toks | common_body_toks))
+                # Tier 2: Entity & Named-Entity / Topic Intersection (for rewritten wires)
+                common_ents = (sentities & centities) if (sentities and centities) else set()
+                stopics = {str(t).strip().lower() for t in (sa.get("topics") or []) if t}
+                ctopics = {str(t).strip().lower() for t in (ca.get("topics") or []) if t}
+                common_topics = stopics & ctopics
+                same_cat = bool(
+                    sa.get("category")
+                    and sa.get("category") == ca.get("category")
+                    and str(sa.get("category")).lower() not in ("general", "other")
+                )
+
+                if score < 0.50 and len(common_ents) >= 2 and (bool(common_toks) or bool(common_body_toks) or bool(common_nums)):
+                    ent_score = min(0.90, 0.55 + len(common_ents) * 0.10)
+                    if ent_score > score:
+                        score = ent_score
+                        mtype = f"entity_intersection ({len(common_ents)} entities)"
+                        topic_hint = ", ".join(sorted(common_ents | common_toks | common_body_toks))
+                elif (
+                    score < min_overlap
+                    and len(common_ents) >= 1
+                    and (bool(common_topics) or same_cat)
+                    and len(common_body_toks) >= 3
+                ):
+                    ent_topic_score = min(
+                        0.85,
+                        0.48 + len(common_ents) * 0.10 + min(0.20, len(common_body_toks) * 0.04),
+                    )
+                    if ent_topic_score > score:
+                        score = ent_topic_score
+                        mtype = f"entity_topic_overlap ({len(common_ents)} entities)"
+                        topic_hint = ", ".join(sorted(common_ents | common_topics | common_body_toks))
+                elif score < min_overlap and len(common_topics) >= 1 and same_cat and len(common_body_toks) >= 4:
+                    topic_score = min(
+                        0.80,
+                        0.44 + len(common_topics) * 0.08 + min(0.20, len(common_body_toks) * 0.03),
+                    )
+                    if topic_score > score:
+                        score = topic_score
+                        mtype = "topic_body_overlap"
+                        topic_hint = ", ".join(sorted(common_topics | common_body_toks))
 
                 if score >= min_overlap:
                     candidates.append((score, sa, ca, mtype or "similarity_match", topic_hint))
@@ -1322,12 +1353,16 @@ class SQLAnalyticsEngine:
         }
         clean_source = [
             a for a in source_articles
-            if len((a.get("headline") or "").strip()) >= 10
+            if (a.get("article_type") or "news").strip().lower() != "advertisement"
+            and not (a.get("headline") or "").strip().lower().startswith("[advertisement]")
+            and len((a.get("headline") or "").strip()) >= 10
             and (a.get("headline") or "").strip().lower() not in noise_hls
         ]
         clean_comp = [
             a for a in comp_articles
-            if len((a.get("headline") or "").strip()) >= 10
+            if (a.get("article_type") or "news").strip().lower() != "advertisement"
+            and not (a.get("headline") or "").strip().lower().startswith("[advertisement]")
+            and len((a.get("headline") or "").strip()) >= 10
             and (a.get("headline") or "").strip().lower() not in noise_hls
         ]
 
@@ -1385,12 +1420,16 @@ class SQLAnalyticsEngine:
         }
         clean_source = [
             a for a in source_articles
-            if len((a.get("headline") or "").strip()) >= 10
+            if (a.get("article_type") or "news").strip().lower() != "advertisement"
+            and not (a.get("headline") or "").strip().lower().startswith("[advertisement]")
+            and len((a.get("headline") or "").strip()) >= 10
             and (a.get("headline") or "").strip().lower() not in noise_hls
         ]
         clean_comp = [
             a for a in comp_articles
-            if len((a.get("headline") or "").strip()) >= 10
+            if (a.get("article_type") or "news").strip().lower() != "advertisement"
+            and not (a.get("headline") or "").strip().lower().startswith("[advertisement]")
+            and len((a.get("headline") or "").strip()) >= 10
             and (a.get("headline") or "").strip().lower() not in noise_hls
         ]
 
@@ -1402,6 +1441,9 @@ class SQLAnalyticsEngine:
         for sa in source_articles:
             s_id = sa.get("id")
             s_hl = str(sa.get("headline", "")).strip()
+            s_type = str(sa.get("article_type") or "news").strip().lower()
+            if s_type == "advertisement" or s_hl.lower().startswith("[advertisement]"):
+                continue
             if s_id in shared_source_ids or s_hl.lower() in shared_source_hls:
                 continue
             if len(s_hl) < 10 or s_hl.lower() in noise_hls:
@@ -1454,20 +1496,7 @@ class SQLAnalyticsEngine:
             return res.scalar_one_or_none()
 
 
-def normalize_date_to_iso(date_str: str | None) -> str | None:
-    """Normalize user or parameter dates (YYYY-MM-DD, DD/MM/YYYY, D/M/YYYY) to ISO format."""
-    if not date_str:
-        return None
-    s = date_str.strip()
-    if re.match(r"^\d{4}-\d{1,2}-\d{1,2}$", s):
-        parts = s.split("-")
-        return f"{int(parts[0]):04d}-{int(parts[1]):02d}-{int(parts[2]):02d}"
-    m = re.match(r"^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$", s)
-    if m:
-        day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        if month > 12 and day <= 12:
-            day, month = month, day
-        return f"{year:04d}-{month:02d}-{day:02d}"
-    return s
+# Re-export normalize_date_to_iso for backward compatibility (single implementation lives in sanitizer.py).
+__all__ = ["SQLAnalyticsEngine", "normalize_date_to_iso"]
 
 

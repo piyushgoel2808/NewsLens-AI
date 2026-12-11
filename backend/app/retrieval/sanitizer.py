@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 import re
 
 # Direct Unicode typographic ligatures to ASCII decomposition
@@ -110,3 +111,33 @@ def truncate_at_boundary(text: str | None, max_chars: int = 350) -> str:
         return window[:word_cut].rstrip(" ,;:-")
 
     return window.rstrip()
+
+
+def normalize_date_to_iso(date_str: str | None) -> str | None:
+    """Normalize user or parameter dates (YYYY-MM-DD, DD/MM/YYYY, D/M/YYYY) to ISO format.
+
+    Indian broadsheet default is DD/MM/YYYY, swapping to MM/DD/YYYY only when the second
+    component exceeds 12 and the first component is <= 12.
+    """
+    if not date_str:
+        return None
+    s = date_str.strip()
+    m_iso = re.match(r"^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$", s)
+    if m_iso:
+        year, month, day = int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3))
+        try:
+            datetime.date(year, month, day)
+        except ValueError:
+            return None
+        return f"{year:04d}-{month:02d}-{day:02d}"
+    m = re.match(r"^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$", s)
+    if m:
+        day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if month > 12 and day <= 12:
+            day, month = month, day
+        try:
+            datetime.date(year, month, day)
+        except ValueError:
+            return None
+        return f"{year:04d}-{month:02d}-{day:02d}"
+    return s

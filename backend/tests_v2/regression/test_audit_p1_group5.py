@@ -16,10 +16,13 @@ from sqlalchemy.pool import StaticPool
 import app.models.entity  # noqa: F401
 import app.models.query  # noqa: F401
 from app.agent.answer_verifier import AnswerVerifier
+from app.agent.extractor import extract_parameters_from_query
+from app.agent.tool_factory import reconcile_and_sanitize_arguments
 from app.models.article import Article, ArticleCategory, ArticlePage
 from app.models.base import Base
+from app.models.entity import ArticleEntity, ArticleTopic, Entity, Topic
 from app.models.newspaper import Issue, Newspaper, Page
-from app.retrieval.sql_analytics import SQLAnalyticsEngine
+from app.retrieval.sql_analytics import SQLAnalyticsEngine, normalize_date_to_iso
 
 
 @compiles(LONGTEXT, "sqlite")
@@ -207,5 +210,101 @@ async def test_f10_snippet_boundary_truncation_and_numeric_verifier() -> None:
             query="What is the 1st news on page 1 of The Pioneer on 2026-11-10?",
         )
         assert good_verdict is None or good_verdict.is_valid is True
+    finally:
+        engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_f21_dates_shared_coverage_ad_exclusion_and_plan_consistency() -> None:
+    """F-21: Unify DD/MM date normalization across plans, pair AQI wire stories, and exclude ads from coverage diff."""
+    # 1. Unified DD/MM date normalization & MM/DD fallback when day > 12 (never produce invalid 2026-25-11)
+    assert normalize_date_to_iso("11/10/2026") == "2026-10-11"
+    assert normalize_date_to_iso("11/25/2026") == "2026-11-25"
+    p_dmy = extract_parameters_from_query("List headlines in The Pioneer on 11/10/2026")
+    assert p_dmy["issue_date"] == "2026-10-11"
+    p_mdy_fallback = extract_parameters_from_query("List headlines in The Pioneer on 11/25/2026")
+    assert p_mdy_fallback["issue_date"] == "2026-11-25"
+
+    # 2. AD03 consistency: plan argument reconciliation must NOT retain contradictory date_from alongside issue_date
+    hs_args = reconcile_and_sanitize_arguments(
+        tool_name="hybrid_search",
+        args={"query": "headlines", "newspaper_name": "The Pioneer", "date_from": "2026-11-10", "date_to": "2026-11-10"},
+        extracted=p_dmy,
+        query="List headlines in The Pioneer on 11/10/2026",
+    )
+    assert hs_args["issue_date"] == "2026-10-11"
+    assert hs_args["date_from"] == "2026-10-11"
+    assert hs_args["date_to"] == "2026-10-11"
+
+    # 3. Shared coverage pairs rewritten Pioneer#101 vs HT#201 AQI stories, and coverage diff excludes Ad #105
+    engine, session_factory = _make_sqlite_factory()
+    try:
+        with session_factory()._s as db:
+            np_p = Newspaper(id=1, name="The Pioneer")
+            np_ht = Newspaper(id=2, name="Hindustan Times")
+            iss_p = Issue(id=102, newspaper_id=1, issue_date=date(2026, 11, 10), ingestion_status="completed", total_pages=12)
+            iss_ht = Issue(id=201, newspaper_id=2, issue_date=date(2026, 11, 10), ingestion_status="completed", total_pages=16)
+            p_p1 = Page(id=1001, issue_id=102, page_number=1)
+            p_p8 = Page(id=1008, issue_id=102, page_number=8)
+            p_ht1 = Page(id=2001, issue_id=201, page_number=1)
+            cat_env = ArticleCategory(id=1, name="Science & Environment")
+            cat_gen = ArticleCategory(id=2, name="General")
+            cat_tech = ArticleCategory(id=3, name="Technology")
+            ent_delhi = Entity(id=1, name="Delhi", type="location")
+            ent_dpcc = Entity(id=2, name="DPCC", type="org")
+            top_air = Topic(id=1, name="Air Pollution")
+            db.add_all([np_p, np_ht, iss_p, iss_ht, p_p1, p_p8, p_ht1, cat_env, cat_gen, cat_tech, ent_delhi, ent_dpcc, top_air])
+            db.flush()
+
+            a101 = Article(
+                id=101, issue_id=102, primary_page_id=1001,
+                headline="Delhi wakes up to toxic Diwali morning as AQI breaches 2,283",
+                section="Front Page", article_type="news", category_id=1, prominence_score=0.95, word_count=65,
+                full_text="New Delhi: Delhi woke up on Monday to a toxic Diwali morning with PM2.5 surging across 36 of 59 stations while Mundka reached 3,744 micrograms per cubic metre.",
+            )
+            a102 = Article(
+                id=102, issue_id=102, primary_page_id=1001,
+                headline="Nvidia board probes alleged Chinese intelligence link involving CEO Jensen Huang",
+                section="Business & Tech", article_type="news", category_id=3, prominence_score=0.85, word_count=55,
+                full_text="San Francisco: Nvidia board opened inquiry into chip buyer links.",
+            )
+            a105 = Article(
+                id=105, issue_id=102, primary_page_id=1008,
+                headline="[Advertisement] Naraina Industrial Area Tender Notice",
+                section="Classifieds", article_type="advertisement", category_id=2, prominence_score=0.25, word_count=20,
+                full_text="Sealed tenders are invited for Naraina Industrial Area civic works.",
+            )
+            a201 = Article(
+                id=201, issue_id=201, primary_page_id=2001,
+                headline="Smog blankets capital as post-Diwali PM2.5 surges past 3,000 ug/m3",
+                section="Front Page", article_type="news", category_id=1, prominence_score=0.94, word_count=60,
+                full_text="New Delhi: Dense post-Diwali smog enveloped the capital on Monday with PM2.5 peaking past 3,000 micrograms per cubic metre at Mundka and Stage IV restrictions activated.",
+            )
+            db.add_all([a101, a102, a105, a201])
+            db.flush()
+            db.add_all([
+                ArticlePage(article_id=101, page_id=1001, page_number=1, block_order=0),
+                ArticlePage(article_id=102, page_id=1001, page_number=1, block_order=1),
+                ArticlePage(article_id=105, page_id=1008, page_number=8, block_order=0),
+                ArticlePage(article_id=201, page_id=2001, page_number=1, block_order=0),
+                ArticleEntity(article_id=101, entity_id=1, mention_count=2, salience_score=0.9),
+                ArticleEntity(article_id=101, entity_id=2, mention_count=1, salience_score=0.8),
+                ArticleEntity(article_id=201, entity_id=1, mention_count=1, salience_score=0.9),
+                ArticleEntity(article_id=201, entity_id=2, mention_count=1, salience_score=0.8),
+                ArticleTopic(article_id=101, topic_id=1),
+                ArticleTopic(article_id=201, topic_id=1),
+            ])
+            db.commit()
+
+        sql = SQLAnalyticsEngine(session_factory)
+        shared = await sql.get_newspaper_shared_coverage("The Pioneer", "Hindustan Times", "2026-11-10")
+        assert shared["shared_count"] >= 1
+        paired_ids = {(s["source_article_id"], s["comparison_article_id"]) for s in shared["shared_articles"]}
+        assert (101, 201) in paired_ids
+
+        diff = await sql.get_newspaper_coverage_difference("The Pioneer", "Hindustan Times", "2026-11-10")
+        exclusive_ids = {a["id"] for a in diff["exclusive_articles"]}
+        assert 102 in exclusive_ids
+        assert 105 not in exclusive_ids
     finally:
         engine.dispose()
