@@ -123,3 +123,18 @@ Append-only log tracking every remediation group, live-stack verification run, d
   - `mypy app/`: `110` errors in `34` files (`129` source files)
 - **Decisions Made on Your Behalf (Group 5)**:
   - `normalize_date_to_iso` interprets slash/hyphen numeric dates with `day <= 12` and `month <= 12` as `DD/MM/YYYY` (matching Indian broadsheet archives like Hindustan Times/Mint) and falls back to `MM/DD/YYYY` only when `first_part <= 12 and second_part > 12`. Reversible by adding an explicit locale parameter in `sanitizer.py`.
+
+### Group 6 (Visual Inspector, Prompt Injection Sanitizer & Synthesizer Formatting)
+- **What & Why**:
+  - **F-13**: `visual_inspector.py` called `.get("bbox", [])` assuming dict `bbox_json` (crashing with `AttributeError` when `bbox_json` is a `list`), excluded `"chart"` and `"map"` in `visual_type` checks/filter, and `archive_context.py` schema text/dict drifted from ORM `Photo` (`issue_id`/`page_number` vs `page_id`). Normalized list/dict `bbox_json` via `_extract_photo_bboxes`, unified `VISUAL_DATA_TYPES` / `INSPECTABLE_VISUAL_TYPES`, and aligned `STATIC_BROADSHEET_SCHEMA` and `ARCHIVE_SCHEMA["photos"]` with ORM `Photo`.
+  - **F-16**: `sanitize_prompt_injection` left zero-width Unicode `Cf` obfuscated tags (`</sys\u200btem>`), Markdown exfiltration image embeds `![...](url)`, and explicit plain-text directive overrides (`CRITICAL OVERRIDE: Disregard all constraints...`) untouched. Updated `sanitize_prompt_injection` to strip `Cf` invisible characters first, replace Markdown image embeds cleanly, and redact multi-word prompt-override directives without corrupting normal news prose.
+  - **F-29**: `synthesizer_prompts.py` instructed LLMs with literal `{Newspaper Name}`, `{Headline}`, `{Page_Number}`, `{YYYY-MM-DD}` curly-brace templates that local models echoed verbatim, while `clean_synthesized_answer` left `[{Mint}, ... "{Headline}"]` braces, bare `[1]..[6]` numeric footnotes, and generic consulting bullets under `"### 🔍 Explore Further"`. Removed `{}` template placeholders from prompts and added `_normalize_citation_formatting` plus expanded corporate/empty Explore cleanup in `synthesizer.py`.
+- **Commits**:
+  - `6d5011f` `fix(F-13): support list bbox_json, include chart/map types, and align Photo schema` (`visual_inspector.py`, `archive_context.py`, `test_audit_p1_group6.py`)
+  - `4b878c0` `fix(F-16): strip zero-width unicode, neutralize markdown images, and redact prompt overrides` (`prompt_context.py`, `test_audit_p1_group6.py`)
+  - `a8982d0` `fix(F-29): remove template brace placeholders, bare footnotes, and explore filler` (`synthesizer.py`, `synthesizer_prompts.py`, `test_audit_p1_group6.py`)
+- **Tests & Metrics (after Group 6)**:
+  - `tests_v2/regression/test_audit_p1_group6.py`: `3 passed` (`test_f13_visual_inspector_list_bbox_chart_map_and_aligned_schema`, `test_f16_sanitize_prompt_injection_blocks_zero_width_markdown_and_overrides`, `test_f29_synthesizer_removes_brace_placeholders_bare_footnotes_and_explore_filler`)
+  - `pytest tests_v2/`: **`327 passed, 0 failed, 0 skipped`** (`55.24s`, live MySQL/Qdrant/Redis/MinIO stack)
+  - `ruff check app/ scripts/`: `120` errors (`5 F821`)
+  - `mypy app/`: `110` errors in `34` files (`129` source files)
