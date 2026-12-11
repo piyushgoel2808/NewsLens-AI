@@ -44,7 +44,7 @@ from app.agent.taxonomy import (
     is_domain_match,
     score_evidence_item,
 )
-from app.core.cost_tracker import record_usage_and_cost
+from app.core.cost_tracker import record_model_response_usage, record_usage_and_cost
 from app.core.logging import get_logger
 from app.providers.base import ChatModelProvider, Message, ProviderCapability
 from app.providers.registry import get_registry
@@ -506,12 +506,7 @@ class AnswerSynthesizer:
                 answer_text = cleaned_answer if cleaned_answer else ("" if th_trace else response.text)
                 p_name = getattr(provider, "provider_name", "llm")
                 m_name = getattr(provider, "_model", getattr(provider, "model_name", "default"))
-                calc_cost = record_usage_and_cost(
-                    provider=p_name,
-                    model=m_name,
-                    input_tokens=response.input_tokens,
-                    output_tokens=response.output_tokens,
-                )
+                calc_cost = record_model_response_usage(response, provider_obj=provider)
                 cost_usd = max(calc_cost, response.cost_usd)
                 if answer_text.strip():
                     answer_text = clean_synthesized_answer(answer_text, query, archetype, evidence_items)
@@ -604,15 +599,18 @@ class AnswerSynthesizer:
                     streamed_chars += len(chunk)
                     yield chunk
                 if streamed_any:
-                    p_name = getattr(provider, "provider_name", "llm")
-                    m_name = getattr(provider, "_model", getattr(provider, "model_name", "default"))
-                    est_output_tokens = max(1, streamed_chars // 4)
-                    self.last_stream_cost_usd = record_usage_and_cost(
-                        provider=p_name,
-                        model=m_name,
-                        input_tokens=est_input_tokens,
-                        output_tokens=est_output_tokens,
-                    )
+                    if getattr(stream_gen, "usage_recorded", False) is True:
+                        self.last_stream_cost_usd = float(getattr(stream_gen, "cost_usd", 0.0) or 0.0)
+                    else:
+                        p_name = getattr(provider, "provider_name", "llm")
+                        m_name = getattr(provider, "_model", getattr(provider, "model_name", "default"))
+                        est_output_tokens = max(1, streamed_chars // 4)
+                        self.last_stream_cost_usd = record_usage_and_cost(
+                            provider=p_name,
+                            model=m_name,
+                            input_tokens=est_input_tokens,
+                            output_tokens=est_output_tokens,
+                        )
                     return
             except Exception as e:
                 if streamed_any:

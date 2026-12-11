@@ -18,6 +18,7 @@ from typing import Any
 import httpx
 
 from app.core.config import ModelConfig, ProviderConfig, Settings, get_settings
+from app.core.cost_tracker import instrument_provider
 from app.core.logging import get_logger
 from app.providers.base import (
     ChatModelProvider,
@@ -88,7 +89,11 @@ class ModelRegistry:
         self._ollama_tags_cache: dict[str, tuple[float, set[str] | None]] = {}
 
     def _instantiate(self, provider_id: str) -> AnyProvider:
-        """Instantiate a concrete provider from its ProviderConfig."""
+        """Instantiate and instrument a concrete provider from its ProviderConfig."""
+        return instrument_provider(self._build_provider(provider_id))
+
+    def _build_provider(self, provider_id: str) -> AnyProvider:
+        """Build a concrete provider from its ProviderConfig."""
         from app.providers.anthropic_provider import AnthropicProvider
         from app.providers.gemini_provider import GeminiProvider
         from app.providers.groq_provider import GroqProvider
@@ -344,11 +349,13 @@ class ModelRegistry:
                 sub_model = state.get("default_model") or "llama3.1:8b"
 
             tunnel_url = state.get("tunnel_url") or self._settings.laptop_tunnel_url or self._settings.ollama_base_url
-            return OllamaProvider(
-                model=sub_model,
-                base_url=tunnel_url,
-                supports_vision=True,
-                is_laptop_node=True,
+            return instrument_provider(
+                OllamaProvider(
+                    model=sub_model,
+                    base_url=tunnel_url,
+                    supports_vision=True,
+                    is_laptop_node=True,
+                )
             )
 
         # 1. Exact match in configured providers

@@ -32,6 +32,7 @@ from app.agent.llm_helpers import (
     extract_json_object,
     resolve_provider_candidates,
 )
+from app.core.cost_tracker import record_model_response_usage
 from app.core.logging import get_logger
 from app.providers.base import ChatModelProvider, Message
 from app.retrieval.sanitizer import truncate_at_boundary
@@ -425,6 +426,7 @@ class AnswerVerifier:
                     temperature=0.0,
                     thinking_budget=0,
                 )
+                record_model_response_usage(resp, provider_obj=prov)
                 data = extract_json_object(resp.text or "")
                 if data:
                     is_valid = bool(data.get("is_valid", False))

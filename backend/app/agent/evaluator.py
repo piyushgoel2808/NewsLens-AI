@@ -29,6 +29,7 @@ from app.agent.llm_helpers import (
 )
 from app.agent.state import AgentState, ToolExecutionRecord
 from app.agent.tool_maker import ToolMaker
+from app.core.cost_tracker import record_model_response_usage
 from app.core.logging import get_logger
 from app.providers.base import ChatModelProvider, Message
 from app.providers.registry import get_registry
@@ -599,6 +600,7 @@ class EvidenceEvaluator:
                     temperature=0.0,
                     thinking_budget=0,
                 )
+                record_model_response_usage(resp, provider_obj=prov)
                 data = extract_json_object(resp.text or "")
                 if data:
                     is_suff = bool(data.get("is_sufficient", False))

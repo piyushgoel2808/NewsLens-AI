@@ -17,7 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import selectinload
 
 from app.agent.llm_helpers import extract_json_object
-from app.core.cost_tracker import record_usage_and_cost, validate_query_budget
+from app.core.cost_tracker import record_model_response_usage, validate_query_budget
 from app.core.logging import get_logger
 from app.models.article import Article
 from app.models.entity import ArticleEntity, Entity
@@ -553,14 +553,7 @@ class TimelineBuilder:
                     max_tokens=3000,
                     temperature=0.1,
                 )
-                p_name = getattr(provider, "provider_name", "llm")
-                m_name = getattr(provider, "model_name", "default")
-                cost_usd = record_usage_and_cost(
-                    p_name,
-                    m_name,
-                    response.input_tokens,
-                    response.output_tokens,
-                )
+                cost_usd = record_model_response_usage(response, provider_obj=provider)
 
                 parsed = extract_json_object(response.text)
                 if not parsed:

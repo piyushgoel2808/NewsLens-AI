@@ -77,6 +77,7 @@ from app.agent.tool_factory import (
     build_web_search_tool,
     reconcile_and_sanitize_arguments,
 )
+from app.core.cost_tracker import record_model_response_usage
 from app.core.logging import get_logger
 from app.providers.base import ChatModelProvider, Message
 from app.providers.registry import get_registry
@@ -197,6 +198,7 @@ class QueryPlanner:
                     max_tokens=2048,
                     thinking_budget=0,
                 )
+                record_model_response_usage(resp, provider_obj=provider)
 
                 parsed_dict = resp.parsed if isinstance(resp.parsed, dict) else self._parse_json_plan(resp.text)
                 if parsed_dict:
@@ -462,6 +464,7 @@ class QueryPlanner:
                     temperature=0.0,
                     thinking_budget=0,
                 )
+                record_model_response_usage(resp, provider_obj=prov)
                 data = extract_json_object(resp.text or "")
                 if data:
                     archetype = data.get("archetype", "factual_lookup")

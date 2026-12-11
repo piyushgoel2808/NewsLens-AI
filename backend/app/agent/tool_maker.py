@@ -14,6 +14,7 @@ from app.agent.tool_critic import EvaluationScorecard, ToolCritic
 from app.agent.tool_maker_prompts import (
     TOOL_MAKER_SYSTEM_PROMPT,
 )
+from app.core.cost_tracker import record_model_response_usage
 from app.core.logging import get_logger
 from app.providers.base import Message
 from app.providers.registry import get_registry
@@ -303,6 +304,7 @@ class ToolMaker:
                     max_tokens=4096,
                     thinking_budget=0,
                 )
+                record_model_response_usage(resp, provider_obj=provider)
                 raw_code = self._extract_code(resp.text)
                 raw_code = ensure_standard_imports(raw_code)
                 last_code = raw_code

@@ -20,6 +20,7 @@ from app.agent.history_context import (
     needs_condensation,
     parse_inline_citation,
 )
+from app.core.cost_tracker import record_model_response_usage
 from app.core.logging import get_logger
 from app.providers.base import Message
 from app.providers.registry import get_registry
@@ -268,6 +269,7 @@ async def condense_conversational_query(
             if getattr(resolved_provider, "provider_name", "") == "gemini":
                 complete_kwargs["thinking_budget"] = 0
             resp = await resolved_provider.complete(**complete_kwargs)
+            record_model_response_usage(resp, provider_obj=resolved_provider)
             rewritten = resp.text.strip()
 
             # Lightweight Normalizer: Clean quotes and conversational prefixes

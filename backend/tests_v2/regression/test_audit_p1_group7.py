@@ -6,6 +6,7 @@ import ast
 import datetime as dt
 import importlib.util
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, get_type_hints
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -183,3 +184,184 @@ async def test_f25_gemini_embed_query_web_search_status_and_portable_fts() -> No
         assert hits[0].article_id == 1001
     finally:
         engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_f26_central_llm_token_telemetry_across_all_components_without_double_count() -> None:
+    """Reproduces F-26: Planner, Condenser, Verifier, ToolMaker, and Registry bypass token telemetry."""
+    from app.agent.answer_verifier import AnswerVerifier
+    from app.agent.condenser import condense_conversational_query
+    from app.agent.evaluator import EvidenceEvaluator
+    from app.agent.planner import QueryPlanner
+    from app.agent.synthesizer import AnswerSynthesizer
+    from app.core.config import ModelConfig, ProviderConfig, get_settings
+    from app.core.metrics import LLM_TOKENS_TOTAL
+    from app.providers.base import Message, ModelResponse, ProviderCapability
+    from app.providers.ollama_provider import OllamaProvider
+    from app.providers.registry import ModelRegistry
+
+    # 1. Registry-instantiated providers must keep concrete type and meter .complete()
+    m_cfg = ModelConfig(
+        providers={
+            "ollama_llama3": ProviderConfig(provider="ollama", model="llama3.1:8b"),
+        },
+        task_bindings={"query_planner": "ollama_llama3", "answerer": "ollama_llama3"},
+    )
+    reg = ModelRegistry(get_settings(), model_config=m_cfg)
+    reg_prov = reg.get_provider("query_planner")
+    assert isinstance(reg_prov, OllamaProvider)
+
+    def _tok_total(provider: str, model: str, direction: str) -> float:
+        return LLM_TOKENS_TOTAL.labels(provider=provider, model=model, direction=direction)._value.get()
+
+    before_reg_in = _tok_total("ollama", "llama3.1:8b", "input")
+    before_reg_out = _tok_total("ollama", "llama3.1:8b", "output")
+    with patch.object(
+        reg_prov._client,  # type: ignore[attr-defined]
+        "chat",
+        new=AsyncMock(
+            return_value=SimpleNamespace(
+                message=SimpleNamespace(content="ok", tool_calls=None),
+                prompt_eval_count=77,
+                eval_count=23,
+                model="llama3.1:8b",
+            )
+        ),
+    ):
+        resp = await reg_prov.complete([Message(role="user", content="ping")])
+        assert resp.input_tokens == 77
+    assert _tok_total("ollama", "llama3.1:8b", "input") - before_reg_in == 77
+    assert _tok_total("ollama", "llama3.1:8b", "output") - before_reg_out == 23
+
+    # 2. Planner, Condenser, Evaluator, Verifier, and Synthesizer must each record once (never blind, never double)
+    def _make_fake_chat(prov_name: str, model_name: str, text: str, in_tok: int, out_tok: int) -> Any:
+        fake = MagicMock()
+        fake.provider_name = prov_name
+        fake._model = model_name
+        fake.model_name = model_name
+        fake.capability = ProviderCapability()
+        fake.complete = AsyncMock(
+            return_value=ModelResponse(
+                text=text,
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                model=model_name,
+                provider=prov_name,
+            )
+        )
+        return fake
+
+    # Planner
+    b_in = _tok_total("f26_test", "planner-m", "input")
+    planner_prov = _make_fake_chat(
+        "f26_test",
+        "planner-m",
+        '{"thought_process": "search", "archetype": "factual_lookup", "tool_calls": [{"tool_name": "hybrid_search", "arguments": {"query": "RBI"}, "purpose": "search"}]}',
+        120,
+        30,
+    )
+    planner = QueryPlanner(provider=planner_prov)
+    await planner.plan_query_async("What unusual trend occurred across broadsheets on coal allocations?")
+    assert _tok_total("f26_test", "planner-m", "input") - b_in == 120
+
+    # ToolMaker
+    from app.agent.sandbox import ASTSafetyScanner, SandboxResult
+    from app.agent.tool_maker import ToolMaker
+
+    t_in = _tok_total("f26_test", "toolmaker-m", "input")
+    tm_code = (
+        "```python\n"
+        "async def analyze(session, ctx):\n"
+        "    return {'summary': 'Counted 1 article.', 'data': [{'article_id': 1, 'headline': 'Coal plan'}]}\n"
+        "```\n"
+    )
+    tm_prov = _make_fake_chat("f26_test", "toolmaker-m", tm_code, 145, 35)
+    fake_sandbox = MagicMock()
+    fake_sandbox.execute = AsyncMock(
+        return_value=SandboxResult(
+            success=True,
+            output={"summary": "Counted 1 article.", "data": [{"article_id": 1, "headline": "Coal plan"}]},
+            execution_time_ms=5,
+        )
+    )
+    tool_maker = ToolMaker(scanner=ASTSafetyScanner(), sandbox=fake_sandbox, provider=tm_prov)
+    tm_res = await tool_maker.generate_and_execute("Count coal articles", max_retries=0)
+    assert tm_res.success is True
+    assert _tok_total("f26_test", "toolmaker-m", "input") - t_in == 145
+
+    # Condenser
+    c_in = _tok_total("f26_test", "condenser-m", "input")
+    cond_prov = _make_fake_chat("f26_test", "condenser-m", "Mint RBI repo rate decision on 2026-11-10", 80, 15)
+    await condense_conversational_query(
+        "What did that paper say about the rate?",
+        chat_history=[{"role": "user", "content": "Check Mint on 2026-11-10"}],
+        provider=cond_prov,
+    )
+    assert _tok_total("f26_test", "condenser-m", "input") - c_in == 80
+
+    # Evaluator
+    e_in = _tok_total("f26_test", "evaluator-m", "input")
+    eval_prov = _make_fake_chat(
+        "f26_test",
+        "evaluator-m",
+        '{"is_sufficient": true, "quality_score": 0.9, "recommended_action": "proceed_to_synthesis"}',
+        95,
+        25,
+    )
+    evaluator = EvidenceEvaluator(
+        entity_search=MagicMock(),
+        web_search=MagicMock(),
+        provider=eval_prov,
+    )
+    await evaluator.evaluate_evidence_async(
+        evidence=[],
+        state={
+            "query": "Summarize Mint",
+            "archetype": "factual_lookup",
+            "tool_executions": [],
+        },  # type: ignore[typeddict-item]
+    )
+    assert _tok_total("f26_test", "evaluator-m", "input") - e_in == 95
+
+    # Verifier
+    v_in = _tok_total("f26_test", "verifier-m", "input")
+    ver_prov = _make_fake_chat(
+        "f26_test",
+        "verifier-m",
+        '{"is_valid": true, "has_hallucination": false, "has_contradiction": false, "quality_score": 0.95, "recommended_action": "accept"}',
+        110,
+        20,
+    )
+    verifier = AnswerVerifier(provider=ver_prov)
+    await verifier.verify_answer_async(
+        query="What did Mint say?",
+        archetype="factual_lookup",
+        draft_answer="Mint policy update reviewed macro stance.",
+        evidence_items=[{"article_id": 1, "headline": "Mint update", "snippet": "Mint policy update reviewed macro stance across key segments.", "newspaper_name": "Mint", "issue_date": "2026-11-10", "pages": [1]}],
+    )
+    assert _tok_total("f26_test", "verifier-m", "input") - v_in == 110
+
+    # Synthesizer using instrumented reg_prov must record ONCE (not double-count)
+    before_synth = _tok_total("ollama", "llama3.1:8b", "input")
+    synth = AnswerSynthesizer(provider=reg_prov)
+    with patch.object(
+        reg_prov._client,  # type: ignore[attr-defined]
+        "chat",
+        new=AsyncMock(
+            return_value=SimpleNamespace(
+                message=SimpleNamespace(
+                    content="### ⚡ Executive Summary\n\nRepo rate held steady at 6.50%.",
+                    tool_calls=None,
+                ),
+                prompt_eval_count=210,
+                eval_count=40,
+                model="llama3.1:8b",
+            )
+        ),
+    ):
+        await synth.synthesize(
+            "What is the repo rate?",
+            "factual_lookup",
+            [{"article_id": 1, "headline": "Repo", "snippet": "Repo rate held steady at 6.50%.", "newspaper_name": "Mint", "issue_date": "2026-11-10", "pages": [1]}],
+        )
+    assert _tok_total("ollama", "llama3.1:8b", "input") - before_synth == 210
