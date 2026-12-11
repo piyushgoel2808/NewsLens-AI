@@ -1545,9 +1545,22 @@ class DoclingLayoutParser(DocumentLayoutProvider):
         lang: str = "en",
     ) -> MinerUParseResult:
         """Protocol implementation: Parse single page image by wrapping into a PDF."""
-        img_doc = pymupdf.open()
-        img_pdf_bytes = img_doc.convert_to_pdf(image_bytes)
-        img_doc.close()
+        if not image_bytes:
+            raise ValueError("Empty image_bytes provided to parse_page_image")
+
+        from PIL import Image
+
+        try:
+            with Image.open(io.BytesIO(image_bytes)) as pil_img:
+                img_fmt = (pil_img.format or "PNG").lower()
+        except Exception as img_err:
+            raise ValueError(f"Invalid image bytes provided to parse_page_image: {img_err}") from img_err
+
+        img_doc = pymupdf.open(stream=image_bytes, filetype=img_fmt)
+        try:
+            img_pdf_bytes = img_doc.convert_to_pdf()
+        finally:
+            img_doc.close()
 
         pdf_doc = pymupdf.open("pdf", img_pdf_bytes)
         rect = pdf_doc[0].rect
