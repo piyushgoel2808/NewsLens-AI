@@ -1,0 +1,102 @@
+# NewsLens-AI Audit Remediation Running Log
+
+Append-only log tracking every remediation group, live-stack verification run, decision, and metric change against the audit baseline.
+
+---
+
+## Baseline (Pre-Remediation: `autopilot/release-candidate` / `7862c02`)
+
+- `ruff check app/ scripts/`: `123` errors (`8 F821`)
+- `mypy app/`: `118` errors across `37` files
+- `pytest tests_v2/` (offline MySQL `:3306`): `291 passed, 2 failed` (`test_alembic_migrations_lifecycle.py`, `test_storage_invariants.py`)
+- Live/scripted baseline metrics (preserved in `audit/evidence` commit `e046981`):
+  - `phase4_router_audit.py` (`n=58`): Tool selection `87.93%` (`51/58`), arg correctness (given right tool) `98.04%`
+  - `phase5_robustness.py` (`AQ1–AQ6`, local `ollama/llama3.1:8b`): `p50=23,027.9 ms`, `p95=37,991.2 ms`, concurrent 4 runs `91,857.0 ms`
+  - `Trace_3_Factual_Streaming_run_stream` (`phase2_e2e_trace.py`): `161,725.7 ms`, `16` LLM calls, `666` chunks (`3,233` chars concatenated across 4 streams)
+  - 1-hit `CoverageAnalyzer` (`phase3_extra.py`): `NOT_FOUND` (`top_score=0.0`)
+  - `db_down_behavior` (`phase5_robustness.py`): `crashed=True` (`ConnectionRefusedError`)
+  - Auth matrix (`phase5_robustness.py`): `/api/settings/laptop-node/status` returned `200`; `/api/newspapers`, `/api/articles/101`, `/api/photos/10/analyze`, `/api/ingest/jobs`, `/api/query/timeline/suggestions` bypassed auth into MySQL `OperationalError (2003)`
+  - SSRF `https://localhost.localdomain:11434`: `accepted`
+
+---
+
+## Phase A (`fix/audit-p0`) — Groups 0 to 4
+
+### Group 0 (Quick Wins)
+- **What & Why**: Fixed missing `json` import & silent error swallowing in `store_table_metadata` (`F-14`), lost `exclude_pages` on category fallback (`F-19`), false article filtering on `"error"` substring (`F-20`), broken pipe splitting of comma-delimited `group_concat` headlines (`F-22`), and `"timeline"` tool name typo in `plan_enforcer.py` (part of `F-17`).
+- **Commits**:
+  - `0d482c6` `fix(F-14): import json and log object store errors in store_table_metadata` (`media_extractor.py`)
+  - `13e0a8b` `fix(F-19): preserve exclude_pages on category fallback in executor` (`executor.py`)
+  - `5386edd` `fix(F-20): avoid dropping articles containing substring error in evaluator` (`evaluator.py`)
+  - `2582994` `fix(F-22): fetch per-event headlines directly instead of pipe-splitting group_concat` (`event_clustering.py`)
+  - `d2eed10` `fix(F-17): fix timeline_builder tool name typo in plan_enforcer` (`plan_enforcer.py`)
+- **Evidence & Metrics (offline stack)**: `tests_v2/regression/test_audit_p0_group0.py`: `5 passed`. Full `tests_v2/`: `296 passed / 2 failed / 10 skipped`; `ruff`: `122` (`7 F821`); `mypy`: `117` (`37` files).
+
+### Group 1 (Streaming & Provider Registry)
+- **What & Why**: Defined `est_input_tokens` and aborted stream failover once chunks have already been yielded (`F-01`); excluded embedding and unpulled Ollama models from chat failover (`F-02`); handled `thinking_budget` uniformly across Nvidia/OpenRouter/Groq/Ollama (`F-08`).
+- **Commits**:
+  - `0bd1513` `fix(F-01): define est_input_tokens and abort failover after stream begins` (`synthesizer.py`)
+  - `90e82aa` `fix(F-02): exclude embedding and unpulled Ollama models from chat failover` (`registry.py`)
+  - `e0b0057` `fix(F-08): handle thinking_budget across Nvidia/OpenRouter/Groq/Ollama providers` (`nvidia_provider.py`, `openrouter_provider.py`, `groq_provider.py`, `ollama_provider.py`)
+- **Evidence & Metrics (offline stack)**: `tests_v2/regression/test_audit_p0_group1.py`: `3 passed`. Full `tests_v2/`: `299 passed / 2 failed / 10 skipped`; `ruff`: `120` (`5 F821`); `mypy`: `110` (`34` files).
+
+### Group 2 (OCR Pipeline)
+- **What & Why**: Fixed `pymupdf.open(stream=image_bytes, filetype="png").convert_to_pdf()` in `DoclingLayoutParser.parse_page_image` (`F-03`); implemented `OCREngine` protocol on `DoclingLayoutParser` and made `OCRService` fail loudly instead of returning silent empty blocks (`F-04`).
+- **Commits**:
+  - `80152f0` `fix(F-03): fix PyMuPDF stream convert_to_pdf call in Docling parse_page_image` (`docling.py`)
+  - `491264f` `fix(F-04): implement OCREngine on DoclingLayoutParser and fail loudly in OCRService` (`docling.py`, `ocr.py`)
+- **Evidence & Metrics (offline stack)**: `tests_v2/regression/test_audit_p0_group2.py`: `2 passed`. Full `tests_v2/`: `301 passed / 2 failed / 10 skipped`; `ruff`: `120` (`5 F821`); `mypy`: `110` (`34` files).
+
+### Group 3 (Security)
+- **What & Why**: Hardened `_ReadOnlySessionProxy` via `_validate_readonly_sql` stripping comments/literals and rejecting DDL/DML/multi-statement SQL (`F-05`); eliminated RW credential fallback in `Settings.mysql_readonly_url` and made `sandbox_runner.py` fail closed (`F-06`); enforced `require_api_auth` across all non-health API routers (`F-07`); hardened `validate_tunnel_url` against `.localdomain`/local suffixes, IPv4-mapped IPv6, and DNS-resolved private IPs (`F-24`).
+- **Commits**:
+  - `3f8fd78` `fix(F-05): harden ReadOnlySessionProxy against SQL comment, DDL, and multi-statement bypasses` (`sandbox_runner.py`)
+  - `cc8bc9e` `fix(F-06): prevent RW credential fallback in mysql_readonly_url and fail closed on sandbox DB errors` (`config.py`, `sandbox_runner.py`)
+  - `07cf182` `fix(F-07): enforce require_api_auth across all non-health API routers` (`articles.py`, `ingest.py`, `metadata.py`, `models.py`, `newspapers.py`, `query.py`, `settings.py`)
+  - `6e1f6f9` `fix(F-24): harden validate_tunnel_url against localdomain, ipv4-mapped IPv6, and DNS SSRF` (`settings.py`)
+- **Evidence & Metrics (offline stack)**: `tests_v2/regression/test_audit_p0_group3.py`: `4 passed`. Full `tests_v2/`: `305 passed / 2 failed / 10 skipped`; `ruff`: `120` (`5 F821`); `mypy`: `110` (`34` files / `129` source files).
+
+### Group 4 (Coverage & DB Outage Resilience)
+- **What & Why**: Removed `len(candidates) == 1` raw `rrf_score` copy shortcut in `HeuristicReranker` and `CrossEncoderReranker` (`F-12`); wrapped MySQL `QueryLog` persistence in `AgentWorkflow._log_query_node` with graceful exception handling (`F-15`).
+- **Commits**:
+  - `39d7f5f` `fix(F-12): score single-hit candidates instead of copying rrf_score into rerank_score` (`reranker.py`)
+  - `5c8fbde` `fix(F-15): degrade gracefully when DB is unavailable in AgentWorkflow query logging` (`graph.py`)
+  - `d94eb61` `fix(F-15): reset archive metadata cache after DB-down regression test` (`test_audit_p0_group4.py` — discovered cache pollution into `test_archive_context_includes_legacy_needs_review` under `pytest-randomly`)
+- **Evidence & Metrics (offline stack pre-Step 1)**: `tests_v2/regression/test_audit_p0_group4.py`: `2 passed`. Full `tests_v2/`: `307 passed / 2 failed / 10 skipped`; `ruff`: `120`; `mypy`: `110` (`34` files).
+
+---
+
+## Step 1 — Live-Stack Verification, Browser Media Auth Fix, Docs & Archival (`fix/audit-p0`)
+
+- **Live Services Verified**: MySQL (`127.0.0.1:3306`), Redis (`127.0.0.1:6379`), Qdrant (`127.0.0.1:6333/readyz`), MinIO (`127.0.0.1:9000/minio/health/live`), and local Ollama (`127.0.0.1:11434/api/tags` with `llama3.1:8b`, `gemma4:e4b`, `gemma4:12b`, `gemma4:26b`, `deepseek-r1:14b`, `qwen3-vl:latest`, `embeddinggemma-2:latest`, `nomic-embed-text:latest`).
+- **Integration Tests Rerun**: `test_alembic_migrations_lifecycle.py` and `test_storage_invariants.py` (`4 passed in 1.03s`).
+- **Browser `<img>` Compatibility Fix (`7044c72`)**:
+  - **Problem**: Enabling `require_api_auth` globally on `articles.py` and `newspapers.py` broke browser `<img src="/api/photos/{id}/image">` (`AgentAssistant.jsx`, `BroadsheetReader.jsx`) and `<img src="/api/pages/{id}/image">` (`BroadsheetReader.jsx`, `InspectionViewer.jsx`) because HTML `<img>` requests do not attach `X-API-Key`.
+  - **Fix**: Added `build_signed_media_url` and `require_media_auth` in `security.py` using short-lived (`ttl=3600s`) resource-bound (`path:exp`) HMAC-SHA256 signatures without exposing `API_AUTH_KEY`; isolated image GET endpoints onto `media_router` in `articles.py` and `newspapers.py` and signed returned `image_url` fields in `articles.py`, `newspapers.py`, `visual_inspector.py`, and `citation_resolver.py`. Verified in `test_f07_signed_media_urls_support_img_tags_without_weakening_api_auth`.
+- **Read-Only DB Setup Docs**: Created `docs/readonly_db_setup.md` documenting `MYSQL_READONLY_USER` / `MYSQL_READONLY_PASSWORD` env vars and least-privilege `GRANT SELECT, SHOW VIEW` SQL. (Note: `newslens_ro` must still be provisioned in live MySQL by an administrator.)
+- **Segfault Reproduction Check (Group 2)**: Ran both the 18-test Docling subset (`tests_v2/component/test_ingestion_and_media_components.py::test_ocr_...` + full file, `test_docling_briefs_debundling.py`, `test_audit_p0_group2.py`) 3 consecutive times (`exit 0` x3) and the 86-test `component/ + regression/ + test_docling_briefs_debundling.py` combo 3 consecutive times (`exit 0` x3). The prior single exit-139 C-extension teardown SIGSEGV did not reproduce across 6 runs.
+- **Evidence Archival**: Committed baseline `audit_tests/` and `NEW_FINDINGS.md` on `audit/evidence` (`e046981`).
+- **Live-Stack Before/After Comparison on `fix/audit-p0`**:
+  - `pytest tests_v2/` (final post-`d94eb61`): **`320 passed, 0 failed, 0 skipped`** (`ruff`: `120`, `5 F821`; `mypy`: `110` errors in `34` files / `129` source files)
+  - `phase2_e2e_trace.py` (`Trace_3` streaming): `161,725.7 ms` (`16` LLM calls, `666` chunks, `3,233` chars, errors) -> **`6,361.6 ms` (`1` LLM call, `192` chunks, `893` chars, `0` errors)**
+  - `phase3_extra.py` (REAL `cross-encoder/ms-marco-MiniLM-L-6-v2` weights + SQLite + MinIO spy):
+    - 1-hit `CoverageAnalyzer`: `NOT_FOUND` (`top_score=0.0`) -> **`COVERED` (`top_score=0.9999`)**
+    - `media_extractor_minio_put_called`: `0` -> **`1`**
+  - `phase4_router_audit.py` (`n=58`): `87.93%` (`51/58`) tool selection, `98.04%` arg correctness -> `87.93%` (`51/58`), `98.04%` (expected; `F-17` scheduled for Phase C)
+  - `phase5_robustness.py`:
+    - `AQ1–AQ6` latency (local `ollama/llama3.1:8b`): `p50=23,027.9 ms` / `p95=37,991.2 ms` -> `p50=25,669.3 ms` / `p95=40,096.1 ms`; 4x concurrent wall time: `91,857.0 ms` -> **`38,635.6 ms`**
+    - LLM-as-judge (`openrouter_gemma4_26b`): `429 RateLimitError` on free-tier keys during post-P0 check (`UNVERIFIED` re-judging)
+    - `db_down_behavior`: `crashed=True` -> **`crashed=False` (`14,355.0 ms`)**
+    - SSRF `localhost.localdomain`: `accepted` -> **`rejected`**
+    - Auth matrix (without key): all `9/9` `/api/*` probes returned **`401`** (`/health` & `/metrics` `200`).
+
+### Decisions Made on Your Behalf (Step 1)
+1. **Browser image authentication (`F-07`)**:
+   - *Decision*: Chose short-lived (`1h`) path-bound HMAC-SHA256 signed media URLs (`?exp=...&sig=...` derived from `APP_SECRET_KEY:API_AUTH_KEY`) on dedicated `media_router` GET endpoints (`/api/photos/{id}/image`, `/api/pages/{id}/image`), leaving all JSON and mutation endpoints strictly protected by header-only `require_api_auth`.
+   - *Alternatives considered*: (a) Cookie-based auth session endpoint (requires login flow and CSRF handling in frontend SPA); (b) Exempting `/image` routes from authentication (weakens security perimeter by exposing scanned broadsheet assets publicly).
+   - *Reversibility*: Remove `media_router` / `build_signed_media_url` usage or replace `require_media_auth` with `require_api_auth` (or cookie session middleware) cleanly without DB changes.
+2. **Test isolation for `F-15`**:
+   - *Decision*: Reset `archive_context._ARCHIVE_CACHE` inside `try/finally` in `test_f15` so simulated DB failures do not poison downstream unit tests; logged `_ARCHIVE_CACHE` fallback-caching behavior in `NEW_FINDINGS.md` for future hardening.
+   - *Reversibility*: Single test-block change in `test_audit_p0_group4.py`.
+3. **Baseline preservation on `audit/evidence`**:
+   - *Decision*: Archived pre-post-fix `audit_tests/` and `NEW_FINDINGS.md` on `audit/evidence` (`e046981`) and stored post-remediation run JSONs outside tracked `audit_tests/` during intermediate steps so baseline JSONs are never lost.
