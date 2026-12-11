@@ -12,6 +12,7 @@ import os
 import random
 import time
 from pathlib import Path
+from typing import Any
 
 from qdrant_client import AsyncQdrantClient, models
 from sqlalchemy import create_engine, text
@@ -239,6 +240,7 @@ async def benchmark_qdrant_10k_scaling() -> dict[str, Any]:
     )
 
     return {
+        "collection_name": collection_name,
         "points_count": total_pts,
         "search_iterations": m,
         "avg_ms": round(qavg, 2),
@@ -280,7 +282,7 @@ def write_benchmark_report(ft_data: dict, regex_data: dict, qdrant_data: dict) -
         f.write("> [!TIP]\n> Regex queries against 50,000 articles execute in under 30ms p95 on standard hardware, confirming that server-side headline pattern extraction and entity normalization maintain safe interactive response latencies without blocking worker threads.\n\n")
 
         f.write("## 3. Qdrant 10,000 Points Scaling & Filtered Latency\n\n")
-        f.write(f"- Collection: `{settings_collection_name if 'settings_collection_name' in locals() else 'article_chunks_v2_test'}`\n")
+        f.write(f"- Collection: `{qdrant_data.get('collection_name', 'article_chunks_v2_test')}`\n")
         f.write(f"- Points Count: 10,000 points (384-dimensional dense vectors with compound metadata payloads)\n")
         f.write(f"- Search Queries: {qdrant_data['search_iterations']} filtered queries (`newspaper` exact match + `exclude_pages` negative filter)\n")
         f.write(f"- Latency Distribution:\n")
