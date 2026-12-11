@@ -34,6 +34,7 @@ from app.agent.llm_helpers import (
 )
 from app.core.logging import get_logger
 from app.providers.base import ChatModelProvider, Message
+from app.retrieval.sanitizer import truncate_at_boundary
 
 logger = get_logger(__name__)
 
@@ -129,10 +130,11 @@ class AnswerVerifier:
         for idx, item in enumerate(evidence_items[:12], 1):
             tool = item.get("source_tool", "unknown")
             hl = item.get("headline", "No Headline")
+            subhl = item.get("subheadline") or ""
             np = item.get("newspaper_name", "Unknown")
             dt = item.get("issue_date", "Unknown Date")
             meta = item.get("metadata") or {}
-            snip = (item.get("snippet") or item.get("summary") or "")[:400]
+            snip = truncate_at_boundary(item.get("snippet") or item.get("summary") or "", 500)
 
             meta_parts: list[str] = []
             for k, v in meta.items():
@@ -140,11 +142,96 @@ class AnswerVerifier:
                     meta_parts.append(f"{k}: {v}")
             meta_str = f" [Metrics: {', '.join(meta_parts)}]" if meta_parts else ""
 
-            lines.append(f"[{idx}] Source: {tool} | Headline: {hl} | Publication: {np} | Date: {dt}{meta_str}")
+            sub_str = f" | Subheadline: {subhl}" if subhl else ""
+            lines.append(f"[{idx}] Source: {tool} | Headline: {hl}{sub_str} | Publication: {np} | Date: {dt}{meta_str}")
             if snip:
                 lines.append(f"    Content: {snip}")
 
         return "\n".join(lines)
+
+    @staticmethod
+    def _normalize_numeric_token(raw: str) -> str:
+        cleaned = raw.replace(",", "").rstrip("%").strip()
+        if "." in cleaned:
+            cleaned = cleaned.rstrip("0").rstrip(".")
+        return cleaned
+
+    @classmethod
+    def _extract_supported_numbers(
+        cls,
+        evidence_items: list[dict[str, Any]],
+        query: str,
+    ) -> set[str]:
+        parts: list[str] = [query] if query else []
+        non_manifest_articles: set[Any] = set()
+        for it in evidence_items:
+            for key in ("headline", "subheadline", "snippet", "summary", "full_text", "caption", "vlm_description", "issue_date"):
+                val = it.get(key)
+                if val:
+                    parts.append(str(val))
+            for key in ("word_count", "article_id", "issue_id", "photo_id"):
+                val = it.get(key)
+                if val is not None:
+                    parts.append(str(val))
+            pages = it.get("pages")
+            if isinstance(pages, (list, tuple)):
+                parts.extend(str(p) for p in pages)
+            meta = it.get("metadata")
+            if meta is not None:
+                parts.append(str(meta))
+            if it.get("article_id") and it.get("source_tool") not in ("sql_analytics", "coverage_analysis"):
+                non_manifest_articles.add(it["article_id"])
+
+        parts.append(str(len(evidence_items)))
+        if non_manifest_articles:
+            parts.append(str(len(non_manifest_articles)))
+
+        corpus = " ".join(parts)
+        return {cls._normalize_numeric_token(m) for m in re.findall(r"\b\d[\d,]*(?:\.\d+)?%?", corpus)}
+
+    @classmethod
+    def _find_ungrounded_numeric_claims(
+        cls,
+        draft_answer: str,
+        evidence_items: list[dict[str, Any]],
+        query: str,
+    ) -> list[str]:
+        if not evidence_items or not draft_answer:
+            return []
+        supported = cls._extract_supported_numbers(evidence_items, query)
+
+        # Strip non-metric structural numbers (ISO dates, page references, citation brackets, list numbering)
+        masked = re.sub(r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b", " ", draft_answer)
+        masked = re.sub(r"(?i)\b(?:pages?|p\.)\s*\d+(?:\s*[-–to]+\s*\d+)?\b", " ", masked)
+        masked = re.sub(r"\[\d+(?:,\s*\d+)*\]", " ", masked)
+        masked = re.sub(r"#\d+\b", " ", masked)
+        masked = re.sub(r"(?m)^\s*\d+\.", " ", masked)
+        masked = re.sub(r"\b[A-Za-z]+\d+\b", " ", masked)
+
+        ungrounded: list[str] = []
+        for ratio_m in re.finditer(r"\b(\d[\d,]*(?:\.\d+)?)\s+of\s+(\d[\d,]*(?:\.\d+)?)\b", masked, re.I):
+            x_norm = cls._normalize_numeric_token(ratio_m.group(1))
+            y_norm = cls._normalize_numeric_token(ratio_m.group(2))
+            if (x_norm not in supported or y_norm not in supported) and ratio_m.group(0) not in ungrounded:
+                ungrounded.append(ratio_m.group(0))
+
+        for num_m in re.finditer(r"\b\d[\d,]*(?:\.\d+)?%?", masked):
+            raw_tok = num_m.group(0)
+            norm = cls._normalize_numeric_token(raw_tok)
+            if not norm:
+                continue
+            is_decimal_or_pct = ("." in raw_tok) or raw_tok.endswith("%")
+            if not is_decimal_or_pct:
+                try:
+                    val = int(norm)
+                except ValueError:
+                    continue
+                if val < 15 or (1900 <= val <= 2099):
+                    continue
+            if norm not in supported and raw_tok not in ungrounded:
+                ungrounded.append(raw_tok)
+
+        return ungrounded
 
     def _fast_groundedness_check(
         self,
@@ -255,6 +342,19 @@ class AnswerVerifier:
                     recommended_action="refine_answer",
                     refined_answer=refined,
                 )
+
+        ungrounded_nums = self._find_ungrounded_numeric_claims(draft_answer, evidence_items, query)
+        if ungrounded_nums:
+            return AnswerVerificationResult(
+                is_valid=False,
+                has_hallucination=True,
+                has_contradiction=False,
+                evidence_gap_detected=False,
+                quality_score=0.25,
+                factual_errors=[f"Draft answer contains ungrounded numeric figure(s): {', '.join(ungrounded_nums[:5])}."],
+                critique=f"Numeric claims ({', '.join(ungrounded_nums[:5])}) do not appear in retrieved evidence.",
+                recommended_action="refine_answer",
+            )
 
         return None
 

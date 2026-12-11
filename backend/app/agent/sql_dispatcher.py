@@ -279,6 +279,7 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
                                 {
                                     "article_id": art_id,
                                     "headline": a.get("headline", ""),
+                                    "subheadline": a.get("subheadline"),
                                     "newspaper_name": summary.get("newspaper", "Archive"),
                                     "issue_date": summary.get("issue_date", iss_d_arg),
                                     "pages": [a.get("page_number", 1)],
@@ -368,6 +369,7 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
                             {
                                 "article_id": art_id,
                                 "headline": a.get("headline", ""),
+                                "subheadline": a.get("subheadline"),
                                 "newspaper_name": summary.get("newspaper", "Archive"),
                                 "issue_date": summary.get("issue_date", "Overview"),
                                 "pages": [a.get("page_number", 1)],

@@ -84,3 +84,29 @@ def repair_text_ligatures(text: str | None) -> str:
     result = result.replace("\ufffd", "")
 
     return result
+
+
+def truncate_at_boundary(text: str | None, max_chars: int = 350) -> str:
+    """Truncate text cleanly on a sentence or word boundary without splitting words or numbers."""
+    cleaned = (text or "").strip()
+    if not cleaned or max_chars <= 0:
+        return ""
+    if len(cleaned) <= max_chars:
+        return cleaned
+
+    window = cleaned[:max_chars]
+    # If the very next character is whitespace or terminal punctuation, slicing here does not split a token
+    if cleaned[max_chars].isspace() or cleaned[max_chars] in ".,;:!?)]}\"'":
+        return window.rstrip()
+
+    # Prefer ending cleanly at a sentence boundary when it retains at least 75% of the budget
+    sent_cut = max(window.rfind(". "), window.rfind("! "), window.rfind("? "))
+    if sent_cut >= int(max_chars * 0.75):
+        return window[: sent_cut + 1].rstrip()
+
+    # Otherwise snap back to the previous word boundary
+    word_cut = window.rfind(" ")
+    if word_cut >= int(max_chars * 0.35):
+        return window[:word_cut].rstrip(" ,;:-")
+
+    return window.rstrip()

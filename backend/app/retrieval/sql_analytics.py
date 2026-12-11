@@ -16,6 +16,7 @@ from app.core.logging import get_logger
 from app.models.article import Article, ArticleCategory, ArticlePage, Photo
 from app.models.entity import ArticleEntity, ArticleTopic, Entity
 from app.models.newspaper import Issue, Newspaper
+from app.retrieval.sanitizer import truncate_at_boundary
 
 logger = get_logger(__name__)
 
@@ -479,10 +480,19 @@ class SQLAnalyticsEngine:
                     a.byline_author,
                     (a.full_text[:300] if a.full_text else None),
                 )
+                effective_max = max(350, int(max_snip or 350))
                 raw_summary = (a.summary or "").strip() or None
-                raw_snippet = raw_summary or (
-                    (a.full_text or "").strip()[:max_snip] if a.full_text else ""
-                )
+                full_text_clean = (a.full_text or "").strip()
+                if (
+                    raw_summary
+                    and full_text_clean
+                    and len(raw_summary) < len(full_text_clean)
+                    and len(raw_summary) < effective_max
+                    and not raw_summary.endswith((".", "!", "?", "\"", "'", ")"))
+                ):
+                    raw_summary = truncate_at_boundary(full_text_clean, effective_max)
+                raw_snippet = raw_summary or truncate_at_boundary(full_text_clean, effective_max)
+                bounded_snippet = truncate_at_boundary(raw_snippet, effective_max)
 
                 manifest.append(
                     {
@@ -490,8 +500,8 @@ class SQLAnalyticsEngine:
                         "headline": clean_hl,
                         "raw_headline": a.headline,
                         "subheadline": a.subheadline,
-                        "summary": raw_summary,
-                        "snippet": raw_snippet[:max_snip] if raw_snippet else "",
+                        "summary": truncate_at_boundary(raw_summary, effective_max) if raw_summary else None,
+                        "snippet": bounded_snippet,
                         "section": sec,
                         "printed_section": a.printed_section,
                         "category": cat_name,

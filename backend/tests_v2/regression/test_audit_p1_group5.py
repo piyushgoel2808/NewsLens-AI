@@ -15,6 +15,7 @@ from sqlalchemy.pool import StaticPool
 
 import app.models.entity  # noqa: F401
 import app.models.query  # noqa: F401
+from app.agent.answer_verifier import AnswerVerifier
 from app.models.article import Article, ArticleCategory, ArticlePage
 from app.models.base import Base
 from app.models.newspaper import Issue, Newspaper, Page
@@ -127,5 +128,84 @@ async def test_f09_issue_summary_uses_issue_total_pages_and_filtered_breakdowns(
         assert summary["section_breakdown"] == {"Front Page": 1, "Business & Tech": 1}
         assert summary["type_breakdown"] == {"news": 2}
         assert summary["category_breakdown"] == {"Science & Environment": 2}
+    finally:
+        engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_f10_snippet_boundary_truncation_and_numeric_verifier() -> None:
+    """F-10: Snippets must never slice mid-token/number (e.g. '36 of 5'), and verifier must reject hallucinated numbers."""
+    engine, session_factory = _make_sqlite_factory()
+    full_article_text = (
+        "New Delhi: Delhi woke up on Monday to a grey, toxic morning, recording its most polluted "
+        "Diwali in five years as firecrackers pushed PM2.5 levels across 36 of 59 monitoring stations "
+        "until stations went blank. IQAir recorded AQI of 1,603 in Shahdara and 1,175 in Defence Colony "
+        "at 10 pm, while Mundka reached 3,744 micrograms per cubic metre at 2 am and JNU hit 3,023."
+    )
+    # Reproduce legacy 160-char pre-truncated summary cutting '36 of 59' into '36 of 5'
+    truncated_summary = full_article_text[:160]
+    assert truncated_summary.endswith("36 of 5")
+
+    try:
+        with session_factory()._s as db:
+            np = Newspaper(id=1, name="The Pioneer")
+            iss = Issue(id=102, newspaper_id=1, issue_date=date(2026, 11, 10), ingestion_status="completed", total_pages=12)
+            p1 = Page(id=1001, issue_id=102, page_number=1)
+            db.add_all([np, iss, p1])
+            db.flush()
+            art = Article(
+                id=101,
+                issue_id=102,
+                primary_page_id=1001,
+                headline="Delhi wakes up to toxic Diwali morning as AQI breaches 2,283",
+                subheadline="36 of 59 air monitoring stations go blank overnight",
+                section="Front Page",
+                article_type="news",
+                prominence_score=0.95,
+                word_count=65,
+                summary=truncated_summary,
+                full_text=full_article_text,
+            )
+            db.add(art)
+            db.flush()
+            db.add(ArticlePage(article_id=101, page_id=1001, page_number=1, block_order=0))
+            db.commit()
+
+        sql = SQLAnalyticsEngine(session_factory)
+        summary = await sql.get_issue_summary(newspaper_name="The Pioneer", issue_date="2026-11-10")
+        snip = summary["articles"][0]["snippet"]
+        assert len(snip) >= 200
+        assert "36 of 59" in snip
+        assert not snip.endswith("36 of 5")
+
+        verifier = AnswerVerifier()
+        evidence = [
+            {
+                "source_tool": "sql_analytics_manifest",
+                "article_id": 101,
+                "newspaper_name": "The Pioneer",
+                "issue_date": "2026-11-10",
+                "headline": "Delhi wakes up to toxic Diwali morning as AQI breaches 2,283",
+                "subheadline": "36 of 59 air monitoring stations go blank overnight",
+                "snippet": snip,
+            }
+        ]
+        # Hallucinated '36 of 50' (true denominator 59) must be rejected by deterministic numeric verification.
+        bad_verdict = verifier._fast_groundedness_check(
+            draft_answer="Delhi recorded hazardous PM2.5 across 36 of 50 monitoring stations.",
+            evidence_items=evidence,
+            query="What is the 1st news on page 1 of The Pioneer on 2026-11-10?",
+        )
+        assert bad_verdict is not None
+        assert bad_verdict.is_valid is False
+        assert bad_verdict.has_hallucination is True
+
+        # Grounded '36 of 59' and formatted numbers (e.g. 2283 / 2,283) must pass cleanly.
+        good_verdict = verifier._fast_groundedness_check(
+            draft_answer="On Page 1 [The Pioneer, 2026-11-10], AQI breached 2,283 across 36 of 59 monitoring stations.",
+            evidence_items=evidence,
+            query="What is the 1st news on page 1 of The Pioneer on 2026-11-10?",
+        )
+        assert good_verdict is None or good_verdict.is_valid is True
     finally:
         engine.dispose()
