@@ -365,3 +365,28 @@ async def test_f26_central_llm_token_telemetry_across_all_components_without_dou
             [{"article_id": 1, "headline": "Repo", "snippet": "Repo rate held steady at 6.50%.", "newspaper_name": "Mint", "issue_date": "2026-11-10", "pages": [1]}],
         )
     assert _tok_total("ollama", "llama3.1:8b", "input") - before_synth == 210
+
+
+@pytest.mark.asyncio
+async def test_f28_sql_dispatcher_empty_args_returns_validation_error() -> None:
+    """Reproduces F-28: SQLAnalyticsDispatcher.dispatch({}) falls back to issue_summary returning Mint manifest."""
+    from app.agent.sql_dispatcher import SQLAnalyticsDispatcher
+
+    mock_sql_engine = MagicMock()
+    mock_sql_engine.get_issue_summary = AsyncMock(
+        return_value={"newspaper": "Mint", "issue_date": "2026-11-10", "total_articles": 2, "articles": []}
+    )
+    dispatcher = SQLAnalyticsDispatcher(
+        sql_analytics=mock_sql_engine,
+        coverage_analyzer=MagicMock(),
+    )
+
+    res = await dispatcher.dispatch(args={}, state={"query": ""})  # type: ignore[typeddict-item]
+    assert res is not None
+    items, hits_count, ctx = res
+    assert hits_count == 0
+    assert ctx == {}
+    assert len(items) == 1
+    assert items[0].get("is_error") is True
+    assert items[0].get("error") == "missing_sql_analytics_arguments"
+    mock_sql_engine.get_issue_summary.assert_not_awaited()

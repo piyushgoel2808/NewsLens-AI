@@ -48,7 +48,29 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
         """
         analysis_type = args.get("analysis_type")
         if not analysis_type or str(analysis_type).lower() in ("none", "null", ""):
-            q_text = str(args.get("query") or state.get("query") or "").lower()
+            q_text = str(args.get("query") or state.get("query") or "").strip().lower()
+            if not q_text:
+                return (
+                    [
+                        {
+                            "article_id": 0,
+                            "headline": "Validation Error: Missing SQL Analytics Arguments",
+                            "newspaper_name": "Archive Analytics",
+                            "issue_date": "",
+                            "pages": [],
+                            "snippet": (
+                                "Validation Error: `sql_analytics` requires an explicit `analysis_type` "
+                                "or a non-empty `query`."
+                            ),
+                            "is_error": True,
+                            "error": "missing_sql_analytics_arguments",
+                            "prominence_score": 0.0,
+                            "source_tool": "sql_analytics",
+                        }
+                    ],
+                    0,
+                    {},
+                )
             if any(w in q_text for w in ["advertisement", "ad count", "ads count", "number of ads"]):
                 analysis_type = "count_advertisements"
             elif any(w in q_text for w in ["photo count", "photos count", "number of photos"]):
@@ -310,7 +332,7 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
                 page_filter=page_filter,
                 exclude_page_filter=args.get("exclude_page_filter"),
                 category_filter=args.get("category_filter"),
-                query=args.get("query", state["query"]),
+                query=args.get("query", state.get("query", "")),
             )
             if "error" not in summary and summary.get("total_articles", 0) == 0 and args.get("category_filter"):
                 logger.info("Single issue summary with category '%s' returned 0 articles; retrying unconstrained", args.get("category_filter"))
@@ -321,7 +343,7 @@ class SQLAnalyticsDispatcher(SQLCountsAndComparisonMixin):
                     page_filter=page_filter,
                     exclude_page_filter=args.get("exclude_page_filter"),
                     category_filter=None,
-                    query=args.get("query", state["query"]),
+                    query=args.get("query", state.get("query", "")),
                 )
 
             if "error" in summary:
