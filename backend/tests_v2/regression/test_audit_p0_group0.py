@@ -262,3 +262,22 @@ async def test_f22_event_clustering_returns_distinct_headlines_without_pipe_bug(
         assert len(common_events) == 1
         assert len(common_events[0]["sample_headlines"]) == 2
         assert set(common_events[0]["sample_headlines"]) == expected
+
+
+def test_f17_plan_enforcer_recognizes_timeline_builder_without_spurious_hybrid_search() -> None:
+    """Protects F-17: _apply_post_plan_guardrails recognizes 'timeline_builder' (not typo 'timeline')."""
+    from app.agent.models import PlannedToolCall
+    from app.agent.plan_enforcer import _apply_post_plan_guardrails
+
+    calls = [
+        PlannedToolCall(
+            tool_name="timeline_builder",
+            arguments={"query": "Delhi air pollution November 2026", "limit": 25},
+        )
+    ]
+    guarded = _apply_post_plan_guardrails(
+        tool_calls=calls,
+        query="Show the chronological timeline of Delhi air pollution in November 2026",
+        extracted={},
+    )
+    assert [c.tool_name for c in guarded] == ["timeline_builder"]

@@ -418,7 +418,7 @@ def _apply_post_plan_guardrails(
             ),
         )
 
-    if not any(t.tool_name in ("hybrid_search", "sql_analytics", "dynamic_analysis", "timeline", "entity_search", "coverage_analysis") for t in tool_calls):
+    if not any(t.tool_name in ("hybrid_search", "sql_analytics", "dynamic_analysis", "timeline_builder", "entity_search", "coverage_analysis") for t in tool_calls):
         tool_calls.append(
             build_hybrid_search_tool(
                 query=query,
