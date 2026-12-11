@@ -100,3 +100,26 @@ Append-only log tracking every remediation group, live-stack verification run, d
    - *Reversibility*: Single test-block change in `test_audit_p0_group4.py`.
 3. **Baseline preservation on `audit/evidence`**:
    - *Decision*: Archived pre-post-fix `audit_tests/` and `NEW_FINDINGS.md` on `audit/evidence` (`e046981`) and stored post-remediation run JSONs outside tracked `audit_tests/` during intermediate steps so baseline JSONs are never lost.
+
+---
+
+## Phase B (`fix/audit-p1`, branched from `ee83a4b`)
+
+### Group 5 (SQL Analytics, Snippet Boundaries, Dates, Ad Exclusion & Entity/Timeline Guards)
+- **What & Why**:
+  - **F-09**: `sql_analytics.py` reported `len(unique_pages_with_articles)` instead of `issue.total_pages` and computed section/type/entity breakdowns before page/section filtering. Updated `get_issue_summary` to read `Issue.total_pages` (falling back only when null) and compute filtered breakdowns.
+  - **F-10**: Raw character slices cut words/sentences mid-token in SQL/article snippets, and `AnswerVerifier._fast_groundedness_check` lacked deterministic verification for standalone numeric claims/counts. Added `truncate_at_boundary` in `sanitizer.py`, applied it in `sql_analytics.py` and `sql_dispatcher.py`, and added `_find_ungrounded_numeric_claims` in `answer_verifier.py`.
+  - **F-21**: Fragmented `DD/MM/YYYY` parsing failed or diverged across `extractor.py`, `tool_factory.py` (`AD03` `date_from`/`date_to` vs `target_date` mismatch), and `sql_analytics.py`; coverage differences included advertisements and missed Tier-2 wire/syndicated matches. Added unified `normalize_date_to_iso` in `sanitizer.py` (`DD/MM` primary + `MM/DD` fallback for invalid months + calendar validation), excluded ads in coverage diff, and added Tier-2 entity/topic matching in `_match_shared_articles`.
+  - **F-23**: `entity_filter.py` and `timeline_builder.py` did not reject empty/whitespace/`%`/`_` wildcard queries cleanly or escape LIKE wildcards, and `timeline_builder.py` used unsafe JSON/date defaults (`"2026-08-01"`). Added `escape_like_pattern` in `sanitizer.py`, explicit empty/wildcard guards, and safe JSON parsing across both modules.
+- **Commits**:
+  - `6a53758` `fix(F-09): use issue.total_pages and compute breakdowns on filtered articles` (`sql_analytics.py`, `test_audit_p1_group5.py`)
+  - `d50c22d` `fix(F-10): truncate snippets on word/sentence boundaries and verify numeric claims` (`sanitizer.py`, `sql_analytics.py`, `sql_dispatcher.py`, `answer_verifier.py`, `test_audit_p1_group5.py`)
+  - `8a431d9` `fix(F-21): unify DD/MM date parsing, exclude ads from diffs, and match wire stories` (`sanitizer.py`, `extractor.py`, `tool_factory.py`, `sql_analytics.py`, `test_audit_p1_group5.py`)
+  - `070f7cd` `fix(F-23): guard empty/wildcard queries, escape LIKE wildcards, and use safe JSON parsing` (`sanitizer.py`, `entity_filter.py`, `timeline_builder.py`, `test_audit_p1_group5.py`)
+- **Tests & Metrics (after Group 5)**:
+  - `tests_v2/regression/test_audit_p1_group5.py`: `4 passed` (`test_f09_issue_summary_uses_issue_total_pages_and_filtered_breakdowns`, `test_f10_snippet_boundary_truncation_and_numeric_verifier`, `test_f21_dates_shared_coverage_ad_exclusion_and_plan_consistency`, `test_f23_entity_and_timeline_empty_wildcard_guards_and_safe_json`)
+  - `pytest tests_v2/`: **`324 passed, 0 failed, 0 skipped`** (`66.88s`, live MySQL/Qdrant/Redis/MinIO stack)
+  - `ruff check app/ scripts/`: `120` errors (`5 F821`)
+  - `mypy app/`: `110` errors in `34` files (`129` source files)
+- **Decisions Made on Your Behalf (Group 5)**:
+  - `normalize_date_to_iso` interprets slash/hyphen numeric dates with `day <= 12` and `month <= 12` as `DD/MM/YYYY` (matching Indian broadsheet archives like Hindustan Times/Mint) and falls back to `MM/DD/YYYY` only when `first_part <= 12 and second_part > 12`. Reversible by adding an explicit locale parameter in `sanitizer.py`.
