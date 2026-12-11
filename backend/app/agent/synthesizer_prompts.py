@@ -54,7 +54,7 @@ COMMON_ANALYTICAL_GUIDELINES = """CRITICAL ANALYTICAL GUIDELINES:
        - Explicitly identify that lead story by headline and summarize its core development.
        - NEVER claim a page contains only 1 or 2 articles when the page manifest or archive data confirms a full broadsheet layout with multiple stories.
    - PAGE NUMBERING STANDARDIZATION:
-     * Standardize 100% on sequential integer page numbers (e.g. Page 6). NEVER mention "printed page", "folio", or dual notation (e.g. "Page X (PDF p.Y)"). All citations must use `Page {int}`.
+     * Standardize 100% on sequential integer page numbers (e.g. Page 6). NEVER mention "printed page", "folio", or dual notation (e.g. "Page X (PDF p.Y)"). All citations must use `Page N`.
    - EDITORIAL REASONING & INTENT-PROPORTIONAL SIZING:
      * Exercise editorial reasoning: Adapt the format, sections, and length of your response to the user's query intent.
      * ATOMIC / SCALAR / METADATA QUESTIONS (e.g. "how many issues", "count of pages", "who is X", "what date", "1st news on page X"):
@@ -105,9 +105,9 @@ _DEFAULT_STRUCTURE = """REQUIRED RESPONSE STRUCTURE:
 2. ### 📌 Key Verified Facts & Highlights
    - Bullet points of specific numbers, figures, dates, and quotes.
    - STRICT CITATION RULE: Every bullet point MUST end with an inline citation:
-     [{Newspaper Name}, {YYYY-MM-DD}, Page {Page_Number}, "{Headline}"]
-     * For Charts & Infographics: [📊 Chart: {Newspaper Name}, {YYYY-MM-DD}, Page {Page_Number}, "{Headline}"]
-     * For Live Web Search (if provided): [Web: {Source Title}]({URL})
+     [Publication Name, YYYY-MM-DD, Page X, "Exact Headline"]
+     * For Charts & Infographics: [📊 Chart: Publication Name, YYYY-MM-DD, Page X, "Exact Headline"]
+     * For Live Web Search (if provided): [Web: Source Title](https://...)
    - SINGLE PAGE FORMAT MANDATE:
      * Use the single standard page number (e.g. Page 1, Page 5). NEVER output dual-page or folio notation such as "Page X (PDF p.Y)".
 
@@ -181,13 +181,13 @@ def compile_structure_from_blueprint(
                 or "Available Coverage" in (sec.title or "")
             )
             if not is_availability_sec:
-                lines.append('   - STRICT CITATION RULE: Every bullet point MUST end with an inline citation: [{Newspaper Name}, {YYYY-MM-DD}, Page {Page_Number}, "{Headline}"].')
+                lines.append('   - STRICT CITATION RULE: Every bullet point MUST end with an inline citation: [Publication Name, YYYY-MM-DD, Page X, "Exact Headline"].')
             else:
-                lines.append("   - Do NOT invent placeholder citations (such as [{Publication Name}...]). State archive coverage plainly and factually.")
+                lines.append("   - Do NOT invent placeholder citations (such as [Publication Name...]). State archive coverage plainly and factually.")
         elif sec.format_type == "metric_card":
             lines.append("   - Format as clean, compact metric cards or bullet points summarizing verified counts.")
         elif sec.format_type == "timeline":
-            lines.append('   - Format as chronological milestones: * **{Date / Phase}**: Specific development. [{Newspaper Name}, {YYYY-MM-DD}, Page {Page_Number}, "{Headline}"]')
+            lines.append('   - Format as chronological milestones: * **Date / Phase**: Specific development. [Publication Name, YYYY-MM-DD, Page X, "Exact Headline"]')
         else:
             lines.append("   - Format as authoritative, narrative journalistic paragraphs.")
 
@@ -356,7 +356,7 @@ def build_synthesizer_system_prompt(
 3. ### 📌 Key Verified Sector Highlights & Policies
    - Bullet points detailing specific sector decisions, fiscal moves, corporate actions, or metrics.
    - STRICT CITATION RULE: Every bullet point MUST end with an inline citation:
-     [{{Newspaper Name}}, {{YYYY-MM-DD}}, Page {{Page_Number}}, "{{Headline}}"]
+     [Publication Name, YYYY-MM-DD, Page X, "Exact Headline"]
    - CITATION FORMAT TEMPLATE:
      * [Specific factual finding derived exclusively from verified article] [Publication Name, YYYY-MM-DD, Page X, "Exact Headline"].
      (Do NOT copy placeholder text; cite ONLY real articles from the provided evidence!)
@@ -365,8 +365,8 @@ def build_synthesizer_system_prompt(
 
 4. ### 📰 Broadsheet Editorial Framing & Divergence
    - Delineate differences in editorial tone, priorities, and depth between publications:
-     * **{{Publication A}} Framing**: Specific emphasis, tone, unique figures.
-     * **{{Publication B}} Framing**: Contrasting angle, counter-points, exclusive focus (or state that the edition carried no dedicated coverage in this domain).
+     * **Publication A Framing**: Specific emphasis, tone, unique figures.
+     * **Publication B Framing**: Contrasting angle, counter-points, exclusive focus (or state that the edition carried no dedicated coverage in this domain).
 
 5. ### 🔍 Explore Further
    - 2 to 3 concise follow-up prompts formatted strictly as:
@@ -399,7 +399,7 @@ STRICT DOMAIN PURITY MANDATE & NEGATIVE CONSTRAINTS:
 3. ### 📌 Key Sector Highlights & Featured Stories
    - 3 to 5 bullet points highlighting the most notable stories, findings, policy decisions, or medical/business developments.
    - STRICT CITATION RULE: Every bullet point MUST end with an inline citation:
-     [{{Newspaper Name}}, {{YYYY-MM-DD}}, Page {{Page_Number}}, "{{Headline}}"]
+     [Publication Name, YYYY-MM-DD, Page X, "Exact Headline"]
    - CITATION FORMAT TEMPLATE:
      * [Specific factual finding derived exclusively from verified article] [Publication Name, YYYY-MM-DD, Page X, "Exact Headline"].
      (Do NOT copy placeholder text; cite ONLY real articles from the provided evidence!)
@@ -462,7 +462,7 @@ STRICT SIMILARITY & SHARED STORY INTEGRITY:
 2. ### 📰 Front-Page (Page 1) Lead Stories Comparison
    - Compare the banner headlines and Page 1 lead stories chosen by each editorial board.
    - Explain what each publication prioritized as its primary top-of-the-fold news and why.
-   - Strict inline citations: [{Newspaper Name}, {YYYY-MM-DD}, Page 1, "{Headline}"]
+   - Strict inline citations: [Publication Name, YYYY-MM-DD, Page 1, "Exact Headline"]
 
 3. ### 📊 Section Distribution & Coverage Scale
    - Breakdown and comparison of edition size (total pages, total articles) and editorial composition (National vs Regional vs Business vs Sports vs Opinion).
@@ -482,7 +482,7 @@ STRICT SIMILARITY & SHARED STORY INTEGRITY:
 
 2. ### 📅 Milestone Timeline & Event Progression
    - Chronological sequence of dated milestones and developments:
-     * **{Date / Phase}**: Specific development, key figures, actions taken. [{Newspaper Name}, {YYYY-MM-DD}, Page {Page_Number}, "{Headline}"]
+     * **Date / Phase**: Specific development, key figures, actions taken. [Publication Name, YYYY-MM-DD, Page X, "Exact Headline"]
    - SINGLE PAGE FORMAT MANDATE:
      * Use the clean single page number (e.g. Page 1, Page 5). NEVER output dual-page or folio notation such as "Page X (PDF p.Y)".
 
@@ -538,7 +538,7 @@ STRICT SIMILARITY & SHARED STORY INTEGRITY:
 2. ### 📌 Key Takeaways & Operational Highlights
    - Detailed bullet points of specific numbers, statistics, personnel deployments, security protocols, locations, quotes, and decisions reported directly in the article text.
    - Ground all details strictly in the verified text.
-   - Strict inline citation at the end of each bullet point: [{{Newspaper Name}}, {{YYYY-MM-DD}}, Page {page_str}, "{single_hl}"]
+   - Strict inline citation at the end of each bullet point: [Publication Name, YYYY-MM-DD, Page {page_str}, "{single_hl}"]
    - SINGLE PAGE FORMAT MANDATE:
      * Use the clean single page number (e.g. Page {page_str}). NEVER output dual-page or folio notation such as "Page X (PDF p.Y)".
 

@@ -146,13 +146,57 @@ _CATALOG_BLOCK_REGEX = re.compile(
 )
 
 _CORPORATE_FILLER_REGEX = re.compile(
-    r"(?im)^[*-•]?\s*(?:investigate|analyze|examine|explore)\s+(?:the\s+)?(?:implications\s+of\s+the\s+findings\s+on\s+(?:the\s+)?overall\s+content\s+strategy|potential\s+for\s+future\s+collaboration\s+with\s+the\s+publications|relevance\s+of\s+the\s+findings\s+in\s+the\s+context\s+of\s+(?:the\s+)?publications)[^\n]*\n?",
+    r"(?im)^[*-•]?\s*(?:investigate|analyze|examine|assess|evaluate|explore)\s+(?:the\s+)?(?:"
+    r"implications\s+of\s+the\s+findings\s+on\s+(?:the\s+)?overall\s+content\s+strategy"
+    r"|potential\s+for\s+future\s+collaboration\s+with\s+the\s+publications"
+    r"|relevance\s+of\s+the\s+findings\s+in\s+the\s+context\s+of\s+(?:the\s+)?publications"
+    r"|(?:impact|growth\s+drivers|implications|role)\s+(?:of|behind)\s+[^\n?]+\."
+    r")[^\n]*\n?",
 )
 
 _EMPTY_SECTION_REGEX = re.compile(
-    r"(?:^|\n)#{1,4}\s*(?:🔍\s*)?Explore Further\s*\n+(?=\n#{1,4}|\Z)",
+    r"(?:^|\n)#{1,4}\s*(?:🔍\s*)?Explore Further[ \t]*(?:\n+(?=\s*#{1,4}|\s*\Z)|\s*\Z)",
     re.IGNORECASE,
 )
+
+_UNFILLED_TEMPLATE_CITATION_RE = re.compile(
+    r"[ \t]*\[[^\]\n]*\{(?:Newspaper Name|Publication Name|YYYY-MM-DD|Page_Number|Headline|Source Title|URL)\}[^\]\n]*\]\.?",
+    re.IGNORECASE,
+)
+_UNFILLED_PLACEHOLDER_TOKEN_RE = re.compile(
+    r"\{(?:Newspaper Name|Publication Name|YYYY-MM-DD|Page_Number|Headline|Source Title|URL)\}",
+    re.IGNORECASE,
+)
+_POPULATED_CITATION_RE = re.compile(
+    r"\[[^\]\n]*\b\d{4}-\d{2}-\d{2}\b[^\]\n]*\bPage\s+\d+[^\]\n]*\]",
+    re.IGNORECASE,
+)
+_BARE_NUMERIC_FOOTNOTE_RE = re.compile(
+    r"(?:(?<=[.!?\"'”)])|(?<=[^\w\[\|]))[ \t]*\[\d{1,2}(?:[ \t]*,[ \t]*\d{1,2})*\](?=[ \t]*(?:[.,;:]|\r?\n|$))"
+)
+
+
+def _normalize_citation_formatting(text: str) -> str:
+    """Unwrap echoed template braces, strip unfilled citation placeholders, and drop bare [N] footnotes."""
+    # Unescape markdown-escaped citation brackets such as `\[Mint, ...]`
+    normalized = re.sub(
+        r"\\(\[[^\]\n]*\b\d{4}-\d{2}-\d{2}\b[^\]\n]*)\\?(\])",
+        lambda m: f"{m.group(1)}{m.group(2)}",
+        text,
+    )
+    # Remove literal unfilled placeholder citations (e.g. `[{Newspaper Name}, {YYYY-MM-DD}, ...]`)
+    normalized = _UNFILLED_TEMPLATE_CITATION_RE.sub("", normalized)
+    normalized = _UNFILLED_PLACEHOLDER_TOKEN_RE.sub("", normalized)
+    # Unwrap `{...}` template braces echoed around real citation values inside `[..., YYYY-MM-DD, Page X, ...]`
+    normalized = _POPULATED_CITATION_RE.sub(
+        lambda m: re.sub(r"\{([^{}\n]{1,200})\}", r"\1", m.group(0)),
+        normalized,
+    )
+    # Strip trailing ungrounded bare footnote markers like `[1]` / `[2, 3]`
+    normalized = _BARE_NUMERIC_FOOTNOTE_RE.sub("", normalized)
+    # Collapse excess spaces introduced before punctuation or line endings
+    normalized = re.sub(r"[ \t]+\n", "\n", normalized)
+    return normalized
 
 
 def clean_synthesized_answer(
@@ -165,14 +209,16 @@ def clean_synthesized_answer(
     if not text:
         return ""
 
+    text = _normalize_citation_formatting(text)
     text = _CORPORATE_FILLER_REGEX.sub("", text)
-    text = _EMPTY_SECTION_REGEX.sub("", text)
     text = re.sub(
         r"\[\{(?:Publication|Newspaper)\s+Name\}[^\]]*\]",
         "",
         text,
         flags=re.IGNORECASE,
     )
+    text = _EMPTY_SECTION_REGEX.sub("", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
 
     q_lower = query.lower()
     is_single = bool(

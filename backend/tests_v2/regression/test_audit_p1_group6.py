@@ -180,3 +180,89 @@ def test_f16_sanitize_prompt_injection_blocks_zero_width_markdown_and_overrides(
 
     normal_news = "The Senate failed to override the presidential veto on housing rules yesterday."
     assert sanitize_prompt_injection(normal_news) == normal_news
+
+
+def test_f29_synthesizer_removes_brace_placeholders_bare_footnotes_and_explore_filler() -> None:
+    """Reproduces F-29: prompts leak {Headline}/{Newspaper Name}, bare [1]..[6] footnotes, and empty Explore filler."""
+    from app.agent.models import AnswerBlueprint, SectionSpec
+    from app.agent.synthesizer import clean_synthesized_answer
+    from app.agent.synthesizer_prompts import (
+        SYNTHESIZER_SYSTEM_PROMPT,
+        build_synthesizer_system_prompt,
+        compile_structure_from_blueprint,
+    )
+
+    # 1. Prompts must not instruct LLMs with curly-braced placeholder templates
+    forbidden_placeholders = [
+        "{Newspaper Name}",
+        "{Publication Name}",
+        "{YYYY-MM-DD}",
+        "{Page_Number}",
+        "{Headline}",
+        "{Source Title}",
+        "{URL}",
+        "{Publication A}",
+        "{Publication B}",
+    ]
+    sample_prompts = [
+        SYNTHESIZER_SYSTEM_PROMPT,
+        build_synthesizer_system_prompt("cross_newspaper_comparison", "Compare Mint and Pioneer"),
+        build_synthesizer_system_prompt("article_catalog", "List all Mint articles"),
+        build_synthesizer_system_prompt("thematic_timeline", "Timeline of policy changes"),
+        build_synthesizer_system_prompt(
+            "factual_lookup",
+            'Summarize "Adani coal plan"',
+            [{"article_id": 101, "headline": "Adani coal plan", "pages": [5]}],
+        ),
+        compile_structure_from_blueprint(
+            AnswerBlueprint(
+                user_intent="factual_lookup",
+                overall_tone="executive_brief",
+                sections=[
+                    SectionSpec(
+                        title="### 📌 Highlights",
+                        format_type="bullet_list",
+                        content_focus="Key numbers",
+                        target_length="3 bullets",
+                    )
+                ],
+            )
+        ),
+    ]
+    for prompt_txt in sample_prompts:
+        for placeholder in forbidden_placeholders:
+            assert placeholder not in prompt_txt
+
+    # 2. Output cleaner strips literal {..} wrappers inside citations, bare [1] footnotes, and generic Explore filler
+    raw_answer = (
+        "### ⚡ Executive Summary\n\n"
+        "The Pioneer covered Delhi Diwali smog. "
+        '[{The Pioneer}, 2026-11-10, Page 1, "{Delhi wakes up to toxic Diwali morning as AQI breaches 2,283}"]\n\n'
+        "### 📌 Key Verified Facts\n\n"
+        "* The Supreme Court reviewed Governor deadlines on state bills. [2]\n"
+        "* Green hydrogen subsidies expanded to 1,500 MW. [6]\n"
+        '* Placeholder line [{Newspaper Name}, {YYYY-MM-DD}, Page {Page_Number}, "{Headline}"]\n\n'
+        "### 🔍 Explore Further\n\n"
+        "* Investigate the impact of food inflation pressures on the RBI's monetary policy decisions.\n"
+        "* Examine the implications of the RBI's decision to maintain the repo rate steady.\n"
+    )
+    cleaned = clean_synthesized_answer(raw_answer, "Compare Pioneer and HT", "cross_newspaper_comparison")
+    assert "{The Pioneer}" not in cleaned
+    assert "{Delhi wakes up" not in cleaned
+    assert "[The Pioneer, 2026-11-10, Page 1, \"Delhi wakes up to toxic Diwali morning as AQI breaches 2,283\"]" in cleaned
+    assert "{Newspaper Name}" not in cleaned
+    assert "{Headline}" not in cleaned
+    assert " [2]" not in cleaned
+    assert " [6]" not in cleaned
+    assert "Investigate the impact of food inflation" not in cleaned
+    assert "Explore Further" not in cleaned
+
+    # 3. Valid grounded follow-up questions in Explore Further must be preserved
+    valid_explore = (
+        "### ⚡ Executive Summary\n\nBrief answer.\n\n"
+        "### 🔍 Explore Further\n\n"
+        "> 💡 Explore: How did RBI food inflation forecasts shift across Q2?\n"
+    )
+    preserved = clean_synthesized_answer(valid_explore, "RBI rate", "factual_lookup")
+    assert "### 🔍 Explore Further" in preserved
+    assert "> 💡 Explore: How did RBI food inflation forecasts shift across Q2?" in preserved
