@@ -648,10 +648,20 @@ class SQLAnalyticsEngine:
                     if not (set(m.get("pages") or ([m.get("page_number")] if m.get("page_number") is not None else [])) & excl_pnums)
                 ]
 
-            # Compute word count analytics on filtered manifest
+            # Compute word count & breakdown analytics on filtered manifest
             wc_list = [m["word_count"] for m in filtered_manifest if m.get("word_count")]
             avg_wc = round(sum(wc_list) / len(wc_list), 2) if wc_list else 0.0
             total_wc = sum(wc_list)
+            filtered_section_counts: dict[str, int] = {}
+            filtered_type_counts: dict[str, int] = {}
+            filtered_category_counts: dict[str, int] = {}
+            for fm in filtered_manifest:
+                f_sec = str(fm.get("section") or "General")
+                filtered_section_counts[f_sec] = filtered_section_counts.get(f_sec, 0) + 1
+                f_type = str(fm.get("article_type") or "news")
+                filtered_type_counts[f_type] = filtered_type_counts.get(f_type, 0) + 1
+                f_cat = str(fm.get("category") or f_sec)
+                filtered_category_counts[f_cat] = filtered_category_counts.get(f_cat, 0) + 1
 
             if section is not None or page_number is not None:
                 return filtered_manifest
@@ -665,14 +675,14 @@ class SQLAnalyticsEngine:
                 "category_filter": category_filter,
                 "total_articles": len(filtered_manifest),
                 "total_issue_articles": len(articles),
-                "total_pages": len(issue.pages),
+                "total_pages": issue.total_pages or len(issue.pages),
                 "avg_word_count": avg_wc,
                 "total_words": total_wc,
                 "min_word_count": min(wc_list) if wc_list else 0,
                 "max_word_count": max(wc_list) if wc_list else 0,
-                "section_breakdown": section_counts,
-                "type_breakdown": type_counts,
-                "category_breakdown": category_counts,
+                "section_breakdown": filtered_section_counts,
+                "type_breakdown": filtered_type_counts,
+                "category_breakdown": filtered_category_counts,
                 "articles": filtered_manifest,
             }
 
