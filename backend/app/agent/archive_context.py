@@ -52,7 +52,8 @@ The archive is stored in a relational MySQL database with the following core tab
    - Purpose: Broadsheet newspaper pages.
 
 7. `photos`:
-   - Primary Columns: `id` (INT PK), `article_id` (INT FK -> articles.id), `issue_id` (INT FK -> issues.id), `page_number` (INT), `visual_type` (VARCHAR: 'photo', 'infographic', 'chart', 'map'), `caption` (TEXT).
+   - Primary Columns: `id` (INT PK), `article_id` (INT FK -> articles.id), `page_id` (INT FK -> pages.id), `bbox_json` (JSON), `visual_type` (VARCHAR: 'photo', 'infographic', 'data_chart', 'chart', 'table', 'map', 'logo', 'decorative'), `caption` (TEXT), `vlm_description` (TEXT), `object_key` (VARCHAR).
+   - CRITICAL SCHEMA RULE: `photos` has NO `issue_id` or `page_number` column. To filter visual assets by issue or page number, JOIN `pages` on `photos.page_id = pages.id` or `articles` on `photos.article_id = articles.id`.
    - Purpose: Visual assets and infographics linked to articles and pages."""
 
 ARCHIVE_SCHEMA: dict[str, frozenset[str]] = {
@@ -82,7 +83,16 @@ ARCHIVE_SCHEMA: dict[str, frozenset[str]] = {
     }),
     "article_categories": frozenset({"id", "name"}),
     "pages": frozenset({"id", "issue_id", "page_number", "is_advertisement_page"}),
-    "photos": frozenset({"id", "article_id", "page_id", "caption", "visual_type"}),
+    "photos": frozenset({
+        "id",
+        "article_id",
+        "page_id",
+        "bbox_json",
+        "caption",
+        "vlm_description",
+        "visual_type",
+        "object_key",
+    }),
     "entities": frozenset({"id", "name", "type"}),
     "article_entities": frozenset({
         "article_id",

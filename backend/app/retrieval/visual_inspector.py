@@ -20,6 +20,31 @@ from app.models.newspaper import Issue, Newspaper
 
 logger = get_logger(__name__)
 
+VISUAL_DATA_TYPES: tuple[str, ...] = (
+    "data_chart",
+    "chart",
+    "infographic",
+    "table",
+    "map",
+)
+INSPECTABLE_VISUAL_TYPES: tuple[str, ...] = (*VISUAL_DATA_TYPES, "photo")
+
+
+def _extract_photo_bboxes(raw_bbox: Any) -> list[Any]:
+    """Normalize list- or dict-encoded Photo.bbox_json into a bbox list."""
+    if not raw_bbox:
+        return []
+    if isinstance(raw_bbox, list):
+        return list(raw_bbox)
+    if isinstance(raw_bbox, dict):
+        if isinstance(raw_bbox.get("bbox"), list):
+            return list(raw_bbox["bbox"])
+        if isinstance(raw_bbox.get("bboxes"), list):
+            return list(raw_bbox["bboxes"])
+        if all(k in raw_bbox for k in ("x0", "y0", "x1", "y1")):
+            return [raw_bbox["x0"], raw_bbox["y0"], raw_bbox["x1"], raw_bbox["y1"]]
+    return []
+
 
 class VisualInspectionEngine:
     """Engine for resolving, transcribing, and formatting visual assets from broadsheet archives."""
@@ -242,7 +267,7 @@ class VisualInspectionEngine:
                     comp_res = await session.execute(comp_stmt)
                     companion_photos = comp_res.scalars().all()
                     for cp in companion_photos:
-                        if cp.visual_type in ("data_chart", "infographic", "table") and len(photos_to_process) < 6:
+                        if cp.visual_type in VISUAL_DATA_TYPES and len(photos_to_process) < 6:
                             photos_to_process.append(cp)
 
         # Strategy B: Target headline resolved from query citation or context, find article
@@ -347,7 +372,7 @@ class VisualInspectionEngine:
             )
             res = await session.execute(stmt)
             all_photos = res.scalars().all()
-            charts = [p for p in all_photos if p.visual_type in ("data_chart", "infographic", "table")]
+            charts = [p for p in all_photos if p.visual_type in VISUAL_DATA_TYPES]
             other = [p for p in all_photos if p not in charts]
             photos_to_process = (charts + other)[:6]
 
@@ -439,7 +464,7 @@ class VisualInspectionEngine:
                 )
                 p_res = await session.execute(p_stmt)
                 all_art_photos = p_res.scalars().all()
-                charts = [p for p in all_art_photos if p.visual_type in ("data_chart", "infographic", "table")]
+                charts = [p for p in all_art_photos if p.visual_type in VISUAL_DATA_TYPES]
                 other = [p for p in all_art_photos if p not in charts]
                 photos_to_process = (charts + other)[:6]
 
@@ -455,7 +480,7 @@ class VisualInspectionEngine:
                 p_search_stmt = (
                     select(Photo)
                     .join(Article, Photo.article_id == Article.id)
-                    .where(Photo.visual_type.in_(["data_chart", "infographic", "table", "photo"]))
+                    .where(Photo.visual_type.in_(INSPECTABLE_VISUAL_TYPES))
                     .options(
                         selectinload(Photo.article)
                         .selectinload(Article.issue)
@@ -581,7 +606,7 @@ class VisualInspectionEngine:
             "newspaper_name": np_name,
             "issue_date": iss_d,
             "pages": [page_val],
-            "bboxes": target_photo.bbox_json.get("bbox", []) if target_photo.bbox_json else [],
+            "bboxes": _extract_photo_bboxes(target_photo.bbox_json),
             "snippet": snippet,
             "prominence_score": 1.0,
             "source_tool": "inspect_visual_asset",
