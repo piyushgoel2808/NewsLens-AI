@@ -172,3 +172,93 @@ def test_f20_evaluator_preserves_articles_with_error_substring() -> None:
     )
     kept = ev.filter_evidence([terror_article, synthetic_err_1], query="Delhi terror probe", archetype="factual_lookup")
     assert [it["article_id"] for it in kept] == [101]
+
+
+@pytest.mark.asyncio
+async def test_f22_event_clustering_returns_distinct_headlines_without_pipe_bug() -> None:
+    """Protects F-22: get_top_events and get_common_events return separate sample_headlines even with commas."""
+    from datetime import date
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.dialects.mysql import JSON as MySQLJSON
+    from sqlalchemy.dialects.mysql import LONGTEXT
+    from sqlalchemy.ext.compiler import compiles
+    from sqlalchemy.orm import Session
+
+    import app.models.article  # noqa: F401
+    import app.models.entity  # noqa: F401
+    import app.models.newspaper  # noqa: F401
+    from app.analytics.event_clustering import get_common_events, get_top_events
+    from app.models.article import Article
+    from app.models.entity import ArticleEvent, Event
+    from app.models.newspaper import Issue, Newspaper
+
+    @compiles(LONGTEXT, "sqlite")
+    def _compile_longtext(type_: Any, compiler: Any, **kw: Any) -> str:
+        return "TEXT"
+
+    @compiles(MySQLJSON, "sqlite")
+    def _compile_json(type_: Any, compiler: Any, **kw: Any) -> str:
+        return "TEXT"
+
+    class _SyncSessionAdapter:
+        def __init__(self, session: Session) -> None:
+            self._s = session
+
+        async def execute(self, stmt: Any, *args: Any, **kwargs: Any) -> Any:
+            return self._s.execute(stmt, *args, **kwargs)
+
+    engine = create_engine("sqlite:///:memory:")
+    for tbl in (
+        Newspaper.__table__,
+        Issue.__table__,
+        Article.__table__,
+        Event.__table__,
+        ArticleEvent.__table__,
+    ):
+        tbl.create(engine)
+
+    with Session(engine) as sync_db:
+        np1 = Newspaper(id=1, name="The Pioneer", default_language="en")
+        np2 = Newspaper(id=2, name="Hindustan Times", default_language="en")
+        iss1 = Issue(id=1, newspaper_id=1, issue_date=date(2026, 11, 10), edition="Delhi", language="en")
+        iss2 = Issue(id=2, newspaper_id=2, issue_date=date(2026, 11, 10), edition="Delhi", language="en")
+        a1 = Article(
+            id=1,
+            issue_id=1,
+            headline="Delhi wakes up to toxic smog, AQI breaches 2,283",
+            full_text="Smog blanketed Delhi.",
+            article_type="news",
+            word_count=20,
+            prominence_score=0.95,
+        )
+        a2 = Article(
+            id=2,
+            issue_id=2,
+            headline="Capital chokes on Diwali haze, schools shut",
+            full_text="Visibility dropped across NCR.",
+            article_type="news",
+            word_count=25,
+            prominence_score=0.90,
+        )
+        ev = Event(id=10, name="Delhi AQI Crisis", canonical_date=date(2026, 11, 10))
+        sync_db.add_all([np1, np2, iss1, iss2, a1, a2, ev])
+        sync_db.flush()
+        sync_db.add_all([ArticleEvent(article_id=1, event_id=10), ArticleEvent(article_id=2, event_id=10)])
+        sync_db.commit()
+
+        async_db = _SyncSessionAdapter(sync_db)
+        top_events = await get_top_events(async_db, limit=5)  # type: ignore[arg-type]
+        common_events = await get_common_events(async_db, limit=5)  # type: ignore[arg-type]
+
+        expected = {
+            "Delhi wakes up to toxic smog, AQI breaches 2,283",
+            "Capital chokes on Diwali haze, schools shut",
+        }
+        assert len(top_events) == 1
+        assert len(top_events[0]["sample_headlines"]) == 2
+        assert set(top_events[0]["sample_headlines"]) == expected
+
+        assert len(common_events) == 1
+        assert len(common_events[0]["sample_headlines"]) == 2
+        assert set(common_events[0]["sample_headlines"]) == expected

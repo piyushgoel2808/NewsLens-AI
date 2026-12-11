@@ -191,6 +191,60 @@ async def cluster_articles_into_events(
     return created_events
 
 
+async def _format_event_rows(
+    db: AsyncSession,
+    rows: Sequence[Any],
+    limit_per_event: int = 3,
+) -> list[dict[str, Any]]:
+    """Format event aggregate rows and fetch distinct per-event sample headlines safely."""
+    if not rows:
+        return []
+
+    event_ids = [r[0] for r in rows]
+    headlines_by_event: dict[int, list[str]] = defaultdict(list)
+    seen_by_event: dict[int, set[str]] = defaultdict(set)
+
+    hl_stmt = (
+        select(ArticleEvent.event_id, Article.headline)
+        .join(Article, Article.id == ArticleEvent.article_id)
+        .where(ArticleEvent.event_id.in_(event_ids))
+        .order_by(ArticleEvent.event_id, desc(Article.prominence_score), Article.id)
+    )
+    hl_res = await db.execute(hl_stmt)
+    hl_rows = hl_res.all()
+    if hl_rows and len(hl_rows[0]) == 2:
+        for eid, hl in hl_rows:
+            hl_clean = str(hl or "").strip()
+            if (
+                hl_clean
+                and hl_clean not in seen_by_event[eid]
+                and len(headlines_by_event[eid]) < limit_per_event
+            ):
+                seen_by_event[eid].add(hl_clean)
+                headlines_by_event[eid].append(hl_clean)
+
+    formatted: list[dict[str, Any]] = []
+    for r in rows:
+        eid = r[0]
+        if eid in headlines_by_event:
+            sample_headlines = headlines_by_event[eid]
+        else:
+            raw_hl = str(r[6] or "")
+            sep = "|" if "|" in raw_hl else ","
+            sample_headlines = [h.strip() for h in raw_hl.split(sep) if h.strip()][:limit_per_event]
+
+        formatted.append({
+            "event_id": eid,
+            "name": r[1],
+            "canonical_date": str(r[2]) if r[2] else None,
+            "article_count": int(r[3] or 0),
+            "newspaper_count": int(r[4] or 0),
+            "newspapers": [n.strip() for n in str(r[5] or "").split(",") if n.strip()],
+            "sample_headlines": sample_headlines,
+        })
+    return formatted
+
+
 async def get_top_events(
     db: AsyncSession,
     start_date: date | None = None,
@@ -227,20 +281,7 @@ async def get_top_events(
     )
 
     res = await db.execute(stmt)
-    rows = res.all()
-
-    formatted: list[dict[str, Any]] = []
-    for r in rows:
-        formatted.append({
-            "event_id": r[0],
-            "name": r[1],
-            "canonical_date": str(r[2]) if r[2] else None,
-            "article_count": int(r[3] or 0),
-            "newspaper_count": int(r[4] or 0),
-            "newspapers": [n.strip() for n in str(r[5] or "").split(",") if n.strip()],
-            "sample_headlines": [h.strip() for h in str(r[6] or "").split("|") if h.strip()][:3],
-        })
-    return formatted
+    return await _format_event_rows(db, res.all())
 
 
 async def get_common_events(
@@ -283,17 +324,4 @@ async def get_common_events(
     )
 
     res = await db.execute(stmt)
-    rows = res.all()
-
-    formatted: list[dict[str, Any]] = []
-    for r in rows:
-        formatted.append({
-            "event_id": r[0],
-            "name": r[1],
-            "canonical_date": str(r[2]) if r[2] else None,
-            "article_count": int(r[3] or 0),
-            "newspaper_count": int(r[4] or 0),
-            "newspapers": [n.strip() for n in str(r[5] or "").split(",") if n.strip()],
-            "sample_headlines": [h.strip() for h in str(r[6] or "").split("|") if h.strip()][:3],
-        })
-    return formatted
+    return await _format_event_rows(db, res.all())
