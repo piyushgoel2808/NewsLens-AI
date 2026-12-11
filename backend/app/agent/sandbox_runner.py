@@ -169,6 +169,86 @@ def _validate_readonly_sql(statement: Any) -> None:
         )
 
 
+class _CompatRow(tuple[Any, ...]):
+    """Tuple-compatible SQL result row supporting int indices, string column keys, and attribute access."""
+
+    _col_map: dict[str, Any]
+
+    def __new__(cls, row: Any) -> _CompatRow:
+        if isinstance(row, _CompatRow):
+            return row
+        mapping = dict(getattr(row, "_mapping", {}) or {})
+        values = tuple(row) if not isinstance(row, dict) else tuple(row.values())
+        if not mapping and isinstance(row, dict):
+            mapping = dict(row)
+        inst = super().__new__(cls, values)
+        object.__setattr__(inst, "_col_map", mapping)
+        return inst
+
+    def __getitem__(self, key: Any) -> Any:
+        if isinstance(key, str):
+            return self._col_map[key]
+        return super().__getitem__(key)
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(f"Access to private attribute '{name}' is restricted.")
+        col_map = object.__getattribute__(self, "_col_map")
+        if name in col_map:
+            return col_map[name]
+        raise AttributeError(f"Row has no column '{name}'")
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self._col_map.get(key, default)
+
+    def keys(self) -> list[str]:
+        return list(self._col_map.keys())
+
+
+def _wrap_row(row: Any) -> Any:
+    if row is None or isinstance(row, _CompatRow):
+        return row
+    if hasattr(row, "_mapping") or isinstance(row, dict):
+        return _CompatRow(row)
+    return row
+
+
+class _CompatResultProxy:
+    """Result proxy wrapping rows with _CompatRow so tuple index and mapping key access both work."""
+
+    def __init__(self, result: Any) -> None:
+        self._result = result
+
+    def fetchone(self) -> Any:
+        return _wrap_row(self._result.fetchone())
+
+    def fetchall(self) -> list[Any]:
+        return [_wrap_row(r) for r in self._result.fetchall()]
+
+    def fetchmany(self, size: int | None = None) -> list[Any]:
+        rows = self._result.fetchmany(size) if size is not None else self._result.fetchmany()
+        return [_wrap_row(r) for r in rows]
+
+    def first(self) -> Any:
+        return _wrap_row(self._result.first())
+
+    def one(self) -> Any:
+        return _wrap_row(self._result.one())
+
+    def one_or_none(self) -> Any:
+        return _wrap_row(self._result.one_or_none())
+
+    def all(self) -> list[Any]:
+        return [_wrap_row(r) for r in self._result.all()]
+
+    def __iter__(self) -> Any:
+        for row in self._result:
+            yield _wrap_row(row)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._result, name)
+
+
 class _ReadOnlySessionProxy:
     """Read-only proxy around SQLAlchemy AsyncSession that blocks mutations and destructive SQL."""
 
@@ -177,7 +257,10 @@ class _ReadOnlySessionProxy:
 
     async def execute(self, statement: Any, *args: Any, **kwargs: Any) -> Any:
         _validate_readonly_sql(statement)
-        return await self._session.execute(statement, *args, **kwargs)
+        res = await self._session.execute(statement, *args, **kwargs)
+        if res is not None and not isinstance(res, (str, bytes, int, float, bool, list, tuple, dict)) and callable(getattr(res, "fetchall", None)):
+            return _CompatResultProxy(res)
+        return res
 
     async def scalar(self, statement: Any, *args: Any, **kwargs: Any) -> Any:
         _validate_readonly_sql(statement)

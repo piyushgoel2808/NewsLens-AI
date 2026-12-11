@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import contextlib
 import json
 import re
@@ -209,7 +210,33 @@ class ToolMaker:
             if not cl.endswith("\\"):
                 cl = cl.rstrip()
             cleaned_lines.append(cl)
-        return "\n".join(cleaned_lines).strip()
+        result = "\n".join(cleaned_lines).strip()
+
+        # F-11: Recover from over-escaped quotes emitted by LLMs (e.g., \"\"\" or \")
+        # only when raw code fails AST parsing so legitimate valid Python string escapes remain intact.
+        try:
+            ast.parse(result)
+            return result
+        except SyntaxError:
+            pass
+
+        step1 = result.replace('\\"\\"\\"', '"""').replace("\\'\\'\\'", "'''")
+        if step1 != result:
+            try:
+                ast.parse(step1)
+                return step1
+            except SyntaxError:
+                result = step1
+
+        if '\\"' in result or "\\'" in result:
+            step2 = result.replace('\\"', '"').replace("\\'", "'")
+            try:
+                ast.parse(step2)
+                return step2
+            except SyntaxError:
+                return result
+
+        return result
 
     def _resolve_provider(self, model_override: str | None = None) -> Any:
         """Resolve LLM provider for tool code generation via shared failover candidates."""

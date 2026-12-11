@@ -490,7 +490,10 @@ class Settings(BaseSettings):
     database_url: str | None = Field(default=None, validation_alias="DATABASE_URL")
 
     # --- Dynamic Tool Generation ---
-    enable_dynamic_tools: bool = True
+    enable_dynamic_tools: bool = Field(
+        default=True,
+        validation_alias="ENABLE_DYNAMIC_TOOLS",
+    )
     dynamic_tool_timeout_seconds: int = 10
     dynamic_tool_max_memory_mb: int = 256
     dynamic_tool_max_retries: int = 2
@@ -613,6 +616,9 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "LAPTOP_ADMIN_PIN must be set to a non-default value when APP_ENV=production"
                 )
+            # F-11: Default dynamic runtime code execution OFF in production unless explicitly enabled
+            if "enable_dynamic_tools" not in self.model_fields_set:
+                self.enable_dynamic_tools = False
         return self
 
     def get_openrouter_keys(self) -> list[str]:

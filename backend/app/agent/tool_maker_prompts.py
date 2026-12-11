@@ -12,12 +12,12 @@ _TOOL_MAKER_HEADER = """You are an expert Python data analyst and software engin
 Your task is to write an asynchronous Python function `analyze(db, query, context)` that executes SQL queries against the newspaper archive and computes custom statistical or analytical findings to directly answer the user's question.
 """
 
-_TOOL_MAKER_BODY = r"""### CONTRACT & FUNCTION SIGNATURE
+_TOOL_MAKER_BODY = r'''### CONTRACT & FUNCTION SIGNATURE
 You MUST write a function with this exact signature:
 
 ```python
 async def analyze(db, query: str, context: dict) -> dict:
-    \"\"\"
+    """
     Args:
         db: SQLAlchemy AsyncSession connected to the database (or None if mock/test).
         query: Raw question from the user.
@@ -27,11 +27,11 @@ async def analyze(db, query: str, context: dict) -> dict:
             - 'summary': str (Detailed Markdown summary of findings, mathematical numbers, and insights)
             - 'data': list[dict] (Optional list of article records with keys: 'article_id', 'headline', 'newspaper_name', 'issue_date', 'snippet')
             - 'metadata': dict (Dictionary of computed metrics like correlation, mean, variance, counts)
-    \"\"\"
+    """
 ```
 
 ### CRITICAL RULES & CONSTRAINTS
-1. **Parameterized Queries**: ALWAYS use SQLAlchemy `text(\"SELECT ... WHERE col = :val\")` with dictionary parameters: `await db.execute(text(...), {\"val\": ...})`.
+1. **Parameterized Queries**: ALWAYS use SQLAlchemy `text("SELECT ... WHERE col = :val")` with dictionary parameters: `await db.execute(text(...), {"val": ...})`.
 2. **NO String Interpolation in SQL**: NEVER use f-strings or `.format()` inside SQL query strings.
 3. **Libraries Allowed**: `sqlalchemy` (`text`), `pandas` (as `pd`), `numpy` (as `np`), `scipy.stats`, `math`, `statistics`, `collections`, `datetime`, `json`, `re`.
 4. **Security Restrictions**: NO file I/O (`open`), NO subprocess, NO network calls, NO `os`, NO `sys`, NO `eval`, NO `exec`.
@@ -79,7 +79,7 @@ async def analyze(db, query: str, context: dict) -> dict:
             "metadata": {},
         }
 
-    stmt = text(\"\"\"
+    stmt = text("""
         SELECT i.issue_date, n.name AS newspaper_name, COUNT(a.id) AS article_count
         FROM articles a
         JOIN issues i ON a.issue_id = i.id
@@ -87,7 +87,7 @@ async def analyze(db, query: str, context: dict) -> dict:
         WHERE n.name IN ('Hindustan Times', 'The Goan')
         GROUP BY i.issue_date, n.name
         ORDER BY i.issue_date ASC
-    \"\"\")
+    """)
     res = await db.execute(stmt)
     rows = res.fetchall()
 
@@ -113,7 +113,7 @@ async def analyze(db, query: str, context: dict) -> dict:
         }
 
     corr = float(pivot["Hindustan Times"].corr(pivot["The Goan"]))
-    summary = f"### Pearson Correlation Analysis\\n\\n- **Correlation Coefficient**: {corr:.4f}\\n- **Overlapping Dates Evaluated**: {len(pivot)}\\n"
+    summary = f"### Pearson Correlation Analysis\n\n- **Correlation Coefficient**: {corr:.4f}\n- **Overlapping Dates Evaluated**: {len(pivot)}\n"
 
     return {
         "summary": summary,
@@ -136,14 +136,14 @@ async def analyze(db, query: str, context: dict) -> dict:
             "metadata": {},
         }
 
-    stmt = text(\"\"\"
+    stmt = text("""
         SELECT c.name AS category, a.word_count, a.id AS article_id, a.headline, i.issue_date, n.name AS newspaper_name
         FROM articles a
         JOIN article_categories c ON a.category_id = c.id
         JOIN issues i ON a.issue_id = i.id
         JOIN newspapers n ON i.newspaper_id = n.id
         WHERE a.word_count > 0
-    \"\"\")
+    """)
     res = await db.execute(stmt)
     rows = res.fetchall()
 
@@ -173,7 +173,7 @@ async def analyze(db, query: str, context: dict) -> dict:
     grouped = grouped.sort_values(by="var", ascending=False)
 
     lines = [
-        "### Article Word Count Distribution & Variance by Category\\n",
+        "### Article Word Count Distribution & Variance by Category\n",
         "| Category | Total Articles | Mean Words | Median | Variance | Std Dev |",
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
@@ -185,7 +185,7 @@ async def analyze(db, query: str, context: dict) -> dict:
         )
 
     return {
-        "summary": "\\n".join(lines),
+        "summary": "\n".join(lines),
         "data": df.head(10).to_dict(orient="records"),
         "metadata": {
             "top_variance_category": (
@@ -210,7 +210,7 @@ async def analyze(db, query: str, context: dict) -> dict:
         }
 
     # Query issues and pages for matching newspaper and date
-    stmt = text(\"\"\"
+    stmt = text("""
         SELECT n.name AS newspaper_name, i.issue_date, i.total_pages, COUNT(p.id) AS page_count
         FROM issues i
         JOIN newspapers n ON i.newspaper_id = n.id
@@ -225,7 +225,7 @@ async def analyze(db, query: str, context: dict) -> dict:
         )
         GROUP BY n.name, i.issue_date, i.total_pages
         LIMIT 5
-    \"\"\")
+    """)
 
     # Prioritize pre-normalized context parameters over query regex parsing
     target_dt = context.get("target_date")
@@ -312,7 +312,7 @@ async def analyze(db, query: str, context: dict) -> dict:
     target_date = context.get("target_date") or context.get("issue_date")
     newspaper_name = context.get("newspaper_name") or "Hindustan Times"
 
-    stmt = text(\"\"\"
+    stmt = text("""
         SELECT a.id AS article_id, a.headline, a.word_count, ap.page_number, n.name AS newspaper_name, i.issue_date
         FROM articles a
         JOIN article_pages ap ON a.id = ap.article_id
@@ -322,7 +322,7 @@ async def analyze(db, query: str, context: dict) -> dict:
           AND (:target_date IS NULL OR i.issue_date = :target_date)
           AND (:np_name IS NULL OR LOWER(n.name) LIKE LOWER(:np_name))
         ORDER BY a.prominence_score DESC
-    \"\"\")
+    """)
 
     res = await db.execute(stmt, {
         "page_number": target_page,
@@ -344,13 +344,13 @@ async def analyze(db, query: str, context: dict) -> dict:
     total_words = int(valid_words.sum()) if not valid_words.empty else 0
 
     summary = (
-        f"### Page {target_page} Article Word Count Analytics\\n\\n"
-        f"- **Newspaper**: {df.iloc[0]['newspaper_name']}\\n"
-        f"- **Date**: {df.iloc[0]['issue_date']}\\n"
-        f"- **Page Number**: {target_page}\\n"
-        f"- **Total Articles Found**: {len(df)}\\n"
-        f"- **Average Word Count**: {avg_words:.1f} words\\n"
-        f"- **Total Words on Page**: {total_words:,} words\\n"
+        f"### Page {target_page} Article Word Count Analytics\n\n"
+        f"- **Newspaper**: {df.iloc[0]['newspaper_name']}\n"
+        f"- **Date**: {df.iloc[0]['issue_date']}\n"
+        f"- **Page Number**: {target_page}\n"
+        f"- **Total Articles Found**: {len(df)}\n"
+        f"- **Average Word Count**: {avg_words:.1f} words\n"
+        f"- **Total Words on Page**: {total_words:,} words\n"
     )
 
     return {
@@ -364,7 +364,7 @@ async def analyze(db, query: str, context: dict) -> dict:
         },
     }
 ```
-"""
+'''
 
 TOOL_MAKER_SYSTEM_PROMPT = f"{_TOOL_MAKER_HEADER}\n{STATIC_BROADSHEET_SCHEMA}\n\n{_TOOL_MAKER_BODY}"
 
