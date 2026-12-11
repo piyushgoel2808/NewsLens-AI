@@ -196,3 +196,52 @@ async def test_f07_all_non_health_api_routes_enforce_api_auth() -> None:
 
             health_resp = await client.get("/health")
             assert health_resp.status_code == 200
+
+
+def test_f24_validate_tunnel_url_blocks_localdomain_and_dns_ssrf() -> None:
+    """Protects F-24: validate_tunnel_url blocks .localdomain, IPv4-mapped IPv6, and private-IP DNS targets."""
+    import socket
+    from unittest.mock import patch
+
+    from app.api.routers.settings import validate_tunnel_url
+
+    for blocked in (
+        "https://localhost.localdomain:11434",
+        "https://ollama.localdomain:11434",
+        "http://ip6-localhost:11434",
+        "http://[::ffff:127.0.0.1]:11434",
+        "http://[::ffff:169.254.169.254]/latest/meta-data/",
+        "https://localhost.:11434",
+    ):
+        with pytest.raises(ValueError, match="Invalid tunnel URL"):
+            validate_tunnel_url(blocked, allow_local=False)
+
+    # DNS resolution returning loopback IP on external-looking domain must be rejected
+    with (
+        patch(
+            "app.api.routers.settings.socket.getaddrinfo",
+            return_value=[(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 0))],
+        ),
+        pytest.raises(ValueError, match="Invalid tunnel URL"),
+    ):
+        validate_tunnel_url("https://rebind.evil.example:11434", allow_local=False)
+
+    # DNS resolution returning cloud metadata IP must be blocked even if allow_local=True
+    with (
+        patch(
+            "app.api.routers.settings.socket.getaddrinfo",
+            return_value=[(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", 0))],
+        ),
+        pytest.raises(ValueError, match="Invalid tunnel URL"),
+    ):
+        validate_tunnel_url("https://meta-rebind.evil.example", allow_local=True)
+
+    # External ngrok URL resolving to public IP or offline NXDOMAIN remains accepted
+    with patch(
+        "app.api.routers.settings.socket.getaddrinfo",
+        return_value=[(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("3.14.15.92", 0))],
+    ):
+        assert validate_tunnel_url("https://abc.ngrok-free.app", allow_local=False) == "https://abc.ngrok-free.app"
+
+    with patch("app.api.routers.settings.socket.getaddrinfo", side_effect=socket.gaierror("offline")):
+        assert validate_tunnel_url("https://abc.ngrok-free.app", allow_local=False) == "https://abc.ngrok-free.app"

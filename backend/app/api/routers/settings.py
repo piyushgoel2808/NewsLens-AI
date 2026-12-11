@@ -6,6 +6,7 @@ import contextlib
 import hmac
 import ipaddress
 import re
+import socket
 from pathlib import Path
 from urllib.parse import urlparse
 from typing import Any
@@ -175,14 +176,55 @@ _LAPTOP_NODE_RUNTIME: dict[str, Any] = {
 
 
 
+_LOCAL_TUNNEL_HOSTNAMES: frozenset[str] = frozenset({
+    "localhost",
+    "localhost.localdomain",
+    "ip6-localhost",
+    "ip6-loopback",
+})
+
+_LOCAL_TUNNEL_SUFFIXES: tuple[str, ...] = (
+    ".localhost",
+    ".local",
+    ".localdomain",
+    ".internal",
+    ".home.arpa",
+    ".home",
+    ".lan",
+)
+
+
+def _validate_resolved_ip(
+    ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address,
+    *,
+    allow_local: bool,
+) -> None:
+    """Validate an IP address (unwrapping IPv4-mapped IPv6) against SSRF ranges."""
+    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped:
+        _validate_resolved_ip(ip_obj.ipv4_mapped, allow_local=allow_local)
+        return
+    if ip_obj.is_link_local or str(ip_obj).startswith("169.254."):
+        raise ValueError("Invalid tunnel URL: link-local and metadata addresses are forbidden")
+    if not allow_local and (
+        ip_obj.is_loopback
+        or ip_obj.is_private
+        or ip_obj.is_unspecified
+        or ip_obj.is_reserved
+        or ip_obj.is_multicast
+    ):
+        raise ValueError(
+            "Invalid tunnel URL: loopback and private network addresses require ALLOW_LOCAL_TUNNEL_URL=true"
+        )
+
+
 def validate_tunnel_url(url: str, *, allow_local: bool = False) -> str:
-    """Validate laptop tunnel URL against SSRF targets (loopback, RFC1918, link-local/metadata)."""
+    """Validate laptop tunnel URL against SSRF targets (loopback, RFC1918, local domains, DNS, link-local/metadata)."""
     cleaned = (url or "").strip().rstrip("/")
     parsed = urlparse(cleaned)
     if parsed.scheme not in ("http", "https") or not parsed.hostname:
         raise ValueError("Invalid tunnel URL: must be a valid http:// or https:// URL")
 
-    host = parsed.hostname.strip().lower().strip("[]")
+    host = parsed.hostname.strip().lower().strip("[]").rstrip(".")
     if host in ("metadata.google.internal", "metadata", "instance-data"):
         raise ValueError("Invalid tunnel URL: cloud metadata host is forbidden")
 
@@ -191,28 +233,24 @@ def validate_tunnel_url(url: str, *, allow_local: bool = False) -> str:
         ip_obj = ipaddress.ip_address(host)
 
     if ip_obj is not None:
-        if ip_obj.is_link_local or str(ip_obj).startswith("169.254."):
-            raise ValueError("Invalid tunnel URL: link-local and metadata addresses are forbidden")
-        if not allow_local and (
-            ip_obj.is_loopback
-            or ip_obj.is_private
-            or ip_obj.is_unspecified
-            or ip_obj.is_reserved
-            or ip_obj.is_multicast
-        ):
-            raise ValueError(
-                "Invalid tunnel URL: loopback and private network addresses require ALLOW_LOCAL_TUNNEL_URL=true"
-            )
+        _validate_resolved_ip(ip_obj, allow_local=allow_local)
     else:
         if not allow_local and (
-            host == "localhost"
-            or host.endswith(".localhost")
-            or host.endswith(".local")
-            or host.endswith(".internal")
+            host in _LOCAL_TUNNEL_HOSTNAMES or host.endswith(_LOCAL_TUNNEL_SUFFIXES)
         ):
             raise ValueError(
                 "Invalid tunnel URL: local hostnames require ALLOW_LOCAL_TUNNEL_URL=true"
             )
+        addr_infos: list[Any] = []
+        with contextlib.suppress(socket.gaierror, OSError):
+            addr_infos = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+        for info in addr_infos:
+            resolved_str = str(info[4][0]).split("%", 1)[0]
+            resolved_ip = None
+            with contextlib.suppress(ValueError):
+                resolved_ip = ipaddress.ip_address(resolved_str)
+            if resolved_ip is not None:
+                _validate_resolved_ip(resolved_ip, allow_local=allow_local)
 
     return cleaned
 
