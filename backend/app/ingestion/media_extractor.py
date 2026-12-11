@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import contextlib
 import io
+import json
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -533,12 +533,17 @@ class MediaExtractor:
         self._db.add(table_record)
         await self._db.flush()
         if self._minio and table_data:
-            with contextlib.suppress(Exception):
+            try:
                 await self._minio.put(
                     bucket=self._settings.minio.bucket_pages,
                     key=table_key,
                     data=json.dumps(table_data).encode("utf-8"),
                     content_type="application/json",
+                )
+            except Exception as e:
+                logger.warning(
+                    "Failed to store table metadata to object store",
+                    extra={"table_key": table_key, "page_id": page_id, "error": str(e)},
                 )
         return table_record
 
