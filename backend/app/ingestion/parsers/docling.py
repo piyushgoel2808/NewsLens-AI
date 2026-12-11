@@ -51,6 +51,9 @@ from app.providers.base import (
     ExtractedPhotoData,
     ExtractedTableData,
     MinerUParseResult,
+    OCRBlock,
+    OCREngine,
+    OCRResult,
     ProviderCapability,
 )
 
@@ -196,7 +199,7 @@ class DoclingParsedItem:
     photo_data: ExtractedPhotoData | None = None
 
 
-class DoclingLayoutParser(DocumentLayoutProvider):
+class DoclingLayoutParser(DocumentLayoutProvider, OCREngine):
     """Deep Layout Parser powered by Docling for broadsheet newspaper pages.
 
     Supports:
@@ -1591,6 +1594,62 @@ class DoclingLayoutParser(DocumentLayoutProvider):
             page_number=page_number,
             nodes=nodes,
             markdown_content="\n\n".join(it.text for it in items),
+        )
+
+    async def ocr(
+        self,
+        image_bytes: bytes,
+        lang_hint: str | None = None,
+    ) -> OCRResult:
+        """OCREngine protocol implementation using Docling image parsing with RapidOCR fallback."""
+        parsed = await self.parse_page_image(
+            image_bytes=image_bytes,
+            page_number=1,
+            lang=lang_hint or "en",
+        )
+        blocks: list[OCRBlock] = [
+            OCRBlock(
+                text=n.text.strip(),
+                bbox=n.bbox,
+                confidence=0.95,
+                language=lang_hint,
+            )
+            for n in parsed.nodes
+            if n.text and n.text.strip()
+        ]
+        if not blocks:
+            try:
+                import numpy as np
+                from PIL import Image
+                from rapidocr_onnxruntime import RapidOCR
+
+                with Image.open(io.BytesIO(image_bytes)) as img:
+                    arr = np.array(img.convert("RGB"))
+                engine = RapidOCR()
+                result, _ = await asyncio.get_running_loop().run_in_executor(None, engine, arr)
+                for entry in result or []:
+                    pts, txt, score = entry[0], str(entry[1] or "").strip(), float(entry[2])
+                    if txt:
+                        xs = [float(p[0]) for p in pts]
+                        ys = [float(p[1]) for p in pts]
+                        blocks.append(
+                            OCRBlock(
+                                text=txt,
+                                bbox=(min(xs), min(ys), max(xs), max(ys)),
+                                confidence=score,
+                                language=lang_hint,
+                            )
+                        )
+            except Exception as ocr_err:
+                logger.warning("Local RapidOCR fallback failed inside DoclingLayoutParser.ocr", extra={"error": str(ocr_err)})
+
+        full_text = "\n".join(b.text for b in blocks)
+        mean_conf = round(sum(b.confidence for b in blocks) / len(blocks), 4) if blocks else 0.0
+        return OCRResult(
+            blocks=blocks,
+            full_text=full_text,
+            mean_confidence=mean_conf,
+            language=lang_hint,
         )
 
 

@@ -39,7 +39,8 @@ class OCRService:
                 else:
                     prov_gemini = get_registry().get_provider_by_id("gemini_vision")
                     self._ocr = prov_gemini if isinstance(prov_gemini, OCREngine) else None  # type: ignore
-            except Exception:
+            except Exception as e:
+                logger.warning("Failed to resolve OCR provider from registry", extra={"error": str(e)})
                 self._ocr = None
         self._minio = minio or get_object_store(self._settings)
 
@@ -67,19 +68,25 @@ class OCRService:
                 key=page.raster_object_key,
             )
 
+        if not image_bytes:
+            raise ValueError(f"Page {page_id} received empty image_bytes for OCR.")
+
         logger.info(
             "Starting OCR on page image",
             extra={"page_id": page_id, "size_bytes": len(image_bytes)},
         )
 
         if not self._ocr:
-            return OCRResult(blocks=[], full_text="", mean_confidence=0.0)
+            raise ProviderError("No OCREngine configured or available for page OCR.")
 
         try:
             ocr_result = await self._ocr.ocr(image_bytes=image_bytes, lang_hint=lang_hint)
-        except ProviderError as e:
+        except (ProviderError, ValueError) as e:
             logger.error("OCR execution error", extra={"page_id": page_id, "error": str(e)})
             raise
+        except Exception as e:
+            logger.error("Unexpected OCR execution failure", extra={"page_id": page_id, "error": str(e)})
+            raise ProviderError(f"OCR execution error: {e}") from e
 
         # Update MySQL Page record
         page.ocr_confidence = ocr_result.mean_confidence
