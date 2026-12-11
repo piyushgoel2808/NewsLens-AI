@@ -309,3 +309,11 @@ class GeminiEmbeddingProvider:
         if not result:
             raise ProviderError("Gemini embedding returned empty vector for input text")
         return result[0]
+
+    async def embed_query(
+        self,
+        query: str,
+        task_type: str = "RETRIEVAL_QUERY",
+    ) -> list[float]:
+        """Embed a single query string for retrieval."""
+        return await self.embed_one(query, task_type=task_type)

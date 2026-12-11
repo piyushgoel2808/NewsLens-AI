@@ -65,11 +65,31 @@ class WebSearchEngine:
             if tavily_api_key is not None
             else (os.getenv("TAVILY_API_KEY") or (getattr(settings, "tavily_api_key", None) if settings else None))
         )
+        self.last_status: str = "idle"
+        self.last_provider: str | None = None
+        self.last_error: str | None = None
+        self.provider_errors: dict[str, str] = {}
+
+    async def search_with_status(self, query: str, num_results: int = 5) -> dict[str, Any]:
+        """Search the live web and return both results and structured provider diagnostics."""
+        results = await self.search(query, num_results=num_results)
+        return {
+            "results": results,
+            "status": self.last_status,
+            "provider_used": self.last_provider,
+            "errors": dict(self.provider_errors),
+        }
 
     async def search(self, query: str, num_results: int = 5) -> list[WebSearchResult]:
         """Search the live web using the best available search provider."""
+        self.last_status = "idle"
+        self.last_provider = None
+        self.last_error = None
+        self.provider_errors = {}
+
         clean_query = query.strip()
         if not clean_query:
+            self.last_status = "empty"
             return []
 
         logger.info(
@@ -82,8 +102,11 @@ class WebSearchEngine:
             try:
                 results = await self._search_newsdata(clean_query, num_results)
                 if results:
+                    self.last_status = "ok"
+                    self.last_provider = "newsdata"
                     return results
             except Exception as e:
+                self.provider_errors["newsdata"] = str(e)
                 logger.warning("NewsData.io web search failed, falling back", extra={"error": str(e)})
 
         # 2. Try Serper (Google Search API) if key is set
@@ -91,8 +114,11 @@ class WebSearchEngine:
             try:
                 results = await self._search_serper(clean_query, num_results)
                 if results:
+                    self.last_status = "ok"
+                    self.last_provider = "serper"
                     return results
             except Exception as e:
+                self.provider_errors["serper"] = str(e)
                 logger.warning("Serper web search failed, falling back", extra={"error": str(e)})
 
         # 3. Try Tavily Search API if key is set
@@ -100,16 +126,30 @@ class WebSearchEngine:
             try:
                 results = await self._search_tavily(clean_query, num_results)
                 if results:
+                    self.last_status = "ok"
+                    self.last_provider = "tavily"
                     return results
             except Exception as e:
+                self.provider_errors["tavily"] = str(e)
                 logger.warning("Tavily web search failed, falling back", extra={"error": str(e)})
 
         # 4. Default: DuckDuckGo HTML / Instant Search (no API key required)
         try:
-            return await self._search_duckduckgo(clean_query, num_results)
+            ddg_results = await self._search_duckduckgo(clean_query, num_results)
+            if ddg_results:
+                self.last_status = "ok"
+                self.last_provider = "duckduckgo"
+                return ddg_results
         except Exception as e:
+            self.provider_errors["duckduckgo"] = str(e)
             logger.warning("DuckDuckGo web search failed", extra={"error": str(e)})
-            return []
+
+        if self.provider_errors:
+            self.last_status = "error"
+            self.last_error = "; ".join(f"{k}: {v}" for k, v in self.provider_errors.items())
+        else:
+            self.last_status = "empty"
+        return []
 
     async def _search_newsdata(self, query: str, num_results: int) -> list[WebSearchResult]:
         """Execute news search via NewsData.io API."""
@@ -123,6 +163,7 @@ class WebSearchEngine:
         async with httpx.AsyncClient(timeout=8.0) as client:
             resp = await client.get(url, params=params)
             if resp.status_code != 200:
+                self.provider_errors["newsdata"] = f"HTTP {resp.status_code}"
                 logger.warning(
                     "NewsData.io returned non-200 status",
                     extra={"status_code": resp.status_code, "body": resp.text[:200]},
@@ -160,6 +201,7 @@ class WebSearchEngine:
         async with httpx.AsyncClient(timeout=8.0) as client:
             resp = await client.post(url, json=payload, headers=headers)
             if resp.status_code != 200:
+                self.provider_errors["serper"] = f"HTTP {resp.status_code}"
                 return []
             data = resp.json()
 
@@ -194,6 +236,7 @@ class WebSearchEngine:
         async with httpx.AsyncClient(timeout=8.0) as client:
             resp = await client.post(url, json=payload)
             if resp.status_code != 200:
+                self.provider_errors["tavily"] = f"HTTP {resp.status_code}"
                 return []
             data = resp.json()
 
@@ -228,16 +271,23 @@ class WebSearchEngine:
         async with httpx.AsyncClient(timeout=8.0, follow_redirects=True) as client:
             resp = await client.post(url, data=data, headers=headers)
             if resp.status_code != 200:
-                return []
-            html = resp.text
+                self.provider_errors["duckduckgo"] = f"HTTP {resp.status_code}"
+                html = ""
+            else:
+                html = resp.text
 
         # Regex parsing for DuckDuckGo HTML results
         results: list[WebSearchResult] = []
-        ddg_pattern = (
-            r'<div class="result__body">[\s\S]*?<a class="result__url" href="([^"]+)">'
-            r'[\s\S]*?<a class="result__snippet[^>]*>([\s\S]*?)</a>'
-        )
-        result_blocks = re.findall(ddg_pattern, html, re.IGNORECASE)
+        if html:
+            if any(marker in html.lower() for marker in ("anomaly-modal", "g-recaptcha", "bots use duckduckgo")):
+                self.provider_errors.setdefault("duckduckgo", "Blocked by anti-bot challenge")
+            ddg_pattern = (
+                r'<div class="result__body">[\s\S]*?<a class="result__(?:url|a)"[^>]*href="([^"]+)"'
+                r'[\s\S]*?<a class="result__snippet[^>]*>([\s\S]*?)</a>'
+            )
+            result_blocks = re.findall(ddg_pattern, html, re.IGNORECASE)
+        else:
+            result_blocks = []
 
         for match in result_blocks[:num_results]:
             raw_url, raw_snippet = match
@@ -296,7 +346,12 @@ class WebSearchEngine:
                                 )
                                 if len(results) >= num_results:
                                     break
-            except Exception:
-                pass
+                    else:
+                        self.provider_errors.setdefault(
+                            "duckduckgo",
+                            f"HTML search failed and Instant Answer API returned HTTP {resp_json.status_code}",
+                        )
+            except Exception as ia_err:
+                self.provider_errors.setdefault("duckduckgo", f"Instant Answer fallback failed: {ia_err}")
 
         return results[:num_results]

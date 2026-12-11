@@ -137,43 +137,65 @@ class MySQLFullTextSearch:
         """)  # nosec
 
         async with self._session_factory() as session:
-            result = await session.execute(sql, params)
-            rows = result.fetchall()
+            dialect_name = ""
+            try:
+                bind = session.get_bind() if hasattr(session, "get_bind") else getattr(session, "bind", None)
+                dialect_name = (getattr(getattr(bind, "dialect", None), "name", "") or "").lower()
+            except Exception:
+                dialect_name = ""
+            is_mysql = dialect_name in ("mysql", "mariadb", "")
 
-            # Fallback: if FULLTEXT returned 0 hits (e.g. short acronym <= 3 chars or stopword),
-            # run a fast parameterized fallback across BOTH headline and full_text with word boundaries
+            rows: Any = []
+            if is_mysql:
+                result = await session.execute(sql, params)
+                rows = result.fetchall()
+
+            # Fallback: on non-MySQL dialects (e.g. SQLite dev/tests) OR when FULLTEXT returned 0 hits
+            # (e.g. short acronym <= 3 chars or stopword), run portable LIKE (and REGEXP on MySQL).
             if not rows and len(clean_q) >= 2:
+                from app.retrieval.sanitizer import escape_like_pattern
+
                 like_params = dict(params)
                 words = [w.strip() for w in clean_q.split() if len(w.strip()) >= 2]
 
                 term_clauses: list[str] = []
                 score_cases: list[str] = []
                 for idx, w in enumerate(words[:5]):
-                    escaped_w = re.escape(w)
-                    if len(w) <= 3:
+                    if is_mysql and len(w) <= 3:
+                        escaped_w = re.escape(w)
                         r_key = f"reg_w_{idx}"
                         like_params[r_key] = f"(?i)\\b{escaped_w}\\b"
                         term_clauses.append(f"(a.headline REGEXP :{r_key} OR a.full_text REGEXP :{r_key})")
                         score_cases.append(f"WHEN a.headline REGEXP :{r_key} THEN 2.0")
                     else:
                         l_key = f"like_w_{idx}"
-                        like_params[l_key] = f"%{w}%"
-                        term_clauses.append(f"(a.headline LIKE :{l_key} OR a.full_text LIKE :{l_key})")
-                        score_cases.append(f"WHEN a.headline LIKE :{l_key} THEN 2.0")
+                        like_params[l_key] = f"%{escape_like_pattern(w)}%"
+                        term_clauses.append(
+                            "(LOWER(COALESCE(a.headline, '')) LIKE LOWER(:" + l_key + ") ESCAPE '\\' "
+                            "OR LOWER(COALESCE(a.full_text, '')) LIKE LOWER(:" + l_key + ") ESCAPE '\\')"
+                        )
+                        score_cases.append(f"WHEN LOWER(COALESCE(a.headline, '')) LIKE LOWER(:{l_key}) ESCAPE '\\' THEN 2.0")
 
                 if len(words) > 1:
-                    like_params["like_phrase"] = f"%{clean_q[:60]}%"
-                    phrase_clause = "(a.headline LIKE :like_phrase OR a.full_text LIKE :like_phrase)"
+                    like_params["like_phrase"] = f"%{escape_like_pattern(clean_q[:60])}%"
+                    phrase_clause = (
+                        "(LOWER(COALESCE(a.headline, '')) LIKE LOWER(:like_phrase) ESCAPE '\\' "
+                        "OR LOWER(COALESCE(a.full_text, '')) LIKE LOWER(:like_phrase) ESCAPE '\\')"
+                    )
                     match_condition = f"({phrase_clause} OR ({' AND '.join(term_clauses)}))"
-                    score_cases.insert(0, "WHEN a.headline LIKE :like_phrase THEN 3.0")
+                    score_cases.insert(0, "WHEN LOWER(COALESCE(a.headline, '')) LIKE LOWER(:like_phrase) ESCAPE '\\' THEN 3.0")
                 elif term_clauses:
                     match_condition = term_clauses[0]
                 else:
-                    like_params["like_phrase"] = f"%{clean_q[:60]}%"
-                    match_condition = "(a.headline LIKE :like_phrase OR a.full_text LIKE :like_phrase)"
+                    like_params["like_phrase"] = f"%{escape_like_pattern(clean_q[:60])}%"
+                    match_condition = (
+                        "(LOWER(COALESCE(a.headline, '')) LIKE LOWER(:like_phrase) ESCAPE '\\' "
+                        "OR LOWER(COALESCE(a.full_text, '')) LIKE LOWER(:like_phrase) ESCAPE '\\')"
+                    )
 
                 case_expr = " ".join(score_cases)
                 score_sql = f"CASE {case_expr} ELSE 1.0 END" if score_cases else "1.0"
+                snippet_expr = "LEFT(a.full_text, 200)" if is_mysql else "SUBSTR(a.full_text, 1, 200)"
 
                 like_conditions = [match_condition, *filter_conditions]
                 like_where = " AND ".join(like_conditions)
@@ -181,7 +203,7 @@ class MySQLFullTextSearch:
                     SELECT
                         a.id AS article_id,
                         a.headline,
-                        LEFT(a.full_text, 200) AS snippet,
+                        {snippet_expr} AS snippet,
                         {score_sql} AS score
                     FROM articles a
                     {joins}
