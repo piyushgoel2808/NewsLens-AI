@@ -210,8 +210,9 @@ class _MeteredStreamIterator:
     async def __anext__(self) -> str:
         try:
             chunk = await self._inner.__anext__()
-            self._streamed_chars += len(chunk or "")
-            return chunk
+            chunk_str = str(chunk or "")
+            self._streamed_chars += len(chunk_str)
+            return chunk_str
         except StopAsyncIteration:
             self._finalize_usage()
             raise
@@ -223,10 +224,12 @@ class _MeteredStreamIterator:
             await aclose_fn()
 
 
-def instrument_provider(provider: Any) -> Any:
+def instrument_provider[T](provider: T) -> T:
     """Attach idempotent centralized LLM/VLM token and cost telemetry to a provider instance."""
     if provider is None or getattr(provider, "_cost_telemetry_attached", False) is True:
         return provider
+
+    dyn_provider: Any = provider
 
     orig_complete = getattr(provider, "complete", None)
     if callable(orig_complete):
@@ -236,7 +239,7 @@ def instrument_provider(provider: Any) -> Any:
             record_model_response_usage(resp, provider_obj=provider)
             return resp
 
-        provider.complete = _metered_complete
+        dyn_provider.complete = _metered_complete
 
     orig_analyze = getattr(provider, "analyze_image", None)
     if callable(orig_analyze):
@@ -246,7 +249,7 @@ def instrument_provider(provider: Any) -> Any:
             record_model_response_usage(resp, provider_obj=provider)
             return resp
 
-        provider.analyze_image = _metered_analyze
+        dyn_provider.analyze_image = _metered_analyze
 
     orig_stream = getattr(provider, "complete_stream", None)
     if callable(orig_stream):
@@ -267,10 +270,10 @@ def instrument_provider(provider: Any) -> Any:
                 est_input_tokens=est_in,
             )
 
-        provider.complete_stream = _metered_stream
+        dyn_provider.complete_stream = _metered_stream
 
     with contextlib.suppress(Exception):
-        provider._cost_telemetry_attached = True
+        dyn_provider._cost_telemetry_attached = True
     return provider
 
 
