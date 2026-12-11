@@ -154,10 +154,13 @@ def is_structural_or_relevant_evidence(
     snip = str(item.get("snippet") or "")
     hl = str(item.get("headline") or "")
     if (
-        snip.startswith("⚠️")
+        bool(item.get("is_error"))
+        or snip.startswith("⚠️")
         or "Issue Summary Error:" in hl
-        or "error" in hl.lower()
-        or "error" in snip.lower()
+        or "Coverage Difference Error:" in hl
+        or "Shared Coverage Error:" in hl
+        or (item.get("article_id") == 0 and "error" in hl.lower())
+        or bool(re.match(r"^\s*(?:[\w\s]{0,30}\berror\s*:|error\b\s*:)", snip, re.I))
         or bool(re.search(r"\b(?:nan|null)\s*(?:words?|articles?|issues?|pages?|%|\b)", snip, re.I))
         or "is nan" in snip.lower()
     ):

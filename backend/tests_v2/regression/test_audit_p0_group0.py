@@ -116,3 +116,59 @@ async def test_f19_executor_category_fallback_preserves_exclude_pages() -> None:
     assert first_filters.exclude_pages == [4, 6]
     assert second_filters.category_name is None
     assert second_filters.exclude_pages == [4, 6]
+
+
+def test_f20_evaluator_preserves_articles_with_error_substring() -> None:
+    """Protects F-20: legitimate articles containing 'terror'/'error' are kept while synthetic tool errors are rejected."""
+    from app.agent.evaluator import EvidenceEvaluator, is_structural_or_relevant_evidence
+
+    terror_article = {
+        "article_id": 101,
+        "headline": "Counter-terror unit investigates Delhi blast",
+        "snippet": "Security agencies launched a terror probe across three districts.",
+        "prominence_score": 0.9,
+        "source_tool": "hybrid_search",
+        "newspaper_name": "The Pioneer",
+        "issue_date": "2026-11-10",
+    }
+    journalism_error_article = {
+        "article_id": 102,
+        "headline": "Trial error overturned by High Court",
+        "snippet": "Polling margin of error was estimated at 1.5 percent.",
+        "prominence_score": 0.85,
+        "source_tool": "hybrid_search",
+        "newspaper_name": "Hindustan Times",
+        "issue_date": "2026-11-10",
+    }
+
+    assert is_structural_or_relevant_evidence(terror_article, "factual_lookup") is True
+    assert is_structural_or_relevant_evidence(journalism_error_article, "factual_lookup") is True
+
+    synthetic_err_1 = {
+        "article_id": 0,
+        "headline": "Issue Summary Error: Issue not found",
+        "snippet": "Could not locate issue.",
+        "source_tool": "sql_analytics",
+    }
+    synthetic_err_2 = {
+        "article_id": 0,
+        "headline": "Tool failure",
+        "snippet": "⚠️ Failed to execute query",
+        "source_tool": "sql_analytics",
+    }
+    synthetic_err_3 = {
+        "article_id": 103,
+        "headline": "Lookup status",
+        "snippet": "Error: connection timed out",
+        "source_tool": "web_search",
+    }
+    assert is_structural_or_relevant_evidence(synthetic_err_1, "factual_lookup") is False
+    assert is_structural_or_relevant_evidence(synthetic_err_2, "factual_lookup") is False
+    assert is_structural_or_relevant_evidence(synthetic_err_3, "factual_lookup") is False
+
+    ev = EvidenceEvaluator(
+        entity_search=MagicMock(),
+        web_search=MagicMock(),
+    )
+    kept = ev.filter_evidence([terror_article, synthetic_err_1], query="Delhi terror probe", archetype="factual_lookup")
+    assert [it["article_id"] for it in kept] == [101]
