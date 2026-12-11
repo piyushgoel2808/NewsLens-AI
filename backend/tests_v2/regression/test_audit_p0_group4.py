@@ -3,10 +3,16 @@
 from __future__ import annotations
 
 from datetime import date
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+from sqlalchemy.exc import OperationalError
 
+from app.agent import archive_context
+from app.agent.answer_verifier import AnswerVerificationResult
+from app.agent.evaluator import EvaluationVerdict
+from app.agent.graph import AgentWorkflow
+from app.agent.models import PlannedToolCall, PlanResult
 from app.core.config import get_settings
 from app.models.newspaper import Issue, Newspaper
 from app.retrieval.coverage_analyzer import CoverageAnalyzer, CoverageStatus
@@ -128,3 +134,92 @@ async def test_f12_single_hit_rerank_scores_candidate_instead_of_copying_rrf_to_
             query_vector=[0.1] * 8,
         )
     assert rep_not_found.status == CoverageStatus.NOT_FOUND
+
+
+@pytest.mark.asyncio
+async def test_f15_agent_workflow_degrades_gracefully_when_db_unavailable() -> None:
+    """F-15: AgentWorkflow.run(), run_stream(), and _log_query_node must degrade gracefully when MySQL is unavailable."""
+
+    class BrokenSessionFactory:
+        def __init__(self, exc: Exception) -> None:
+            self._exc = exc
+
+        def __call__(self) -> BrokenSessionFactory:
+            return self
+
+        async def __aenter__(self) -> object:
+            raise self._exc
+
+        async def __aexit__(self, *args: object) -> None:
+            return None
+
+    # Reset in-memory archive metadata cache so get_archive_and_schema_context hits BrokenSessionFactory too.
+    archive_context._ARCHIVE_CACHE["cached_at"] = 0.0
+    archive_context._ARCHIVE_CACHE["context_str"] = ""
+    archive_context._ARCHIVE_CACHE["metadata"] = None
+
+    wf = AgentWorkflow(session_factory=BrokenSessionFactory(ConnectionRefusedError("Simulated MySQL :3306 connection refused")))  # type: ignore[arg-type]
+
+    # 1. Direct _log_query_node call must not crash on ConnectionRefusedError or OperationalError.
+    await wf._log_query_node({"query": "How many articles are in Mint?"})  # type: ignore[typeddict-item]
+    wf._session_factory = BrokenSessionFactory(  # type: ignore[assignment]
+        OperationalError("SELECT 1", {}, ConnectionRefusedError("2003, Can't connect to MySQL server"))
+    )
+    await wf._log_query_node({"query": "How many articles are in Mint?"})  # type: ignore[typeddict-item]
+
+    # Restore ConnectionRefusedError factory for full workflow run() and run_stream() verification.
+    wf._session_factory = BrokenSessionFactory(ConnectionRefusedError("Simulated MySQL :3306 connection refused"))  # type: ignore[assignment]
+
+    async def _fake_stream(*args: object, **kwargs: object):  # type: ignore[no-untyped-def]
+        yield "Database archive is temporarily unavailable."
+
+    with (
+        patch.object(wf._cache, "get_query", new=AsyncMock(return_value=None)),
+        patch.object(wf._cache, "set_query", new=AsyncMock(return_value=False)),
+        patch.object(
+            wf._planner,
+            "plan_query_async",
+            new=AsyncMock(
+                return_value=PlanResult(
+                    archetype="statistical_analytics",
+                    reasoning="count query",
+                    tool_calls=[
+                        PlannedToolCall(
+                            tool_name="sql_analytics",
+                            arguments={"analysis_type": "archive_summary", "newspaper_name": "Mint"},
+                            purpose="count Mint articles",
+                        )
+                    ],
+                )
+            ),
+        ),
+        patch.object(
+            wf._evaluator,
+            "evaluate_evidence_async",
+            new=AsyncMock(
+                return_value=EvaluationVerdict(
+                    is_sufficient=True,
+                    quality_score=0.9,
+                    recommended_action="proceed_to_synthesis",
+                )
+            ),
+        ),
+        patch.object(
+            wf._synthesizer,
+            "synthesize",
+            new=AsyncMock(return_value=("No database records could be retrieved because storage is offline.", [], 0.0)),
+        ),
+        patch.object(
+            wf._verifier,
+            "verify_answer_async",
+            new=AsyncMock(return_value=AnswerVerificationResult(is_valid=True, recommended_action="accept")),
+        ),
+        patch.object(wf._synthesizer, "synthesize_stream", side_effect=_fake_stream),
+    ):
+        state = await wf.run(query="How many articles are in Mint?", attached_article_id=1)
+        assert "temporarily" in state["synthesized_answer"] or "offline" in state["synthesized_answer"]
+
+        events = [ev async for ev in wf.run_stream(query="How many articles are in Mint?")]
+        event_names = [name for name, _ in events]
+        assert "done" in event_names
+

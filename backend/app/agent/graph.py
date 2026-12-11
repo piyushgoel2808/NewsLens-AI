@@ -684,23 +684,29 @@ class AgentWorkflow:
 
     async def _log_query_node(self, state: AgentState) -> dict[str, Any]:
         """Persist execution audit and query history in MySQL."""
-        async with self._session_factory() as db:
-            log_record = QueryLog(
-                user_id=state.get("user_id"),
-                query_text=state["query"],
-                query_type=state.get("archetype"),
-                plan_json={
-                    "plan": state.get("plan", []),
-                    "answer_blueprint": state.get("answer_blueprint"),
-                },
-                tool_calls_json={"tools": state.get("tool_executions", [])},
-                answer_text=state.get("synthesized_answer"),
-                citations_json={"citations": state.get("citations", [])},
-                latency_ms=state.get("latency_ms", 0),
-                cost_usd=state.get("cost_usd", 0.0),
+        try:
+            async with self._session_factory() as db:
+                log_record = QueryLog(
+                    user_id=state.get("user_id"),
+                    query_text=state["query"],
+                    query_type=state.get("archetype"),
+                    plan_json={
+                        "plan": state.get("plan", []),
+                        "answer_blueprint": state.get("answer_blueprint"),
+                    },
+                    tool_calls_json={"tools": state.get("tool_executions", [])},
+                    answer_text=state.get("synthesized_answer"),
+                    citations_json={"citations": state.get("citations", [])},
+                    latency_ms=state.get("latency_ms", 0),
+                    cost_usd=state.get("cost_usd", 0.0),
+                )
+                db.add(log_record)
+                await db.commit()
+        except Exception as log_err:
+            logger.warning(
+                "Failed to persist query audit log; degrading gracefully",
+                extra={"error": str(log_err)},
             )
-            db.add(log_record)
-            await db.commit()
 
         return {}
 
