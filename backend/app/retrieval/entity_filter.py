@@ -14,6 +14,7 @@ from app.core.logging import get_logger
 from app.models.article import Article
 from app.models.entity import ArticleEntity, ArticleTopic, Entity, Topic
 from app.models.newspaper import Issue
+from app.retrieval.sanitizer import escape_like_pattern
 
 logger = get_logger(__name__)
 
@@ -33,9 +34,9 @@ def _clean_entity_query(entity_name: str) -> list[str]:
     candidates: list[str] = []
     for p in parts:
         cleaned = _HONORIFIC_PREFIX_RE.sub("", p).strip("?:!.,\"' ")
-        if cleaned and cleaned not in candidates:
+        if cleaned and re.search(r"[A-Za-z0-9]", cleaned) and cleaned not in candidates:
             candidates.append(cleaned)
-        if p not in candidates:
+        if re.search(r"[A-Za-z0-9]", p) and p not in candidates:
             candidates.append(p)
         tokens = [t for t in re.findall(r"[A-Za-z0-9]{4,}", cleaned) if len(t) >= 4]
         if len(tokens) >= 2 and tokens[-1] not in candidates:
@@ -84,6 +85,11 @@ class EntitySearchEngine:
     ) -> list[EntitySearchResult]:
         """Search articles containing specified entities or topic taxonomy, falling back to article text if NER table is sparse."""
         candidates = _clean_entity_query(entity_name or "")
+        has_topic_term = bool(topic_name and re.search(r"[A-Za-z0-9]", topic_name))
+        if (entity_name is not None and not candidates) or (
+            not candidates and not entity_type and not has_topic_term
+        ):
+            return []
         async with self._session_factory() as db:
             stmt = (
                 select(ArticleEntity)
@@ -100,7 +106,9 @@ class EntitySearchEngine:
             )
 
             if candidates:
-                stmt = stmt.where(or_(*(Entity.name.ilike(f"%{c}%") for c in candidates)))
+                stmt = stmt.where(
+                    or_(*(Entity.name.ilike(f"%{escape_like_pattern(c)}%", escape="\\") for c in candidates))
+                )
             if entity_type:
                 stmt = stmt.where(Entity.type == entity_type)
             if min_salience > 0.0:
@@ -116,7 +124,7 @@ class EntitySearchEngine:
                 stmt = (
                     stmt.join(ArticleTopic, ArticleTopic.article_id == Article.id)
                     .join(Topic, ArticleTopic.topic_id == Topic.id)
-                    .where(Topic.name.ilike(f"%{topic_name}%"))
+                    .where(Topic.name.ilike(f"%{escape_like_pattern(topic_name)}%", escape="\\"))
                 )
 
             stmt = stmt.order_by(
@@ -180,9 +188,10 @@ class EntitySearchEngine:
                 primary_terms = candidates[:2]
                 text_conds = []
                 for term in primary_terms:
-                    text_conds.append(Article.headline.ilike(f"%{term}%"))
-                    text_conds.append(Article.summary.ilike(f"%{term}%"))
-                    text_conds.append(Article.full_text.ilike(f"%{term}%"))
+                    escaped_term = escape_like_pattern(term)
+                    text_conds.append(Article.headline.ilike(f"%{escaped_term}%", escape="\\"))
+                    text_conds.append(Article.summary.ilike(f"%{escaped_term}%", escape="\\"))
+                    text_conds.append(Article.full_text.ilike(f"%{escaped_term}%", escape="\\"))
 
                 art_stmt = (
                     select(Article)
@@ -261,8 +270,19 @@ class EntitySearchEngine:
         min_cooccurrence: int = 1,
     ) -> dict[str, Any]:
         """Multi-Hop Knowledge Graph Traversal: Expand entity co-occurrence graph across articles."""
+        clean_root = (entity_name or "").strip()
+        if not clean_root or not re.search(r"[A-Za-z0-9]", clean_root):
+            return {
+                "root_entity": entity_name or "",
+                "nodes": [],
+                "edges": [],
+                "total_nodes": 0,
+                "total_edges": 0,
+            }
         async with self._session_factory() as db:
-            root_stmt = select(Entity).where(Entity.name.ilike(f"%{entity_name}%")).limit(5)
+            root_stmt = select(Entity).where(
+                Entity.name.ilike(f"%{escape_like_pattern(clean_root)}%", escape="\\")
+            ).limit(5)
             root_res = await db.execute(root_stmt)
             root_entities = list(root_res.scalars().all())
 

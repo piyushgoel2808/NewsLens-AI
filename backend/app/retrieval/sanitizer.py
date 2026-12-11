@@ -141,3 +141,8 @@ def normalize_date_to_iso(date_str: str | None) -> str | None:
             return None
         return f"{year:04d}-{month:02d}-{day:02d}"
     return s
+
+
+def escape_like_pattern(value: str) -> str:
+    """Escape SQL LIKE wildcard characters (%, _, \\) for literal substring matching."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")

@@ -5,7 +5,6 @@ Provides storyline reconstruction, editorial angle analysis, and discrepancy det
 
 from __future__ import annotations
 
-import json
 import re
 import time
 from collections.abc import Awaitable, Callable
@@ -17,6 +16,7 @@ from sqlalchemy import asc, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import selectinload
 
+from app.agent.llm_helpers import extract_json_object
 from app.core.cost_tracker import record_usage_and_cost, validate_query_budget
 from app.core.logging import get_logger
 from app.models.article import Article
@@ -25,6 +25,7 @@ from app.models.newspaper import Issue
 from app.providers.base import Message
 from app.providers.registry import get_registry
 from app.retrieval.reranker import CrossEncoderReranker
+from app.retrieval.sanitizer import escape_like_pattern
 from app.storage.cache_store import CacheStore, compute_query_cache_key
 
 logger = get_logger(__name__)
@@ -188,6 +189,10 @@ class TimelineBuilder:
         limit: int = 50,
     ) -> TimelineResult:
         """Construct a structured chronological timeline of articles (legacy format)."""
+        if (query is not None and not re.search(r"[A-Za-z0-9]", query)) or (
+            not query and not newspaper_id and not date_from and not date_to
+        ):
+            return TimelineResult(query=query or "", total_dates=0, total_articles=0, date_groups=[])
         async with self._session_factory() as db:
             stmt = (
                 select(Article)
@@ -220,15 +225,17 @@ class TimelineBuilder:
                 if tl_tokens:
                     tok_conds = []
                     for tok in tl_tokens[:5]:
-                        tok_conds.append(Article.headline.ilike(f"%{tok}%"))
-                        tok_conds.append(Article.summary.ilike(f"%{tok}%"))
-                        tok_conds.append(Article.full_text.ilike(f"%{tok}%"))
+                        esc_tok = escape_like_pattern(tok)
+                        tok_conds.append(Article.headline.ilike(f"%{esc_tok}%", escape="\\"))
+                        tok_conds.append(Article.summary.ilike(f"%{esc_tok}%", escape="\\"))
+                        tok_conds.append(Article.full_text.ilike(f"%{esc_tok}%", escape="\\"))
                     stmt = stmt.where(or_(*tok_conds))
                 else:
+                    esc_q = escape_like_pattern(query.strip())
                     stmt = stmt.where(
-                        (Article.headline.ilike(f"%{query}%"))
-                        | (Article.summary.ilike(f"%{query}%"))
-                        | (Article.full_text.ilike(f"%{query}%"))
+                        (Article.headline.ilike(f"%{esc_q}%", escape="\\"))
+                        | (Article.summary.ilike(f"%{esc_q}%", escape="\\"))
+                        | (Article.full_text.ilike(f"%{esc_q}%", escape="\\"))
                     )
 
             stmt = stmt.order_by(asc(Issue.issue_date), asc(Article.primary_page_id)).limit(limit)
@@ -362,9 +369,10 @@ class TimelineBuilder:
 
                 filters = []
                 for kw in keywords[:4]:
-                    filters.append(Article.headline.ilike(f"%{kw}%"))
-                    filters.append(Article.summary.ilike(f"%{kw}%"))
-                    filters.append(Article.full_text.ilike(f"%{kw}%"))
+                    esc_kw = escape_like_pattern(kw)
+                    filters.append(Article.headline.ilike(f"%{esc_kw}%", escape="\\"))
+                    filters.append(Article.summary.ilike(f"%{esc_kw}%", escape="\\"))
+                    filters.append(Article.full_text.ilike(f"%{esc_kw}%", escape="\\"))
                 stmt = stmt.where(or_(*filters))
 
             stmt = stmt.order_by(asc(Issue.issue_date), asc(Article.primary_page_id)).limit(35)
@@ -554,18 +562,14 @@ class TimelineBuilder:
                     response.output_tokens,
                 )
 
-                json_str = response.text.strip()
-                if "```json" in json_str:
-                    json_str = json_str.split("```json")[1].split("```")[0].strip()
-                elif "```" in json_str:
-                    json_str = json_str.split("```")[1].split("```")[0].strip()
-
-                parsed = json.loads(json_str)
+                parsed = extract_json_object(response.text)
+                if not parsed:
+                    raise ValueError("Trajectory LLM response did not contain a valid JSON object.")
                 topic_summary = parsed.get("topic_summary", topic_summary)
                 parsed_milestones = parsed.get("milestones", [])
 
                 for idx, m_data in enumerate(parsed_milestones, start=1):
-                    m_date = m_data.get("date", all_dates[0] if all_dates else "2026-08-01")
+                    m_date = m_data.get("date", all_dates[0] if all_dates else "Unknown Date")
                     c_event = m_data.get("canonical_event", "Key news event reported")
                     e_phase = m_data.get("event_phase", "Development")
                     discrepancies = m_data.get("discrepancies", [])

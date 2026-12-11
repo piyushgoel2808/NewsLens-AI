@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -22,7 +23,9 @@ from app.models.article import Article, ArticleCategory, ArticlePage
 from app.models.base import Base
 from app.models.entity import ArticleEntity, ArticleTopic, Entity, Topic
 from app.models.newspaper import Issue, Newspaper, Page
+from app.retrieval.entity_filter import EntitySearchEngine
 from app.retrieval.sql_analytics import SQLAnalyticsEngine, normalize_date_to_iso
+from app.retrieval.timeline_builder import TimelineBuilder
 
 
 @compiles(LONGTEXT, "sqlite")
@@ -306,5 +309,83 @@ async def test_f21_dates_shared_coverage_ad_exclusion_and_plan_consistency() -> 
         exclusive_ids = {a["id"] for a in diff["exclusive_articles"]}
         assert 102 in exclusive_ids
         assert 105 not in exclusive_ids
+    finally:
+        engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_f23_entity_and_timeline_empty_wildcard_guards_and_safe_json() -> None:
+    """F-23: Empty/wildcard inputs must return no hits, LIKE wildcards must escape, and narrative trajectory uses extract_json_object."""
+    from unittest.mock import AsyncMock, MagicMock, patch
+
+    engine, session_factory = _make_sqlite_factory()
+    try:
+        with session_factory()._s as db:
+            np = Newspaper(id=1, name="The Pioneer")
+            iss = Issue(id=102, newspaper_id=1, issue_date=date(2026, 11, 10), ingestion_status="completed", total_pages=12)
+            p1 = Page(id=1001, issue_id=102, page_number=1)
+            ent = Entity(id=1, name="Delhi", type="location")
+            db.add_all([np, iss, p1, ent])
+            db.flush()
+            a101 = Article(
+                id=101, issue_id=102, primary_page_id=1001,
+                headline="Delhi pollution update 100% hazardous",
+                section="Front Page", article_type="news", prominence_score=0.95, word_count=60,
+                full_text="New Delhi air quality index reached 100% emergency category on 2026-11-10.",
+            )
+            a102 = Article(
+                id=102, issue_id=102, primary_page_id=1001,
+                headline="Nvidia chip review",
+                section="Business & Tech", article_type="news", prominence_score=0.85, word_count=50,
+                full_text="Nvidia board inquiry continues in San Francisco.",
+            )
+            db.add_all([a101, a102])
+            db.flush()
+            db.add_all([
+                ArticlePage(article_id=101, page_id=1001, page_number=1, block_order=0),
+                ArticlePage(article_id=102, page_id=1001, page_number=1, block_order=1),
+                ArticleEntity(article_id=101, entity_id=1, mention_count=2, salience_score=0.9),
+            ])
+            db.commit()
+
+        es = EntitySearchEngine(session_factory)
+        assert await es.search_by_entity("") == []
+        assert await es.search_by_entity("   ") == []
+        assert await es.search_by_entity("%") == []
+        assert await es.search_by_entity("___") == []
+        # Valid entity still returns match
+        delhi_hits = await es.search_by_entity("Delhi")
+        assert len(delhi_hits) == 1
+        # Wildcard in graph expansion also fails fast
+        empty_graph = await es.expand_entity_cooccurrence_graph("%")
+        assert empty_graph["nodes"] == []
+
+        tb = TimelineBuilder(session_factory)
+        assert (await tb.build_timeline(query="")).total_articles == 0
+        assert (await tb.build_timeline(query="%")).total_articles == 0
+        # Literal '%' in query must match only the article containing literal '%', not Nvidia
+        pct_tl = await tb.build_timeline(query="100%")
+        assert pct_tl.total_articles == 1
+        assert pct_tl.date_groups[0].milestones[0].article_id == 101
+
+        # build_narrative_trajectory must parse prose-wrapped JSON and avoid hardcoded '2026-08-01' date fallback
+        fake_prov = MagicMock()
+        fake_prov.provider_name = "mock"
+        fake_prov.model_name = "mock"
+        fake_prov.complete = AsyncMock(
+            return_value=SimpleNamespace(
+                text='Here is your timeline:\n{"topic_summary": "Delhi pollution rose.", "milestones": [{"canonical_event": "AQI Spike", "event_phase": "Peak", "discrepancies": [], "perspectives": [{"newspaper_name": "The Pioneer", "headline": "Delhi pollution update 100% hazardous", "angle": "Env", "key_takeaway": "100% emergency"}]}]}\nDone.',
+                input_tokens=10,
+                output_tokens=20,
+            )
+        )
+        fake_reg = MagicMock()
+        fake_reg.get_chat_provider.return_value = fake_prov
+        with patch("app.retrieval.timeline_builder.get_registry", return_value=fake_reg):
+            traj = await tb.build_narrative_trajectory("Delhi pollution", use_cache=False)
+            assert len(traj.milestones) == 1
+            assert traj.milestones[0].canonical_event == "AQI Spike"
+            assert traj.milestones[0].date == "2026-11-10"
+            assert traj.milestones[0].date != "2026-08-01"
     finally:
         engine.dispose()
