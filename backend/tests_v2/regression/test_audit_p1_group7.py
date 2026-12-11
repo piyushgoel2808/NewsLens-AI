@@ -390,3 +390,32 @@ async def test_f28_sql_dispatcher_empty_args_returns_validation_error() -> None:
     assert items[0].get("is_error") is True
     assert items[0].get("error") == "missing_sql_analytics_arguments"
     mock_sql_engine.get_issue_summary.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_f30_integration_tests_skip_cleanly_when_mysql_unavailable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Reproduces F-30: Alembic lifecycle and CLI storage invariant integration tests fail hard when MySQL is down."""
+    from _pytest.outcomes import Skipped
+
+    from app.core.config import get_settings
+    from tests_v2.integration.test_alembic_migrations_lifecycle import (
+        test_alembic_upgrade_with_data_and_rollback_lifecycle,
+    )
+    from tests_v2.integration.test_storage_invariants import (
+        test_cli_check_storage_invariants_script_contract,
+    )
+
+    monkeypatch.setenv("MYSQL_PORT", "39999")
+    if hasattr(get_settings, "cache_clear"):
+        get_settings.cache_clear()
+    try:
+        with pytest.raises(Skipped):
+            test_alembic_upgrade_with_data_and_rollback_lifecycle()
+        with pytest.raises(Skipped):
+            await test_cli_check_storage_invariants_script_contract()
+    finally:
+        monkeypatch.delenv("MYSQL_PORT", raising=False)
+        if hasattr(get_settings, "cache_clear"):
+            get_settings.cache_clear()

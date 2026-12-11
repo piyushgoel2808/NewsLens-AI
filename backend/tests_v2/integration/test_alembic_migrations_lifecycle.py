@@ -6,6 +6,7 @@ Protects: Stage B.1: Production Safety - Migrations & Rollback.
 from __future__ import annotations
 
 import os
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -18,9 +19,23 @@ from app.core.config import get_settings
 pytestmark = pytest.mark.integration
 
 
+def _is_port_open(host: str, port: int, timeout: float = 0.8) -> bool:
+    s = socket.socket()
+    s.settimeout(timeout)
+    try:
+        s.connect((host, port))
+        return True
+    except Exception:
+        return False
+    finally:
+        s.close()
+
+
 def test_alembic_upgrade_with_data_and_rollback_lifecycle() -> None:
     """Protects Stage B.1: Alembic upgrade/downgrade cycle preserves data integrity without destroying data."""
     settings = get_settings()
+    if not _is_port_open(settings.database.host, settings.database.port):
+        pytest.skip(f"Local MySQL {settings.database.host}:{settings.database.port} not reachable")
     sync_url = settings.database.sync_url
     assert "newslens_test" in sync_url, "Safety Guard: Must run against newslens_test database only!"
 

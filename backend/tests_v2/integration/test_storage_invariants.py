@@ -266,6 +266,9 @@ async def test_verify_storage_invariants_detects_violations() -> None:
 @pytest.mark.asyncio
 async def test_cli_check_storage_invariants_script_contract() -> None:
     """Protects REQ-J7: scripts/check_storage_invariants.py exits 0 on valid issue or empty database."""
+    settings = get_settings()
+    if not _is_port_open(settings.database.host, settings.database.port):
+        pytest.skip(f"Local MySQL {settings.database.host}:{settings.database.port} not reachable")
     from scripts.check_storage_invariants import run_check
 
     # Running on non-existent issue should find 0 articles and pass
