@@ -11,12 +11,13 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import contextvars
+import time
 from collections.abc import Iterator
 from typing import Any
 
 import httpx
 
-from app.core.config import Settings, get_settings
+from app.core.config import ModelConfig, ProviderConfig, Settings, get_settings
 from app.core.logging import get_logger
 from app.providers.base import (
     ChatModelProvider,
@@ -29,6 +30,38 @@ from app.providers.base import (
 )
 
 logger = get_logger(__name__)
+
+_EMBEDDING_PROVIDER_TYPES: frozenset[str] = frozenset({
+    "embedding_gemma2",
+    "gemma_embedding",
+    "gemini_embedding",
+    "google_embedding",
+    "gemini_embed",
+    "local_sentence_transformers",
+})
+
+
+def _is_embedding_provider_config(provider_id: str, cfg: ProviderConfig) -> bool:
+    """Return True if a ProviderConfig represents an embedding-only model, not chat."""
+    if cfg.embedding_dim is not None:
+        return True
+    if cfg.provider in _EMBEDDING_PROVIDER_TYPES:
+        return True
+    pid_l = provider_id.lower()
+    model_l = (cfg.model or "").lower()
+    return "embed" in pid_l or "embed" in model_l or "bge-" in model_l
+
+
+def _is_ollama_model_installed(model_name: str | None, installed_tags: set[str]) -> bool:
+    """Return True when the configured Ollama tag matches an installed local model."""
+    if not model_name:
+        return True
+    m = model_name.strip().lower()
+    if m in installed_tags:
+        return True
+    if ":" not in m and f"{m}:latest" in installed_tags:
+        return True
+    return m.endswith(":latest") and m[:-7] in installed_tags
 
 AnyProvider = (
     ChatModelProvider | EmbeddingProvider | VisionModelProvider | OCREngine | DocumentLayoutProvider
@@ -52,6 +85,7 @@ class ModelRegistry:
         self._model_config = model_config or settings.load_model_config()
         self._instances: dict[str, AnyProvider] = {}
         self._lock = asyncio.Lock()
+        self._ollama_tags_cache: dict[str, tuple[float, set[str] | None]] = {}
 
     def _instantiate(self, provider_id: str) -> AnyProvider:
         """Instantiate a concrete provider from its ProviderConfig."""
@@ -319,6 +353,11 @@ class ModelRegistry:
 
         # 1. Exact match in configured providers
         if target_id in self._model_config.providers:
+            cfg = self._model_config.providers[target_id]
+            if _is_embedding_provider_config(target_id, cfg):
+                raise ProviderError(
+                    f"Provider {target_id!r} ({cfg.model}) is an embedding model and cannot be used for chat"
+                )
             provider = self.get_provider_by_id(target_id)
             if isinstance(provider, ChatModelProvider):
                 return provider
@@ -477,11 +516,38 @@ class ModelRegistry:
             return fallback
         raise ProviderError(f"Could not resolve chat provider for {model_name_or_id!r}")
 
+    def _get_installed_ollama_tags(self, base_url: str) -> set[str] | None:
+        """Query local Ollama /api/tags synchronously with a short TTL cache.
+
+        Returns None when Ollama is unreachable or errors so offline callers can handle gracefully.
+        """
+        key = base_url.rstrip("/")
+        now = time.monotonic()
+        cached = self._ollama_tags_cache.get(key)
+        if cached is not None and (now - cached[0]) < 30.0:
+            return cached[1]
+
+        tags: set[str] | None = None
+        try:
+            resp = httpx.get(f"{key}/api/tags", timeout=0.5)
+            if resp.status_code == 200:
+                data = resp.json()
+                tags = {
+                    str(m.get("name", "")).strip().lower()
+                    for m in (data.get("models") or [])
+                    if isinstance(m, dict) and m.get("name")
+                }
+        except Exception:
+            tags = None
+
+        self._ollama_tags_cache[key] = (now, tags)
+        return tags
+
     def get_chat_failover_candidates(self, prefer_local: bool = False) -> list[str]:
         """Return an ordered list of configured chat provider IDs suitable for failover.
 
-        Filters to configured providers capable of chat/tool use, ordered by local-first
-        or cloud-first preference.
+        Filters out embedding models and unpulled local Ollama tags (when Ollama /api/tags
+        responds), ordered by local-first or cloud-first preference.
         """
         cloud_priority = [
             "gemini_flash",
@@ -495,24 +561,38 @@ class ModelRegistry:
         ]
         local_priority = [
             "ollama_llama3",
-            "ollama_deepseek",
-            "ollama_nemotron",
             "ollama_chat",
+            "ollama_deepseek",
+            "ollama_gemma4_e4b",
+            "ollama_gemma4_12b",
+            "ollama_nemotron",
             "ollama_vlm",
         ]
 
         ordered_keys = (local_priority + cloud_priority) if prefer_local else (cloud_priority + local_priority)
 
-        # Only return provider IDs that are actually configured in model_config
-        candidates: list[str] = [k for k in ordered_keys if k in self._model_config.providers]
+        raw_candidates: list[str] = [k for k in ordered_keys if k in self._model_config.providers]
 
         # Append any other configured chat-capable providers not in standard list (excluding openrouter)
         chat_types = {"ollama", "groq", "gemini", "nvidia", "openai", "anthropic"}
         for pid, cfg in self._model_config.providers.items():
-            if cfg.provider in chat_types and pid not in candidates:
-                candidates.append(pid)
+            if cfg.provider in chat_types and pid not in raw_candidates:
+                raw_candidates.append(pid)
 
-        return candidates
+        filtered: list[str] = []
+        for pid in raw_candidates:
+            cfg = self._model_config.providers[pid]
+            if _is_embedding_provider_config(pid, cfg):
+                continue
+            if cfg.provider == "ollama":
+                installed = self._get_installed_ollama_tags(
+                    cfg.base_url or self._settings.ollama_base_url
+                )
+                if installed is not None and not _is_ollama_model_installed(cfg.model, installed):
+                    continue
+            filtered.append(pid)
+
+        return filtered
 
     def invalidate_task(self, task: str) -> None:
         """Reload configuration for the specified task."""
@@ -619,10 +699,17 @@ class ModelRegistry:
         try:
             if provider_type == "ollama":
                 cfg = self._model_config.providers[provider_id]
-                base_url = cfg.base_url or self._settings.ollama_base_url
+                base_url = (cfg.base_url or self._settings.ollama_base_url).rstrip("/")
                 async with httpx.AsyncClient(timeout=2.0) as client:
-                    r = await client.get(f"{base_url}/api/version")
-                    return r.status_code == 200
+                    r = await client.get(f"{base_url}/api/tags")
+                    if r.status_code != 200:
+                        return False
+                    models = {
+                        str(m.get("name", "")).strip().lower()
+                        for m in (r.json().get("models") or [])
+                        if isinstance(m, dict) and m.get("name")
+                    }
+                    return _is_ollama_model_installed(cfg.model, models)
             elif provider_type == "gemini":
                 return bool(self._settings.gemini_api_key or self._settings.google_api_key)
             elif provider_type in ("gemini_embedding", "google_embedding"):

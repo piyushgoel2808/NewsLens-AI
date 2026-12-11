@@ -128,3 +128,44 @@ async def test_f01_synthesize_stream_does_not_failover_after_yielding_chunks() -
 
     assert "".join(collected_3) == "Recovered answer."
     assert secondary_ok.stream_calls == 1
+
+
+def test_f02_registry_excludes_embeddings_and_unpulled_ollama_from_chat_failover() -> None:
+    """Protects F-02: get_chat_failover_candidates and get_chat_provider exclude embedding & unpulled models."""
+    from unittest.mock import MagicMock, patch
+
+    from app.core.config import ModelConfig, ProviderConfig, Settings
+    from app.providers.base import ProviderError
+    from app.providers.registry import ModelRegistry
+
+    cfg = ModelConfig(
+        providers={
+            "ollama_llama3": ProviderConfig(provider="ollama", model="llama3.1:8b"),
+            "ollama_nemotron": ProviderConfig(provider="ollama", model="nemotron-3.5-lightning:latest"),
+            "ollama_vlm": ProviderConfig(provider="ollama", model="qwen2.5vl:7b", supports_vision=True),
+            "ollama_embed": ProviderConfig(provider="ollama", model="nomic-embed-text", embedding_dim=768),
+            "openai_embed": ProviderConfig(provider="openai", model="text-embedding-3-large", embedding_dim=3072),
+            "openai_gpt4o_mini": ProviderConfig(provider="openai", model="gpt-4o-mini"),
+        },
+        task_bindings={"answerer": "ollama_llama3"},
+    )
+    reg = ModelRegistry(settings=Settings(), model_config=cfg)
+
+    fake_resp = MagicMock()
+    fake_resp.status_code = 200
+    fake_resp.json.return_value = {"models": [{"name": "llama3.1:8b"}, {"name": "nomic-embed-text:latest"}]}
+
+    with patch("app.providers.registry.httpx.get", return_value=fake_resp):
+        for prefer_local in (False, True):
+            candidates = reg.get_chat_failover_candidates(prefer_local=prefer_local)
+            assert "ollama_embed" not in candidates
+            assert "openai_embed" not in candidates
+            assert "ollama_nemotron" not in candidates
+            assert "ollama_vlm" not in candidates
+            assert "ollama_llama3" in candidates
+            assert "openai_gpt4o_mini" in candidates
+
+    with pytest.raises(ProviderError):
+        reg.get_chat_provider("ollama_embed")
+    with pytest.raises(ProviderError):
+        reg.get_chat_provider("openai_embed")
