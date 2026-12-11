@@ -572,6 +572,8 @@ class VisualInspectionEngine:
             f"Extracted Infographic Data & Visual Table Content:\n{vlm_content}"
         )
 
+        from app.core.security import build_signed_media_url
+
         return {
             "article_id": target_photo.article_id or (article.id if article else 0),
             "issue_id": article.issue_id if article else 0,
@@ -586,7 +588,7 @@ class VisualInspectionEngine:
             "is_visual_asset": True,
             "photo_id": target_photo.id,
             "visual_type": target_photo.visual_type,
-            "image_url": f"/api/photos/{target_photo.id}/image",
+            "image_url": build_signed_media_url(f"/api/photos/{target_photo.id}/image"),
             "vlm_description": target_photo.vlm_description,
             "caption": target_photo.caption,
         }

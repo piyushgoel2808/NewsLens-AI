@@ -11,6 +11,7 @@ from typing import Any
 
 from app.agent.state import AgentCitation
 from app.core.logging import get_logger
+from app.core.security import build_signed_media_url
 from app.retrieval.sql_analytics import sanitize_headline
 
 logger = get_logger(__name__)
@@ -60,7 +61,8 @@ def make_citation(item: dict[str, Any], headline: str | None = None) -> AgentCit
         source_type="visual_asset" if item.get("is_visual_asset") or item.get("source_tool") == "inspect_visual_asset" else "newspaper",
         is_web=False,
         photo_id=item.get("photo_id"),
-        image_url=item.get("image_url"),
+        image_url=item.get("image_url")
+        or (build_signed_media_url(f"/api/photos/{item['photo_id']}/image") if item.get("photo_id") else None),
         visual_type=item.get("visual_type"),
         printed_page_number=str(printed) if printed else None,
         dual_citation=dual_cit,

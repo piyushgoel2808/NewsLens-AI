@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.logging import get_logger
-from app.core.security import require_api_auth
+from app.core.security import build_signed_media_url, require_api_auth, require_media_auth
 from app.models.article import Article
 from app.models.base import get_db
 from app.models.newspaper import Issue
@@ -19,6 +19,7 @@ from app.models.newspaper import Issue
 logger = get_logger(__name__)
 
 router = APIRouter(prefix="/api", tags=["articles"], dependencies=[Depends(require_api_auth)])
+media_router = APIRouter(prefix="/api", tags=["media"], dependencies=[Depends(require_media_auth)])
 
 
 @router.get("/articles/{article_id}", summary="Get detailed article with photos, tables, and pages")
@@ -97,7 +98,7 @@ async def get_article_details(
                 "bbox_json": ph.bbox_json,
                 "page_id": ph.page_id,
                 "page_number": page_id_to_num.get(ph.page_id),
-                "image_url": f"/api/photos/{ph.id}/image",
+                "image_url": build_signed_media_url(f"/api/photos/{ph.id}/image"),
             }
             for ph in article.photos
         ],
@@ -113,7 +114,7 @@ async def get_article_details(
     }
 
 
-@router.get("/photos/{photo_id}/image", summary="Stream cropped article photo from MinIO")
+@media_router.get("/photos/{photo_id}/image", summary="Stream cropped article photo from MinIO")
 async def get_photo_image(
     photo_id: int,
     db: AsyncSession = Depends(get_db),
@@ -226,7 +227,7 @@ async def analyze_photo_asset(
         "visual_type": photo.visual_type,
         "vlm_description": photo.vlm_description,
         "object_key": photo.object_key,
-        "image_url": f"/api/photos/{photo.id}/image",
+        "image_url": build_signed_media_url(f"/api/photos/{photo.id}/image"),
     }
 
 

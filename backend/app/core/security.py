@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import hmac
 import time
 from collections import defaultdict
 from typing import Any
 
-from fastapi import HTTPException, Request, Security, status
+from fastapi import HTTPException, Query, Request, Security, status
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -58,6 +59,55 @@ async def require_api_auth(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return "authenticated"
+
+
+def _media_signing_secret(api_auth_key: str) -> bytes:
+    """Derive signing secret without exposing API_AUTH_KEY in URLs."""
+    app_secret = (getattr(get_settings(), "app_secret_key", None) or "").strip()
+    return f"{app_secret}:{api_auth_key}".encode()
+
+
+def build_signed_media_url(path: str, ttl_seconds: int = 3600) -> str:
+    """Attach a short-lived resource-bound HMAC signature when API_AUTH_KEY is enabled."""
+    settings = get_settings()
+    expected_key = (getattr(settings, "api_auth_key", None) or "").strip()
+    if not expected_key:
+        return path
+    clean_path = path.split("?", 1)[0]
+    exp = int(time.time()) + ttl_seconds
+    msg = f"{clean_path}:{exp}".encode()
+    sig = hmac.new(_media_signing_secret(expected_key), msg, hashlib.sha256).hexdigest()
+    return f"{clean_path}?exp={exp}&sig={sig}"
+
+
+async def require_media_auth(
+    request: Request,
+    exp: int | None = Query(None),
+    sig: str | None = Query(None),
+    api_key: str | None = Security(_api_key_header),
+    bearer: HTTPAuthorizationCredentials | None = Security(_bearer_scheme),
+) -> str:
+    """Validate API key headers OR a non-expired resource-bound signed media URL."""
+    settings = get_settings()
+    expected_key = (getattr(settings, "api_auth_key", None) or "").strip()
+    if not expected_key:
+        return "anonymous-dev"
+
+    candidate = (api_key or (bearer.credentials if bearer else "")).strip()
+    if candidate and hmac.compare_digest(candidate.encode("utf-8"), expected_key.encode("utf-8")):
+        return "authenticated"
+
+    if exp is not None and sig and exp >= int(time.time()):
+        msg = f"{request.url.path}:{exp}".encode()
+        expected_sig = hmac.new(_media_signing_secret(expected_key), msg, hashlib.sha256).hexdigest()
+        if hmac.compare_digest(sig.strip(), expected_sig):
+            return "signed-media"
+
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Invalid or missing media authentication credentials.",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
 
 
 class PinAttemptTracker:

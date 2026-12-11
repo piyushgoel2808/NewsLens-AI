@@ -163,11 +163,13 @@ def create_app() -> FastAPI:
 
     # Register routers
     from app.api.routers.analytics import router as analytics_router
+    from app.api.routers.articles import media_router as articles_media_router
     from app.api.routers.articles import router as articles_router
     from app.api.routers.health import router as health_router
     from app.api.routers.ingest import router as ingest_router
     from app.api.routers.metadata import router as metadata_router
     from app.api.routers.models import router as models_router
+    from app.api.routers.newspapers import media_router as newspapers_media_router
     from app.api.routers.newspapers import router as newspapers_router
     from app.api.routers.query import router as query_router
     from app.api.routers.settings import router as settings_router
@@ -177,9 +179,11 @@ def create_app() -> FastAPI:
     app.include_router(analytics_router)
     app.include_router(ingest_router)
     app.include_router(articles_router)
+    app.include_router(articles_media_router)
     app.include_router(metadata_router)
     app.include_router(query_router)
     app.include_router(newspapers_router)
+    app.include_router(newspapers_media_router)
     app.include_router(settings_router)
 
     return app

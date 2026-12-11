@@ -12,7 +12,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
-from app.core.security import require_api_auth
+from app.core.security import build_signed_media_url, require_api_auth, require_media_auth
 from app.models.article import Article, ArticleChunk
 from app.models.base import get_db
 from app.models.newspaper import Issue, Newspaper, Page
@@ -22,6 +22,7 @@ from app.storage.qdrant_store import QdrantStore
 logger = get_logger(__name__)
 
 router = APIRouter(tags=["corpus"], dependencies=[Depends(require_api_auth)])
+media_router = APIRouter(tags=["media"], dependencies=[Depends(require_media_auth)])
 
 
 class CreateNewspaperRequest(BaseModel):
@@ -184,7 +185,7 @@ async def get_issue_details(
             "ocr_confidence": p.ocr_confidence,
             "raster_object_key": p.raster_object_key,
             "ingestion_status": p.ingestion_status,
-            "image_url": f"/api/pages/{p.id}/image",
+            "image_url": build_signed_media_url(f"/api/pages/{p.id}/image"),
         }
         for p in sorted(issue.pages, key=lambda x: x.page_number)
     ]
@@ -219,7 +220,7 @@ async def get_issue_details(
     }
 
 
-@router.get("/api/pages/{page_id}/image", summary="Stream broadsheet page scan image")
+@media_router.get("/api/pages/{page_id}/image", summary="Stream broadsheet page scan image")
 async def get_page_image(
     page_id: int,
     db: AsyncSession = Depends(get_db),
@@ -299,7 +300,7 @@ async def inspect_issue_ingestion(
                 "ocr_fallback_reason": (
                     "Corrupted Font / Gibberish Detected" if is_ocr_used else None
                 ),
-                "image_url": f"/api/pages/{p.id}/image",
+                "image_url": build_signed_media_url(f"/api/pages/{p.id}/image"),
             }
         )
 
@@ -336,7 +337,7 @@ async def inspect_issue_ingestion(
                     "caption": ph.caption,
                     "vlm_description": ph.vlm_description,
                     "visual_type": ph.visual_type,
-                    "image_url": f"/api/photos/{ph.id}/image",
+                    "image_url": build_signed_media_url(f"/api/photos/{ph.id}/image"),
                     "bbox": ph.bbox_json.get("bbox") if ph.bbox_json else None,
                 }
                 for ph in a.photos

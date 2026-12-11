@@ -158,10 +158,23 @@ async def test_f07_all_non_health_api_routes_enforce_api_auth() -> None:
     from app.api.routers import settings as settings_router
     from app.core.config import get_settings
 
-    # 1. Static router dependency inspection: 100% of non-health router routes require require_api_auth
+    # 1. Static router dependency inspection: 100% of non-health router routes require require_api_auth (or require_media_auth for media GET routes)
     unprotected: list[str] = []
-    for mod in (analytics, articles, health, ingest, metadata, models, newspapers, query, settings_router):
-        rtr = mod.router
+    routers_to_check = [
+        analytics.router,
+        articles.router,
+        articles.media_router,
+        health.router,
+        ingest.router,
+        metadata.router,
+        models.router,
+        newspapers.router,
+        newspapers.media_router,
+        query.router,
+        settings_router.router,
+    ]
+    media_paths = {"/api/photos/{photo_id}/image", "/api/pages/{page_id}/image"}
+    for rtr in routers_to_check:
         rtr_deps = [getattr(d.dependency, "__name__", str(d.dependency)) for d in rtr.dependencies]
         for r in rtr.routes:
             if not isinstance(r, APIRoute):
@@ -170,7 +183,9 @@ async def test_f07_all_non_health_api_routes_enforce_api_auth() -> None:
                 continue
             route_deps = [getattr(d.dependency, "__name__", str(d.dependency)) for d in r.dependencies]
             sig = str(inspect.signature(r.endpoint))
-            has_auth = ("require_api_auth" in str(rtr_deps)) or ("require_api_auth" in str(route_deps)) or ("require_api_auth" in sig)
+            has_api_auth = ("require_api_auth" in str(rtr_deps)) or ("require_api_auth" in str(route_deps)) or ("require_api_auth" in sig)
+            has_media_auth = ("require_media_auth" in str(rtr_deps)) or ("require_media_auth" in str(route_deps))
+            has_auth = has_api_auth or (has_media_auth and r.path in media_paths)
             if not has_auth:
                 unprotected.append(f"{','.join(sorted(r.methods))} {r.path}")
 
@@ -245,3 +260,85 @@ def test_f24_validate_tunnel_url_blocks_localdomain_and_dns_ssrf() -> None:
 
     with patch("app.api.routers.settings.socket.getaddrinfo", side_effect=socket.gaierror("offline")):
         assert validate_tunnel_url("https://abc.ngrok-free.app", allow_local=False) == "https://abc.ngrok-free.app"
+
+
+@pytest.mark.asyncio
+async def test_f07_signed_media_urls_support_img_tags_without_weakening_api_auth() -> None:
+    """Protects F-07 + browser <img> compatibility: photo/page images require auth or a valid resource-bound signed URL."""
+    from unittest.mock import AsyncMock, MagicMock, patch
+
+    from httpx import ASGITransport, AsyncClient
+
+    from app.api.main import create_app
+    from app.core.config import get_settings
+    from app.models.article import Photo
+    from app.models.base import get_db
+    from app.models.newspaper import Page
+
+    app = create_app()
+    cfg = get_settings()
+
+    fake_db = AsyncMock()
+
+    async def _fake_execute(stmt: object) -> MagicMock:
+        res_mock = MagicMock()
+        sql_s = str(stmt)
+        if "FROM pages" in sql_s:
+            res_mock.scalar_one_or_none.return_value = Page(
+                id=5, issue_id=100, page_number=1, raster_object_key="pages/p5.png"
+            )
+        else:
+            res_mock.scalar_one_or_none.return_value = Photo(
+                id=10, article_id=101, page_id=1, object_key="photos/p10.png"
+            )
+        return res_mock
+
+    fake_db.execute = AsyncMock(side_effect=_fake_execute)
+
+    async def _override_get_db():  # type: ignore[no-untyped-def]
+        yield fake_db
+
+    fake_store = MagicMock()
+    fake_store.get = AsyncMock(return_value=b"\x89PNG\r\n\x1a\nFAKEPNG")
+    app.dependency_overrides[get_db] = _override_get_db
+
+    try:
+        with (
+            patch.object(cfg, "api_auth_key", "audit-prod-api-key"),
+            patch("app.storage.get_object_store", return_value=fake_store),
+            patch("app.api.routers.newspapers.get_object_store", return_value=fake_store),
+        ):
+            from app.core.security import build_signed_media_url
+
+            async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+                # 1. Unsigned <img> request without header must fail 401
+                assert (await client.get("/api/photos/10/image")).status_code == 401
+                assert (await client.get("/api/pages/5/image")).status_code == 401
+
+                # 2. Signed photo URL works without headers (e.g. <img src=...>)
+                signed_photo_url = build_signed_media_url("/api/photos/10/image")
+                assert "audit-prod-api-key" not in signed_photo_url
+                resp_photo = await client.get(signed_photo_url)
+                assert resp_photo.status_code == 200
+                assert resp_photo.content == b"\x89PNG\r\n\x1a\nFAKEPNG"
+
+                # 3. Signed URL is bound to its exact path (cannot be replayed against another photo or non-media endpoint)
+                query_part = signed_photo_url.split("?", 1)[1]
+                assert (await client.get(f"/api/photos/99/image?{query_part}")).status_code == 401
+                assert (await client.get(f"/api/articles/101?{query_part}")).status_code == 401
+
+                # 4. Expired signature is rejected
+                expired_url = build_signed_media_url("/api/photos/10/image", ttl_seconds=-10)
+                assert (await client.get(expired_url)).status_code == 401
+
+                # 5. Signed page URL also works for broadsheet page scans
+                signed_page_url = build_signed_media_url("/api/pages/5/image")
+                resp_page = await client.get(signed_page_url)
+                assert resp_page.status_code == 200
+
+                # 6. Direct X-API-Key header still works cleanly
+                resp_hdr = await client.get("/api/photos/10/image", headers={"X-API-Key": "audit-prod-api-key"})
+                assert resp_hdr.status_code == 200
+    finally:
+        app.dependency_overrides.clear()
+
