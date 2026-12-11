@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import time
+from dataclasses import replace
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -273,13 +274,10 @@ class ToolExecutor:
         # retry unconstrained search without the category filter
         if hits_count == 0 and filters and filters.category_name:
             logger.info("Hybrid search with category '%s' returned 0 hits, retrying without category filter", filters.category_name)
-            filters_no_cat = SearchFilter(
-                newspaper_id=filters.newspaper_id,
-                newspaper_name=filters.newspaper_name,
-                date_from=filters.date_from,
-                date_to=filters.date_to,
-                page_number=filters.page_number,
+            filters_no_cat = replace(
+                filters,
                 category_name=None,
+                exclude_pages=list(filters.exclude_pages),
             )
             fallback_results = await self._hybrid_search.search(
                 query=args.get("query", ""),
