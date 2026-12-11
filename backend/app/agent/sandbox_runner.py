@@ -89,6 +89,86 @@ def _safe_getattr(obj: Any, name: str, *default: Any) -> Any:
     return _orig_getattr(obj, name, *default)
 
 
+_SQL_LITERAL_OR_COMMENT_RE = re.compile(
+    r"'(?:\\.|''|[^'])*'|/\*[\s\S]*?\*/|--[^\n]*|#[^\n]*"
+)
+
+_FORBIDDEN_WRITE_SQL_WORDS: frozenset[str] = frozenset({
+    "INSERT",
+    "UPDATE",
+    "DELETE",
+    "REPLACE",
+    "CREATE",
+    "DROP",
+    "ALTER",
+    "TRUNCATE",
+    "GRANT",
+    "REVOKE",
+    "MERGE",
+    "CALL",
+    "DO",
+    "LOAD",
+    "HANDLER",
+    "RENAME",
+    "LOCK",
+    "UNLOCK",
+    "PRAGMA",
+    "ATTACH",
+    "DETACH",
+    "VACUUM",
+    "REINDEX",
+    "SET",
+    "USE",
+    "EXEC",
+    "EXECUTE",
+    "PREPARE",
+    "DEALLOCATE",
+    "OUTFILE",
+    "DUMPFILE",
+})
+
+
+def _validate_readonly_sql(statement: Any) -> None:
+    """Enforce single-statement SELECT/WITH read-only SQL after stripping comments and string literals."""
+    raw_sql = str(getattr(statement, "text", statement))
+
+    def _replace_match(m: re.Match[str]) -> str:
+        tok = m.group(0)
+        return " '' " if tok.startswith("'") else " "
+
+    scrubbed = _SQL_LITERAL_OR_COMMENT_RE.sub(_replace_match, raw_sql)
+    normalized = re.sub(r"\s+", " ", scrubbed).strip().upper()
+
+    if "/*" in normalized or "*/" in normalized:
+        raise PermissionError(
+            "Destructive SQL statement blocked by read-only sandbox guard: 'UNCLOSED_COMMENT'"
+        )
+
+    no_trail = normalized.rstrip(";").strip()
+    if not no_trail or ";" in no_trail:
+        raise PermissionError(
+            "Destructive SQL statement blocked by read-only sandbox guard: 'MULTI_STATEMENT'"
+        )
+
+    for pattern in FORBIDDEN_SQL_PATTERNS:
+        if pattern in no_trail:
+            raise PermissionError(
+                f"Destructive SQL statement blocked by read-only sandbox guard: '{pattern.strip()}'"
+            )
+
+    for word in re.findall(r"\b[A-Z_][A-Z0-9_]*\b", no_trail):
+        if word in _FORBIDDEN_WRITE_SQL_WORDS:
+            raise PermissionError(
+                f"Destructive SQL statement blocked by read-only sandbox guard: '{word}'"
+            )
+
+    lead = no_trail.lstrip("( ").split(" ", 1)[0]
+    if lead not in {"SELECT", "WITH"}:
+        raise PermissionError(
+            f"Destructive SQL statement blocked by read-only sandbox guard: '{lead}'"
+        )
+
+
 class _ReadOnlySessionProxy:
     """Read-only proxy around SQLAlchemy AsyncSession that blocks mutations and destructive SQL."""
 
@@ -96,30 +176,15 @@ class _ReadOnlySessionProxy:
         self._session = session
 
     async def execute(self, statement: Any, *args: Any, **kwargs: Any) -> Any:
-        sql_str = str(getattr(statement, "text", statement)).upper()
-        for pattern in FORBIDDEN_SQL_PATTERNS:
-            if pattern in sql_str:
-                raise PermissionError(
-                    f"Destructive SQL statement blocked by read-only sandbox guard: '{pattern.strip()}'"
-                )
+        _validate_readonly_sql(statement)
         return await self._session.execute(statement, *args, **kwargs)
 
     async def scalar(self, statement: Any, *args: Any, **kwargs: Any) -> Any:
-        sql_str = str(getattr(statement, "text", statement)).upper()
-        for pattern in FORBIDDEN_SQL_PATTERNS:
-            if pattern in sql_str:
-                raise PermissionError(
-                    f"Destructive SQL statement blocked by read-only sandbox guard: '{pattern.strip()}'"
-                )
+        _validate_readonly_sql(statement)
         return await self._session.scalar(statement, *args, **kwargs)
 
     async def scalars(self, statement: Any, *args: Any, **kwargs: Any) -> Any:
-        sql_str = str(getattr(statement, "text", statement)).upper()
-        for pattern in FORBIDDEN_SQL_PATTERNS:
-            if pattern in sql_str:
-                raise PermissionError(
-                    f"Destructive SQL statement blocked by read-only sandbox guard: '{pattern.strip()}'"
-                )
+        _validate_readonly_sql(statement)
         return await self._session.scalars(statement, *args, **kwargs)
 
     def add(self, *args: Any, **kwargs: Any) -> None:
