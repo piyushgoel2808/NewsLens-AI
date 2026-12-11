@@ -299,6 +299,7 @@ class OpenRouterProvider(ChatModelProvider, VisionModelProvider):
         stream: bool = False,
         max_tokens: int = 4096,
         temperature: float = 0.0,
+        **_kwargs: Any,
     ) -> ModelResponse:
         """Run a chat completion via OpenRouter with transparent dual-key 429 failover."""
         t0 = time.monotonic()
@@ -435,6 +436,7 @@ class OpenRouterProvider(ChatModelProvider, VisionModelProvider):
         messages: list[Message],
         max_tokens: int = 4096,
         temperature: float = 0.0,
+        **_kwargs: Any,
     ) -> AsyncIterator[str]:
         """Streaming chat completion via OpenRouter with multi-key 429 failover and loop prevention."""
         oai_messages = self._to_openai_messages(messages)

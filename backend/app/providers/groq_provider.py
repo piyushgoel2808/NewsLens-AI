@@ -110,6 +110,7 @@ class GroqProvider:
         stream: bool = False,
         max_tokens: int = 4096,
         temperature: float = 0.0,
+        **_kwargs: Any,
     ) -> ModelResponse:
         """Run a chat completion via Groq."""
         t0 = time.monotonic()
@@ -192,6 +193,7 @@ class GroqProvider:
         messages: list[Message],
         max_tokens: int = 4096,
         temperature: float = 0.0,
+        **_kwargs: Any,
     ) -> AsyncIterator[str]:
         """Streaming completion via Groq."""
         oai_messages = self._to_openai_messages(messages)

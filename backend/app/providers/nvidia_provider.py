@@ -136,6 +136,7 @@ class NvidiaProvider:
         stream: bool = False,
         max_tokens: int = 4096,
         temperature: float = 0.0,
+        **_kwargs: Any,
     ) -> ModelResponse:
         """Run a chat completion via NVIDIA NIM."""
         t0 = time.monotonic()
@@ -237,6 +238,7 @@ class NvidiaProvider:
         messages: list[Message],
         max_tokens: int = 4096,
         temperature: float = 0.0,
+        **_kwargs: Any,
     ) -> AsyncIterator[str]:
         """Streaming completion via NVIDIA NIM.
         

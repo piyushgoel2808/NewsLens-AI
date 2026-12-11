@@ -210,10 +210,11 @@ class OllamaProvider:
             )
             messages = [system_injection, *messages]
 
+        thinking_budget = kwargs.get("thinking_budget")
         ollama_messages = self._to_ollama_messages(messages)
         # Ensure sufficient context window for multimodal images + JSON schema generation
         ctx_size = max(max_tokens * 2, 16384)
-        kwargs: dict[str, Any] = {
+        chat_kwargs: dict[str, Any] = {
             "model": self._model,
             "messages": ollama_messages,
             "options": {
@@ -222,32 +223,40 @@ class OllamaProvider:
                 "temperature": temperature,
             },
         }
+        if thinking_budget is not None and int(thinking_budget) <= 0:
+            chat_kwargs["think"] = False
         has_images = any(
             isinstance(m.content, list)
             and any(isinstance(c, dict) and c.get("type") == "image" for c in m.content)
             for m in messages
         )
         if has_images:
-            kwargs["options"]["repeat_penalty"] = 1.15
-            if kwargs["options"].get("num_predict", 0) < 1536:
-                kwargs["options"]["num_predict"] = 1536
+            chat_kwargs["options"]["repeat_penalty"] = 1.15
+            if chat_kwargs["options"].get("num_predict", 0) < 1536:
+                chat_kwargs["options"]["num_predict"] = 1536
 
         if response_schema:
             if not has_images and isinstance(response_schema, dict) and len(response_schema) > 1:
-                kwargs["format"] = response_schema
+                chat_kwargs["format"] = response_schema
             else:
-                kwargs["format"] = "json"
+                chat_kwargs["format"] = "json"
         if tools:
-            kwargs["tools"] = self._to_ollama_tools(tools)
+            chat_kwargs["tools"] = self._to_ollama_tools(tools)
 
         client = self._get_effective_client()
         try:
-            response = await client.chat(**kwargs)
+            response = await client.chat(**chat_kwargs)
         except Exception as e:
-            if "format" in kwargs and kwargs["format"] != "json":
+            if "think" in chat_kwargs and "think" in str(e).lower():
+                chat_kwargs.pop("think", None)
                 try:
-                    kwargs["format"] = "json"
-                    response = await client.chat(**kwargs)
+                    response = await client.chat(**chat_kwargs)
+                except Exception as retry_err:
+                    raise ProviderError(f"Ollama API error: {retry_err}") from retry_err
+            elif "format" in chat_kwargs and chat_kwargs["format"] != "json":
+                try:
+                    chat_kwargs["format"] = "json"
+                    response = await client.chat(**chat_kwargs)
                 except Exception:
                     raise ProviderError(f"Ollama API error: {e}") from e
             else:
@@ -382,20 +391,36 @@ class OllamaProvider:
         temperature: float = 0.0,
         **kwargs: Any,
     ) -> AsyncIterator[str]:
+        thinking_budget = kwargs.get("thinking_budget")
         ollama_messages = self._to_ollama_messages(messages)
         ctx_size = max(max_tokens * 2, 16384)
         client = self._get_effective_client()
+        stream_kwargs: dict[str, Any] = {
+            "model": self._model,
+            "messages": ollama_messages,
+            "stream": True,
+            "options": {
+                "num_ctx": ctx_size,
+                "num_predict": max_tokens,
+                "temperature": temperature,
+            },
+        }
+        if thinking_budget is not None and int(thinking_budget) <= 0:
+            stream_kwargs["think"] = False
         try:
-            async for chunk in await client.chat(
-                model=self._model,
-                messages=ollama_messages,
-                stream=True,
-                options={
-                    "num_ctx": ctx_size,
-                    "num_predict": max_tokens,
-                    "temperature": temperature,
-                },
-            ):
+            stream_iter = await client.chat(**stream_kwargs)
+        except ollama.ResponseError as e:
+            if "think" in stream_kwargs and "think" in str(e).lower():
+                stream_kwargs.pop("think", None)
+                try:
+                    stream_iter = await client.chat(**stream_kwargs)
+                except ollama.ResponseError as retry_err:
+                    raise ProviderError(f"Ollama streaming error: {retry_err}") from retry_err
+            else:
+                raise ProviderError(f"Ollama streaming error: {e}") from e
+
+        try:
+            async for chunk in stream_iter:
                 if chunk.message.content:
                     yield chunk.message.content
         except ollama.ResponseError as e:
