@@ -138,3 +138,26 @@ Append-only log tracking every remediation group, live-stack verification run, d
   - `pytest tests_v2/`: **`327 passed, 0 failed, 0 skipped`** (`55.24s`, live MySQL/Qdrant/Redis/MinIO stack)
   - `ruff check app/ scripts/`: `120` errors (`5 F821`)
   - `mypy app/`: `110` errors in `34` files (`129` source files)
+
+### Group 7 (Remaining F821s, Web/Embedding/FTS Fallbacks, Centralized Token Telemetry, Dispatcher Validation & Integration Skips)
+- **What & Why**:
+  - **F821**: Added missing `from typing import Any` imports in `scripts/audit/audit_stage_a5_headlines.py` and `scripts/audit/benchmark_stage_b2_performance.py`, and replaced dead `settings_collection_name` in `write_benchmark_report` with `qdrant_data.get("collection_name", "article_chunks_v2_test")` — eliminating the remaining 5 `F821` undefined-name errors (`0 F821` across `app/` and `scripts/`).
+  - **F-25**: Added `embed_query()` to `GeminiEmbeddingProvider` (`gemini_embedding_provider.py`), added structured `last_status`/`last_error`/`provider_errors` diagnostics and `search_with_status()` to `WebSearchEngine` (`web_search.py`, matching `result__a` fallback links and flagging HTTP non-200 / anti-bot challenge responses), and added portable SQLite `LIKE` fallback in `MySQLFullTextSearch.search` (`mysql_fulltext.py`) when the DB dialect is non-MySQL/MariaDB.
+  - **F-26**: Added idempotent `record_model_response_usage`, `_MeteredStreamIterator`, and concrete-type-preserving `instrument_provider()` in `cost_tracker.py`, wired `instrument_provider` in `ModelRegistry._instantiate` and `laptop:` creation (`registry.py`), and added `record_model_response_usage` across `planner.py`, `condenser.py`, `evaluator.py`, `answer_verifier.py`, `tool_maker.py`, `synthesizer.py`, and `timeline_builder.py` so every LLM/VLM call records Prometheus token/cost metrics exactly once without double counting.
+  - **F-28**: Updated `SQLAnalyticsDispatcher.dispatch` (`sql_dispatcher.py`) to return a structured validation error (`is_error=True`, `error="missing_sql_analytics_arguments"`, `hits_count=0`) when both `analysis_type` and `query` are empty instead of defaulting to `issue_summary` (Mint manifest), and guarded `state.get("query", "")` against empty `state`.
+  - **F-30**: Added `_is_port_open(settings.database.host, settings.database.port)` `pytest.skip(...)` guards to `tests_v2/integration/test_alembic_migrations_lifecycle.py` and `test_cli_check_storage_invariants_script_contract` in `tests_v2/integration/test_storage_invariants.py`.
+- **Commits**:
+  - `417033c` `fix(F821): resolve remaining undefined names in audit and benchmark scripts` (`audit_stage_a5_headlines.py`, `benchmark_stage_b2_performance.py`, `test_audit_p1_group7.py`)
+  - `a1c59c4` `fix(F-25): add Gemini embed_query, web search error diagnostics, and SQLite FTS fallback` (`gemini_embedding_provider.py`, `web_search.py`, `mysql_fulltext.py`, `test_audit_p1_group7.py`)
+  - `677c9f3` `fix(F-26): centralize idempotent LLM and VLM token/cost telemetry across all callers` (`cost_tracker.py`, `registry.py`, `synthesizer.py`, `timeline_builder.py`, `planner.py`, `condenser.py`, `evaluator.py`, `answer_verifier.py`, `tool_maker.py`, `test_audit_p1_group7.py`)
+  - `e40fffd` `fix(F-26): make instrument_provider ruff- and mypy-clean` (`cost_tracker.py`)
+  - `fee7160` `fix(F-28): return structured validation error on empty sql_analytics args` (`sql_dispatcher.py`, `test_audit_p1_group7.py`)
+  - `ae99101` `fix(F-30): skip alembic and storage invariant integration tests when MySQL is unavailable` (`test_alembic_migrations_lifecycle.py`, `test_storage_invariants.py`, `test_audit_p1_group7.py`)
+- **Tests & Metrics (after Group 7)**:
+  - `tests_v2/regression/test_audit_p1_group7.py`: `5 passed` (`test_f821_audit_and_benchmark_scripts_have_no_undefined_names`, `test_f25_gemini_embed_query_web_search_status_and_portable_fts`, `test_f26_central_llm_token_telemetry_across_all_components_without_double_count`, `test_f28_sql_dispatcher_empty_args_returns_validation_error`, `test_f30_integration_tests_skip_cleanly_when_mysql_unavailable`)
+  - `pytest tests_v2/`: **`332 passed, 0 failed, 0 skipped`** (`54.47s`, live MySQL/Qdrant/Redis/MinIO stack; note an earlier intermediate run hit 1 transient live-Ollama non-deterministic failure on unmocked `test_planner_routes_major_events_and_common_stories`, which passed on isolation + in the final post-edit run)
+  - `ruff check app/ scripts/`: **`114` errors (`0 F821`)**
+  - `mypy app/`: **`110` errors in `34` files (`129` source files)**
+- **Decisions Made on Your Behalf (Group 7)**:
+  - Used method-level `instrument_provider` mutation (`provider.complete`, `analyze_image`, `complete_stream`) rather than wrapping providers in a proxy class, because existing security tests assert `isinstance(provider, OllamaProvider)`. Reversible cleanly in `registry.py` and `cost_tracker.py`.
+  - Added dual instrumentation (centralized provider hook + component-level `record_model_response_usage` guarded by `_usage_recorded`) so injected fake providers in unit tests record telemetry too without double-counting registry providers.
