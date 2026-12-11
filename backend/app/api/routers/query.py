@@ -46,7 +46,7 @@ ANSWER_TRANSITION_REGEX = re.compile(
     re.IGNORECASE,
 )
 
-router = APIRouter(prefix="/api/query", tags=["query"])
+router = APIRouter(prefix="/api/query", tags=["query"], dependencies=[Depends(require_api_auth)])
 
 
 class QueryRequest(BaseModel):

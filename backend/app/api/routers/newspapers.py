@@ -21,7 +21,7 @@ from app.storage.qdrant_store import QdrantStore
 
 logger = get_logger(__name__)
 
-router = APIRouter(tags=["corpus"])
+router = APIRouter(tags=["corpus"], dependencies=[Depends(require_api_auth)])
 
 
 class CreateNewspaperRequest(BaseModel):

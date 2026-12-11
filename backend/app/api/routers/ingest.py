@@ -22,7 +22,7 @@ from app.models.newspaper import Issue, Page
 
 logger = get_logger(__name__)
 
-router = APIRouter(prefix="/api", tags=["ingestion"])
+router = APIRouter(prefix="/api", tags=["ingestion"], dependencies=[Depends(require_api_auth)])
 
 
 async def _read_upload_with_limit(file: UploadFile) -> bytes:

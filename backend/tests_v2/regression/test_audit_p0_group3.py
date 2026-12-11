@@ -133,3 +133,66 @@ async def test_f06_readonly_db_url_refuses_rw_fallback_and_runner_fails_closed()
         out_payload = json.loads(mock_print.call_args[0][0])
         assert out_payload["success"] is False
         assert "read-only" in out_payload["error"].lower()
+
+
+@pytest.mark.asyncio
+async def test_f07_all_non_health_api_routes_enforce_api_auth() -> None:
+    """Protects F-07: Every non-health API route enforces require_api_auth when API_AUTH_KEY is configured."""
+    import inspect
+    from unittest.mock import patch
+
+    from fastapi.routing import APIRoute
+    from httpx import ASGITransport, AsyncClient
+
+    from app.api.main import create_app
+    from app.api.routers import (
+        analytics,
+        articles,
+        health,
+        ingest,
+        metadata,
+        models,
+        newspapers,
+        query,
+    )
+    from app.api.routers import settings as settings_router
+    from app.core.config import get_settings
+
+    # 1. Static router dependency inspection: 100% of non-health router routes require require_api_auth
+    unprotected: list[str] = []
+    for mod in (analytics, articles, health, ingest, metadata, models, newspapers, query, settings_router):
+        rtr = mod.router
+        rtr_deps = [getattr(d.dependency, "__name__", str(d.dependency)) for d in rtr.dependencies]
+        for r in rtr.routes:
+            if not isinstance(r, APIRoute):
+                continue
+            if r.path in ("/health", "/api/health"):
+                continue
+            route_deps = [getattr(d.dependency, "__name__", str(d.dependency)) for d in r.dependencies]
+            sig = str(inspect.signature(r.endpoint))
+            has_auth = ("require_api_auth" in str(rtr_deps)) or ("require_api_auth" in str(route_deps)) or ("require_api_auth" in sig)
+            if not has_auth:
+                unprotected.append(f"{','.join(sorted(r.methods))} {r.path}")
+
+    assert unprotected == [], f"Unprotected non-health API routes found: {unprotected}"
+
+    # 2. Live HTTP enforcement check when API_AUTH_KEY is set
+    app = create_app()
+    cfg = get_settings()
+    with patch.object(cfg, "api_auth_key", "audit-prod-api-key"):
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            for method, path in (
+                ("POST", "/api/photos/10/analyze"),
+                ("GET", "/api/articles/101"),
+                ("GET", "/api/newspapers"),
+                ("GET", "/api/ingest/jobs"),
+                ("GET", "/api/entities"),
+                ("GET", "/api/models/available"),
+                ("GET", "/api/settings/laptop-node/status"),
+                ("GET", "/api/query/timeline/suggestions"),
+            ):
+                resp = await client.request(method, path)
+                assert resp.status_code == 401, f"Expected 401 on {method} {path}, got {resp.status_code}"
+
+            health_resp = await client.get("/health")
+            assert health_resp.status_code == 200

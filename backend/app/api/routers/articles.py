@@ -11,13 +11,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.logging import get_logger
+from app.core.security import require_api_auth
 from app.models.article import Article
 from app.models.base import get_db
 from app.models.newspaper import Issue
 
 logger = get_logger(__name__)
 
-router = APIRouter(prefix="/api", tags=["articles"])
+router = APIRouter(prefix="/api", tags=["articles"], dependencies=[Depends(require_api_auth)])
 
 
 @router.get("/articles/{article_id}", summary="Get detailed article with photos, tables, and pages")

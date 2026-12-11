@@ -9,10 +9,11 @@ from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.core.security import require_api_auth
 from app.models.base import get_db
 from app.models.entity import ArticleEntity, Entity, Topic
 
-router = APIRouter(prefix="/api", tags=["metadata"])
+router = APIRouter(prefix="/api", tags=["metadata"], dependencies=[Depends(require_api_auth)])
 
 
 @router.get("/entities", summary="Search and list entities across all newspapers")

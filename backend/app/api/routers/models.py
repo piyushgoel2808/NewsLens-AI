@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
+from app.core.security import require_api_auth
 from app.providers.registry import get_registry
 
-router = APIRouter(tags=["models"])
+router = APIRouter(tags=["models"], dependencies=[Depends(require_api_auth)])
 logger = get_logger(__name__)
 
 

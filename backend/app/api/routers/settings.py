@@ -21,7 +21,7 @@ from app.providers.registry import get_registry
 
 logger = get_logger(__name__)
 
-router = APIRouter(prefix="/api/settings", tags=["settings"])
+router = APIRouter(prefix="/api/settings", tags=["settings"], dependencies=[Depends(require_api_auth)])
 
 
 class UpdateBindingsRequest(BaseModel):
