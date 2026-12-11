@@ -517,6 +517,8 @@ class AnswerSynthesizer:
             return
 
         for provider in self._get_provider_candidates(model_override=model_override):
+            streamed_any = False
+            streamed_chars = 0
             try:
                 effective_max_tokens = resolve_dynamic_token_budget(
                     provider=provider,
@@ -541,14 +543,16 @@ class AnswerSynthesizer:
                     answer_blueprint=answer_blueprint,
                     max_context_tokens=evidence_token_budget,
                 )
+                est_input_tokens = max(
+                    1,
+                    sum(len(str(getattr(m, "content", "") or "")) for m in messages) // 4,
+                )
                 stream_gen = provider.complete_stream(
                     messages=messages,
                     max_tokens=effective_max_tokens,
                     temperature=0.1,
                     thinking_budget=0,
                 )
-                streamed_any = False
-                streamed_chars = 0
                 async for chunk in stream_gen:
                     streamed_any = True
                     streamed_chars += len(chunk)
@@ -565,6 +569,12 @@ class AnswerSynthesizer:
                     )
                     return
             except Exception as e:
+                if streamed_any:
+                    logger.error(
+                        "Streaming LLM interrupted mid-response; aborting failover to avoid concatenated answers",
+                        extra={"provider": getattr(provider, "provider_name", ""), "error": str(e)},
+                    )
+                    return
                 logger.warning(
                     "Streaming LLM synthesis failed on provider, trying next in failover",
                     extra={"provider": getattr(provider, "provider_name", ""), "error": str(e)},
