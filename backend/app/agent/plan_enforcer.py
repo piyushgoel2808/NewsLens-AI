@@ -6,9 +6,13 @@ import re
 from typing import Any
 
 from app.agent.decision_layer import (
+    _COVERAGE_AUDIT_PATTERNS,
+    _ENTITY_DEEP_DIVE_PATTERNS,
     is_dynamic_analysis_permitted,
+    is_out_of_scope_query,
     is_visual_query,
     is_volume_query,
+    is_web_search_query,
 )
 from app.agent.extractor import (
     _KNOWN_BRANDS_PATTERNS,
@@ -44,14 +48,18 @@ def _extract_clean_entity(query: str) -> str:
     """Strip conversational prefixes and newspaper brand names to isolate an entity name."""
     clean_ent = re.sub(
         r"(?i)^(?:find\s+(?:key\s+)?(?:news|coverage|reports?)\s+(?:and\s+(?:news|coverage)\s+)?(?:regarding|about|on)|"
-        r"everything\s+about|all\s+mentions\s+of|mentions\s+of|profile\s+the\s+coverage\s+of|profile\s+of|"
+        r"track(?:ing)?\s+(?:all\s+)?mentions\s+(?:and\s+co-occurring\s+entities\s+)?(?:with|of|for)|"
+        r"show\s+news\s+network\s+(?:and\s+profile\s+)?(?:regarding|for|of|on)|"
+        r"(?:key\s+)?news\s+and\s+entity\s+mentions\s+(?:for|of|on)|"
+        r"everything\s+about|all\s+mentions\s+of|mentions\s+of|profile\s+the\s+coverage\s+of|profile\s+(?:of|regarding)|"
         r"coverage\s+regarding|news\s+regarding|involvement\s+of|role\s+of)\s*",
         "",
         query,
     ).strip("?:!.,\"' ") or query
     for pat, _ in _KNOWN_BRANDS_PATTERNS:
         clean_ent = pat.sub("", clean_ent).strip("?:!.,\"' ")
-    return re.sub(r"(?i)\s+in\s*$", "", clean_ent).strip("?:!.,\"' ")
+    clean_ent = re.sub(r"(?i)\s+(?:across\s+(?:the\s+archive|all\s+papers?|newspapers?)|in|on)\s*$", "", clean_ent)
+    return clean_ent.strip("?:!.,\"' ")
 
 
 def _build_comparative_tool_calls(
@@ -369,20 +377,24 @@ def _apply_post_plan_guardrails(
     active_newspapers: list[str] | None = None,
     attached_article_id: int | None = None,
     attached_photo_id: int | None = None,
+    archetype: str = "",
 ) -> list[PlannedToolCall]:
     """Enforce post-planning tool guardrails, entity/coverage fallbacks, and deduplication."""
-    q_lower = query.lower()
+    if archetype in ("conversational_meta_query", "clarification_needed", "capability_unavailable") and not tool_calls:
+        return []
+    if is_out_of_scope_query(query):
+        return []
+    if is_web_search_query(query) and not enable_web_search:
+        return []
+
+    if not enable_web_search:
+        tool_calls = [t for t in tool_calls if t.tool_name != "web_search"]
     if not is_visual_query(query, attached_photo_id):
         tool_calls = [t for t in tool_calls if t.tool_name != "inspect_visual_asset"]
     if not is_dynamic_analysis_permitted(query):
         tool_calls = [t for t in tool_calls if t.tool_name != "dynamic_analysis"]
 
-    is_entity_query = bool(
-        re.search(
-            r"\b(?:mentions?\s+of|coverage\s+regarding|news\s+regarding|involvement\s+of|role\s+of|profile\s+of|profile\s+the\s+coverage\s+of|everything\s+about|all\s+mentions\s+of|tracked\s+entity)\b",
-            q_lower,
-        )
-    )
+    is_entity_query = bool(_ENTITY_DEEP_DIVE_PATTERNS.search(query.lower()))
     if is_entity_query and not any(t.tool_name == "entity_search" for t in tool_calls):
         clean_ent = _extract_clean_entity(query)
         ent_np = (active_newspapers[0] if active_newspapers else None) or extracted.get("newspaper_name")
@@ -397,16 +409,15 @@ def _apply_post_plan_guardrails(
                 ),
             )
 
-    is_coverage_audit = bool(
-        re.search(
-            r"\b(?:did\s+.+\s+(?:report\s+on|cover|publish|carry)|was\s+.+\s+(?:reported|covered|published|carried)\s+(?:in|by)|(?:coverage|reporting)\s+(?:of|on)\s+.+\s+(?:in|by)|check\s+(?:if|whether)\s+.+\s+(?:reported|covered))\b",
-            q_lower,
-        )
-    )
+    is_coverage_audit = bool(_COVERAGE_AUDIT_PATTERNS.search(query.lower()))
     if is_coverage_audit and not any(t.tool_name == "coverage_analysis" for t in tool_calls):
         cov_np = (active_newspapers[0] if active_newspapers else None) or extracted.get("newspaper_name")
         cov_dt = active_issue_date or extracted.get("issue_date") or extracted.get("date_from")
-        topic_clean = re.sub(r"(?i)\b(?:did|was|were|is|are|has|have)\s+(?:the\s+)?[\w\s]+\s+(?:report\s+on|cover|publish|carry|mention)\s*", "", query)
+        topic_clean = re.sub(
+            r"(?i)\b(?:did|was|were|is|are|has|have|which|what)\s+(?:the\s+)?[\w\s]+?\s+(?:report\s+on|cover|publish|carry|mention|omitted|missed)\s*",
+            "",
+            query,
+        )
         topic_clean = re.sub(r"(?i)\b(?:on|dated?)\s+\d{4}[/-]\d{1,2}[/-]\d{1,2}\b", "", topic_clean).strip("?:!.,\"' ") or query
         tool_calls.insert(
             0,
@@ -418,7 +429,10 @@ def _apply_post_plan_guardrails(
             ),
         )
 
-    if not any(t.tool_name in ("hybrid_search", "sql_analytics", "dynamic_analysis", "timeline_builder", "entity_search", "coverage_analysis") for t in tool_calls):
+    if not any(
+        t.tool_name in ("hybrid_search", "sql_analytics", "dynamic_analysis", "timeline_builder", "entity_search", "coverage_analysis", "web_search")
+        for t in tool_calls
+    ):
         tool_calls.append(
             build_hybrid_search_tool(
                 query=query,

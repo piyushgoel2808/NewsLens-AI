@@ -5,7 +5,6 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import hashlib
-import json
 import re
 import time
 from collections.abc import AsyncIterator
@@ -76,12 +75,33 @@ def _can_bypass_llm_planner(
     chat_history: list[dict[str, Any]],
     has_attached_asset: bool,
 ) -> bool:
-    """Check if query is completely self-contained with no pronoun/follow-up dependencies."""
+    """Check if query is completely self-contained with no complex analytical, audit, entity, or follow-up dependencies."""
     if chat_history or has_attached_asset:
         return False
     if _FOLLOWUP_PRONOUN_PATTERN.search(query):
         return False
     q_low = query.lower().strip()
+    if any(
+        kw in q_low
+        for kw in (
+            "omitted",
+            "missed",
+            "did not cover",
+            "audit coverage",
+            "coverage presence",
+            "drop table",
+            "average ",
+            "median ",
+            "ratio of",
+            "standard deviation",
+            "co-occurring",
+            "mentions",
+            "network",
+            "live internet",
+            "live web",
+        )
+    ):
+        return False
     is_count = bool(re.search(r"\b(how many|count of|total number of)\s+(articles?|issues?|pages?|photos?|advertisements?)\b", q_low))
     has_listing_intent = any(w in q_low for w in _BYPASS_EXCLUDED_LISTING_WORDS)
     is_date_search = (
@@ -244,7 +264,7 @@ class AgentWorkflow:
     def _route_after_planning(state: AgentState) -> str:
         """Route conditionally based on planning outcome to prevent unnecessary node execution."""
         archetype = state.get("archetype")
-        if archetype == "clarification_needed":
+        if archetype in ("clarification_needed", "capability_unavailable"):
             return "log_query"
         if archetype == "conversational_meta_query" or not state.get("plan"):
             return "synthesize_answer"
@@ -354,7 +374,7 @@ class AgentWorkflow:
             else (plan_res.answer_blueprint if isinstance(plan_res.answer_blueprint, dict) else None)
         )
 
-        return {
+        updates: dict[str, Any] = {
             "query": condensed_query,
             "original_query": original_query,
             "archetype": plan_res.archetype,
@@ -363,6 +383,12 @@ class AgentWorkflow:
             "extracted_params": q_params,
             "is_condensed": True,
         }
+        if plan_res.archetype == "capability_unavailable":
+            updates["synthesized_answer"] = (
+                f"⚠️ Capability unavailable: {plan_res.reasoning or 'Requested capability is currently disabled.'}"
+            )
+            updates["citations"] = []
+        return updates
 
     async def _execute_single_tool(
         self,
@@ -616,7 +642,7 @@ class AgentWorkflow:
         model_override = state.get("model_override")
         blueprint = state.get("answer_blueprint")
 
-        if archetype in ("clarification_needed", "conversational_meta_query") or not draft_answer:
+        if archetype in ("clarification_needed", "conversational_meta_query", "capability_unavailable") or not draft_answer:
             return {
                 "verification_attempts": state.get("verification_attempts", 0) + 1,
             }
@@ -1021,6 +1047,21 @@ class AgentWorkflow:
                     "answer_blueprint": blueprint_dict,
                 },
             )
+
+            if effective_archetype == "capability_unavailable":
+                unavail_msg = f"⚠️ Capability unavailable: {plan_res.reasoning or 'Requested capability is disabled.'}"
+                yield ("stage", {"stage": "synthesizing"})
+                yield ("token", {"delta": unavail_msg})
+                yield ("citations", {"citations": []})
+                yield (
+                    "done",
+                    {
+                        "latency_ms": round((time.monotonic() - t0) * 1000),
+                        "cost_usd": 0.0,
+                        "cached": False,
+                    },
+                )
+                return
 
             # Tool Execution Stage
             if any(c.get("tool_name") == "dynamic_analysis" for c in planned_calls):

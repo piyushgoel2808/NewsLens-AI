@@ -17,6 +17,8 @@ from app.agent.blueprints import (
     build_heuristic_answer_blueprint,
 )
 from app.agent.decision_layer import (
+    _COVERAGE_AUDIT_PATTERNS,
+    _ENTITY_DEEP_DIVE_PATTERNS,
     MATH_AGGREGATE_PATTERNS,
     ToolDecisionPolicy,
     is_availability_query,
@@ -24,8 +26,10 @@ from app.agent.decision_layer import (
     is_dynamic_analysis_permitted,
     is_macro_edition_query,
     is_ordinal_lead_story_query,
+    is_out_of_scope_query,
     is_visual_query,
     is_volume_query,
+    is_web_search_query,
 )
 from app.agent.extractor import (
     _KNOWN_BRANDS_PATTERNS,
@@ -139,14 +143,26 @@ class QueryPlanner:
             attached_photo_id=attached_photo_id,
             enable_web_search=enable_web_search,
         )
-        if pre_decision.intent == "conversational_greeting":
+        if pre_decision.intent in ("conversational_greeting", "out_of_scope"):
             return PlanResult(
                 archetype="conversational_meta_query",
-                reasoning="Conversational greeting. No retrieval tools required.",
+                reasoning=pre_decision.rationale or "No retrieval tools required.",
                 tool_calls=[],
                 answer_blueprint=AnswerBlueprint(
-                    user_intent="greeting",
+                    user_intent="greeting" if pre_decision.intent == "conversational_greeting" else "out_of_scope",
                     overall_tone="conversational",
+                    sections=[],
+                ),
+                decision=pre_decision,
+            )
+        if pre_decision.intent == "capability_unavailable":
+            return PlanResult(
+                archetype="capability_unavailable",
+                reasoning="Capability unavailable: live web search (web_search) is disabled for this request (enable_web_search=False).",
+                tool_calls=[],
+                answer_blueprint=AnswerBlueprint(
+                    user_intent="capability_unavailable",
+                    overall_tone="concise_atomic",
                     sections=[],
                 ),
                 decision=pre_decision,
@@ -389,8 +405,8 @@ class QueryPlanner:
                 if getattr(plan_obj, "include_secondary_hybrid_search", False) and primary_tool_name != "hybrid_search":
                     tool_calls.append(build_hybrid_search_tool(getattr(plan_obj, "secondary_search_query", None) or query, top_k=6, purpose="Corroborating search"))
 
-        # 3. Fallback if no tool calls produced
-        if not tool_calls:
+        # 3. Fallback if no tool calls produced (preserve intentional NO_TOOL for meta/out-of-scope)
+        if not tool_calls and archetype not in ("conversational_meta_query", "clarification_needed", "capability_unavailable"):
             heur = self._plan_query_heuristic(
                 query,
                 enable_web_search=enable_web_search,
@@ -411,6 +427,7 @@ class QueryPlanner:
             active_newspapers=active_newspapers,
             attached_article_id=attached_article_id,
             attached_photo_id=attached_photo_id,
+            archetype=archetype,
         )
 
         blueprint = getattr(plan_obj, "answer_blueprint", None) or self._build_heuristic_answer_blueprint(query, archetype, extracted)
@@ -629,10 +646,36 @@ class QueryPlanner:
             or re.search(r"\b(?:in\s+(?:under\s+|less\s+than\s+|at\s+most\s+)?\d+\s+words?|under\s+\d+\s+words?|brief\s+summary|key\s+takeaways?)\b", q_lower)
         ) and not any(w in q_lower for w in ("how many", "count", "list all", "catalog", "compare all")) and not is_macro_edition_query(query)
 
-        # 0. Visual Asset / Infographic Inspection
+        if is_out_of_scope_query(query):
+            return PlanResult(
+                archetype="conversational_meta_query",
+                reasoning="Out-of-scope or non-archive request requiring no database retrieval tools.",
+                tool_calls=[],
+                answer_blueprint=AnswerBlueprint(user_intent="out_of_scope", overall_tone="conversational", sections=[]),
+            )
+
+        if is_web_search_query(query):
+            if not enable_web_search:
+                return PlanResult(
+                    archetype="capability_unavailable",
+                    reasoning="Capability unavailable: live web search (web_search) is disabled for this request (enable_web_search=False).",
+                    tool_calls=[],
+                    answer_blueprint=AnswerBlueprint(user_intent="capability_unavailable", overall_tone="concise_atomic", sections=[]),
+                )
+            return PlanResult(
+                archetype="factual_lookup",
+                reasoning="Deterministic live internet web search plan.",
+                tool_calls=[build_web_search_tool(build_targeted_web_query(query), num_results=5)],
+                answer_blueprint=self._build_heuristic_answer_blueprint(query, "factual_lookup", params),
+            )
+
+        # 0. Analytical Computation BEFORE generic "table" keyword visual checks when no photo attached
+        is_math_comp = bool(any(re.search(pat, q_lower) for pat in MATH_AGGREGATE_PATTERNS) and is_dynamic_analysis_permitted(query))
+
+        # 0b. Visual Asset / Infographic Inspection (only when not mathematical aggregation unless photo explicitly attached)
         is_vis = is_visual_query(query, attached_photo_id)
         has_vis_trigger = any(w in q_lower for w in ("this", "the infographic", "attached", "chart", "diagram", "table", "above", "shown", "it have", "have any", "has any", "with it", "there any", "what does the photo", "show the photo"))
-        if attached_photo_id or (is_vis and has_vis_trigger):
+        if attached_photo_id or (not is_math_comp and is_vis and has_vis_trigger):
             calls = [
                 build_inspect_visual_asset_tool(photo_id=attached_photo_id, article_id=attached_article_id, query=query, newspaper_name=newspaper or "", issue_date=issue_date or "", page_filter=page_filter or "", purpose="Inspect visual crop and transcribe numerical data table"),
                 build_hybrid_search_tool(query=query, newspaper_name=newspaper, date_from=date_from, date_to=date_to, page_filter=page_filter, top_k=4, purpose="Contextual article evidence"),
@@ -652,7 +695,7 @@ class QueryPlanner:
             calls = [build_timeline_tool(query=query, limit=25), build_hybrid_search_tool(query=query, top_k=8, purpose="Retrieve anchor articles")]
 
         # 2. Entity Deep Dive
-        elif bool(re.search(r"\b(?:mentions?\s+of|coverage\s+regarding|news\s+regarding|involvement\s+of|role\s+of|profile\s+of|profile\s+the\s+coverage\s+of|everything\s+about|all\s+mentions\s+of|tracked\s+entity)\b", q_lower)):
+        elif bool(_ENTITY_DEEP_DIVE_PATTERNS.search(q_lower)):
             archetype = "entity_deep_dive"
             clean_ent = _extract_clean_entity(query)
             calls = [
@@ -661,7 +704,7 @@ class QueryPlanner:
             ]
 
         # 3. Analytical Computation / Statistical Analysis
-        elif any(re.search(pat, q_lower) for pat in MATH_AGGREGATE_PATTERNS) and is_dynamic_analysis_permitted(query):
+        elif is_math_comp:
             archetype = "analytical_computation"
             calls = [
                 build_dynamic_analysis_tool(
@@ -740,15 +783,19 @@ class QueryPlanner:
                 is_shared=is_shared,
             )
 
-        # 5b. Single Newspaper Coverage Audit / Presence Check
-        elif newspaper and not comp_newspaper and bool(re.search(r"\b(?:did\s+.+\s+(?:report\s+on|cover|publish|carry)|was\s+.+\s+(?:reported|covered|published|carried)\s+(?:in|by)|(?:coverage|reporting)\s+(?:of|on)\s+.+\s+(?:in|by)|check\s+(?:if|whether)\s+.+\s+(?:reported|covered))\b", q_lower)):
-            archetype = "factual_lookup"
+        # 5b. Coverage Audit / Presence Check (Single or Cross-Newspaper Omissions)
+        elif bool(_COVERAGE_AUDIT_PATTERNS.search(q_lower)):
+            archetype = "cross_newspaper_comparison" if not (newspaper and not comp_newspaper) else "factual_lookup"
             target_dt = issue_date or date_from
-            topic_clean = re.sub(r"(?i)\b(?:did|was|were|is|are|has|have)\s+(?:the\s+)?[\w\s]+\s+(?:report\s+on|cover|publish|carry|mention)\s*", "", query)
+            topic_clean = re.sub(
+                r"(?i)\b(?:did|was|were|is|are|has|have|which|what)\s+(?:the\s+)?[\w\s]+?\s+(?:report\s+on|cover|publish|carry|mention|omitted|missed)\s*",
+                "",
+                query,
+            )
             topic_clean = re.sub(r"(?i)\b(?:on|dated?)\s+\d{4}[/-]\d{1,2}[/-]\d{1,2}\b", "", topic_clean).strip("?:!.,\"' ") or query
             calls = [
-                build_coverage_analysis_tool(query=topic_clean, target_date=target_dt, newspaper_name=newspaper, purpose=f"Audit coverage presence for {newspaper}"),
-                build_hybrid_search_tool(query=topic_clean, newspaper_name=newspaper, date_from=date_from, date_to=date_to, top_k=6, purpose=f"Search candidate articles in {newspaper}"),
+                build_coverage_analysis_tool(query=topic_clean, target_date=target_dt, newspaper_name=newspaper, purpose=f"Audit coverage presence for {newspaper or 'archive'}"),
+                build_hybrid_search_tool(query=topic_clean, newspaper_name=newspaper, date_from=date_from, date_to=date_to, top_k=6, purpose=f"Search candidate articles in {newspaper or 'archive'}"),
             ]
 
         # 6. Quantitative Trend / Article Catalog / Issue Manifest / Counts / Availability / Ordinal Page Queries

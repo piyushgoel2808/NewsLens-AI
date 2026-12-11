@@ -28,6 +28,7 @@ QueryArchetype = Literal[
     "macro_summary",
     "negative_coverage_audit",
     "analytical_computation",
+    "capability_unavailable",
     "clarification_needed",
     "conversational_meta_query",
 ]

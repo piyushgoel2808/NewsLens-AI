@@ -251,7 +251,7 @@ def extract_parameters_from_query(query: str) -> dict[str, Any]:
             params["comparison_newspaper"] = ordered_brands[1]
 
         q_lower = query.lower()
-        if any(w in q_lower for w in ["but not in", "not in", "absent", "exclusive", "omitted", "missing from"]):
+        if any(w in q_lower for w in ["but not in", "not in", "absent", "exclusive", "omitted", "missing from", "missing in", "but missing", "did not carry"]):
             params["is_differential"] = True
             params["source_newspaper"] = ordered_brands[0]
             if len(ordered_brands) >= 2:
@@ -473,9 +473,10 @@ def is_archive_wide_newspaper_query(query: str) -> bool:
     # Exclude topic-specific prominence or coverage queries asking about news content
     if any(term in q_low for term in ("prominence", "prioritize", "most prominent", "more prominent", "page number", "page numbers", "headlines on", "articles on", "stories on")):
         return False
-    if re.search(r"\b(?:covered|reporting\s+on|reported\s+on|wrote\s+about|articles?\s+about)\s+([a-zA-Z0-9\"\'\s]{2,})\b", q_low):
-        if not re.search(r"\bcovered\s+(?:by|in)\s+(?:the\s+)?(?:archive|database|collection|system)\b", q_low):
-            return False
+    if re.search(r"\b(?:covered|reporting\s+on|reported\s+on|wrote\s+about|articles?\s+about)\s+([a-zA-Z0-9\"\'\s]{2,})\b", q_low) and not re.search(
+        r"\bcovered\s+(?:by|in)\s+(?:the\s+)?(?:archive|database|collection|system)\b", q_low
+    ):
+        return False
 
     patterns = [
         r"\b(?:list|show|get|find|display|tell\s+me|see)\b.*?\b(?:newspapers?|publications?|dailies)\b",

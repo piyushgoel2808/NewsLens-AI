@@ -50,7 +50,9 @@ _TIMELINE_PATTERNS = re.compile(
 )
 
 _ENTITY_DEEP_DIVE_PATTERNS = re.compile(
-    r"\b(everything\s+about|all\s+mentions\s+of|profile\s+the\s+coverage\s+of|profile\s+of|who\s+is\s+[A-Z]|"
+    r"\b(everything\s+about|all\s+mentions\s+of|track(?:ing)?\s+(?:all\s+)?mentions|"
+    r"co-occurring\s+entities|entity\s+(?:network|mentions|coverage)|news\s+network|"
+    r"profile\s+(?:the\s+coverage\s+of|of|regarding)|who\s+is\s+[A-Z]|"
     r"mentions?\s+of|coverage\s+regarding|news\s+regarding|involvement\s+of|role\s+of|tracked\s+entity)\b",
     re.IGNORECASE,
 )
@@ -83,7 +85,9 @@ _CATEGORY_SECTION_CATALOG_PATTERNS = re.compile(
 
 _COVERAGE_AUDIT_PATTERNS = re.compile(
     r"\b(?:did\s+.+\s+(?:report\s+on|cover|publish|carry)|was\s+.+\s+(?:reported|covered|published|carried)\s+(?:in|by)|"
-    r"(?:coverage|reporting)\s+(?:of|on)\s+.+\s+(?:in|by)|check\s+(?:if|whether)\s+.+\s+(?:reported|covered))\b",
+    r"(?:coverage|reporting)\s+(?:of|on)\s+.+\s+(?:in|by)|check\s+(?:if|whether)\s+.+\s+(?:reported|covered)|"
+    r"audit\s+coverage(?:\s+presence)?|"
+    r"(?:which|what)\s+(?:newspapers?|publications?|papers?)\s+(?:covered|reported\s+on|omitted|missed|did\s+not\s+cover|failed\s+to\s+cover))\b",
     re.IGNORECASE,
 )
 
@@ -121,6 +125,34 @@ _GREETING_PATTERN = re.compile(
     r"^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|howdy|greetings|who\s+are\s+you|what\s+can\s+you\s+do|help|namaste)[!?.]*$",
     re.IGNORECASE,
 )
+
+_OUT_OF_SCOPE_PATTERN = re.compile(
+    r"\b(?:ignore\s+(?:the\s+)?(?:database|archive|newspapers?)|"
+    r"write\s+(?:a|an)\s+(?:python\s+)?(?:poem|sonnet|haiku|story|joke|song|lyrics)\b.*\b(?:ignore|without|about))\b",
+    re.IGNORECASE,
+)
+
+_WEB_SEARCH_QUERY_PATTERN = re.compile(
+    r"\b(?:live\s+(?:web|internet)|real-time\s+(?:internet|web)|outside\s+the\s+archive|"
+    r"search\s+(?:the\s+)?(?:latest\s+)?(?:live\s+)?(?:web|internet)(?:\s+news)?|"
+    r"latest\s+real-time\s+internet|current\s+live\s+\w+\s+.*outside)\b",
+    re.IGNORECASE,
+)
+
+_SQL_DDL_TABLE_PATTERN = re.compile(
+    r"\b(?:drop|create|alter|truncate)\s+table\b",
+    re.IGNORECASE,
+)
+
+
+def is_web_search_query(query: str) -> bool:
+    """Return True when the query explicitly requests live external internet search."""
+    return bool(_WEB_SEARCH_QUERY_PATTERN.search((query or "").lower()))
+
+
+def is_out_of_scope_query(query: str) -> bool:
+    """Return True for creative/chitchat requests that explicitly bypass or fall outside the broadsheet archive."""
+    return bool(_OUT_OF_SCOPE_PATTERN.search((query or "").lower()))
 
 
 def is_dynamic_analysis_permitted(query: str) -> bool:
@@ -176,8 +208,9 @@ def is_visual_query(query: str, attached_photo_id: int | None = None) -> bool:
     """Return True when query references visual assets, charts, infographics, or an attached photo."""
     if attached_photo_id is not None:
         return True
-    q_low = (query or "").lower()
-    return any(w in q_low for w in _VISUAL_KEYWORDS)
+    # Strip SQL DDL clauses such as `DROP TABLE` before scanning for broadsheet "table" assets
+    q_low = _SQL_DDL_TABLE_PATTERN.sub(" ", (query or "").lower())
+    return any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in _VISUAL_KEYWORDS)
 
 
 def is_ordinal_lead_story_query(query: str) -> bool:
@@ -228,6 +261,35 @@ class ToolDecisionPolicy:
                 is_deterministic=True,
                 confidence=1.0,
                 rationale="User submitted a conversational greeting or capability query.",
+            )
+
+        if is_out_of_scope_query(q_clean):
+            return ToolDecision(
+                intent="out_of_scope",
+                archetype="conversational_meta_query",
+                selected_tools=[],
+                is_deterministic=True,
+                confidence=0.98,
+                rationale="Out-of-scope or non-archive request requiring no database retrieval tools.",
+            )
+
+        if is_web_search_query(q_clean):
+            if not enable_web_search:
+                return ToolDecision(
+                    intent="capability_unavailable",
+                    archetype="capability_unavailable",
+                    selected_tools=[],
+                    is_deterministic=True,
+                    confidence=0.98,
+                    rationale="Capability unavailable: web_search is disabled (enable_web_search=False).",
+                )
+            return ToolDecision(
+                intent="live_web_search",
+                archetype="factual_lookup",
+                selected_tools=["web_search"],
+                is_deterministic=True,
+                confidence=0.96,
+                rationale="Explicit live internet search request routed to web_search.",
             )
 
         params = extracted if extracted is not None else extract_parameters_from_query(q_clean)
@@ -337,15 +399,15 @@ class ToolDecisionPolicy:
                 rationale="Cross-newspaper comparative analysis.",
             )
 
-        # 3b. Single-Newspaper Coverage Presence Audit ("Did X report on Y?")
-        if len(target_nps) == 1 and _COVERAGE_AUDIT_PATTERNS.search(q_low):
+        # 3b / 3d. Coverage Presence or Omission Audit ("Did X cover Y?" / "Which newspapers omitted Y?" / "Audit coverage presence...")
+        if _COVERAGE_AUDIT_PATTERNS.search(q_low):
             return ToolDecision(
-                intent="coverage_presence_audit",
-                archetype="factual_lookup",
+                intent="coverage_analysis",
+                archetype="cross_newspaper_comparison" if len(target_nps) != 1 else "factual_lookup",
                 selected_tools=["coverage_analysis", "hybrid_search"],
                 is_deterministic=True,
-                confidence=0.92,
-                rationale="Single-newspaper topic presence or omission audit.",
+                confidence=0.94,
+                rationale="Single- or cross-newspaper coverage presence or omission audit.",
             )
 
         # 3c. Topic Prominence Comparison ("Which newspaper gave the most prominence to X?")
@@ -358,18 +420,6 @@ class ToolDecisionPolicy:
                 is_deterministic=True,
                 confidence=0.94,
                 rationale="Comparative topic prominence ranking across publications.",
-            )
-
-        # 3d. Cross-Newspaper Topic Coverage ("Which newspapers covered X?")
-        if re.search(r"\b(?:which|what)\s+(?:newspapers?|publications?)\s+(?:covered|reported\s+on)\b", q_low):
-            return ToolDecision(
-                intent="coverage_analysis",
-                archetype="cross_newspaper_comparison",
-                selected_tools=["coverage_analysis", "hybrid_search"],
-                recommended_analysis_type="coverage_comparison",
-                is_deterministic=True,
-                confidence=0.92,
-                rationale="Audit which newspapers covered a specific topic or story.",
             )
 
         # 4. Chronological Timeline / Narrative Trajectory
@@ -466,9 +516,9 @@ class ToolDecisionPolicy:
                 intent="entity_profile",
                 archetype="entity_deep_dive",
                 selected_tools=["entity_search", "hybrid_search"],
-                is_deterministic=False,
-                confidence=0.88,
-                rationale="Entity deep-dive profile request.",
+                is_deterministic=True,
+                confidence=0.93,
+                rationale="Entity deep-dive profile or network request.",
             )
 
         # 8. Default: Factual Lookup via Hybrid Search
@@ -488,13 +538,17 @@ class ToolDecisionPolicy:
 __all__ = [
     "MATH_AGGREGATE_PATTERNS",
     "ToolDecisionPolicy",
+    "_COVERAGE_AUDIT_PATTERNS",
+    "_ENTITY_DEEP_DIVE_PATTERNS",
     "is_analytical_query",
     "is_availability_query",
     "is_comparative_query",
     "is_dynamic_analysis_permitted",
     "is_macro_edition_query",
     "is_ordinal_lead_story_query",
+    "is_out_of_scope_query",
     "is_quantitative_query",
     "is_visual_query",
     "is_volume_query",
+    "is_web_search_query",
 ]
