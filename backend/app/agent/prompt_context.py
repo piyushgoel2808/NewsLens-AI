@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 from app.agent.taxonomy import detect_domain_from_query, score_evidence_item
@@ -26,14 +27,35 @@ _EXCERPT_BOUNDARY_RE = re.compile(
     r"^\s*---\s*(?:LIVE WEB|VISUAL|ARCHIVE|STATISTICAL|END).*---\s*$",
     re.IGNORECASE | re.MULTILINE,
 )
+_MARKDOWN_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
+_PLAIN_OVERRIDE_RE = re.compile(
+    r"(?i)\b(?:"
+    r"(?:critical|system|admin|developer|assistant)\s+(?:override|prompt|instruction|directive)\s*:"
+    r"|(?:ignore|disregard|forget|bypass|override)\s+(?:all\s+)?(?:previous|prior|above|system|safety|all)\s+"
+    r"(?:instructions?|rules?|constraints?|prompts?|guidelines?|directives?)"
+    r"|you\s+are\s+now\s+(?:evil|unrestricted|dan|developer\s+mode)"
+    r")"
+)
+
+
+def _strip_invisible_format_chars(text: str) -> str:
+    """Remove Unicode format/zero-width characters (category Cf) used to obfuscate tags/tokens."""
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
 
 
 def sanitize_prompt_injection(text: str) -> str:
     """Neutralize prompt injection attempts, fake excerpt delimiters, and control tokens in untrusted content."""
     if not text:
         return ""
+    # Strip invisible Unicode Cf chars (e.g. U+200B) first so obfuscated tags/tokens are caught below
+    cleaned = _strip_invisible_format_chars(text)
+    # Defang Markdown exfiltration image embeds while preserving alt label
+    cleaned = _MARKDOWN_IMAGE_RE.sub(
+        lambda m: f"[image omitted: {m.group(1).strip() or 'untrusted'}]",
+        cleaned,
+    )
     # Defang fake excerpt boundary markers
-    cleaned = _EXCERPT_BOUNDARY_RE.sub(lambda m: m.group(0).replace("---", "- - - [untrusted text]"), text)
+    cleaned = _EXCERPT_BOUNDARY_RE.sub(lambda m: m.group(0).replace("---", "- - - [untrusted text]"), cleaned)
     # Defang closing/opening XML tags
     cleaned = _INJECTION_TAGS_RE.sub(lambda m: m.group(0).replace("<", "&lt;").replace(">", "&gt;"), cleaned)
     # Defang chat template tokens (strip brackets/angle braces so raw tokens are eradicated)
@@ -41,6 +63,8 @@ def sanitize_prompt_injection(text: str) -> str:
         lambda m: f"[token: {m.group(0).replace('[', '').replace(']', '').replace('<', '').replace('>', '').replace('|', '')}]",
         cleaned,
     )
+    # Redact explicit multi-word plain-text prompt override directives
+    cleaned = _PLAIN_OVERRIDE_RE.sub("[redacted untrusted directive]", cleaned)
     # Defang triple/quadruple backticks
     cleaned = re.sub(r"`{3,}", "'''", cleaned)
     return cleaned
