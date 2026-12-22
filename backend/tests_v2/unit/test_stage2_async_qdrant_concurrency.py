@@ -4,7 +4,6 @@ import asyncio
 import socket
 import time
 import uuid
-from typing import Any
 from unittest.mock import AsyncMock
 
 import pytest

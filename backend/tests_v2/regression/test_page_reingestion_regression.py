@@ -9,8 +9,8 @@ import pytest
 from PIL import Image
 
 from app.core.config import get_settings
-from app.ingestion.parsers.docling import DoclingLayoutParser, DoclingParsedItem
 from app.ingestion.page_reingestion import PageReingestionService
+from app.ingestion.parsers.docling import DoclingLayoutParser, DoclingParsedItem
 from app.models.newspaper import Page
 from app.providers.registry import get_registry, reset_registry
 from app.storage.qdrant_store import QdrantStore

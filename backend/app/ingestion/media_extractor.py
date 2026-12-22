@@ -284,8 +284,6 @@ class MediaExtractor:
         giant_area_frac = float(settings.photo_bind_giant_envelope_area_frac)
         score_threshold = float(settings.photo_bind_score_threshold)
         ambiguity_margin = float(settings.photo_bind_ambiguity_margin)
-        caption_tok_bonus = float(settings.photo_bind_caption_token_bonus)
-        caption_max_bonus = float(settings.photo_bind_caption_max_bonus)
 
         px0, py0, px1, py1 = photo_bbox
         pw = max(px1 - px0, 1.0)
@@ -304,7 +302,7 @@ class MediaExtractor:
             dy = max(0.0, max(b[1] - py1, py0 - b[3]))
             return (dx * dx + dy * dy) ** 0.5
 
-        candidate_scores: list[tuple[int, float, str]] = []
+        candidate_scores: list[tuple[int, float, str, float]] = []
 
         for item in article_envelopes:
             art_id = item[0]

@@ -191,7 +191,10 @@ def extract_citations_from_text(
             item for item in candidate_items
             if item.get("is_web")
             or item.get("page_number") == target_page
-            or (item.get("pages") and target_page in item.get("pages"))
+            or (
+                isinstance(item.get("pages"), (list, tuple, set))
+                and target_page in item["pages"]
+            )
         ]
         if page_filtered:
             candidate_items = page_filtered

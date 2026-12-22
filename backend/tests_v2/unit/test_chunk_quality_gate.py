@@ -8,21 +8,17 @@ and GET /api/analytics/chunk-quality endpoint contract.
 
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from httpx import ASGITransport, AsyncClient
 
 from app.api.main import create_app
 from app.evaluation.chunk_quality import (
-    AggregateQualityReport,
     ChunkQualityGate,
-    ChunkQualityReport,
-    evaluate_chunk_quality,
-    evaluate_chunks_collection,
 )
-from app.models.article import Article, ArticleChunk
-from app.models.newspaper import Issue, Page
+from app.models.article import ArticleChunk
+from app.models.newspaper import Issue
 
 pytestmark = pytest.mark.unit
 

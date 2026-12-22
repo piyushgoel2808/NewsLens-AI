@@ -90,8 +90,6 @@ async def verify_storage_invariants(
     editorial_arts = [a for a in articles if a.article_type != "advertisement"]
     ad_arts = [a for a in articles if a.article_type == "advertisement"]
     all_art_ids = {a.id for a in articles}
-    editorial_ids = {a.id for a in editorial_arts}
-    ad_ids = {a.id for a in ad_arts}
 
     # 2. Check MySQL article_chunks
     chunk_counts_res = await db.execute(

@@ -101,6 +101,7 @@ def build_evidence_context(
 ) -> str:
     """Format retrieved evidence documents into structured prompt context with strict token budgeting."""
     import dataclasses
+
     from app.agent.extractor import extract_parameters_from_query
 
     # Normalize evidence items (handling dataclass instances like HybridSearchResult or raw dicts)

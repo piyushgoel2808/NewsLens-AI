@@ -703,7 +703,7 @@ class EvidenceEvaluator:
                                     "newspaper_name": er.newspaper_name,
                                     "issue_date": er.issue_date,
                                     "section": er.section,
-                                    "snippet": er.snippet,
+                                    "snippet": er.summary,
                                     "pages": er.pages,
                                     "issue_id": er.issue_id,
                                     "bboxes": er.bboxes,

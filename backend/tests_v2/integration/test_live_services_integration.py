@@ -156,6 +156,7 @@ async def test_live_mysql_schema_and_fulltext_search_integration() -> None:
         pytest.skip("Local MySQL :3306 not reachable from current sandbox")
 
     from sqlalchemy import text
+
     from app.models.base import get_session_factory
 
     factory = get_session_factory()
@@ -232,7 +233,9 @@ async def test_live_redis_cache_invalidation_on_delete_and_reingest(
         pytest.skip("Local Redis :6379 not reachable from current sandbox")
 
     import io
+
     from PIL import Image
+
     from app.ingestion.page_reingestion import PageReingestionService
     from app.ingestion.parsers.docling import DoclingLayoutParser, DoclingParsedItem
     from app.ingestion.storage import DeletionService

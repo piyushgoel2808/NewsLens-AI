@@ -184,15 +184,23 @@ async def analyze_photo_asset(
     vlm_model_id = model or (request_data.get("model") if isinstance(request_data, dict) else None)
     vision_provider = None
     if vlm_model_id:
+        from app.providers.base import VisionModelProvider
         from app.providers.registry import get_registry
         reg = get_registry()
         try:
             if vlm_model_id in reg._model_config.providers:
-                vision_provider = reg.get_provider_by_id(vlm_model_id)
+                cand = reg.get_provider_by_id(vlm_model_id)
             elif vlm_model_id in reg._model_config.task_bindings:
-                vision_provider = reg.get_provider(vlm_model_id)
+                cand = reg.get_provider(vlm_model_id)
             else:
-                vision_provider = reg.get_chat_provider(vlm_model_id)
+                cand = reg.get_chat_provider(vlm_model_id)
+            if isinstance(cand, VisionModelProvider):
+                vision_provider = cand
+            else:
+                logger.warning(
+                    "Requested model %s does not support vision; falling back to bound default",
+                    vlm_model_id,
+                )
         except Exception as prov_err:
             logger.warning(
                 "Could not resolve requested vision provider %s: %s, falling back to bound default",

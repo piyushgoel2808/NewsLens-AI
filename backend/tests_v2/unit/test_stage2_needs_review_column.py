@@ -55,10 +55,10 @@ class TestAlembicMigration005:
         mig_mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mig_mod)
 
-        assert getattr(mig_mod, "revision") == "005"
-        assert getattr(mig_mod, "down_revision") == "004"
-        assert callable(getattr(mig_mod, "upgrade"))
-        assert callable(getattr(mig_mod, "downgrade"))
+        assert mig_mod.revision == "005"
+        assert mig_mod.down_revision == "004"
+        assert callable(mig_mod.upgrade)
+        assert callable(mig_mod.downgrade)
 
 
 class TestNeedsReviewConsumers:

@@ -670,7 +670,7 @@ class Settings(BaseSettings):
     @property
     def qdrant(self) -> QdrantSettings:
         host = self.qdrant_url or self.qdrant_host
-        https = self.qdrant_https or (bool(self.qdrant_url) and self.qdrant_url.startswith("https://"))
+        https = self.qdrant_https or bool(self.qdrant_url and self.qdrant_url.startswith("https://"))
         return QdrantSettings(
             host=host,
             port=self.qdrant_port,

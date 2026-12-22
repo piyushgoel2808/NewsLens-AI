@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import pytest
-
 from app.ingestion.layout.segmenter import CrossPageAssembler
 from app.ingestion.parsers.docling import DoclingLayoutParser, DoclingParsedItem
 

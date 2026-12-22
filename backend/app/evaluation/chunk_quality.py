@@ -144,11 +144,10 @@ class ChunkQualityGate:
             w_strip = re.sub(r"[^\w]", "", w)
             if not w_strip:
                 continue
-            # Long consonant run
-            if re.search(r"[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]{6,}", w_strip):
-                noisy_words += 1
-            # Interleaved digits and letters (e.g. g0v3rnm3nt, pr0j3ct)
-            elif re.search(r"[a-zA-Z]\d+[a-zA-Z]|\d+[a-zA-Z]+\d+", w_strip):
+            # Long consonant run or interleaved digits and letters (e.g. g0v3rnm3nt, pr0j3ct)
+            if re.search(r"[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]{6,}", w_strip) or re.search(
+                r"[a-zA-Z]\d+[a-zA-Z]|\d+[a-zA-Z]+\d+", w_strip
+            ):
                 noisy_words += 1
 
         word_noise = noisy_words / max(len(words), 1)
@@ -167,14 +166,9 @@ class ChunkQualityGate:
 
         # Check start
         starts_mid = False
-        first_token = trimmed.split()[0].rstrip(",:;)")
         first_char = trimmed[0]
 
-        if first_char.islower():
-            starts_mid = True
-        elif first_token.lower() in _MID_SENTENCE_STARTS and first_char.islower():
-            starts_mid = True
-        elif first_char in (",", ";", ":", ")", "]", "}", ">"):
+        if first_char.islower() or first_char in (",", ";", ":", ")", "]", "}", ">"):
             starts_mid = True
 
         # Check end

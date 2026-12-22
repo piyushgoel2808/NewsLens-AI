@@ -23,8 +23,6 @@ from app.agent.decision_layer import ToolDecisionPolicy
 from app.agent.planner import QueryPlanner
 from app.agent.prompt_context import build_evidence_context
 from app.agent.synthesizer import parse_thought_and_answer
-from app.models.article import Article, ArticlePage
-from app.models.newspaper import Issue, Newspaper
 from tests_v2.factories import make_search_result
 from tests_v2.fakes import FakeChatProvider
 

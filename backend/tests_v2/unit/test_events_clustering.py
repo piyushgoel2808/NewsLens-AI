@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from datetime import date
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -25,7 +25,7 @@ from app.analytics.event_clustering import (
 )
 from app.api.main import create_app
 from app.models.article import Article
-from app.models.entity import ArticleEntity, ArticleEvent, ArticleTopic, Entity, Event, Topic
+from app.models.entity import ArticleEntity, ArticleTopic, Entity, Topic
 from app.models.newspaper import Issue, Newspaper
 
 pytestmark = pytest.mark.unit

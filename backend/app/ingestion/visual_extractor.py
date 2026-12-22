@@ -35,8 +35,6 @@ def repair_and_parse_json(raw_text: str) -> dict[str, Any] | list[Any] | None:
 
     # 1. Strip reasoning / thinking tokens (<thought>...</thought>, <think>...</think>)
     cleaned = re.sub(r"<(thought|think)>.*?</\1>", "", raw_text, flags=re.DOTALL).strip()
-    # Also strip unclosed thought tags at the start of text
-    cleaned = re.sub(r"^<(thought|think)>.*?</\1>", "", cleaned, flags=re.DOTALL).strip()
     if not cleaned:
         cleaned = raw_text.strip()
 
@@ -316,7 +314,7 @@ class VisualDataExtractor:
             )
             registry = get_registry()
             try:
-                active_binding = registry.get_task_binding("visual_extraction")
+                active_binding = registry._model_config.get_binding_for_task("visual_extraction")
             except Exception:
                 active_binding = None
             return self._get_secondary_fallback_provider(exclude_id=active_binding)
@@ -326,7 +324,7 @@ class VisualDataExtractor:
 
         registry = get_registry()
         try:
-            active_binding = registry.get_task_binding("visual_extraction")
+            active_binding = registry._model_config.get_binding_for_task("visual_extraction")
         except Exception:
             active_binding = None
 
@@ -468,7 +466,7 @@ class VisualDataExtractor:
             )
             raw = resp.text.strip()
             parsed = repair_and_parse_json(raw)
-            if parsed:
+            if isinstance(parsed, dict):
                 cls = VisualClassification(**parsed)
                 if cls.visual_type in {"data_chart", "table", "infographic"}:
                     cls.contains_data = True
@@ -712,7 +710,7 @@ class VisualDataExtractor:
             )
             raw_text = resp.text.strip()
             parsed = repair_and_parse_json(raw_text)
-            if parsed and (parsed.get("markdown_table") or parsed.get("summary") or parsed.get("key_metrics")):
+            if isinstance(parsed, dict) and (parsed.get("markdown_table") or parsed.get("summary") or parsed.get("key_metrics")):
                 return VisualExtractionResult(
                     summary=parsed.get("summary", ""),
                     markdown_table=parsed.get("markdown_table", ""),
@@ -846,7 +844,7 @@ class VisualDataExtractor:
             )
             raw = resp.text.strip()
             parsed = repair_and_parse_json(raw)
-            if parsed and (parsed.get("summary") or parsed.get("markdown_table")):
+            if isinstance(parsed, dict) and (parsed.get("summary") or parsed.get("markdown_table")):
                 return VisualExtractionResult(
                     summary=parsed.get("summary", ""),
                     markdown_table=parsed.get("markdown_table", ""),

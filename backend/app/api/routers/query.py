@@ -1,12 +1,8 @@
 import asyncio
-import contextlib
-import hashlib
 import json
 import re
-import time
 from collections.abc import AsyncIterator
 from typing import Any
-from unittest.mock import MagicMock
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import StreamingResponse
@@ -14,25 +10,13 @@ from pydantic import BaseModel, Field
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.agent.condenser import (
-    CLEAN_SESSION_CLARIFICATION_MESSAGE,
-    condense_conversational_query,
-    is_ambiguous_standalone_query,
-    is_in_context_meta_query,
-)
-from app.agent.graph import AgentWorkflow, _can_bypass_llm_planner
+from app.agent.graph import AgentWorkflow
 from app.agent.planner import QueryPlanner
-from app.agent.synthesizer import parse_thought_and_answer
 from app.core.logging import get_logger
-from app.core.metrics import record_agent_query
 from app.core.security import require_api_auth
 from app.models.base import get_db, get_session_factory
 from app.models.query import QueryLog
-from app.retrieval import (
-    resolve_conversation_working_context,
-)
 from app.retrieval.timeline_builder import NarrativeTrajectoryResponse, TimelineBuilder
-from app.storage.cache_store import compute_query_cache_key
 
 logger = get_logger(__name__)
 
@@ -161,6 +145,7 @@ async def stream_query(
     async def event_generator() -> AsyncIterator[str]:
         # If workflow is a Mock where run_stream was not explicitly mocked, delegate to GraphAgentWorkflow.run_stream
         from unittest.mock import Mock
+
         from app.agent.graph import AgentWorkflow as GraphAgentWorkflow
 
         if isinstance(workflow, Mock) and "run_stream" not in workflow.__dict__:

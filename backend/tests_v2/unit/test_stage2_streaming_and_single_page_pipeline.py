@@ -7,21 +7,18 @@ and page storage invariant verifier.
 
 from __future__ import annotations
 
-import asyncio
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-from httpx import ASGITransport, AsyncClient
 
 from app.agent.graph import AgentWorkflow
-from app.api.main import create_app
 from app.ingestion.single_page_pipeline import (
     annotate_article_visual_text,
     build_page_chunks_and_visuals,
     verify_page_storage_invariants,
 )
-from app.models.article import Article, ArticleChunk, Photo
+from app.models.article import Article
 from app.models.newspaper import Page
 
 pytestmark = pytest.mark.unit

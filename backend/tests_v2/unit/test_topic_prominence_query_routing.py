@@ -8,8 +8,6 @@ Protects Stage A.1 and Stage A.2:
 
 from __future__ import annotations
 
-import pytest
-
 from app.agent.decision_layer import ToolDecisionPolicy
 from app.agent.extractor import is_archive_wide_newspaper_query
 from app.ingestion.layout import SegmentedArticle, debundle_shorts_article

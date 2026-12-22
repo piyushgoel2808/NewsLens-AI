@@ -646,9 +646,7 @@ def is_pullquote_author_block(text: str, surrounding_text: str = "") -> bool:
 
     # 1. Matches specific author/minister/diplomat attribution names or titles
     if PULLQUOTE_TITLE_REGEX.search(t):
-        if t.startswith(("-", "—", "–", "By ", "by ")) or len(words) <= 4:
-            return True
-        return False
+        return t.startswith(("-", "—", "–", "By ", "by ")) or len(words) <= 4
 
     # 2. Text is <= 6 words and surrounding/preceding block contains quotation marks
     has_quotes = bool(

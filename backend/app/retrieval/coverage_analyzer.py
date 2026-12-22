@@ -180,7 +180,6 @@ class CoverageAnalyzer:
             top_hit = hits[0]
             has_rerank = top_hit.rerank_score is not None
             rerank_val = top_hit.rerank_score if has_rerank else None
-            score = rerank_val if has_rerank else top_hit.rrf_score
 
             if has_rerank and rerank_val is not None:
                 # Support both sigmoid-calibrated scores in [0.0, 1.0] and raw negative logits (< 0.0):
@@ -207,7 +206,7 @@ class CoverageAnalyzer:
                         confidence=conf,
                         matched_article_ids=matched_art_ids or [top_hit.article_id],
                         matched_headlines=matched_hls or ([top_hit.headline] if top_hit.headline else []),
-                        top_score=round(float(score), 4),
+                        top_score=round(float(rerank_val), 4),
                         evidence_snippet=top_hit.snippet[:300],
                         audit_notes=f"Confirmed coverage across {len(matched_art_ids or [1])} relevant article(s).",
                     )
@@ -219,13 +218,14 @@ class CoverageAnalyzer:
                         confidence=0.5,
                         matched_article_ids=[top_hit.article_id],
                         matched_headlines=[top_hit.headline] if top_hit.headline else [],
-                        top_score=round(float(score), 4),
+                        top_score=round(float(rerank_val), 4),
                         evidence_snippet=top_hit.snippet[:300],
                         audit_notes="Borderline relevance match found. Manual editorial verification advised.",
                     )
             else:
                 # Fallback when reranker is unavailable: use RRF / dense scores
-                is_covered = (score >= self.high_threshold) or (top_hit.rrf_score >= 0.012 and len(hits) >= 1)
+                rrf_score = float(top_hit.rrf_score or 0.0)
+                is_covered = (rrf_score >= self.high_threshold) or (rrf_score >= 0.012 and len(hits) >= 1)
                 if is_covered:
                     matched_art_ids = [h.article_id for h in hits]
                     matched_hls = [h.headline for h in hits[:3] if h.headline]
@@ -236,11 +236,11 @@ class CoverageAnalyzer:
                         confidence=0.85,
                         matched_article_ids=matched_art_ids,
                         matched_headlines=matched_hls,
-                        top_score=round(float(score), 4),
+                        top_score=round(rrf_score, 4),
                         evidence_snippet=top_hit.snippet[:300],
                         audit_notes=f"Confirmed coverage across {len(hits)} relevant article(s).",
                     )
-                elif score >= self.uncertainty_threshold or top_hit.rrf_score >= 0.008:
+                elif rrf_score >= self.uncertainty_threshold or rrf_score >= 0.008:
                     return PublicationCoverageReport(
                         newspaper_id=newspaper.id,
                         newspaper_name=newspaper.name,
@@ -248,7 +248,7 @@ class CoverageAnalyzer:
                         confidence=0.5,
                         matched_article_ids=[top_hit.article_id],
                         matched_headlines=[top_hit.headline] if top_hit.headline else [],
-                        top_score=round(float(score), 4),
+                        top_score=round(rrf_score, 4),
                         evidence_snippet=top_hit.snippet[:300],
                         audit_notes="Borderline relevance match found. Manual editorial verification advised.",
                     )

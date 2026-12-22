@@ -32,6 +32,7 @@ from app.ingestion.chunker import NewspaperChunker
 from app.ingestion.classifier import ArticleClassifier
 from app.ingestion.detector import PDFPageDetector, check_is_advertisement_text
 from app.ingestion.embedder import ArticleEmbedder, ChunkIndexingItem
+from app.ingestion.folio_detector import FolioDetector
 from app.ingestion.layout import (
     ArticleSegmenter,
     AssembledArticle,
@@ -43,7 +44,6 @@ from app.ingestion.layout import (
 )
 from app.ingestion.media_extractor import MediaExtractor
 from app.ingestion.metadata import ConsensusExtractor
-from app.ingestion.folio_detector import FolioDetector
 from app.ingestion.metadata_extractor import (
     ArticleMetadataResult,
     MetadataExtractor,
@@ -55,8 +55,8 @@ from app.ingestion.parsers import (
     PageLayoutExtraction,
     UnifiedExtractor,
 )
-from app.ingestion.single_page_pipeline import build_page_chunks_and_visuals
 from app.ingestion.rasterizer import PDFRasterizer, RasterizedPage
+from app.ingestion.single_page_pipeline import build_page_chunks_and_visuals
 from app.ingestion.storage import DebugArtifactsExporter
 from app.models.article import (
     Article,
@@ -975,7 +975,7 @@ async def _execute_ingestion_pipeline(
             from app.storage.invariants import verify_storage_invariants
 
             inv_report = await verify_storage_invariants(
-                db, qdrant=embedder._qdrant_store, minio=store, issue_id=issue_id
+                db, qdrant=embedder._qdrant, minio=store, issue_id=issue_id
             )
             if not inv_report.is_valid:
                 logger.warning(

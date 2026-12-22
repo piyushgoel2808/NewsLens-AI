@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -157,6 +156,7 @@ async def test_phase1_endpoint_auth_and_debug_artifacts_path_redaction(tmp_path:
     """Verify /api/query/history, /api/settings/model-bindings, and /api/ingest/issues/{id}/debug-artifacts require auth when API_AUTH_KEY is set, and debug-artifacts redacts server paths."""
     from datetime import date
     from unittest.mock import AsyncMock
+
     from app.models.base import get_db
     from app.models.newspaper import Issue, Newspaper
 

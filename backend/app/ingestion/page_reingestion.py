@@ -28,10 +28,6 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
-from app.ingestion.single_page_pipeline import (
-    build_page_chunks_and_visuals,
-    verify_page_storage_invariants,
-)
 from app.ingestion.chunker import NewspaperChunker
 from app.ingestion.classifier import ArticleClassifier
 from app.ingestion.detector import PDFPageDetector, check_is_advertisement_text
@@ -52,6 +48,10 @@ from app.ingestion.parsers import (
     ExtractedPhotoData,
 )
 from app.ingestion.rasterizer import DEFAULT_DPI, PDFRasterizer
+from app.ingestion.single_page_pipeline import (
+    build_page_chunks_and_visuals,
+    verify_page_storage_invariants,
+)
 from app.models.article import (
     Article,
     ArticleCategory,
@@ -776,7 +776,7 @@ class PageReingestionService:
                     "headline": art.headline,
                     "article_type": art.article_type,
                     "section": art.section,
-                    "category": art.category.name if getattr(art, "category", None) else cls_r.category,
+                    "category": art.category.name if art.category is not None else cls_r.category,
                     "is_front_page": cls_r.is_front_page,
                     "word_count": art.word_count,
                     "prominence_score": art.prominence_score,

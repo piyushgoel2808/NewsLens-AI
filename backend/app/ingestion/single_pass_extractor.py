@@ -421,7 +421,7 @@ class SinglePassVisualExtractor:
                                 if isinstance(r_raw, dict) and "id" in r_raw:
                                     with_fallback = RegionAnalysis(
                                         id=str(r_raw["id"]),
-                                        visual_type=str(r_raw.get("visual_type", "photo")),  # type: ignore[arg-type]
+                                        visual_type=str(r_raw.get("visual_type", "photo")),
                                         description=str(r_raw.get("description", "")),
                                         key_metrics=[str(m) for m in r_raw.get("key_metrics", [])],
                                         confidence=float(r_raw.get("confidence", 0.9)),

@@ -21,6 +21,7 @@ import pymupdf
 
 from app.core.config import get_settings
 from app.core.logging import get_logger
+from app.ingestion.folio_detector import FolioDetector
 
 logger = get_logger(__name__)
 
@@ -147,10 +148,6 @@ def strip_dates_and_metadata(text: str) -> str:
 # =============================================================================
 # Sequential Page Number Normalizer & Printed Folio Extractor
 # =============================================================================
-
-from app.ingestion.folio_detector import FolioDetector
-
-
 # =============================================================================
 # Configurable Newspaper Alias Table & Page 1 Top-Crop OCR Cache
 # =============================================================================

@@ -38,7 +38,7 @@ class OCRService:
                     self._ocr = provider
                 else:
                     prov_gemini = get_registry().get_provider_by_id("gemini_vision")
-                    self._ocr = prov_gemini if isinstance(prov_gemini, OCREngine) else None  # type: ignore
+                    self._ocr = prov_gemini if isinstance(prov_gemini, OCREngine) else None
             except Exception as e:
                 logger.warning("Failed to resolve OCR provider from registry", extra={"error": str(e)})
                 self._ocr = None

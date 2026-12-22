@@ -110,7 +110,7 @@ async def test_failover_rebudgets_context_for_smaller_provider() -> None:
         {
             "article_id": 2000 + i,
             "headline": f"Major Economic Report Section {i}",
-            "snippet": f"Detailed paragraph with dense information regarding fiscal deficit and policy reform. " * 30,
+            "snippet": "Detailed paragraph with dense information regarding fiscal deficit and policy reform. " * 30,
             "newspaper_name": "Financial Express",
             "issue_date": "2026-11-10",
             "pages": [i + 1],

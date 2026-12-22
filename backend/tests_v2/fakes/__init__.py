@@ -10,7 +10,14 @@ from datetime import date
 from typing import Any
 from unittest.mock import MagicMock
 
-from app.models.article import Article, ArticleCategory, ArticleChunk, ArticlePage, ArticleTable, Photo
+from app.models.article import (
+    Article,
+    ArticleCategory,
+    ArticleChunk,
+    ArticlePage,
+    ArticleTable,
+    Photo,
+)
 from app.models.entity import ArticleEntity, ArticleTopic, Entity, Topic
 from app.models.ingestion import IngestionJob
 from app.models.newspaper import Issue, Newspaper, Page

@@ -144,7 +144,9 @@ class TestPhase1UploadAndZipLimits:
     async def test_upload_rejects_oversized_payload_with_413_and_allows_35mb_demo_ht_pdf(self) -> None:
         """Verify upload > max_upload_size_mb returns 413, while real 35.28 MB HT PDF passes default >=100 MB limit."""
         from unittest.mock import patch
+
         from httpx import ASGITransport, AsyncClient
+
         from app.api.main import create_app
         from app.core.config import get_settings
         from app.models.base import get_db
@@ -234,6 +236,7 @@ class TestPhase1UploadAndZipLimits:
         import io
         import zipfile
         from unittest.mock import patch
+
         from app.core.config import get_settings
 
         # Highly compressible 3 MB payload (compresses to ~3 KB in ZIP)
@@ -252,11 +255,13 @@ class TestPhase1UploadAndZipLimits:
         settings = get_settings()
         service = IntakeService(db=mock_db, minio=mock_minio, qdrant=mock_qdrant)
 
-        with patch.object(settings, "max_zip_uncompressed_mb", 1, create=True):
-            with pytest.raises(ValueError, match="uncompressed|limit|size"):
-                await service.process_upload(
-                    file_bytes=zip_bytes,
-                    filename="bomb.zip",
-                    newspaper_name="Times",
-                    issue_date=date(2026, 11, 10),
-                )
+        with (
+            patch.object(settings, "max_zip_uncompressed_mb", 1, create=True),
+            pytest.raises(ValueError, match="uncompressed|limit|size"),
+        ):
+            await service.process_upload(
+                file_bytes=zip_bytes,
+                filename="bomb.zip",
+                newspaper_name="Times",
+                issue_date=date(2026, 11, 10),
+            )

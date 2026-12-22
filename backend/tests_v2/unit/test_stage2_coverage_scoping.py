@@ -9,9 +9,7 @@ import pytest
 from app.models.newspaper import Issue, Newspaper
 from app.retrieval.coverage_analyzer import (
     CoverageAnalyzer,
-    CoverageMatrix,
     CoverageStatus,
-    PublicationCoverageReport,
 )
 from app.retrieval.formatters import format_coverage_matrix_snippet
 from tests_v2.factories import make_search_result

@@ -11,7 +11,6 @@ from __future__ import annotations
 import socket
 import uuid
 from datetime import date
-from typing import Any
 
 import pytest
 from sqlalchemy import text
@@ -20,7 +19,7 @@ from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 from app.models.article import Article, ArticleChunk, ArticleTable, Photo
-from app.models.newspaper import Issue, Newspaper, Page
+from app.models.newspaper import Issue, Page
 from app.storage.invariants import verify_storage_invariants
 from app.storage.minio_store import MinioStore
 from app.storage.qdrant_store import QdrantArticleStore, VectorPoint

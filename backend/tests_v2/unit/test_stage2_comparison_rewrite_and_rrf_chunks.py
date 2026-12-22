@@ -13,7 +13,7 @@ import pytest
 
 from app.agent.models import PlannedToolCall
 from app.agent.plan_enforcer import _enforce_direct_tool_completeness
-from app.retrieval.hybrid_search import HybridSearchEngine, SearchFilter
+from app.retrieval.hybrid_search import HybridSearchEngine
 from app.retrieval.reranker import CrossEncoderReranker, HeuristicReranker
 
 
@@ -128,7 +128,6 @@ class TestRRFRelevantLaterChunkPreservation:
 
     @pytest.mark.asyncio
     async def test_hybrid_search_snippet_prioritizes_most_relevant_later_chunk(self) -> None:
-        from unittest.mock import MagicMock
         from app.models.article import Article
         from app.models.newspaper import Issue, Newspaper
 

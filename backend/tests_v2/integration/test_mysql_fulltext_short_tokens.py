@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import socket
 from datetime import date
-from typing import Any
 
 import pytest
 from sqlalchemy import text

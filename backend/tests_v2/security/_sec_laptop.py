@@ -316,6 +316,7 @@ async def test_render_free_tier_skips_heavy_pytorch_prewarm() -> None:
 async def test_laptop_node_toggle_rejects_local_and_private_targets_unless_allowed() -> None:
     """Verify toggle_laptop_node rejects loopback, private LAN, and link-local IPs unless allow_local_tunnel_url=True."""
     import ipaddress
+
     from app.core.security import pin_attempt_tracker
 
     pin_attempt_tracker.reset("127.0.0.1")

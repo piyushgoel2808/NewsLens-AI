@@ -21,7 +21,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.logging import get_logger
 from app.models.article import Article
-from app.models.entity import ArticleEntity, ArticleEvent, ArticleTopic, Entity, Event, Topic
+from app.models.entity import ArticleEntity, ArticleEvent, ArticleTopic, Event
 from app.models.newspaper import Issue, Newspaper
 
 logger = get_logger(__name__)

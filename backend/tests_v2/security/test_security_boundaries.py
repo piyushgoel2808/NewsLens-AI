@@ -16,23 +16,47 @@ import pytest
 
 from tests_v2.security._sec_hardening import (
     test_api_auth_enforced_when_configured as _check_api_auth,
+)
+from tests_v2.security._sec_hardening import (
     test_laptop_node_pin_brute_force_lockout as _check_pin_lockout,
+)
+from tests_v2.security._sec_hardening import (
     test_phase1_endpoint_auth_and_debug_artifacts_path_redaction as _check_debug_redaction,
+)
+from tests_v2.security._sec_hardening import (
     test_rate_limit_middleware_blocks_excess_requests as _check_rate_limit,
 )
 from tests_v2.security._sec_laptop import (
     test_laptop_node_status_validates_tunnel_url_before_sending_secret as _check_status_ssrf,
+)
+from tests_v2.security._sec_laptop import (
     test_laptop_node_toggle_rejects_local_and_private_targets_unless_allowed as _check_ssrf_guard,
+)
+from tests_v2.security._sec_laptop import (
     test_production_env_rejects_default_or_empty_pin_and_missing_api_auth_key as _check_prod_pin_auth,
 )
 from tests_v2.security._sec_sandbox import (
     test_ast_scanner_allows_safe_code as _check_ast_safe,
+)
+from tests_v2.security._sec_sandbox import (
     test_ast_scanner_blocks_format_and_format_map as _check_ast_format,
+)
+from tests_v2.security._sec_sandbox import (
     test_ast_scanner_blocks_getattr_and_split_sql_concat as _check_ast_getattr,
+)
+from tests_v2.security._sec_sandbox import (
     test_ast_scanner_blocks_os_import as _check_ast_os,
+)
+from tests_v2.security._sec_sandbox import (
     test_readonly_session_proxy_blocks_mutations_and_destructive_sql as _check_ro_proxy,
+)
+from tests_v2.security._sec_sandbox import (
     test_sandbox_allows_fstrings_while_blocking_str_format as _check_sandbox_fstrings,
+)
+from tests_v2.security._sec_sandbox import (
     test_sandbox_handles_timeout as _check_sandbox_timeout,
+)
+from tests_v2.security._sec_sandbox import (
     test_sandbox_subprocess_scrubs_secret_env_vars as _check_sandbox_env_scrub,
 )
 
@@ -101,8 +125,10 @@ async def test_sec_zip_member_validation_and_upload_size_limits() -> None:
 async def test_sec_rate_limiting_and_forwarded_ip() -> None:
     """Protects REQ-J1, REQ-J2: RateLimitMiddleware enforces rate_limit_rpm, permits exempt paths, and respects trust_forwarded_for."""
     from unittest.mock import patch
+
     from httpx import ASGITransport, AsyncClient
     from starlette.requests import Request
+
     from app.api.main import create_app
     from app.core.config import get_settings
     from app.core.security import get_client_ip

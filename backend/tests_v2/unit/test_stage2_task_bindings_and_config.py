@@ -8,10 +8,8 @@ remain deduplicated and discoverable across container and local runtimes.
 
 from __future__ import annotations
 
-from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
-import pytest
 import yaml
 
 from app.agent.answer_verifier import AnswerVerifier

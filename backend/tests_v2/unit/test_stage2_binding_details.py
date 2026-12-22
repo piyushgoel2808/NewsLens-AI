@@ -151,8 +151,9 @@ async def test_printed_caption_hint_used_for_matching_not_vlm_description() -> N
     )
     ext._single_pass_extractor.extract_all_regions = AsyncMock(return_value=[vlm_result])  # type: ignore[assignment]
 
-    from PIL import Image
     import io
+
+    from PIL import Image
     img = Image.new("RGB", (800, 1000), color=(200, 200, 200))
     buf = io.BytesIO()
     img.save(buf, format="PNG")

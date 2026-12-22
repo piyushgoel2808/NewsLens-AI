@@ -18,6 +18,10 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.core.logging import get_logger
+
+logger = get_logger(__name__)
+
 # ---------------------------------------------------------------------------
 # 1. Declarative Broadsheet Database Schema Catalog (100% Static & In-Memory)
 # ---------------------------------------------------------------------------
@@ -234,6 +238,7 @@ async def get_archive_metadata(
     categories = list(STATIC_CANONICAL_CATEGORIES)
     total_issues = 0
     pub_roster: list[tuple[str, int, str, str]] = []
+    db_ok = False
 
     if session_factory is not None:
         try:
@@ -300,9 +305,10 @@ async def get_archive_metadata(
                 db_cats = list(cat_scalars.all() if hasattr(cat_scalars, "all") else [])
                 if db_cats:
                     categories = db_cats
-        except Exception:
-            # Silently fall back to safe canonical defaults on any DB exception
-            pass
+                db_ok = True
+        except Exception as exc:
+            # Serve safe canonical defaults without poisoning the cache on transient DB errors.
+            logger.warning("Archive metadata DB query failed; serving uncached defaults: %s", exc)
 
     context_lines = [
         STATIC_BROADSHEET_SCHEMA,
@@ -329,9 +335,10 @@ async def get_archive_metadata(
         total_issues=total_issues or len(pub_roster),
         publication_roster=tuple(pub_roster),
     )
-    _ARCHIVE_CACHE["cached_at"] = now
-    _ARCHIVE_CACHE["context_str"] = context_str
-    _ARCHIVE_CACHE["metadata"] = meta
+    if db_ok:
+        _ARCHIVE_CACHE["cached_at"] = now
+        _ARCHIVE_CACHE["context_str"] = context_str
+        _ARCHIVE_CACHE["metadata"] = meta
     return meta
 
 

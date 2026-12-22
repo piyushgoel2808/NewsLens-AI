@@ -8,15 +8,20 @@ import pytest
 from app.ingestion.chunker import NewspaperChunker
 from app.ingestion.classifier import ArticleClassifier
 from app.ingestion.detector import (
-    PDFPageDetector,
     PageType,
+    PDFPageDetector,
     check_is_advertisement_text,
     is_text_gibberish,
     reattach_drop_caps,
     sanitize_block_text,
 )
 from app.ingestion.layout.analyzer import BlockType, ReadingOrderResolver
-from app.ingestion.layout.segmenter import AssembledArticle, CrossPageAssembler, PageBBoxMapping, SegmentedArticle
+from app.ingestion.layout.segmenter import (
+    AssembledArticle,
+    CrossPageAssembler,
+    PageBBoxMapping,
+    SegmentedArticle,
+)
 from app.ingestion.media_extractor import extract_grounded_boxes_from_thinking, parse_grounded_boxes
 from tests_v2.factories import make_digital_block, make_layout_element
 

@@ -503,6 +503,7 @@ async def update_newspaper(
 
     # If renamed, update Qdrant vector payloads across all issues
     if request.name and old_name != newspaper.name:
+        qdrant: QdrantStore | None = None
         try:
             settings = get_settings()
             qdrant = QdrantStore(settings.qdrant)
@@ -515,8 +516,11 @@ async def update_newspaper(
                     payload={"newspaper_name": newspaper.name},
                     filters={"issue_id": iss_id},
                 )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("Failed to sync renamed newspaper %s to Qdrant: %s", newspaper_id, exc)
+        finally:
+            if qdrant is not None:
+                await qdrant.close()
 
     return {
         "id": newspaper.id,

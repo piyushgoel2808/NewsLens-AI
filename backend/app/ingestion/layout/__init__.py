@@ -18,14 +18,14 @@ from app.ingestion.layout.analyzer import (
     ReadingOrderResolver,
 )
 from app.ingestion.layout.segmenter import (
+    JUMP_IN_REGEX,
+    JUMP_OUT_REGEX,
+    TEASER_REGEX,
     ArticleSegmenter,
     AssembledArticle,
     CrossPageAssembler,
-    JUMP_IN_REGEX,
-    JUMP_OUT_REGEX,
     PageBBoxMapping,
     SegmentedArticle,
-    TEASER_REGEX,
     debundle_shorts_article,
 )
 from app.ingestion.layout.slugs import (

@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 from datetime import date
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from PIL import Image
@@ -20,7 +20,7 @@ from app.ingestion.single_pass_extractor import VisualRegionResult
 from app.models.newspaper import Page
 from app.providers.base import ExtractedPhotoData, OCRBlock
 from tests_v2.factories import make_layout_element, make_synthetic_broadsheet_pdf, make_zip_archive
-from tests_v2.fakes import FakeChatProvider, FakeOCREngine, InMemoryObjectStore, StatefulFakeSession
+from tests_v2.fakes import FakeOCREngine, InMemoryObjectStore, StatefulFakeSession
 
 pytestmark = pytest.mark.component
 

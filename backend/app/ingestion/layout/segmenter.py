@@ -1030,10 +1030,14 @@ class CrossPageAssembler:
                     candidate_articles = pages_articles.get(next_page, [])
                     matched_continuation: SegmentedArticle | None = None
 
-                    def _cand_rank(c: SegmentedArticle) -> tuple[int, float]:
-                        is_exp = 1 if c.jump_from_page == current_source_page else 0
+                    def _cand_rank(
+                        c: SegmentedArticle,
+                        src_pg: int = current_source_page,
+                        cur_hl: str = current.headline,
+                    ) -> tuple[int, float]:
+                        is_exp = 1 if c.jump_from_page == src_pg else 0
                         has_marker = 1 if _has_continuation_marker(c) else 0
-                        _, cont, _, _ = _headline_overlap_metrics(current.headline, c.headline)
+                        _, cont, _, _ = _headline_overlap_metrics(cur_hl, c.headline)
                         return (is_exp * 2 + has_marker, cont)
 
                     ranked_candidates = sorted(
