@@ -436,12 +436,6 @@ class Settings(BaseSettings):
     photo_bind_ambiguity_margin: float = Field(
         default=0.10, validation_alias="PHOTO_BIND_AMBIGUITY_MARGIN"
     )
-    photo_bind_caption_token_bonus: float = Field(
-        default=0.25, validation_alias="PHOTO_BIND_CAPTION_TOKEN_BONUS"
-    )
-    photo_bind_caption_max_bonus: float = Field(
-        default=0.60, validation_alias="PHOTO_BIND_CAPTION_MAX_BONUS"
-    )
     photo_bind_giant_envelope_area_frac: float = Field(
         default=0.40, validation_alias="PHOTO_BIND_GIANT_ENVELOPE_AREA_FRAC"
     )

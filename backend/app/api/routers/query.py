@@ -143,38 +143,17 @@ async def stream_query(
     workflow = AgentWorkflow(session_factory=factory)
 
     async def event_generator() -> AsyncIterator[str]:
-        # If workflow is a Mock where run_stream was not explicitly mocked, delegate to GraphAgentWorkflow.run_stream
-        from unittest.mock import Mock
-
-        from app.agent.graph import AgentWorkflow as GraphAgentWorkflow
-
-        if isinstance(workflow, Mock) and "run_stream" not in workflow.__dict__:
-            stream_iter = GraphAgentWorkflow.run_stream(
-                workflow,
-                query=request.query,
-                chat_history=request.chat_history,
-                effective_model=request.effective_model,
-                enable_web_search=request.enable_web_search,
-                attached_article_id=request.attached_article_id,
-                attached_photo_id=request.attached_photo_id,
-                attached_issue_date=request.attached_issue_date,
-                attached_newspaper_name=request.attached_newspaper_name,
-                user_id=request.user_id,
-            )
-        else:
-            stream_iter = workflow.run_stream(
-                query=request.query,
-                chat_history=request.chat_history,
-                effective_model=request.effective_model,
-                enable_web_search=request.enable_web_search,
-                attached_article_id=request.attached_article_id,
-                attached_photo_id=request.attached_photo_id,
-                attached_issue_date=request.attached_issue_date,
-                attached_newspaper_name=request.attached_newspaper_name,
-                user_id=request.user_id,
-            )
-
-        async for event_name, event_data in stream_iter:
+        async for event_name, event_data in workflow.run_stream(
+            query=request.query,
+            chat_history=request.chat_history,
+            effective_model=request.effective_model,
+            enable_web_search=request.enable_web_search,
+            attached_article_id=request.attached_article_id,
+            attached_photo_id=request.attached_photo_id,
+            attached_issue_date=request.attached_issue_date,
+            attached_newspaper_name=request.attached_newspaper_name,
+            user_id=request.user_id,
+        ):
             yield f"event: {event_name}\ndata: {json.dumps(event_data)}\n\n"
 
     return StreamingResponse(

@@ -187,6 +187,9 @@ async def test_query_stream_sse_contract_emits_stage_tokens_citations_and_done()
         }
     )
 
+    from app.agent.graph import AgentWorkflow
+
+    mock_wf.run_stream = lambda **kw: AgentWorkflow.run_stream(mock_wf, **kw)
     with patch("app.api.routers.query.AgentWorkflow", return_value=mock_wf):
         async with AsyncClient(transport=transport, base_url="http://test") as client:
             resp = await client.post(
