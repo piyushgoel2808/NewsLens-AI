@@ -1,18 +1,10 @@
 /**
- * Lightweight in-flight request deduplicator, short-lived cache, and API auth header helper.
- * Prevents concurrent React components from flooding the backend with duplicate GET calls
- * and propagates X-API-Key when API_AUTH_KEY is configured.
+ * Request deduplicator, short-lived GET cache, and X-API-Key auth helper.
  */
 
 const inflightRequests = new Map();
 const responseCache = new Map();
 
-/**
- * Resolve optional X-API-Key header from runtime globals, Vite env, or localStorage.
- *
- * @param {Record<string, string>} [extraHeaders={}]
- * @returns {Record<string, string>}
- */
 export function getAuthHeaders(extraHeaders = {}) {
   const headers = { ...extraHeaders };
   let apiKey = '';
@@ -25,7 +17,7 @@ export function getAuthHeaders(extraHeaders = {}) {
       apiKey = localStorage.getItem('newslens_api_key') || '';
     }
   } catch {
-    // ignore storage access errors in restricted environments
+    // ignore storage access errors
   }
   if (apiKey && !headers['X-API-Key'] && !headers['Authorization']) {
     headers['X-API-Key'] = apiKey;
@@ -33,14 +25,13 @@ export function getAuthHeaders(extraHeaders = {}) {
   return headers;
 }
 
-/**
- * Deduplicated fetch wrapper for JSON GET requests.
- *
- * @param {string} url - Request URL
- * @param {RequestInit} [options] - Standard fetch options
- * @param {number} [ttlMs=15000] - In-memory cache TTL in milliseconds (default: 15s)
- * @returns {Promise<any>} Parsed JSON response
- */
+export function apiFetch(url, options = {}) {
+  return fetch(url, {
+    ...options,
+    headers: getAuthHeaders(options.headers || {}),
+  });
+}
+
 export async function deduplicatedFetch(url, options = {}, ttlMs = 15000) {
   const method = (options.method || 'GET').toUpperCase();
   const mergedOptions = {
@@ -48,9 +39,7 @@ export async function deduplicatedFetch(url, options = {}, ttlMs = 15000) {
     headers: getAuthHeaders(options.headers || {}),
   };
 
-  // Only deduplicate/cache idempotent GET requests
   if (method !== 'GET') {
-    // Invalidate any cached GET response for this endpoint
     responseCache.delete(url);
     const res = await fetch(url, mergedOptions);
     if (!res.ok) {
@@ -60,22 +49,16 @@ export async function deduplicatedFetch(url, options = {}, ttlMs = 15000) {
   }
 
   const now = Date.now();
-
-  // 1. Check short-lived cache
   if (responseCache.has(url)) {
     const { timestamp, data } = responseCache.get(url);
-    if (now - timestamp < ttlMs) {
-      return data;
-    }
+    if (now - timestamp < ttlMs) return data;
     responseCache.delete(url);
   }
 
-  // 2. Check existing in-flight request
   if (inflightRequests.has(url)) {
     return inflightRequests.get(url);
   }
 
-  // 3. Initiate new fetch and register in-flight promise
   const promise = (async () => {
     try {
       const res = await fetch(url, mergedOptions);

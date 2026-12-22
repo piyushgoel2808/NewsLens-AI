@@ -1,295 +1,277 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import {
   Newspaper,
-  Bot,
+  MessageSquareText,
   Layers,
-  Sliders,
-  UploadCloud,
-  Sparkles,
-  GitMerge,
+  SlidersHorizontal,
+  Upload,
+  GitBranch,
   Network,
-  Compass,
+  LayoutGrid,
   Moon,
   Sun,
-  Laptop,
-  Cloud,
-  Zap,
+  Search,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
-import {
-  ActiveHighlightProvider,
-  useActiveHighlight,
-} from './context/ActiveHighlightContext';
-import {
-  ModelConfigProvider,
-  useModelConfig,
-} from './context/ModelConfigContext';
-import HomePage from './components/HomePage';
-import BroadsheetReader from './components/BroadsheetReader';
-import AgentAssistant from './components/AgentAssistant';
-import ArchiveExplorer from './components/ArchiveExplorer';
-import TimelineWorkspace from './components/TimelineWorkspace';
-import EntityGraphWorkspace from './components/EntityGraphWorkspace';
-import UploadTrigger from './components/UploadTrigger';
-import ModelSettingsStudio from './components/ModelSettingsStudio';
+import { ActiveHighlightProvider, useActiveHighlight } from './context/ActiveHighlightContext';
+import { ModelConfigProvider, useModelConfig } from './context/ModelConfigContext';
+
+// Code-split every workspace so initial bundle stays tiny and fast.
+const HomePage = lazy(() => import('./components/HomePage'));
+const BroadsheetReader = lazy(() => import('./components/BroadsheetReader'));
+const AgentAssistant = lazy(() => import('./components/AgentAssistant'));
+const TimelineWorkspace = lazy(() => import('./components/TimelineWorkspace'));
+const EntityGraphWorkspace = lazy(() => import('./components/EntityGraphWorkspace'));
+const ArchiveExplorer = lazy(() => import('./components/ArchiveExplorer'));
+const UploadTrigger = lazy(() => import('./components/UploadTrigger'));
+const ModelSettingsStudio = lazy(() => import('./components/ModelSettingsStudio'));
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Overview', icon: LayoutGrid, shortcut: '⌘1' },
+  { id: 'reader', label: 'Reader', icon: Newspaper, shortcut: '⌘2' },
+  { id: 'agent', label: 'AI Newsroom', icon: MessageSquareText, shortcut: '⌘3' },
+  { id: 'timeline', label: 'Timeline', icon: GitBranch, shortcut: '⌘4' },
+  { id: 'graph', label: 'Entity Graph', icon: Network, shortcut: '⌘5' },
+  { id: 'archive', label: 'Archive', icon: Layers, shortcut: '⌘6' },
+  { id: 'ingest', label: 'Upload', icon: Upload, shortcut: '⌘7' },
+];
+
+function WorkspaceFallback() {
+  return (
+    <div className="h-full w-full p-6 space-y-4 animate-pulse">
+      <div className="h-8 w-56 rounded-lg bg-elevated" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="h-28 rounded-xl bg-elevated" />
+        <div className="h-28 rounded-xl bg-elevated" />
+        <div className="h-28 rounded-xl bg-elevated" />
+      </div>
+      <div className="h-72 rounded-xl bg-elevated" />
+    </div>
+  );
+}
 
 function MainApp() {
-  const { activeTab, setActiveTab } = useActiveHighlight();
-  const [visitedTabs, setVisitedTabs] = React.useState(() => new Set([activeTab || 'home']));
+  const { activeTab, setActiveTab, runAgentQuery } = useActiveHighlight();
+  const { theme, toggleTheme, selectedModel, taskBindings, activePreset } = useModelConfig();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [quickQuery, setQuickQuery] = useState('');
+  const quickInputRef = React.useRef(null);
 
   useEffect(() => {
-    if (activeTab) {
-      setVisitedTabs((prev) => {
-        if (prev.has(activeTab)) return prev;
-        const next = new Set(prev);
-        next.add(activeTab);
-        return next;
-      });
-    }
-  }, [activeTab]);
-  const {
-    theme,
-    toggleTheme,
-    selectedModel,
-    taskBindings,
-    activePreset,
-    configuredProviders,
-  } = useModelConfig();
-
-  // Navigation items with keyboard shortcuts
-  const navigationTabs = [
-    { id: 'home', label: 'Overview', icon: Compass, keyHint: '⌘1' },
-    { id: 'reader', label: 'Broadsheet Reader', icon: Newspaper, keyHint: '⌘2' },
-    { id: 'agent', label: 'AI Newsroom', icon: Bot, keyHint: '⌘3' },
-    { id: 'timeline', label: 'Storyline Trajectory', icon: GitMerge, keyHint: '⌘4' },
-    { id: 'graph', label: 'Entity Graph', icon: Network, keyHint: '⌘5' },
-    { id: 'archive', label: 'Archive Explorer', icon: Layers, keyHint: '⌘6' },
-    { id: 'ingest', label: 'Ingestion Console', icon: UploadCloud, keyHint: '⌘7' },
-    { id: 'settings', label: 'Model Studio', icon: Sliders },
-  ];
-
-  // Global Keyboard Shortcuts ⌘1–⌘7 / Ctrl+1–Ctrl+7
-  useEffect(() => {
-    const handleKeyDown = (e) => {
+    const map = {
+      '1': 'home',
+      '2': 'reader',
+      '3': 'agent',
+      '4': 'timeline',
+      '5': 'graph',
+      '6': 'archive',
+      '7': 'ingest',
+    };
+    const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey) {
-        const keyMap = {
-          '1': 'home',
-          '2': 'reader',
-          '3': 'agent',
-          '4': 'timeline',
-          '5': 'graph',
-          '6': 'archive',
-          '7': 'ingest',
-        };
-        if (keyMap[e.key]) {
+        if (map[e.key]) {
           e.preventDefault();
-          setActiveTab(keyMap[e.key]);
+          setActiveTab(map[e.key]);
+        } else if (e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          quickInputRef.current?.focus();
         }
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [setActiveTab]);
 
-  // Derive model display name & architecture badge
-  const activeLlm = selectedModel || taskBindings?.answerer || taskBindings?.query_planner || 'gemini_flash';
-  const providerDetails = configuredProviders?.find((p) => p.id === activeLlm);
-  const activeModelName =
-    activeLlm === 'gemini_flash'
-      ? 'Gemini 2.5 Flash'
-      : activeLlm === 'gemini_pro'
-      ? 'Gemini 2.5 Pro'
-      : activeLlm === 'ollama_llama3'
-      ? 'Llama 3.1 8B'
-      : activeLlm === 'ollama_deepseek'
-      ? 'DeepSeek R1 14B'
-      : activeLlm === 'ollama_gemma4_e4b'
-      ? 'Gemma 4 E4B'
-      : providerDetails?.model || activeLlm;
-
+  const activeNav = [...NAV_ITEMS, { id: 'settings', label: 'Models' }].find((i) => i.id === activeTab);
+  const activeLlm = selectedModel || taskBindings?.answerer || 'gemini_flash';
   const isLocal = activeLlm.startsWith('ollama') || activeLlm.startsWith('local') || activeLlm.startsWith('laptop:');
-  const isHybrid = activePreset === 'cloud_hybrid';
+  const modeLabel = isLocal ? 'Local' : activePreset === 'cloud_hybrid' ? 'Hybrid' : 'Cloud';
+  const modelShort = activeLlm.replace(/^(ollama_|laptop:)/, '').replaceAll('_', ' ');
+
+  const submitQuickAsk = (e) => {
+    e.preventDefault();
+    const q = quickQuery.trim();
+    if (!q) return;
+    setQuickQuery('');
+    runAgentQuery(q);
+  };
 
   return (
-    <div className="h-screen h-[100dvh] max-h-screen bg-canvas text-primary flex flex-col font-sans transition-colors duration-200 overflow-hidden">
-      {/* Top Editorial Masthead & Navigation Bar */}
-      <nav className="h-14 sm:h-16 bg-surface/90 backdrop-blur-md border-b border-border-subtle px-3 sm:px-4 md:px-6 flex items-center justify-between sticky top-0 z-30 shadow-sm shrink-0">
-        {/* Left Masthead & Custom Geometric Emblem */}
-        <div
-          onClick={() => setActiveTab('home')}
-          className="flex items-center gap-2 sm:gap-3 cursor-pointer select-none group shrink-0"
-          title="Return to Overview (⌘1)"
-        >
-          {/* Custom Geometric Broadsheet-Lens SVG Emblem */}
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-elevated border border-border-subtle flex items-center justify-center text-accent-primary shadow-sm group-hover:border-accent-primary/60 transition-all shrink-0">
-            <svg
-              className="w-4 h-4 sm:w-5 sm:h-5 text-accent-primary"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+    <div className="h-screen h-[100dvh] bg-canvas text-ink flex overflow-hidden">
+      {/* Left Navigation Rail (Desktop) */}
+      <aside
+        className={`hidden md:flex flex-col bg-surface border-r border-line shrink-0 transition-[width] duration-150 ${
+          sidebarOpen ? 'w-52' : 'w-16'
+        }`}
+      >
+        <div className="h-14 px-3 flex items-center justify-between border-b border-line shrink-0">
+          <button
+            type="button"
+            onClick={() => setActiveTab('home')}
+            className="flex items-center gap-2.5 min-w-0"
+            title="NewsLens AI Overview"
+          >
+            <span className="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center shrink-0">
+              <Newspaper className="w-4 h-4" />
+            </span>
+            {sidebarOpen && (
+              <span className="font-serif font-bold text-base tracking-tight text-ink truncate">
+                NewsLens
+              </span>
+            )}
+          </button>
+          {sidebarOpen && (
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              className="p-1 rounded-md text-ink-muted hover:text-ink hover:bg-elevated"
+              title="Collapse sidebar"
+              aria-label="Collapse sidebar"
             >
-              <rect x="3" y="3" width="18" height="18" rx="2" className="stroke-accent-primary/50" />
-              <path d="M7 7h10M7 11h6M7 15h8" className="stroke-text-secondary" />
-              <circle cx="16" cy="14" r="3.5" className="stroke-accent-editorial fill-accent-editorial/20" />
-              <path d="M18.5 16.5L21 19" className="stroke-accent-editorial" />
-            </svg>
-          </div>
-
-          <div>
-            <span className="font-serif font-bold text-base sm:text-lg text-primary tracking-tight flex items-center gap-1.5 leading-none">
-              NewsLens<span className="text-accent-primary font-sans font-extrabold text-[10px] sm:text-xs px-1 py-0.5 rounded bg-accent-primary/10 border border-accent-primary/30">AI</span>
-            </span>
-            <span className="text-[8px] sm:text-[9px] text-muted tracking-widest uppercase block font-mono mt-0.5">
-              BROADSHEET INTELLIGENCE
-            </span>
-          </div>
+              <PanelLeftClose className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
-        {/* Center Segmented Workspace Switcher (Desktop) */}
-        <div className="hidden lg:flex items-center gap-1 bg-elevated/70 p-1 rounded-xl border border-border-subtle">
-          {navigationTabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-
+        <nav className="flex-1 p-2 space-y-0.5 overflow-y-auto">
+          {!sidebarOpen && (
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="w-full h-9 flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-elevated mb-1"
+              title="Expand sidebar"
+              aria-label="Expand sidebar"
+            >
+              <PanelLeftOpen className="w-4 h-4" />
+            </button>
+          )}
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
             return (
               <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
-                  isActive
-                    ? 'bg-accent-primary text-white shadow-sm'
-                    : 'text-secondary hover:text-primary hover:bg-surface'
+                key={item.id}
+                type="button"
+                onClick={() => setActiveTab(item.id)}
+                title={`${item.label} (${item.shortcut})`}
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  active
+                    ? 'bg-accent-soft text-accent'
+                    : 'text-ink-secondary hover:text-ink hover:bg-elevated'
                 }`}
-                title={tab.keyHint ? `${tab.label} (${tab.keyHint})` : tab.label}
               >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span>{tab.label}</span>
-                {tab.keyHint && (
-                  <span
-                    className={`text-[9px] font-mono px-1 rounded ${
-                      isActive ? 'bg-white/20 text-white' : 'text-muted'
-                    }`}
-                  >
-                    {tab.keyHint}
-                  </span>
+                <Icon className="w-4 h-4 shrink-0" />
+                {sidebarOpen && (
+                  <>
+                    <span className="flex-1 text-left truncate">{item.label}</span>
+                    <span className="text-[11px] font-mono text-ink-muted">{item.shortcut}</span>
+                  </>
                 )}
               </button>
             );
           })}
-        </div>
+        </nav>
 
-        {/* Right Status Cluster: Architecture Pill & Dual Theme Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          {/* Active Architecture Pill */}
+        <div className="p-2 border-t border-line space-y-1 shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('settings')}
-            className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border text-xs font-mono shadow-sm transition-all hover:scale-[1.02] cursor-pointer ${
-              isLocal
-                ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-                : isHybrid
-                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                : 'bg-sky-500/10 border-sky-500/30 text-sky-300'
+            title="Models & Providers"
+            className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+              activeTab === 'settings'
+                ? 'bg-accent-soft text-accent'
+                : 'text-ink-secondary hover:text-ink hover:bg-elevated'
             }`}
-            title={`Active Architecture: Click to configure in Model Studio`}
+          >
+            <SlidersHorizontal className="w-4 h-4 shrink-0" />
+            {sidebarOpen && <span className="truncate">Models</span>}
+          </button>
+        </div>
+      </aside>
+
+      {/* Right Column: Top Bar + Active Workspace */}
+      <div className="flex-1 flex flex-col min-w-0 min-h-0">
+        <header className="h-14 px-4 bg-surface border-b border-line flex items-center gap-3 shrink-0">
+          <h1 className="font-serif font-bold text-lg text-ink shrink-0 hidden sm:block">
+            {activeNav?.label || 'Overview'}
+          </h1>
+
+          {/* Quick Ask Command Bar */}
+          <form onSubmit={submitQuickAsk} className="flex-1 max-w-md ml-auto md:ml-4">
+            <div className="relative flex items-center">
+              <Search className="w-4 h-4 text-ink-muted absolute left-3 pointer-events-none" />
+              <input
+                ref={quickInputRef}
+                type="text"
+                value={quickQuery}
+                onChange={(e) => setQuickQuery(e.target.value)}
+                placeholder="Ask the archive… (⌘K)"
+                className="w-full h-9 pl-9 pr-3 rounded-lg bg-elevated border border-transparent focus:border-accent focus:bg-surface text-sm text-ink placeholder:text-ink-muted outline-none transition-colors"
+              />
+            </div>
+          </form>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('settings')}
+            className="hidden sm:flex items-center gap-2 h-9 px-3 rounded-lg border border-line bg-surface hover:bg-elevated text-xs font-medium text-ink-secondary transition-colors shrink-0"
+            title="Switch active model"
           >
             <span
-              className={`w-2 h-2 rounded-full shrink-0 animate-pulse ${
-                isLocal ? 'bg-amber-400' : isHybrid ? 'bg-emerald-400' : 'bg-sky-400'
+              className={`w-2 h-2 rounded-full ${
+                isLocal ? 'bg-accent-editorial' : 'bg-accent-teal'
               }`}
             />
-            {/* Desktop / Tablet Label */}
-            <span className="font-semibold hidden sm:inline truncate max-w-[130px] md:max-w-[200px]">
-              {isLocal ? `● Local Sovereign · ${activeModelName}` : isHybrid ? `● Hybrid · ${activeModelName}` : `● Cloud · ${activeModelName}`}
-            </span>
-            {/* Compact Mobile Label */}
-            <span className="font-semibold sm:hidden text-[11px]">
-              {isLocal ? 'Local' : isHybrid ? 'Hybrid' : 'Cloud'}
-            </span>
+            <span className="text-ink">{modeLabel}</span>
+            <span className="text-ink-muted max-w-[120px] truncate">{modelShort}</span>
           </button>
 
-          {/* Dual-Theme Toggle Button */}
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-1.5 sm:p-2 rounded-xl bg-elevated border border-border-subtle text-text-secondary hover:text-text-primary hover:border-slate-500 transition-colors shadow-sm shrink-0"
-            title={`Switch to ${theme === 'midnight' ? 'Archival Newsprint (Light)' : 'Midnight Newsroom (Dark)'} theme`}
+            className="h-9 w-9 rounded-lg border border-line bg-surface hover:bg-elevated flex items-center justify-center text-ink-secondary hover:text-ink transition-colors shrink-0"
             aria-label="Toggle visual theme"
+            title={`Switch to ${theme === 'midnight' ? 'Light' : 'Dark'} mode`}
           >
-            {theme === 'midnight' ? (
-              <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
-            ) : (
-              <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-500" />
-            )}
+            {theme === 'midnight' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-        </div>
-      </nav>
+        </header>
 
-      {/* Mobile/Tablet Horizontal Sub-Navigation Ribbon for Viewports < 1024px */}
-      <div className="lg:hidden flex items-center overflow-x-auto bg-surface/95 border-b border-border-subtle px-2 py-1.5 gap-1 text-xs shrink-0 no-scrollbar touch-pan-x">
-        {navigationTabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-                isActive
-                  ? 'bg-accent-primary text-white font-semibold shadow-xs'
-                  : 'text-text-secondary hover:text-text-primary hover:bg-elevated'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+        {/* Mobile Nav Strip */}
+        <nav className="md:hidden flex items-center gap-1 px-2 py-1.5 bg-surface border-b border-line overflow-x-auto no-scrollbar shrink-0">
+          {[...NAV_ITEMS, { id: 'settings', label: 'Models', icon: SlidersHorizontal }].map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveTab(item.id)}
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 ${
+                  active ? 'bg-accent-soft text-accent' : 'text-ink-secondary hover:bg-elevated'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <main className="flex-1 min-h-0 overflow-hidden relative">
+          <Suspense fallback={<WorkspaceFallback />}>
+            {activeTab === 'home' && <HomePage />}
+            {activeTab === 'reader' && <BroadsheetReader />}
+            {activeTab === 'agent' && <AgentAssistant />}
+            {activeTab === 'timeline' && <TimelineWorkspace />}
+            {activeTab === 'graph' && <EntityGraphWorkspace />}
+            {activeTab === 'archive' && <ArchiveExplorer />}
+            {activeTab === 'ingest' && <UploadTrigger />}
+            {activeTab === 'settings' && <ModelSettingsStudio />}
+          </Suspense>
+        </main>
       </div>
-
-      {/* Main View Container (Lazy-mounts tabs on first visit, then preserves state across switching) */}
-      <main className="flex-1 min-h-0 overflow-hidden relative">
-        <div className={activeTab === 'home' ? 'h-full w-full min-h-0 overflow-y-auto' : 'hidden'}>
-          <HomePage />
-        </div>
-        {visitedTabs.has('reader') && (
-          <div className={activeTab === 'reader' ? 'h-full w-full min-h-0' : 'hidden'}>
-            <BroadsheetReader />
-          </div>
-        )}
-        {visitedTabs.has('agent') && (
-          <div className={activeTab === 'agent' ? 'h-full w-full min-h-0' : 'hidden'}>
-            <AgentAssistant />
-          </div>
-        )}
-        {visitedTabs.has('graph') && (
-          <div className={activeTab === 'graph' ? 'h-full w-full min-h-0' : 'hidden'}>
-            <EntityGraphWorkspace />
-          </div>
-        )}
-        {visitedTabs.has('timeline') && (
-          <div className={activeTab === 'timeline' ? 'h-full w-full min-h-0' : 'hidden'}>
-            <TimelineWorkspace />
-          </div>
-        )}
-        {visitedTabs.has('archive') && (
-          <div className={activeTab === 'archive' ? 'h-full w-full min-h-0' : 'hidden'}>
-            <ArchiveExplorer />
-          </div>
-        )}
-        {visitedTabs.has('ingest') && (
-          <div className={activeTab === 'ingest' ? 'h-full w-full min-h-0' : 'hidden'}>
-            <UploadTrigger />
-          </div>
-        )}
-        {visitedTabs.has('settings') && (
-          <div className={activeTab === 'settings' ? 'h-full w-full min-h-0' : 'hidden'}>
-            <ModelSettingsStudio />
-          </div>
-        )}
-      </main>
     </div>
   );
 }
@@ -311,25 +293,18 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 text-center">
-          <div className="bg-slate-900 border border-red-500/30 rounded-2xl p-8 max-w-lg shadow-2xl">
-            <div className="w-12 h-12 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center mx-auto mb-4">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <h2 className="text-xl font-bold text-slate-100 mb-2 font-serif">
-              Interface Encountered an Issue
-            </h2>
-            <p className="text-xs text-slate-400 mb-4 font-mono">
-              {this.state.error?.message || 'An unexpected rendering error occurred.'}
+        <div className="min-h-screen bg-canvas text-ink flex items-center justify-center p-6">
+          <div className="panel p-8 max-w-md text-center space-y-4">
+            <h2 className="font-serif text-2xl font-bold">Something went wrong</h2>
+            <p className="text-sm text-ink-secondary font-mono break-words">
+              {this.state.error?.message || 'Unexpected rendering error.'}
             </p>
             <button
-              onClick={() => {
-                this.setState({ hasError: false, error: null });
-                window.location.reload();
-              }}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-colors shadow-lg"
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-4 py-2 rounded-lg bg-accent text-white text-sm font-medium hover:opacity-90"
             >
-              Reload Interface
+              Reload app
             </button>
           </div>
         </div>

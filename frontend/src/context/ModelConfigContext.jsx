@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
-import { deduplicatedFetch } from '../utils/apiDeduplicator';
+import { apiFetch, deduplicatedFetch } from '../utils/apiDeduplicator';
 
 export const DEFAULT_CLOUD_FULL_BINDINGS = {
   query_planner: 'gemini_flash',
@@ -18,69 +18,33 @@ export const DEFAULT_CLOUD_FULL_BINDINGS = {
 export const PRODUCTION_ARCHITECTURE_PRESETS = {
   cloud_full: {
     id: 'cloud_full',
-    name: 'Full Cloud Google Gemini',
-    badge: 'Zero Container RAM (GCP Prod)',
-    description:
-      'Routes all LLM reasoning, article segmentation, and visual extraction through Google Gemini 2.5 Flash, with document parsing and OCR powered by high-speed IBM Cloud Docling API, and vector indexing routed to Qdrant article_chunks_v2 via Gemini Embedding 001.',
-    pipelineHighlights: {
-      reasoning: 'Google Gemini 2.5 Flash (1M ctx, Vertex AI / AI Studio)',
-      vision: 'Gemini 2.5 Flash Single-Pass VLM + IBM Docling Cloud',
-      indexing: 'gemini-embedding-001 (768d MRL → article_chunks_v2)',
-    },
-    bindings: {
-      query_planner: 'gemini_flash',
-      answerer: 'gemini_flash',
-      answer_verifier: 'gemini_flash',
-      metadata_extraction: 'gemini_flash',
-      classification: 'gemini_flash',
-      article_segmentation: 'gemini_flash',
-      visual_extraction: 'gemini_flash',
-      layout_analysis: 'gemini_flash',
-      document_parser: 'docling_cloud_parser',
-      ocr: 'docling_cloud_parser',
-      embedding: 'gemini_embedding',
-    },
+    name: 'Cloud (Gemini)',
+    badge: 'Fastest',
+    description: 'Gemini 2.5 Flash for reasoning and vision, Cloud Docling for layout, Gemini Embedding 768d.',
+    bindings: { ...DEFAULT_CLOUD_FULL_BINDINGS },
   },
   cloud_hybrid: {
     id: 'cloud_hybrid',
-    name: 'High-Speed Hybrid',
-    badge: 'Lightning Fast',
-    description:
-      'Combines Google Gemini 2.5 Flash and NVIDIA Nemotron 3.5 Lightning for reasoning, paired with specialized 2D document parsing and local/cloud vector embeddings.',
-    pipelineHighlights: {
-      reasoning: 'Gemini 2.5 Flash + NVIDIA Nemotron 3.5 Lightning',
-      vision: 'Gemini 2.5 Flash / Gemma 4 E4B + Local Docling 2D',
-      indexing: 'BAAI/bge-m3 (1024d → article_chunks) or EmbeddingGemma 2 (768d)',
-    },
+    name: 'Hybrid',
+    badge: 'Balanced',
+    description: 'Gemini 2.5 Flash for reasoning with local Docling layout parsing and local embeddings.',
     bindings: {
-      query_planner: 'gemini_flash',
-      answerer: 'gemini_flash',
-      answer_verifier: 'gemini_flash',
-      metadata_extraction: 'gemini_flash',
-      classification: 'gemini_flash',
-      article_segmentation: 'gemini_flash',
-      visual_extraction: 'gemini_vision',
-      layout_analysis: 'docling_parser',
+      ...DEFAULT_CLOUD_FULL_BINDINGS,
       document_parser: 'docling_parser',
-      ocr: 'google_cloud_vision',
+      ocr: 'docling_parser',
+      layout_analysis: 'docling_parser',
       embedding: 'local_embed_bge',
     },
   },
   local_offline: {
     id: 'local_offline',
-    name: 'Local Sovereign',
-    badge: '100% On-Premise (No API Keys)',
-    description:
-      'Private on-premise execution with zero external API calls via Ollama hardware acceleration and local DocLayNet layout parsing.',
-    pipelineHighlights: {
-      reasoning: 'Gemma 4 12B / Llama 3.1 8B / DeepSeek-R1 14B (Ollama)',
-      vision: 'Gemma 4 E4B / Qwen3-VL + Local Docling DocLayNet',
-      indexing: 'BAAI/bge-m3 (1024d Local → article_chunks)',
-    },
+    name: 'Local (Ollama)',
+    badge: 'Private',
+    description: 'Runs entirely on your local Ollama models and local Docling parser with zero cloud calls.',
     bindings: {
       query_planner: 'ollama_llama3',
       answerer: 'ollama_llama3',
-      answer_verifier: 'ollama_deepseek',
+      answer_verifier: 'ollama_llama3',
       metadata_extraction: 'ollama_llama3',
       classification: 'ollama_llama3',
       article_segmentation: 'ollama_deepseek',
@@ -88,137 +52,25 @@ export const PRODUCTION_ARCHITECTURE_PRESETS = {
       layout_analysis: 'docling_parser',
       document_parser: 'docling_parser',
       ocr: 'docling_parser',
-      embedding: 'local_embed_bge',
+      embedding: 'embedding_gemma2',
     },
   },
 };
 
-// Fallback providers matching backend model_config.yaml
-export const FALLBACK_CONFIGURED_PROVIDERS = [
-  {
-    id: 'gemini_flash',
-    provider: 'gemini',
-    model: 'gemini-2.5-flash',
-    context_window: 1048576,
-    supports_vision: true,
-    supports_tool_use: true,
-    family: 'Google Gemini',
-  },
-  {
-    id: 'gemini_pro',
-    provider: 'gemini',
-    model: 'gemini-2.5-pro',
-    context_window: 1048576,
-    supports_vision: true,
-    supports_tool_use: true,
-    family: 'Google Gemini',
-  },
-  {
-    id: 'gemini_flash_lite',
-    provider: 'gemini',
-    model: 'gemini-2.5-flash',
-    context_window: 1048576,
-    supports_vision: true,
-    supports_tool_use: true,
-    family: 'Google Gemini',
-  },
-  {
-    id: 'ollama_llama3',
-    provider: 'ollama',
-    model: 'llama3.1:8b',
-    context_window: 128000,
-    supports_vision: false,
-    supports_tool_use: true,
-    family: 'Local Sovereign Ollama',
-  },
-  {
-    id: 'ollama_deepseek',
-    provider: 'ollama',
-    model: 'deepseek-r1:14b',
-    context_window: 65536,
-    supports_vision: false,
-    supports_tool_use: true,
-    family: 'Local Sovereign Ollama',
-  },
-  {
-    id: 'ollama_gemma4_e4b',
-    provider: 'ollama',
-    model: 'gemma4:e4b',
-    context_window: 131072,
-    supports_vision: true,
-    supports_tool_use: true,
-    family: 'Local Sovereign Ollama',
-  },
-  {
-    id: 'ollama_gemma4_12b',
-    provider: 'ollama',
-    model: 'gemma4:12b',
-    context_window: 131072,
-    supports_vision: false,
-    supports_tool_use: true,
-    family: 'Local Sovereign Ollama',
-  },
-  {
-    id: 'ollama_qwen3vl',
-    provider: 'ollama',
-    model: 'qwen3-vl:latest',
-    context_window: 32768,
-    supports_vision: true,
-    supports_tool_use: true,
-    family: 'Local Sovereign Ollama',
-  },
-  {
-    id: 'ollama_nemotron',
-    provider: 'ollama',
-    model: 'nemotron-3.5-lightning:latest',
-    context_window: 128000,
-    supports_vision: false,
-    supports_tool_use: true,
-    family: 'Local Sovereign Ollama',
-  },
-  {
-    id: 'openai_gpt4o',
-    provider: 'openai',
-    model: 'gpt-4o',
-    context_window: 128000,
-    supports_vision: true,
-    supports_tool_use: true,
-    family: 'Hosted Gateways',
-  },
-  {
-    id: 'openai_gpt4o_mini',
-    provider: 'openai',
-    model: 'gpt-4o-mini',
-    context_window: 128000,
-    supports_vision: true,
-    supports_tool_use: true,
-    family: 'Hosted Gateways',
-  },
-  {
-    id: 'openrouter_gemma4_26b',
-    provider: 'openrouter',
-    model: 'google/gemma-4-26b-a4b-it:free',
-    context_window: 262144,
-    supports_vision: true,
-    supports_tool_use: true,
-    family: 'Hosted Gateways',
-  },
-];
-
 const ModelConfigContext = createContext(null);
 
 export function ModelConfigProvider({ children }) {
-  // Theme state: 'midnight' or 'archival'
+  // Default to crisp light ('archival'); still supports 'midnight' dark mode.
   const [theme, setThemeState] = useState(() => {
     try {
-      return localStorage.getItem('newslens_theme') || 'midnight';
+      return localStorage.getItem('newslens_theme') || 'archival';
     } catch {
-      return 'midnight';
+      return 'archival';
     }
   });
 
   const setTheme = useCallback((newTheme) => {
-    const valid = newTheme === 'archival' ? 'archival' : 'midnight';
+    const valid = newTheme === 'midnight' ? 'midnight' : 'archival';
     setThemeState(valid);
     try {
       localStorage.setItem('newslens_theme', valid);
@@ -232,20 +84,16 @@ export function ModelConfigProvider({ children }) {
     setTheme(theme === 'midnight' ? 'archival' : 'midnight');
   }, [theme, setTheme]);
 
-  // Sync initial theme with DOM
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  // Task bindings
   const [taskBindings, setTaskBindings] = useState(() => {
     try {
       const saved = localStorage.getItem('newslens_task_bindings');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
-          return { ...DEFAULT_CLOUD_FULL_BINDINGS, ...parsed };
-        }
+        if (parsed && typeof parsed === 'object') return { ...DEFAULT_CLOUD_FULL_BINDINGS, ...parsed };
       }
     } catch {
       // ignore
@@ -253,230 +101,138 @@ export function ModelConfigProvider({ children }) {
     return { ...DEFAULT_CLOUD_FULL_BINDINGS };
   });
 
-  // Configured providers list from backend
-  const [configuredProviders, setConfiguredProviders] = useState(FALLBACK_CONFIGURED_PROVIDERS);
+  const [configuredProviders, setConfiguredProviders] = useState([]);
   const [providerReachability, setProviderReachability] = useState({});
-
-  // Laptop Bridge Node Status
-  const [laptopBridgeStatus, setLaptopBridgeStatus] = useState({
-    enabled: false,
-    online: false,
-    available_models: [],
-    default_model: 'llama3.1:8b',
-  });
+  const [laptopBridgeStatus, setLaptopBridgeStatus] = useState({ enabled: false, online: false, models: [] });
   const [laptopStatusLoaded, setLaptopStatusLoaded] = useState(false);
 
-  // Selected LLM override for per-query workflows
   const [selectedModel, setSelectedModelState] = useState(() => {
-    return localStorage.getItem('newslens_selected_model') || 'gemini_flash';
+    try {
+      return localStorage.getItem('newslens_selected_model') || 'gemini_flash';
+    } catch {
+      return 'gemini_flash';
+    }
   });
 
-  // Fetch bindings & providers on app mount
-  const refreshModelBindings = useCallback(async () => {
-    try {
-      const data = await deduplicatedFetch('/api/settings/model-bindings');
-      if (data) {
-        if (data.task_bindings) {
-          setTaskBindings((prev) => {
-            const merged = { ...prev, ...data.task_bindings };
-            try {
-              localStorage.setItem('newslens_task_bindings', JSON.stringify(merged));
-            } catch {
-              // ignore
-            }
-            return merged;
-          });
-        }
-        if (Array.isArray(data.configured_providers) && data.configured_providers.length > 0) {
-          setConfiguredProviders(data.configured_providers);
-        }
-        if (data.provider_reachability) {
-          setProviderReachability(data.provider_reachability);
-        }
-      }
-    } catch (err) {
-      console.warn('Failed to load backend model bindings:', err);
-    }
-  }, []);
-
-  // Poll laptop node status periodically
-  useEffect(() => {
-    refreshModelBindings();
-
-    const checkLaptop = () => {
-      fetch('/api/settings/laptop-node/status')
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data) setLaptopBridgeStatus(data);
-        })
-        .catch(() => {})
-        .finally(() => {
-          setLaptopStatusLoaded(true);
-        });
-    };
-    checkLaptop();
-    const interval = setInterval(checkLaptop, 30000);
-    return () => clearInterval(interval);
-  }, [refreshModelBindings]);
-
-  // Determine active preset based on taskBindings
   const activePreset = useMemo(() => {
     const qp = taskBindings?.query_planner || '';
     const ans = taskBindings?.answerer || '';
     const emb = taskBindings?.embedding || '';
-
-    if (qp === 'gemini_flash' && ans === 'gemini_flash' && emb === 'gemini_embedding') {
-      return 'cloud_full';
-    }
+    if (qp === 'gemini_flash' && ans === 'gemini_flash' && emb === 'gemini_embedding') return 'cloud_full';
     if (qp === 'gemini_flash' && (emb === 'local_embed_bge' || taskBindings?.layout_analysis === 'docling_parser')) {
       return 'cloud_hybrid';
     }
-    if (qp.startsWith('ollama') || qp.startsWith('laptop')) {
-      return 'local_offline';
-    }
+    if (qp.startsWith('ollama') || qp.startsWith('laptop')) return 'local_offline';
     return 'custom';
   }, [taskBindings]);
 
-  // Update a single task binding or a dictionary of task bindings and sync with backend
-  const updateTaskBinding = useCallback(
-    async (taskOrMap, providerId) => {
-      if (!taskOrMap) return;
-
-      if (typeof taskOrMap === 'object' && !Array.isArray(taskOrMap)) {
-        const cleanMap = Object.fromEntries(
-          Object.entries(taskOrMap).filter(([k, v]) => Boolean(k && v))
-        );
-        if (Object.keys(cleanMap).length === 0) return;
-
+  const refreshModelBindings = useCallback(async () => {
+    try {
+      const data = await deduplicatedFetch('/api/settings/model-bindings');
+      if (data?.task_bindings) {
         setTaskBindings((prev) => {
-          const updated = { ...prev, ...cleanMap };
+          const next = { ...prev, ...data.task_bindings };
           try {
-            localStorage.setItem('newslens_task_bindings', JSON.stringify(updated));
+            localStorage.setItem('newslens_task_bindings', JSON.stringify(next));
           } catch {
             // ignore
           }
-          return updated;
+          return next;
         });
-
-        const nextPrimary = cleanMap.answerer || cleanMap.query_planner;
-        if (nextPrimary) {
-          setSelectedModelState(nextPrimary);
-          try {
-            localStorage.setItem('newslens_selected_model', nextPrimary);
-          } catch {
-            // ignore
-          }
-        }
-        return;
       }
+      if (Array.isArray(data?.configured_providers)) setConfiguredProviders(data.configured_providers);
+      if (data?.provider_reachability) setProviderReachability(data.provider_reachability);
+      if (Array.isArray(data?.providers_status)) {
+        const reach = {};
+        data.providers_status.forEach((p) => {
+          if (p.id) reach[p.id] = p.reachable ?? p.available ?? false;
+        });
+        setProviderReachability((prev) => ({ ...prev, ...reach }));
+      }
+    } catch (err) {
+      console.warn('Could not fetch model bindings:', err);
+    }
+  }, []);
 
-      const task = taskOrMap;
-      if (!providerId) return;
+  const refreshLaptopStatus = useCallback(async () => {
+    try {
+      const res = await apiFetch('/api/settings/laptop-node/status');
+      if (res.ok) {
+        const data = await res.json();
+        setLaptopBridgeStatus({
+          enabled: Boolean(data.enabled),
+          online: Boolean(data.online),
+          models: Array.isArray(data.available_models) ? data.available_models : [],
+          tunnel_url: data.tunnel_url || null,
+        });
+      }
+    } catch {
+      // optional feature
+    } finally {
+      setLaptopStatusLoaded(true);
+    }
+  }, []);
 
-      const updated = { ...taskBindings, [task]: providerId };
-      setTaskBindings(updated);
+  useEffect(() => {
+    refreshModelBindings();
+    refreshLaptopStatus();
+  }, [refreshModelBindings, refreshLaptopStatus]);
+
+  const updateTaskBinding = useCallback(async (taskOrMap, providerId) => {
+    const patch = typeof taskOrMap === 'string' ? { [taskOrMap]: providerId } : taskOrMap;
+    setTaskBindings((prev) => {
+      const next = { ...prev, ...patch };
       try {
-        localStorage.setItem('newslens_task_bindings', JSON.stringify(updated));
+        localStorage.setItem('newslens_task_bindings', JSON.stringify(next));
       } catch {
         // ignore
       }
+      return next;
+    });
+    const res = await apiFetch('/api/settings/model-bindings', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ task_bindings: patch }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }, []);
 
-      if (task === 'answerer' || task === 'query_planner') {
-        setSelectedModelState(providerId);
-        try {
-          localStorage.setItem('newslens_selected_model', providerId);
-        } catch {
-          // ignore
-        }
-      }
-
+  const applyArchitecturePreset = useCallback(
+    async (presetId) => {
+      const preset = PRODUCTION_ARCHITECTURE_PRESETS[presetId];
+      if (!preset) return;
+      await updateTaskBinding(preset.bindings);
+      const primary = preset.bindings.answerer || preset.bindings.query_planner || 'gemini_flash';
+      setSelectedModelState(primary);
       try {
-        await fetch('/api/settings/model-bindings', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            task_bindings: { [task]: providerId },
-          }),
-        });
-      } catch (err) {
-        console.warn(`Failed to persist binding ${task}=${providerId}:`, err);
+        localStorage.setItem('newslens_selected_model', primary);
+      } catch {
+        // ignore
       }
     },
-    [taskBindings]
+    [updateTaskBinding]
   );
 
-  // Apply an entire architecture preset
-  const applyArchitecturePreset = useCallback(async (presetKey) => {
-    const preset = PRODUCTION_ARCHITECTURE_PRESETS[presetKey];
-    if (!preset) return;
-
-    setTaskBindings((prev) => {
-      const merged = { ...prev, ...preset.bindings };
+  const setSelectedModel = useCallback(
+    (model, syncToBackend = true) => {
+      if (!model) return;
+      setSelectedModelState(model);
       try {
-        localStorage.setItem('newslens_task_bindings', JSON.stringify(merged));
+        localStorage.setItem('newslens_selected_model', model);
       } catch {
         // ignore
       }
-      return merged;
-    });
-
-    const activeModel = preset.bindings.answerer || preset.bindings.query_planner || 'gemini_flash';
-    setSelectedModelState(activeModel);
-    try {
-      localStorage.setItem('newslens_selected_model', activeModel);
-    } catch {
-      // ignore
-    }
-
-    try {
-      await fetch('/api/settings/model-bindings', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          task_bindings: preset.bindings,
-        }),
-      });
-    } catch (err) {
-      console.warn('Failed to persist architecture preset to backend:', err);
-    }
-  }, []);
-
-  const setSelectedModel = useCallback((model, syncToBackend = true) => {
-    if (!model) return;
-    setSelectedModelState(model);
-    try {
-      localStorage.setItem('newslens_selected_model', model);
-    } catch {
-      // ignore
-    }
-
-    setTaskBindings((prev) => {
-      const updated = {
-        ...prev,
-        query_planner: model,
-        answerer: model,
-      };
-      try {
-        localStorage.setItem('newslens_task_bindings', JSON.stringify(updated));
-      } catch {
-        // ignore
+      if (syncToBackend) {
+        updateTaskBinding({ query_planner: model, answerer: model }).catch((err) =>
+          console.warn('Model sync failed:', err)
+        );
+      } else {
+        setTaskBindings((prev) => ({ ...prev, query_planner: model, answerer: model }));
       }
-      return updated;
-    });
-
-    if (syncToBackend) {
-      fetch('/api/settings/model-bindings', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          task_bindings: {
-            query_planner: model,
-            answerer: model,
-          },
-        }),
-      }).catch((err) => console.warn('Failed to sync model to backend:', err));
-    }
-  }, []);
+    },
+    [updateTaskBinding]
+  );
 
   return (
     <ModelConfigContext.Provider
@@ -490,6 +246,7 @@ export function ModelConfigProvider({ children }) {
         providerReachability,
         laptopBridgeStatus,
         laptopStatusLoaded,
+        refreshLaptopStatus,
         activePreset,
         selectedModel,
         setSelectedModel,
@@ -505,8 +262,6 @@ export function ModelConfigProvider({ children }) {
 
 export function useModelConfig() {
   const ctx = useContext(ModelConfigContext);
-  if (!ctx) {
-    throw new Error('useModelConfig must be used within a ModelConfigProvider');
-  }
+  if (!ctx) throw new Error('useModelConfig must be used within ModelConfigProvider');
   return ctx;
 }
